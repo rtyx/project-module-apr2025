@@ -1,0 +1,21 @@
+{
+  "name": "gazing-head",
+  "version": "1.0.0",
+  "description": "Internal cataloging platform for Kunsthaus Zürich’s digitized collection. Gazing Head offers curators and staff a fast, searchable interface to explore, validate, and manage artwork metadata.",
+  "homepage": "https://github.com/University-of-London/project-module-apr2025-rtyx#readme",
+  "bugs": {
+    "url": "https://github.com/University-of-London/project-module-apr2025-rtyx/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/University-of-London/project-module-apr2025-rtyx.git"
+  },
+  "license": "ISC",
+  "author": "Rafael Toledano Illán",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
