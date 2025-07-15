@@ -1,0 +1,4 @@
+INSERT INTO "Category" (name)
+SELECT DISTINCT UNNEST(STRING_TO_ARRAY(NULLIF(TRIM("categoryTxt"), ''), '; '))
+FROM "Artwork"
+ON CONFLICT DO NOTHING;

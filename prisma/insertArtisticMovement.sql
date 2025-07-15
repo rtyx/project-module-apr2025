@@ -1,0 +1,4 @@
+INSERT INTO "Movement" (name)
+SELECT DISTINCT UNNEST(STRING_TO_ARRAY(NULLIF(TRIM("artisticMovement"), ''), '; '))
+FROM "Artwork"
+ON CONFLICT DO NOTHING;
