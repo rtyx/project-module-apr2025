@@ -51,15 +51,15 @@ export async function seedArtworks() {
 
   for (let { ObjArtisticMovement, ObjKeywords, ObjCategoryTxt } of artworks) {
     if (ObjArtisticMovement) {
-      ObjArtisticMovement.split(';').map(normalise).filter(m => !!m).forEach(m => movements.add(m));
+      ObjArtisticMovement.split(';').map(normalise).filter(m => !!m).forEach(m => movements.add(m as string));
     }
 
     if (ObjKeywords) {
-      ObjKeywords.split(';').map(normalise).filter(k => !!k).forEach(k => keywords.add(k));
+      ObjKeywords.split(';').map(normalise).filter(k => !!k).forEach(k => keywords.add(k as string));
     }
 
     if (ObjCategoryTxt) {
-      ObjCategoryTxt.split(';').map(normalise).filter(c => !!c).forEach(c => categories.add(c));
+      ObjCategoryTxt.split(';').map(normalise).filter(c => !!c).forEach(c => categories.add(c as string));
     }
   }
 
