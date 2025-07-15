@@ -1,4 +1,4 @@
-export const normalise = (value) => {
+export const normalise = (value: string) => {
   if (value === '' || value === '-' || value === '0.jpg' || value === 'null') {
     return null;
   } else {
