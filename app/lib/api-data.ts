@@ -1,4 +1,5 @@
 import { prisma } from './db';
+import type { Artist, ArtistWhereInput, Artwork, ArtworkWhereInput } from './types';
 
 // Artist-related functions
 export async function getArtistsWithFilters(filters: {
@@ -11,7 +12,7 @@ export async function getArtistsWithFilters(filters: {
   const { page = 1, limit = 10, search = '', nationality = '', gender = '' } = filters;
   const skip = (page - 1) * limit;
 
-  const where: any = {};
+  const where: ArtistWhereInput = {};
   
   if (search) {
     where.OR = [
@@ -77,7 +78,7 @@ export async function getArtworksWithFilters(filters: {
   
   const skip = (page - 1) * limit;
 
-  const where: any = {};
+  const where: ArtworkWhereInput = {};
   
   if (search) {
     where.OR = [
@@ -161,7 +162,7 @@ export async function getNationalities() {
     where: { nationality: { not: null } },
   });
   
-  const nationalities = [...new Set(artists.map((a: any) => a.nationality).filter(Boolean))];
+  const nationalities = [...new Set(artists.map((a: { nationality: string | null }) => a.nationality).filter(Boolean))];
   return nationalities.sort();
 }
 
@@ -171,6 +172,6 @@ export async function getTechniques() {
     where: { technique: { not: null } },
   });
   
-  const techniques = [...new Set(artworks.map((a: any) => a.technique).filter(Boolean))];
+  const techniques = [...new Set(artworks.map((a: { technique: string | null }) => a.technique).filter(Boolean))];
   return techniques.sort();
 } 
