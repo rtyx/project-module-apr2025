@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient, Artwork, ArtworkWhereInput } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
@@ -13,13 +13,21 @@ export async function getArtworks(
     movement?: string;
     keyword?: string;
   }
-) {
+): Promise<{
+  data: Artwork[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+}> {
   try {
     const limit = 10;
     const skip = (currentPage - 1) * limit;
 
     // Build where clause
-    const where: any = {};
+    const where: ArtworkWhereInput = {};
     
     if (query) {
       where.OR = [
@@ -82,7 +90,7 @@ export async function getArtworks(
   }
 }
 
-export async function getArtwork(id: number) {
+export async function getArtwork(id: number): Promise<Artwork> {
   try {
     const artwork = await prisma.artwork.findUnique({
       where: { id },
