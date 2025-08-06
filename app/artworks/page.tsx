@@ -54,7 +54,7 @@ export default function Page() {
   const [toYear, setToYear] = useState<number | undefined>(toParam ? parseInt(toParam, 10) : undefined);
   const [withImages, setWithImages] = useState<boolean>(withImagesParam === 'true');
   const [viewType, setViewType] = useState<'grid' | 'table'>(viewParam || 'table');
-  const [artist, setArtist] = useState<string | undefined>(artistParam || '');
+  const [artist, setArtist] = useState<string>(artistParam || '');
   const [categories, setCategories] = useState<string[]>(categoriesParam ? categoriesParam.split(',') : []);
   const [keywords, setKeywords] = useState<string[]>(keywordsParam ? keywordsParam.split(',') : []);
 
@@ -171,7 +171,7 @@ export default function Page() {
           </Group>
           <Group preventGrowOverflow={false} justify="space-between" grow>
             <SearchInput value={search} onChange={(value) => setSearch(value)} />
-            <ArtistFilter value={artist} onChange={(value) => setArtist(value)} />
+            <ArtistFilter value={artist} onChange={(value: string) => setArtist(value)} />
             <YearRangeFilter
               value={[
                 fromYear ? new Date(fromYear, 0, 1) : null,
