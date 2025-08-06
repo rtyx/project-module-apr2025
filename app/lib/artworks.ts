@@ -1,5 +1,5 @@
 import { prisma } from './db';
-import type { Artwork, ArtworkWhereInput } from '@prisma/client';
+import type { Artwork, ArtworkWhereInput, ArtworksResponse } from './types';
 
 export async function getArtworks(
   query: string, 
@@ -12,15 +12,7 @@ export async function getArtworks(
     movement?: string;
     keyword?: string;
   }
-): Promise<{
-  data: Artwork[];
-  pagination: {
-    page: number;
-    limit: number;
-    total: number;
-    totalPages: number;
-  };
-}> {
+): Promise<ArtworksResponse> {
   try {
     const limit = 10;
     const skip = (currentPage - 1) * limit;
