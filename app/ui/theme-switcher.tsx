@@ -1,25 +1,16 @@
-'use client';
-
-import React from 'react';
-import { ActionIcon, useMantineColorScheme } from '@mantine/core';
-import { IconSun, IconMoon } from '@tabler/icons-react';
+import {IconMoon, IconSun} from "@tabler/icons-react";
+import {ActionIcon, Tooltip, useMantineColorScheme} from "@mantine/core";
+import React from "react";
 
 export function ThemeSwitcher() {
-  const { colorScheme, toggleColorScheme } = useMantineColorScheme();
-  const dark = colorScheme === 'dark';
+  const {colorScheme, toggleColorScheme} = useMantineColorScheme();
+  const light = colorScheme === 'light';
 
-  return (
-    <ActionIcon
-      variant="outline"
-      color={dark ? 'yellow' : 'blue'}
-      onClick={() => toggleColorScheme()}
-      title="Toggle color scheme"
-    >
-      {dark ? (
-        <IconSun size="1.1rem" />
-      ) : (
-        <IconMoon size="1.1rem" />
-      )}
+  return <Tooltip label={light ? 'Dunkelmodus' : 'Hellmodus'}>
+    <ActionIcon variant="default" size="input-sm"
+                color={light ? 'light' : 'dark'}
+                onClick={() => toggleColorScheme()}>
+      {light ? <IconMoon></IconMoon> : <IconSun></IconSun>}
     </ActionIcon>
-  );
+  </Tooltip>
 } 
