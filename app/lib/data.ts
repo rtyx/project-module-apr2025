@@ -216,3 +216,13 @@ export async function fetchFilteredCustomers(query: string) {
     throw new Error('Failed to fetch customer table.');
   }
 }
+
+export async function fetchArtists(query: string, currentPage: number) {
+  try {
+    const { getArtists } = await import('@/app/lib/artists');
+    return await getArtists(query, currentPage);
+  } catch (err) {
+    console.error('Database Error:', err);
+    throw new Error('Failed to fetch artists.');
+  }
+}
