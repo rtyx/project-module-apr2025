@@ -1,5 +1,4 @@
-import { lusitana } from '@/app/ui/fonts';
-import Search from '@/app/ui/search';
+import { kunsthausDin } from '@/app/ui/fonts';
 
 interface Artist {
   id: number;
