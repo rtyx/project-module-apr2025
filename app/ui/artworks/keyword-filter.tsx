@@ -2,7 +2,12 @@ import {useEffect, useState} from "react";
 import {ActionIcon, MultiSelect, Popover, Tooltip} from "@mantine/core";
 import {IconTag} from "@tabler/icons-react";
 
-export function KeywordFilter({value, onChange}) {
+interface KeywordFilterProps {
+  value: string[];
+  onChange: (value: string[]) => void;
+}
+
+export function KeywordFilter({value, onChange}: KeywordFilterProps) {
   const [keywords, setKeywords] = useState<string[]>([]);
 
   useEffect(() => {
