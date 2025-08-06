@@ -1,7 +1,12 @@
 import {ActionIcon, rem, Tooltip} from '@mantine/core';
 import {IconLayoutGrid, IconListDetails} from "@tabler/icons-react";
 
-export function ViewSelector({value, onChange}) {
+interface ViewSelectorProps {
+  value: 'grid' | 'table';
+  onChange: (value: 'grid' | 'table') => void;
+}
+
+export function ViewSelector({value, onChange}: ViewSelectorProps) {
   return (
     <ActionIcon.Group>
       <Tooltip label="Liste">
