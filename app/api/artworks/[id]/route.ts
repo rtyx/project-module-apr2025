@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { getArtwork } from '@/app/lib/artworks';
 
 export async function GET(
   request: NextRequest,
@@ -17,19 +15,16 @@ export async function GET(
       );
     }
 
-    const artwork = await prisma.artwork.findUnique({
-      where: { id },
-    });
-
-    if (!artwork) {
+    const artwork = await getArtwork(id);
+    return NextResponse.json(artwork);
+  } catch (error) {
+    if (error instanceof Error && error.message === 'Artwork not found') {
       return NextResponse.json(
         { error: 'Artwork not found' },
         { status: 404 }
       );
     }
-
-    return NextResponse.json(artwork);
-  } catch (error) {
+    
     console.error('Error fetching artwork:', error);
     return NextResponse.json(
       { error: 'Failed to fetch artwork' },
