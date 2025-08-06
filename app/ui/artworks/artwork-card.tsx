@@ -4,6 +4,7 @@ import { Card, Image, Text, Stack } from '@mantine/core';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArtworkArtisticMovement } from './artwork-artistic-movement';
+import styles from './artwork-card.module.css';
 
 // Use the inferred type from Prisma operations
 type Artwork = Awaited<ReturnType<typeof import('@/app/lib/artworks').getArtwork>>;
@@ -13,7 +14,7 @@ export function ArtworkCard({ artwork }: { artwork: Artwork }) {
 
   return (
     <Card>
-      <Link href={`/artworks/${artwork.id}?backUrl=${pathname}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+      <Link href={`/artworks/${artwork.id}?backUrl=${pathname}`} className={styles.link}>
         <Stack gap="xs">
           <Image
             src={artwork.imageUrl || 'https://placehold.co/600x400?text=Placeholder'}
