@@ -16,7 +16,7 @@ export const theme = createTheme({
       '#1864ab',
     ],
   },
-  fontFamily: 'Inter, sans-serif',
+  fontFamily: 'KunsthausDIN, sans-serif',
   components: {
     Card: {
       defaultProps: {
