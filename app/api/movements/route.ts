@@ -1,14 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { getMovements } from '@/app/lib/movements';
 
 export async function GET(request: NextRequest) {
   try {
-    const movements = await prisma.movement.findMany({
-      orderBy: { name: 'asc' },
-    });
-
+    const movements = await getMovements();
     return NextResponse.json(movements);
   } catch (error) {
     console.error('Error fetching movements:', error);
