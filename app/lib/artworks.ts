@@ -1,6 +1,5 @@
-import { PrismaClient, Artwork, ArtworkWhereInput } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { prisma } from './db';
+import type { Artwork, ArtworkWhereInput } from '@prisma/client';
 
 export async function getArtworks(
   query: string, 

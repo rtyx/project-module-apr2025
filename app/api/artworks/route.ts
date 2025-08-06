@@ -1,5 +1,5 @@
 import { getSignedImageUrl } from '@/app/util/s3';
-import { prisma } from '@/app/api/db';
+import { prisma } from '@/app/lib/db';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);

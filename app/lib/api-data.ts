@@ -1,6 +1,4 @@
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { prisma } from './db';
 
 // Artist-related functions
 export async function getArtistsWithFilters(filters: {
@@ -163,7 +161,7 @@ export async function getNationalities() {
     where: { nationality: { not: null } },
   });
   
-  const nationalities = [...new Set(artists.map(a => a.nationality).filter(Boolean))];
+  const nationalities = [...new Set(artists.map((a: any) => a.nationality).filter(Boolean))];
   return nationalities.sort();
 }
 
@@ -173,6 +171,6 @@ export async function getTechniques() {
     where: { technique: { not: null } },
   });
   
-  const techniques = [...new Set(artworks.map(a => a.technique).filter(Boolean))];
+  const techniques = [...new Set(artworks.map((a: any) => a.technique).filter(Boolean))];
   return techniques.sort();
 } 

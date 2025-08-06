@@ -1,9 +1,7 @@
-import postgres from 'postgres';
 import {
   Revenue,
 } from './definitions';
-
-const sql = postgres(process.env.POSTGRES_URL!, { ssl: 'require' });
+import { sql } from './db';
 
 export async function fetchRevenue() {
   try {
