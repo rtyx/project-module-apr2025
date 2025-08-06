@@ -1,41 +1,41 @@
 'use client';
 
-import { Card, Image, Text, Stack } from '@mantine/core';
+import { Card, Image, Text, Stack, Box, Space } from '@mantine/core';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArtworkArtisticMovement } from './artwork-artistic-movement';
 import styles from './artwork-card.module.css';
 
-// Use the inferred type from Prisma operations
-type Artwork = Awaited<ReturnType<typeof import('@/app/lib/artworks').getArtwork>>;
+// Define the Artwork type based on the Prisma schema
+type Artwork = {
+  id: number;
+  title?: string;
+  imageUrl?: string;
+  personsDisplay?: string;
+  movements: string[];
+};
 
 export function ArtworkCard({ artwork }: { artwork: Artwork }) {
   const pathname = usePathname();
 
   return (
-    <Card>
+    <Box>
       <Link href={`/artworks/${artwork.id}?backUrl=${pathname}`} className={styles.link}>
-        <Stack gap="xs">
-          <Image
-            src={artwork.imageUrl || 'https://placehold.co/600x400?text=Placeholder'}
-            h={200}
-            fallbackSrc="https://placehold.co/600x400?text=Placeholder"
-            alt={artwork.title || 'No Title'}
-          />
-          <Text fw={600} size="lg" lineClamp={1} title={artwork.title || 'No Title'}>
+        <Box>
+          <Image radius="md" src={artwork.imageUrl || 'https://placehold.co/600x400?text=Placeholder'} h={200}
+                 fallbackSrc="https://placehold.co/600x400?text=Placeholder" alt={artwork.title || 'Kein Titel'} />
+          <Text truncate="end" size="xl" style={{ marginTop: '10px' }} title={artwork.title || 'Kein Titel'}>
             {artwork.title}
           </Text>
-          <Text size="sm" c="dimmed" lineClamp={1}>
+          <Text size="sm" truncate="end">
             {artwork.personsDisplay}
           </Text>
-        </Stack>
+        </Box>
       </Link>
-      {artwork.movements && artwork.movements.length > 0 && (
-        <ArtworkArtisticMovement 
-          key={`movements-${artwork.id}`}
-          movements={artwork.movements.join(';')} 
-        />
-      )}
-    </Card>
+      <Space h={6} />
+      {artwork.movements.map((movement, index) => (
+        <ArtworkArtisticMovement key={index} movements={movement} />
+      ))}
+    </Box>
   );
 } 
