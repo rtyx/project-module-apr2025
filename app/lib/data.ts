@@ -226,3 +226,13 @@ export async function fetchArtists(query: string, currentPage: number) {
     throw new Error('Failed to fetch artists.');
   }
 }
+
+export async function fetchArtworks(query: string, currentPage: number) {
+  try {
+    const { getArtworks } = await import('@/app/lib/artworks');
+    return await getArtworks(query, currentPage);
+  } catch (err) {
+    console.error('Database Error:', err);
+    throw new Error('Failed to fetch artworks.');
+  }
+}
