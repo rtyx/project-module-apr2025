@@ -15,7 +15,7 @@ import {
   useMantineTheme
 } from '@mantine/core';
 import { useEffect, useState } from 'react';
-import { redirect, useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { IconArrowLeft } from '@tabler/icons-react';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
@@ -33,6 +33,7 @@ export default function ArtworkDetail({ params }: PageProps) {
   const [loading, setLoading] = useState(true);
   const [id, setId] = useState<string>('');
   const searchParams = useSearchParams();
+  const router = useRouter();
   const theme = useMantineTheme();
   const { colorScheme } = useMantineColorScheme();
 
@@ -80,7 +81,8 @@ export default function ArtworkDetail({ params }: PageProps) {
   }
 
   if (!artwork) {
-    redirect('/404');
+    router.push('/404');
+    return null;
   }
 
   return (
