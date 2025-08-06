@@ -5,15 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArtworkArtisticMovement } from './artwork-artistic-movement';
 import styles from './artwork-card.module.css';
-
-// Define the Artwork type based on the Prisma schema
-type Artwork = {
-  id: number;
-  title?: string;
-  imageUrl?: string;
-  personsDisplay?: string;
-  movements: string[];
-};
+import type { Artwork } from '@/app/lib/types';
 
 export function ArtworkCard({ artwork }: { artwork: Artwork }) {
   const pathname = usePathname();
