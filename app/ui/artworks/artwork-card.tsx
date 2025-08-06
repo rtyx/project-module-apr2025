@@ -1,8 +1,9 @@
 'use client';
 
-import { Card, Image, Text, Badge, Group, Stack } from '@mantine/core';
+import { Card, Image, Text, Stack } from '@mantine/core';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { ArtworkArtisticMovement } from './artwork-artistic-movement';
 
 // Use the inferred type from Prisma operations
 type Artwork = Awaited<ReturnType<typeof import('@/app/lib/artworks').getArtwork>>;
@@ -29,13 +30,10 @@ export function ArtworkCard({ artwork }: { artwork: Artwork }) {
         </Stack>
       </Link>
       {artwork.movements && artwork.movements.length > 0 && (
-        <Group gap="xs" mt="xs">
-          {artwork.movements.map((movement: string, index: number) => (
-            <Badge key={index} variant="light" size="sm">
-              {movement}
-            </Badge>
-          ))}
-        </Group>
+        <ArtworkArtisticMovement 
+          key={`movements-${artwork.id}`}
+          movements={artwork.movements.join(';')} 
+        />
       )}
     </Card>
   );
