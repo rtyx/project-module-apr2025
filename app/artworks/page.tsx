@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { 
   Container, 
   Box, 
@@ -13,7 +13,7 @@ import {
   Stack, 
   Button 
 } from '@mantine/core';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { ArtworkList } from '@/app/ui/artworks/artwork-list';
 import { ArtworkPagination } from '@/app/ui/artworks/artwork-pagination';
 import { ImageFilter } from '@/app/ui/artworks/image-filter';
@@ -26,79 +26,132 @@ import { KeywordFilter } from '@/app/ui/artworks/keyword-filter';
 import { PageSizeSelector } from '@/app/ui/artworks/page-size-selector';
 import { ArtworkTableSkeleton } from '@/app/ui/artworks/artwork-table-skeleton';
 import { ArtworkGridSkeleton } from '@/app/ui/artworks/artwork-grid-skeleton';
-import { Artwork } from '@prisma/client';
+import { useDebouncedValue } from '@mantine/hooks';
 
 export default function Page() {
-  const searchParams = useSearchParams();
   const router = useRouter();
-  
-  // State
-  const [artworks, setArtworks] = useState<Artwork[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [total, setTotal] = useState(0);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
-  const [viewType, setViewType] = useState<'grid' | 'table'>('grid');
-  const [search, setSearch] = useState('');
-  const [artist, setArtist] = useState('');
-  const [fromYear, setFromYear] = useState<number | null>(null);
-  const [toYear, setToYear] = useState<number | null>(null);
-  const [categories, setCategories] = useState<string[]>([]);
-  const [keywords, setKeywords] = useState<string[]>([]);
-  const [withImages, setWithImages] = useState(false);
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
 
-  // Calculate pagination
+  const pageParam = searchParams.get('page');
+  const pageSizeParam = searchParams.get('pageSize');
+  const searchParam = searchParams.get('search');
+  const fromParam = searchParams.get('from');
+  const toParam = searchParams.get('to');
+  const withImagesParam = searchParams.get('withImages');
+  const viewParam = searchParams.get('view') as 'grid' | 'table';
+  const artistParam = searchParams.get('artist');
+  const categoriesParam = searchParams.get('categories');
+  const keywordsParam = searchParams.get('keywords');
+
+  const [loading, setLoading] = useState(false);
+  const [artworks, setArtworks] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState<number>(pageParam ? parseInt(pageParam, 10) : 1);
+  const [pageSize, setPageSize] = useState<number>(pageSizeParam ? parseInt(pageSizeParam, 10) : 12);
+  const [search, setSearch] = useState<string>(searchParam || '');
+  const [fromYear, setFromYear] = useState<number | undefined>(fromParam ? parseInt(fromParam, 10) : undefined);
+  const [toYear, setToYear] = useState<number | undefined>(toParam ? parseInt(toParam, 10) : undefined);
+  const [withImages, setWithImages] = useState<boolean>(withImagesParam === 'true');
+  const [viewType, setViewType] = useState<'grid' | 'table'>(viewParam || 'table');
+  const [artist, setArtist] = useState<string | undefined>(artistParam || '');
+  const [categories, setCategories] = useState<string[]>(categoriesParam ? categoriesParam.split(',') : []);
+  const [keywords, setKeywords] = useState<string[]>(keywordsParam ? keywordsParam.split(',') : []);
+
+  const [debouncedSearch] = useDebouncedValue(search, 300);
+  const [debouncedArtist] = useDebouncedValue(artist, 500);
+  const [debouncedCategories] = useDebouncedValue(categories, 1000);
+  const [debouncedKeywords] = useDebouncedValue(keywords, 1000);
+  const [debouncedToYear] = useDebouncedValue(toYear, 1000);
+  const [debouncedFromYear] = useDebouncedValue(fromYear, 1000);
+
   const from = (page - 1) * pageSize + 1;
   const to = Math.min(page * pageSize, total);
 
-  // Fetch artworks
-  useEffect(() => {
-    const fetchArtworks = async () => {
-      setLoading(true);
-      try {
-        const params = new URLSearchParams();
-        params.set('page', String(page));
-        params.set('pageSize', String(pageSize));
-        if (search) params.set('search', search);
-        if (artist) params.set('artist', artist);
-        if (fromYear) params.set('fromYear', String(fromYear));
-        if (toYear) params.set('toYear', String(toYear));
-        if (categories.length > 0) params.set('categories', categories.join(','));
-        if (keywords.length > 0) params.set('keywords', keywords.join(','));
-        if (withImages) params.set('withImages', 'true');
+  const createQueryParams = useCallback(() => {
+    const queryParams = new URLSearchParams();
+    if (page) queryParams.set('page', page.toString());
+    if (pageSize) queryParams.set('pageSize', pageSize.toString());
+    if (search) queryParams.set('search', search);
+    if (fromYear) queryParams.set('from', fromYear.toString());
+    if (toYear) queryParams.set('to', toYear.toString());
+    if (withImages) queryParams.set('withImages', 'true');
+    if (viewType) queryParams.set('view', viewType);
+    if (artist) queryParams.set('artist', artist);
+    if (categories && categories.length > 0) queryParams.set('categories', categories.join(','));
+    if (keywords && keywords.length > 0) queryParams.set('keywords', keywords.join(','));
+    return queryParams;
+  }, [page, pageSize, search, fromYear, toYear, withImages, viewType, artist, categories, keywords]);
 
-        const response = await fetch(`/api/artworks?${params.toString()}`);
-        const data = await response.json();
-        
-        setArtworks(data.data || []);
-        setTotal(data.pagination?.total || 0);
-      } catch (error) {
-        console.error('Error fetching artworks:', error);
-      } finally {
+  const handleSearch = () => {
+    if (loading) return;
+    setLoading(true);
+    const queryParams = createQueryParams();
+    queryParams.set('imgSize', '400');
+    const fetchUrl = `/api/artworks?${queryParams.toString()}`;
+
+    fetch(fetchUrl)
+      .then((response) => response.json())
+      .then(({ artworks, total }) => {
+        setArtworks(artworks || []);
+        setTotal(total || 0);
         setLoading(false);
-      }
-    };
-
-    fetchArtworks();
-  }, [page, pageSize, search, artist, fromYear, toYear, categories, keywords, withImages]);
-
-  // Handle year range change
-  const handleYearRangeChange = (dates: [Date | null, Date | null]) => {
-    setFromYear(dates[0]?.getFullYear() || null);
-    setToYear(dates[1]?.getFullYear() || null);
+      })
+      .catch((error) => {
+        console.error('Error fetching artworks:', error);
+        setArtworks([]);
+        setTotal(0);
+        setLoading(false);
+      });
   };
 
-  // Handle filter reset
+  const handleYearRangeChange = (value: [Date | null, Date | null]) => {
+    const [fromDate, toDate] = value;
+    setFromYear(fromDate ? fromDate.getFullYear() : undefined);
+    setToYear(toDate ? toDate.getFullYear() : undefined);
+  };
+
   const handleFilterReset = () => {
     setSearch('');
+    setFromYear(undefined);
+    setToYear(undefined);
+    setWithImages(false);
+    setViewType('table');
     setArtist('');
-    setFromYear(null);
-    setToYear(null);
     setCategories([]);
     setKeywords([]);
-    setWithImages(false);
     setPage(1);
   };
+
+  useEffect(() => {
+    setPage(pageParam ? parseInt(pageParam, 10) : 1);
+    setPageSize(pageSizeParam ? parseInt(pageSizeParam, 10) : 12);
+    setSearch(searchParam || '');
+    setFromYear(fromParam ? parseInt(fromParam, 10) : undefined);
+    setToYear(toParam ? parseInt(toParam, 10) : undefined);
+    setWithImages(withImagesParam === 'true');
+    setViewType(viewParam || 'table');
+    setArtist(artistParam || '');
+    setCategories(categoriesParam ? categoriesParam.split(',') : []);
+    setKeywords(keywordsParam ? keywordsParam.split(',') : []);
+  }, [pageParam,
+    pageSizeParam,
+    searchParam,
+    fromParam,
+    toParam,
+    withImagesParam,
+    viewParam,
+    artistParam,
+    categoriesParam,
+    keywordsParam]);
+
+  useEffect(() => {
+    handleSearch();
+  }, [page, pageSize, debouncedSearch, debouncedFromYear, debouncedToYear, withImages, viewType, debouncedArtist, debouncedCategories, debouncedKeywords, createQueryParams]);
+
+  useEffect(() => {
+    router.push(`${pathname}?${createQueryParams().toString()}`);
+  }, [page, pageSize, debouncedSearch, debouncedFromYear, debouncedToYear, withImages, viewType, debouncedArtist, debouncedCategories, debouncedKeywords, createQueryParams, router, pathname]);
 
   return (
     <Container>
@@ -138,7 +191,7 @@ export default function Page() {
       <Space h={12} />
       <Divider />
       <Space h={12} />
-      {artworks.length === 0 && !loading && (
+      {(!artworks || artworks.length === 0) && !loading && (
         <Center h={300}>
           <Stack>
             Keine Resultate gefunden
@@ -148,11 +201,11 @@ export default function Page() {
           </Stack>
         </Center>
       )}
-      {artworks.length === 0 && loading && (
+      {(!artworks || artworks.length === 0) && loading && (
         viewType === 'table' ? <ArtworkTableSkeleton></ArtworkTableSkeleton> :
           <ArtworkGridSkeleton></ArtworkGridSkeleton>
       )}
-      {artworks.length > 0 && (
+      {artworks && artworks.length > 0 && (
         <ArtworkList artworks={artworks} viewType={viewType}></ArtworkList>
       )}
       <Space h={12} />
