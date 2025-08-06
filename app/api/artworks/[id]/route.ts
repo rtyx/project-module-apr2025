@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getArtwork } from '@/app/lib/artworks';
-import { getSignedImageUrl } from '@/app/lib/utils';
+import { getSignedImageUrl } from '@/app/util/s3';
 
 export async function GET(
   request: NextRequest,
