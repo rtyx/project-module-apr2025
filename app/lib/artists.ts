@@ -1,12 +1,21 @@
 import { prisma } from './db';
+import type { Artist, ArtistWhereInput } from './types';
 
-export async function getArtists(query: string, currentPage: number) {
+export async function getArtists(query: string, currentPage: number): Promise<{
+  data: Artist[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+}> {
   try {
     const limit = 10;
     const skip = (currentPage - 1) * limit;
 
     // Build where clause
-    const where: any = {};
+    const where: ArtistWhereInput = {};
     
     if (query) {
       where.OR = [
@@ -42,7 +51,7 @@ export async function getArtists(query: string, currentPage: number) {
   }
 }
 
-export async function getArtist(id: number) {
+export async function getArtist(id: number): Promise<Artist> {
   try {
     const artist = await prisma.artist.findUnique({
       where: { id },
