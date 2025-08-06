@@ -1,15 +1,46 @@
 import { PrismaClient } from '@prisma/client';
 import fs from 'fs';
 import path from 'path';
-import { ArtworkJson } from './types/artwork';
 import { normalise } from './util/normalise';
 
 const prisma = new PrismaClient();
 
+// Type for the raw JSON data structure
+type ArtworkJsonData = {
+  ObjId: string;
+  ObjTitleFurtherTxt: string;
+  ObjMaterialTechniqueTxt: string;
+  ObjDimensionsTxt: string;
+  ObjInvNr: string;
+  ObjCreditlineTxt: string;
+  ObjEditionNrTxt: string;
+  ObjEditionTxt: string;
+  ObjInvNrTxt: string;
+  ObjAcquisitionYearTxt: string;
+  ObjCategoryTxt: string;
+  ObjSystematics: string;
+  ObjDateFrom: string;
+  ObjMultimediaReferenceID: string;
+  ObjDurationTxt: string;
+  ObjTitleTxt: string;
+  ObjDateTxt: string;
+  ObjKeywords: string;
+  ObjArtisticMovement: string;
+  ObjPlace: string;
+  ObjPersonDisplayTxt: string;
+  ObjPersonID: string;
+  eMP: string;
+  ObjDataCheck: string;
+  ObjObjectARef: any[];
+  ObjObjectBRef: {
+    ObjObjectBRef_ReferencedId: string;
+  }[];
+};
+
 export async function seedArtworks() {
   const artworks1 = JSON.parse(fs.readFileSync(path.join(__dirname, 'artworks_1.json'), 'utf-8'));
   const artworks2 = JSON.parse(fs.readFileSync(path.join(__dirname, 'artworks_2.json'), 'utf-8'));
-  const artworks: ArtworkJson[] = [...artworks1, ...artworks2];
+  const artworks: ArtworkJsonData[] = [...artworks1, ...artworks2];
 
   const artworkData = artworks.map(artwork => {
     return ({
@@ -29,8 +60,8 @@ export async function seedArtworks() {
       duration: normalise(artwork.ObjDurationTxt),
       title: normalise(artwork.ObjTitleTxt),
       date: normalise(artwork.ObjDateTxt),
-      keywords: artwork.ObjKeywords ? artwork.ObjKeywords.split(';').map(normalise) : [],
-      movements: artwork.ObjArtisticMovement ? artwork.ObjArtisticMovement.split(';').map(normalise) : [],
+      keywords: artwork.ObjKeywords ? artwork.ObjKeywords.split(';').map(normalise).filter((k: string | null): k is string => k !== null) : [],
+      movements: artwork.ObjArtisticMovement ? artwork.ObjArtisticMovement.split(';').map(normalise).filter((m: string | null): m is string => m !== null) : [],
       place: normalise(artwork.ObjPlace),
       persons: artwork.ObjPersonID ? artwork.ObjPersonID.split(';').map(Number) : [],
       checked: artwork.ObjDataCheck === 'data checked',
@@ -51,15 +82,15 @@ export async function seedArtworks() {
 
   for (let { ObjArtisticMovement, ObjKeywords, ObjCategoryTxt } of artworks) {
     if (ObjArtisticMovement) {
-      ObjArtisticMovement.split(';').map(normalise).filter(m => !!m).forEach(m => movements.add(m as string));
+      ObjArtisticMovement.split(';').map(normalise).filter((m: string | null) => !!m).forEach((m: string | null) => movements.add(m as string));
     }
 
     if (ObjKeywords) {
-      ObjKeywords.split(';').map(normalise).filter(k => !!k).forEach(k => keywords.add(k as string));
+      ObjKeywords.split(';').map(normalise).filter((k: string | null) => !!k).forEach((k: string | null) => keywords.add(k as string));
     }
 
     if (ObjCategoryTxt) {
-      ObjCategoryTxt.split(';').map(normalise).filter(c => !!c).forEach(c => categories.add(c as string));
+      ObjCategoryTxt.split(';').map(normalise).filter((c: string | null) => !!c).forEach((c: string | null) => categories.add(c as string));
     }
   }
 
