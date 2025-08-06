@@ -1,14 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { getKeywords } from '@/app/lib/keywords';
 
 export async function GET(request: NextRequest) {
   try {
-    const keywords = await prisma.keyword.findMany({
-      orderBy: { name: 'asc' },
-    });
-
+    const keywords = await getKeywords();
     return NextResponse.json(keywords);
   } catch (error) {
     console.error('Error fetching keywords:', error);
