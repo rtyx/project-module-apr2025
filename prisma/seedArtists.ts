@@ -1,13 +1,32 @@
 import { PrismaClient } from '@prisma/client';
 import fs from 'fs';
 import path from 'path';
-import { ArtistJson } from './types/artist';
 import { normalise } from './util/normalise';
+
+// Type for the raw JSON data structure
+type ArtistJsonData = {
+  PID: string;
+  PFirst: string;
+  PName: string;
+  PBirthPrefix: string;
+  PBirthDate: string;
+  PBirthPlace: string;
+  PBirthCountry: string;
+  PDeathPrefix: string;
+  PDeathDate: string;
+  PDeathPlace: string;
+  PDeathCountry: string;
+  PLifeDataCombined: string;
+  PNationality: string;
+  PCurrentLocation: string;
+  PGender: string;
+  PType: string;
+};
 
 const prisma = new PrismaClient();
 
 export async function seedArtists() {
-  const artists: ArtistJson[] = JSON.parse(fs.readFileSync(path.join(__dirname, 'artists.json'), 'utf-8'));
+  const artists: ArtistJsonData[] = JSON.parse(fs.readFileSync(path.join(__dirname, 'artists.json'), 'utf-8'));
 
   const artistData = artists.map(artist => {
     return ({
