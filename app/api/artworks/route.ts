@@ -1,5 +1,6 @@
 import { getSignedImageUrl } from '@/app/util/s3';
 import { prisma } from '@/app/lib/db';
+import type { Artwork, ArtworkWhereInput } from '@/app/lib/types';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -18,7 +19,7 @@ export async function GET(request: Request) {
   const skip = (page - 1) * pageSize;
   const take = pageSize;
 
-  const whereClause: any = {};
+  const whereClause: ArtworkWhereInput = {};
 
   if (from && to) {
     whereClause.dateFrom = {
@@ -134,7 +135,7 @@ export async function GET(request: Request) {
   });
 
   artworks = await Promise.all(
-    artworks.map(async (artwork: any) => {
+    artworks.map(async (artwork: Artwork) => {
       if (!artwork.multimediaReference) {
         return artwork;
       }
