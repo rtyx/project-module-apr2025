@@ -3,20 +3,21 @@ import { getArtist } from '@/app/lib/artists';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const id = parseInt(params.id);
+    const { id } = await params;
+    const artistId = parseInt(id);
     
-    if (isNaN(id)) {
+    if (isNaN(artistId)) {
       return NextResponse.json(
         { error: 'Invalid artist ID' },
         { status: 400 }
       );
     }
 
-    const artist = await getArtist(id);
-    return NextResponse.json(artist);
+    const artist = await getArtist(artistId);
+    return NextResponse.json({ artist });
   } catch (error) {
     if (error instanceof Error && error.message === 'Artist not found') {
       return NextResponse.json(
