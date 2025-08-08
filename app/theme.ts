@@ -1,3 +1,5 @@
+'use client';
+
 import {createTheme, virtualColor} from '@mantine/core';
 import {kunsthausDin} from "@/app/ui/fonts";
 
