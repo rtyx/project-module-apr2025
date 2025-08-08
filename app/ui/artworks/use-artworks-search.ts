@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
 import { useQueryState } from 'next-usequerystate';
+import { useArtworksSearch as useArtworksSearchQuery } from '@/app/lib/hooks/use-artworks-cache';
 
 interface ArtworksSearchState {
   loading: boolean;
@@ -20,11 +20,6 @@ interface ArtworksSearchActions {
 }
 
 export function useArtworksSearch(): ArtworksSearchState & ArtworksSearchActions {
-  const [loading, setLoading] = useState(false);
-  const [artworks, setArtworks] = useState([]);
-  const [total, setTotal] = useState(0);
-  const [lastSearchParams, setLastSearchParams] = useState<string>('');
-
   // URL state management with next-usequerystate
   const [page, setPage] = useQueryState('page', { 
     defaultValue: 1, 
@@ -68,53 +63,26 @@ export function useArtworksSearch(): ArtworksSearchState & ArtworksSearchActions
     throttleMs: 1000
   });
 
+  // Use React Query for caching
+  const { data, isLoading, error } = useArtworksSearchQuery({
+    page,
+    pageSize,
+    search,
+    fromYear,
+    toYear,
+    withImages,
+    viewType,
+    artist,
+    categories,
+    keywords,
+  });
+
+  const artworks = data?.artworks || [];
+  const total = data?.total || 0;
   const from = (page - 1) * pageSize + 1;
   const to = Math.min(page * pageSize, total);
 
-  const handleSearch = useCallback(() => {
-    if (loading) return;
-    
-    const queryParams = new URLSearchParams();
-    if (page) queryParams.set('page', page.toString());
-    if (pageSize) queryParams.set('pageSize', pageSize.toString());
-    if (search) queryParams.set('search', search);
-    if (fromYear) queryParams.set('from', fromYear.toString());
-    if (toYear) queryParams.set('to', toYear.toString());
-    if (withImages) queryParams.set('withImages', 'true');
-    if (viewType) queryParams.set('view', viewType);
-    if (artist) queryParams.set('artist', artist);
-    if (categories && categories.length > 0) queryParams.set('categories', categories.join(','));
-    if (keywords && keywords.length > 0) queryParams.set('keywords', keywords.join(','));
-    queryParams.set('imgSize', '400');
-    
-    const currentParams = queryParams.toString();
-    
-    // Prevent duplicate API calls
-    if (currentParams === lastSearchParams) {
-      return;
-    }
-    
-    setLastSearchParams(currentParams);
-    setLoading(true);
-    
-    const fetchUrl = `/api/artworks?${currentParams}`;
-
-    fetch(fetchUrl)
-      .then((response) => response.json())
-      .then(({ artworks, total }) => {
-        setArtworks(artworks || []);
-        setTotal(total || 0);
-        setLoading(false);
-      })
-      .catch((error) => {
-        console.error('Error fetching artworks:', error);
-        setArtworks([]);
-        setTotal(0);
-        setLoading(false);
-      });
-  }, [loading, page, pageSize, search, fromYear, toYear, withImages, viewType, artist, categories, keywords, lastSearchParams]);
-
-  const handleFilterReset = useCallback(() => {
+  const handleFilterReset = () => {
     setSearch('');
     setFromYear(undefined);
     setToYear(undefined);
@@ -124,25 +92,10 @@ export function useArtworksSearch(): ArtworksSearchState & ArtworksSearchActions
     setCategories([]);
     setKeywords([]);
     setPage(1);
-  }, [setSearch, setFromYear, setToYear, setWithImages, setViewType, setArtist, setCategories, setKeywords, setPage]);
-
-  // Fetch data when any filter changes with intelligent debouncing
-  useEffect(() => {
-    // Skip initial load to prevent double API calls
-    if (lastSearchParams === '') {
-      handleSearch();
-      return;
-    }
-    
-    const timeoutId = setTimeout(() => {
-      handleSearch();
-    }, 500); // Increased debounce time for better performance
-
-    return () => clearTimeout(timeoutId);
-  }, [page, pageSize, search, fromYear, toYear, withImages, viewType, artist, categories, keywords, handleSearch]);
+  };
 
   return {
-    loading,
+    loading: isLoading,
     artworks,
     total,
     page,
