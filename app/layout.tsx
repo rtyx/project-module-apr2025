@@ -3,9 +3,9 @@ import '@mantine/dates/styles.css';
 import '@mantine/core/styles/Chip.css';
 import '@mantine/core/styles/Chip.layer.css';
 import React from 'react';
-import { ColorSchemeScript, MantineProvider } from '@mantine/core';
-import { theme } from '@/app/theme';
+import { ColorSchemeScript } from '@mantine/core';
 import { kunsthausDin } from '@/app/ui/fonts';
+import { Providers } from './providers';
 
 export const metadata = {
   title: 'Mantine Next.js template',
@@ -22,7 +22,9 @@ export default function RootLayout({ children }: { children: any }) {
       <title>KUNSTHAUS - interner Gesamtkatalog des bisher digitalisierten Bestandes</title>
     </head>
     <body>
-    <MantineProvider theme={theme} defaultColorScheme="light">{children}</MantineProvider>
+      <Providers>
+        {children}
+      </Providers>
     </body>
     </html>
   );
