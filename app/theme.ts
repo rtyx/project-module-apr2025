@@ -1,34 +1,16 @@
-import { createTheme } from '@mantine/core';
+import {createTheme, virtualColor} from '@mantine/core';
+import {kunsthausDin} from "@/app/ui/fonts";
 
 export const theme = createTheme({
-  primaryColor: 'blue',
   colors: {
-    blue: [
-      '#e7f5ff',
-      '#d0ebff',
-      '#a5d8ff',
-      '#74c0fc',
-      '#4dabf7',
-      '#339af0',
-      '#228be6',
-      '#1c7ed6',
-      '#1971c2',
-      '#1864ab',
-    ],
+    primary: virtualColor({
+      name: 'primary',
+      dark: 'gray',
+      light: 'dark',
+    }),
   },
-  fontFamily: 'KunsthausDIN, sans-serif',
-  components: {
-    Card: {
-      defaultProps: {
-        shadow: 'sm',
-        radius: 'md',
-        withBorder: true,
-      },
-    },
-    Image: {
-      defaultProps: {
-        radius: 'md',
-      },
-    },
-  },
-}); 
+  primaryColor: 'primary',
+  headings: {
+    fontFamily: kunsthausDin.style.fontFamily
+  }
+});
