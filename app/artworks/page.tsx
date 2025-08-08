@@ -77,7 +77,7 @@ export default function Page() {
       <Group justify="space-between">
         <ArtworkPagination page={page} total={total / pageSize} onPageChange={(value) => setPage(value)} />
         <Box mt="xl">
-          <PageSizeSelector size={pageSize} onChange={(value) => setPageSize(value)} />
+          <PageSizeSelector pageSize={pageSize} onChange={(value) => setPageSize(value)} />
         </Box>
       </Group>
       <Space h={12} />
