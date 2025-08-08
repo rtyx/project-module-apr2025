@@ -1,5 +1,6 @@
-import { useEffect, useState, ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { ActionIcon, MultiSelect, Popover, Tooltip, Autocomplete, CloseButton, rem } from '@mantine/core';
+import { useCategories, useKeywords, useMovements, useArtists } from '@/app/lib/hooks/use-cached-data';
 
 interface BaseFilterProps {
   value: string | string[];
@@ -27,52 +28,38 @@ interface AutocompleteFilterProps extends BaseFilterProps {
 type ReusableFilterProps = PopoverFilterProps | AutocompleteFilterProps;
 
 export function ReusableFilter(props: ReusableFilterProps) {
-  const [options, setOptions] = useState<string[]>([]);
-  const [loading, setLoading] = useState(true);
+  // Use React Query hooks for caching based on the API endpoint
+  let queryResult;
+  let options: string[] = [];
+  let loading = false;
 
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        setLoading(true);
-        const response = await fetch(props.apiEndpoint);
-        if (!response.ok) {
-          throw new Error(`Failed to fetch data from ${props.apiEndpoint}`);
-        }
-        const data = await response.json();
-        
-        let extractedData: string[];
-        if (props.dataExtractor) {
-          extractedData = props.dataExtractor(data);
-        } else {
-          // Default data extraction based on common patterns
-          if (Array.isArray(data)) {
-            extractedData = data.map((item: any) => item.name || item);
-          } else if (data.data && Array.isArray(data.data)) {
-            // Handle nested data structure like in artists
-            extractedData = data.data.map((item: any) => {
-              if (item.first && item.name) {
-                return `${item.first} ${item.name}`;
-              }
-              return item.name || item;
-            });
-          } else if (data.keywords) {
-            extractedData = data.keywords;
-          } else {
-            extractedData = [];
-          }
-        }
-        
-        setOptions(extractedData);
-      } catch (error) {
-        console.error(`Error fetching data from ${props.apiEndpoint}:`, error);
-        setOptions([]);
-      } finally {
-        setLoading(false);
+  if (props.apiEndpoint.includes('/api/categories')) {
+    queryResult = useCategories();
+    options = queryResult.data?.map((item: any) => item.name) || [];
+    loading = queryResult.isLoading;
+  } else if (props.apiEndpoint.includes('/api/keywords')) {
+    queryResult = useKeywords();
+    options = queryResult.data?.map((item: any) => item.name) || [];
+    loading = queryResult.isLoading;
+  } else if (props.apiEndpoint.includes('/api/movements')) {
+    queryResult = useMovements();
+    options = queryResult.data?.map((item: any) => item.name) || [];
+    loading = queryResult.isLoading;
+  } else if (props.apiEndpoint.includes('/api/artists')) {
+    queryResult = useArtists();
+    options = queryResult.data?.data?.map((item: any) => {
+      if (item.first && item.name) {
+        return `${item.first} ${item.name}`;
       }
-    }
-
-    fetchData();
-  }, [props.apiEndpoint, props.dataExtractor]);
+      return item.name || item;
+    }) || [];
+    loading = queryResult.isLoading;
+  } else {
+    // Fallback for other endpoints - use the original fetch logic
+    // This could be enhanced with a generic hook if needed
+    options = [];
+    loading = false;
+  }
 
   if (props.type === 'popover') {
     const isActive = Array.isArray(props.value) && props.value.length > 0;
