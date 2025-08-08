@@ -3,9 +3,9 @@ import { QueryClient } from '@tanstack/react-query';
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      // Cache data for 10 minutes by default (doubled from 5 minutes)
+      // Cache data for 10 minutes by default
       staleTime: 10 * 60 * 1000,
-      // Keep data in cache for 20 minutes (doubled from 10 minutes)
+      // Keep data in cache for 20 minutes
       gcTime: 20 * 60 * 1000,
       // Retry failed requests 3 times
       retry: 3,
