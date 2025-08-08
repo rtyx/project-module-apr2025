@@ -59,6 +59,8 @@
     "@types/react-dom": "^19.1.6",
     "jest": "^30.0.5",
     "jest-environment-jsdom": "^30.0.5",
+    "postcss-preset-mantine": "^1.18.0",
+    "postcss-simple-vars": "^7.0.1",
     "prisma": "^6.11.1",
     "tsx": "^4.20.3"
   },
