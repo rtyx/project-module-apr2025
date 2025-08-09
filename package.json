@@ -23,6 +23,7 @@
     "prisma:reset": "prisma migrate reset --force",
     "elasticsearch:index": "tsx scripts/index-elasticsearch.ts",
     "elasticsearch:setup": "tsx scripts/setup-elasticsearch.ts",
+    "elasticsearch:configure-limits": "tsx scripts/configure-opensearch-limits.ts",
     "aws:create-opensearch": "node scripts/create-opensearch-domain.js",
     "aws:get-endpoint": "node scripts/get-opensearch-endpoint.js",
     "test": "jest",
