@@ -53,38 +53,69 @@ export async function fallbackSearchArtworks(params: {
   }
 
   if (search) {
-    whereClause.OR = [
-      {
-        personsDisplay: {
-          contains: search,
-          mode: 'insensitive'
+    const searchTerms = search.trim().split(/\s+/);
+    const isMultiWordSearch = searchTerms.length > 1;
+    
+    if (isMultiWordSearch) {
+      // For multi-word searches (like artist names), prioritize exact phrase matches
+      whereClause.OR = [
+        // Exact phrase in personsDisplay (highest priority)
+        {
+          personsDisplay: {
+            contains: search,
+            mode: 'insensitive'
+          }
+        },
+        // Exact phrase in title
+        {
+          title: {
+            contains: search,
+            mode: 'insensitive'
+          }
+        },
+        // Only add individual term searches if terms are unique and long enough
+        ...(searchTerms.filter(term => term.length > 4).map(term => ({
+          personsDisplay: {
+            contains: term,
+            mode: 'insensitive' as const
+          }
+        })))
+      ];
+    } else {
+      // For single word searches, use broader matching
+      whereClause.OR = [
+        {
+          personsDisplay: {
+            contains: search,
+            mode: 'insensitive'
+          }
+        },
+        {
+          title: {
+            contains: search,
+            mode: 'insensitive'
+          }
+        },
+        {
+          technique: {
+            contains: search,
+            mode: 'insensitive'
+          }
+        },
+        {
+          credit: {
+            contains: search,
+            mode: 'insensitive'
+          }
+        },
+        {
+          alternativeTitles: {
+            contains: search,
+            mode: 'insensitive'
+          }
         }
-      },
-      {
-        title: {
-          contains: search,
-          mode: 'insensitive'
-        }
-      },
-      {
-        technique: {
-          contains: search,
-          mode: 'insensitive'
-        }
-      },
-      {
-        credit: {
-          contains: search,
-          mode: 'insensitive'
-        }
-      },
-      {
-        alternativeTitles: {
-          contains: search,
-          mode: 'insensitive'
-        }
-      }
-    ];
+      ];
+    }
   }
 
   if (artist) {
@@ -95,6 +126,7 @@ export async function fallbackSearchArtworks(params: {
       if (yearMatch) {
         const year = parseInt(yearMatch[1]);
 
+        // For artists with years, match both name and year exactly
         whereClause.AND = [
           {
             personsDisplay: {
@@ -110,8 +142,10 @@ export async function fallbackSearchArtworks(params: {
           }
         ];
       } else {
+        // For exact artist matching, use contains but only for the specific artist
+        // This is more precise than the general search but not as loose as before
         whereClause.personsDisplay = {
-          contains: name,
+          contains: artist,
           mode: 'insensitive'
         };
       }
@@ -210,7 +244,26 @@ export async function fallbackSearchArtists(params: {
 // Wrapper function that tries Elasticsearch first, falls back to Prisma
 export async function searchArtworksWithFallback(params: any) {
   try {
-    return await elasticsearchSearchArtworks(params);
+    const result = await elasticsearchSearchArtworks(params);
+    
+    // If the count is limited and we need an accurate total, use Prisma for count only
+    if (result.isCountLimited) {
+      console.warn('Elasticsearch count is limited, using Prisma for accurate total count');
+      const fallbackResult = await fallbackSearchArtworks({
+        ...params,
+        pageSize: 1 // Only get count, not data
+      });
+      
+      return {
+        artworks: result.artworks,
+        total: fallbackResult.total
+      };
+    }
+    
+    return {
+      artworks: result.artworks,
+      total: result.total
+    };
   } catch (error) {
     console.warn('Elasticsearch search failed, falling back to Prisma:', error);
     return await fallbackSearchArtworks(params);
