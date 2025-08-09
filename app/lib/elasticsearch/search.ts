@@ -47,23 +47,116 @@ export async function searchArtworks(params: {
   const must: any[] = [];
   const filter: any[] = [];
 
-  // Text search
+  // Text search with improved matching strategy
   if (search) {
-    must.push({
-      multi_match: {
-        query: search,
-        fields: [
-          'title^3',
-          'alternativeTitles^2',
-          'technique^2',
-          'credit^2',
-          'personsDisplay^2',
-          'searchText'
-        ],
-        type: 'best_fields',
-        fuzziness: 'AUTO'
+    const searchTerms = search.trim().split(/\s+/);
+    const isMultiWordSearch = searchTerms.length > 1;
+    
+    if (isMultiWordSearch) {
+      // For multi-word searches (likely artist names), use very strict matching
+      must.push({
+        bool: {
+          should: [
+            // Exact phrase match (highest priority)
+            {
+              multi_match: {
+                query: search,
+                fields: [
+                  'personsDisplay^20', // Very high boost for exact artist matches
+                  'title^5',
+                  'alternativeTitles^3'
+                ],
+                type: 'phrase',
+                boost: 10
+              }
+            },
+            // Phrase prefix for partial matches
+            {
+              multi_match: {
+                query: search,
+                fields: [
+                  'personsDisplay^10',
+                  'title^3'
+                ],
+                type: 'phrase_prefix',
+                boost: 5
+              }
+            }
+          ],
+          minimum_should_match: 1
+        }
+      });
+    } else {
+      // For single word searches, use broader but still controlled matching
+      must.push({
+        bool: {
+          should: [
+            // Exact match
+            {
+              multi_match: {
+                query: search,
+                fields: [
+                  'personsDisplay^8',
+                  'title^5',
+                  'alternativeTitles^3',
+                  'technique^2',
+                  'credit^2',
+                  'searchText'
+                ],
+                type: 'phrase',
+                boost: 5
+              }
+            },
+            // Prefix match
+            {
+              multi_match: {
+                query: search,
+                fields: [
+                  'personsDisplay^6',
+                  'title^4',
+                  'alternativeTitles^3',
+                  'technique^2',
+                  'credit^2',
+                  'searchText'
+                ],
+                type: 'phrase_prefix',
+                boost: 3
+              }
+            },
+            // Fuzzy match for typos
+            {
+              multi_match: {
+                query: search,
+                fields: [
+                  'personsDisplay^3',
+                  'title^2',
+                  'alternativeTitles^1.5',
+                  'technique^1',
+                  'credit^1',
+                  'searchText^1'
+                ],
+                type: 'best_fields',
+                fuzziness: 'AUTO',
+                boost: 1
+              }
+            }
+          ],
+          minimum_should_match: 1
+        }
+      });
+
+      // Add wildcard only for single words longer than 4 characters
+      if (search.length >= 4) {
+        must[must.length - 1].bool.should.push({
+          bool: {
+            should: [
+              { wildcard: { 'personsDisplay': { value: `*${search.toLowerCase()}*`, boost: 1 } } },
+              { wildcard: { 'title': { value: `*${search.toLowerCase()}*`, boost: 1 } } }
+            ]
+          }
+        });
       }
-    });
+    }
   }
 
   // Date range filter
@@ -85,7 +178,7 @@ export async function searchArtworks(params: {
     });
   }
 
-  // Artist filter
+  // Artist filter (exact match only)
   if (artist) {
     try {
       const name = artist.replace(/\s*\(\d{4}\)$/, '').trim();
@@ -96,13 +189,28 @@ export async function searchArtworks(params: {
         filter.push({
           bool: {
             must: [
-              { match: { personsDisplay: name } },
+              { 
+                match_phrase: { 
+                  personsDisplay: {
+                    query: name,
+                    slop: 0 // No word reordering allowed
+                  }
+                }
+              },
               { range: { dateFrom: { gte: year - 10, lte: year + 10 } } }
             ]
           }
         });
       } else {
-        filter.push({ match: { personsDisplay: name } });
+        // Use exact phrase matching for artist names
+        filter.push({ 
+          match_phrase: { 
+            personsDisplay: {
+              query: name,
+              slop: 0 // Exact phrase match, no word reordering
+            }
+          }
+        });
       }
     } catch (error) {
       console.warn('Error parsing artist filter:', error);
@@ -117,6 +225,14 @@ export async function searchArtworks(params: {
   // Keywords filter
   if (keywords.length > 0) {
     filter.push({ terms: { keywords: keywords } });
+  }
+
+  // Check if we're exceeding the max_result_window (50,000)
+  // This limit can be configured via the configure-opensearch-limits script
+  const maxResultWindow = 50000;
+  if (skip + size > maxResultWindow) {
+    console.warn(`Pagination exceeds Elasticsearch max_result_window (${skip + size} > ${maxResultWindow}). Falling back to Prisma.`);
+    throw new Error('Pagination exceeds Elasticsearch limits');
   }
 
   const body = {
@@ -137,12 +253,19 @@ export async function searchArtworks(params: {
   try {
     const result = await getClient().search(INDICES.ARTWORKS, body);
 
+    // Check if we hit the max_result_window limit
+    const total = result.hits.total.value;
+    const maxResultWindow = 50000;
+    const isLimited = result.hits.total.relation === 'gte' || total >= maxResultWindow;
+
+    // Return the results even if count is limited - let the fallback handle accurate counting
     return {
       artworks: result.hits.hits.map((hit: any) => ({
         ...hit._source,
         _score: hit._score
       })),
-      total: result.hits.total.value
+      total: total,
+      isCountLimited: isLimited // Flag to indicate count might not be accurate
     };
   } catch (error) {
     console.error('Error searching artworks:', error);
@@ -209,7 +332,7 @@ export async function searchArtists(params: {
       }
     },
     sort: [
-      { name: { order: 'asc' } }
+      { 'name.keyword': { order: 'asc' } }
     ]
   };
 
