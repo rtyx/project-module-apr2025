@@ -22,6 +22,7 @@ import Link from 'next/link';
 import { IconArrowLeft, IconZoom } from '@tabler/icons-react';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
 import { CheckedLabel } from '@/app/ui/artworks/checked-label';
+import { FavoriteButton } from '@/app/ui/artworks/favorite-button';
 
 // Use the inferred type from Prisma operations
 type Artwork = Awaited<ReturnType<typeof import('@/app/lib/artworks').getArtwork>>;
@@ -89,34 +90,40 @@ export default function ArtworkDetail({ params }: PageProps) {
 
   return (
     <Container>
-      <Link href={decodeURIComponent(backUrl)}>
-        <ActionIcon variant="default">
-          <IconArrowLeft></IconArrowLeft>
-        </ActionIcon>
-      </Link>
+      <Group justify="space-between" align="center">
+        <Link href={decodeURIComponent(backUrl)}>
+          <ActionIcon variant="default">
+            <IconArrowLeft></IconArrowLeft>
+          </ActionIcon>
+        </Link>
+        <Group gap="xs">
+          <FavoriteButton 
+            artworkId={id} 
+            size="md" 
+            variant="default" 
+          />
+          {artwork.multimediaReference && (
+            <Tooltip label="Hochauflösende Ansicht" position="top">
+              <ActionIcon
+                component={Link}
+                href={`/artworks/${id}/iiif`}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="default"
+                size="md"
+              >
+                <IconZoom size={18} />
+              </ActionIcon>
+            </Tooltip>
+          )}
+        </Group>
+      </Group>
       <Space h={12}></Space>
       {artwork.imageUrl && <>
-        <Box bg={colorScheme === 'dark' ? theme.colors.dark[5] : theme.colors.gray[1]} style={{ position: 'relative' }}>
+        <Box bg={colorScheme === 'dark' ? theme.colors.dark[5] : theme.colors.gray[1]}>
           <Image radius="md" src={artwork.imageUrl || 'https://placehold.co/600x400?text=Placeholder'} height={500}
                  fit="contain"
                  alt={artwork.title || 'Kein Titel'} />
-          {artwork.multimediaReference && (
-            <Box style={{ position: 'absolute', top: '10px', right: '10px' }}>
-              <Tooltip label="High-Resolution View" position="top">
-                <ActionIcon
-                  component={Link}
-                  href={`/artworks/${id}/iiif`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="filled"
-                  size="md"
-                  style={{ backgroundColor: 'rgba(0, 0, 0, 0.7)', color: 'white' }}
-                >
-                  <IconZoom size={18} />
-                </ActionIcon>
-              </Tooltip>
-            </Box>
-          )}
         </Box>
         <Space h={12}></Space>
       </>}
