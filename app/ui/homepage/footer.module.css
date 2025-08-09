@@ -1,0 +1,70 @@
+.footer {
+  background: light-dark(#f8f9fa, #25262b);
+  border-top: 1px solid light-dark(#e9ecef, #373A40);
+  margin-top: auto;
+}
+
+.footerLink {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footerLink:hover {
+  color: light-dark(#495057, #C1C2C5) !important;
+  text-decoration: underline;
+}
+
+.footerLink:focus-visible {
+  outline: 2px solid light-dark(#495057, #C1C2C5);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.partnerLogo {
+  display: flex;
+  align-items: center;
+  height: 60px;
+}
+
+.partnerLink {
+  display: block;
+  text-decoration: none;
+}
+
+.partnerLink:focus-visible {
+  outline: 2px solid light-dark(#495057, #C1C2C5);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.logoImage {
+  filter: light-dark(grayscale(100%) brightness(0.8), grayscale(100%) brightness(0.8));
+  transition: filter 0.2s ease;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.logoImage:hover {
+  filter: light-dark(grayscale(0%) brightness(0.2) contrast(200%), grayscale(0%) brightness(1));
+}
+
+.footerDivider {
+  border-color: light-dark(#dee2e6, #495057) !important;
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 0 1rem;
+  }
+  
+  .partnerLogo {
+    height: 50px;
+  }
+  
+  .logoImage {
+    max-width: 100%;
+  }
+}

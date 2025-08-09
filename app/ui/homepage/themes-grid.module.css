@@ -1,0 +1,39 @@
+.themesSection {
+  background: light-dark(#f8f9fa, #25262b);
+}
+
+.themeCard {
+  cursor: pointer;
+}
+
+.themeCard:focus-within {
+  outline: 2px solid light-dark(#495057, #C1C2C5);
+  outline-offset: 2px;
+}
+
+.themeTitle {
+  text-decoration: none;
+  transition: color 0.2s ease;
+  color: light-dark(#212529, #F8F9FA) !important;
+}
+
+.themeTitle:hover {
+  color: light-dark(#000000, #FFFFFF) !important;
+  text-decoration: underline;
+}
+
+.themeTitle:focus-visible {
+  outline: 2px solid light-dark(#495057, #C1C2C5);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.themeDescription {
+  color: light-dark(#495057, #C1C2C5);
+}
+
+@media (max-width: 768px) {
+  .themesSection {
+    padding: 0 1rem;
+  }
+}

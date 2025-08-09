@@ -1,0 +1,47 @@
+.header {
+  border-bottom: 1px solid light-dark(#e9ecef, #373A40);
+  background: light-dark(white, #1A1B1E);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navLink {
+  text-decoration: none;
+  transition: color 0.2s ease;
+  color: light-dark(#212529, #F8F9FA) !important;
+}
+
+.navLink:hover {
+  color: light-dark(#000000, #FFFFFF) !important;
+}
+
+.navLink:focus-visible {
+  outline: 2px solid light-dark(#495057, #C1C2C5);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.logoLink {
+  display: flex;
+  align-items: center;
+}
+
+.logoLink:focus-visible {
+  outline: 2px solid light-dark(#495057, #C1C2C5);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.logo {
+  filter: light-dark(invert(0), invert(1));
+  transition: filter 0.2s ease;
+}
+
+
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0 1rem;
+  }
+}
