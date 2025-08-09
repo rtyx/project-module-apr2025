@@ -59,6 +59,7 @@ export function useArtists(search: string = '', page: number = 1) {
       const params = new URLSearchParams();
       if (search) params.set('search', search);
       if (page) params.set('page', page.toString());
+      params.set('limit', search ? '50' : '1000'); // Limit search results, get more for full list
       
       const response = await fetch(`/api/artists?${params}`);
       if (!response.ok) {
@@ -66,10 +67,12 @@ export function useArtists(search: string = '', page: number = 1) {
       }
       return response.json();
     },
-    // Cache artists for 10 minutes
-    staleTime: 10 * 60 * 1000,
+    // Cache configuration
+    staleTime: search ? 2 * 60 * 1000 : 10 * 60 * 1000, // Shorter cache for search results
     gcTime: 20 * 60 * 1000, // Keep in cache for 20 minutes
-    // Don't fetch if search is empty and page is 1 (initial load)
-    enabled: !(search === '' && page === 1),
+    // Enable the query
+    enabled: true,
+    // Keep previous data while fetching new search results
+    placeholderData: (previousData) => previousData,
   });
 } 
