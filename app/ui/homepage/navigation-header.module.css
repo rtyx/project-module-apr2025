@@ -1,9 +1,12 @@
 .header {
-  border-bottom: 1px solid light-dark(#e9ecef, #373A40);
-  background: light-dark(white, #1A1B1E);
+  border-bottom: 1px solid light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.15));
+  background: light-dark(rgba(255, 255, 255, 0.7), rgba(26, 27, 30, 0.7));
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
   position: sticky;
   top: 0;
   z-index: 100;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .navLink {

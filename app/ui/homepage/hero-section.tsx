@@ -7,7 +7,7 @@ export function HeroSection() {
   return (
     <section className={classes.hero}>
       <Container size="lg">
-        <Stack gap="xl" py="xl">
+        <Stack gap="xl" className={classes.contentStack}>
           <Title order={1} size="h1" fw={700} className={classes.title}>
             Sammlung Online
           </Title>

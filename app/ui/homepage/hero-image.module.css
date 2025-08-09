@@ -23,8 +23,9 @@
 
 .attributionContainer {
   padding: 0.75rem 0;
-  background: light-dark(#f8f9fa, #25262b);
+  background: transparent;
   width: 100%;
+  border: none;
 }
 
 .attribution {

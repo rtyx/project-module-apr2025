@@ -1,6 +1,7 @@
 .hero {
-  background: light-dark(#f8f9fa, #25262b);
-  border-bottom: 1px solid light-dark(#e9ecef, #373A40);
+  background: transparent;
+  border-bottom: none;
+  padding: 2rem 0;
 }
 
 .title {
