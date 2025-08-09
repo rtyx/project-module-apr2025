@@ -12,46 +12,50 @@ import { ImageFilter } from './image-filter';
 
 interface FiltersGroupProps {
   onSearch?: () => void;
+  // Year range state
+  fromYear?: number | null;
+  toYear?: number | null;
+  onYearRangeChange?: (fromYear: number | null, toYear: number | null) => void;
+  // Search state
+  search?: string;
+  onSearchChange?: (search: string) => void;
+  // Artist state
+  artist?: string;
+  onArtistChange?: (artist: string) => void;
+  // Other filter states
+  categories?: string[];
+  onCategoriesChange?: (categories: string[]) => void;
+  keywords?: string[];
+  onKeywordsChange?: (keywords: string[]) => void;
+  withImages?: boolean;
+  onWithImagesChange?: (withImages: boolean) => void;
 }
 
-export function FiltersGroup({ onSearch }: FiltersGroupProps) {
-  // URL state management with next-usequerystate
-  const [search, setSearch] = useQueryState('search', { 
-    defaultValue: '', 
-    throttleMs: 300 
-  });
-  const [fromYear, setFromYear] = useQueryState('from', { 
-    parse: (value: string | null) => value ? parseInt(value, 10) : undefined,
-    throttleMs: 1000
-  });
-  const [toYear, setToYear] = useQueryState('to', { 
-    parse: (value: string | null) => value ? parseInt(value, 10) : undefined,
-    throttleMs: 1000
-  });
-  const [withImages, setWithImages] = useQueryState('withImages', { 
-    parse: (value: string | null) => value === 'true',
-    defaultValue: false
-  });
-  const [artist, setArtist] = useQueryState('artist', { 
-    defaultValue: '', 
-    throttleMs: 500 
-  });
-  const [categories, setCategories] = useQueryState('categories', { 
-    parse: (value: string | null) => value ? value.split(',') : [],
-    defaultValue: [] as string[],
-    throttleMs: 1000
-  });
-  const [keywords, setKeywords] = useQueryState('keywords', { 
-    parse: (value: string | null) => value ? value.split(',') : [],
-    defaultValue: [] as string[],
-    throttleMs: 1000
-  });
-
+export function FiltersGroup({ 
+  onSearch,
+  fromYear,
+  toYear,
+  onYearRangeChange,
+  search,
+  onSearchChange,
+  artist,
+  onArtistChange,
+  categories,
+  onCategoriesChange,
+  keywords,
+  onKeywordsChange,
+  withImages,
+  onWithImagesChange
+}: FiltersGroupProps) {
   const handleYearRangeChange = useCallback((value: [Date | null, Date | null]) => {
     const [fromDate, toDate] = value;
-    setFromYear(fromDate ? fromDate.getFullYear() : undefined);
-    setToYear(toDate ? toDate.getFullYear() : undefined);
-  }, [setFromYear, setToYear]);
+    if (onYearRangeChange) {
+      onYearRangeChange(
+        fromDate ? fromDate.getFullYear() : null,
+        toDate ? toDate.getFullYear() : null
+      );
+    }
+  }, [onYearRangeChange]);
 
   const handleSearch = useCallback(() => {
     if (onSearch) {
@@ -65,8 +69,14 @@ export function FiltersGroup({ onSearch }: FiltersGroupProps) {
       handleSearch();
     }}>
       <Group preventGrowOverflow={false} justify="space-between" grow>
-        <SearchInput value={search || ''} onChange={useCallback((value) => setSearch(value), [setSearch])} />
-        <ArtistFilter value={artist || ''} onChange={useCallback((value: string) => setArtist(value), [setArtist])} />
+        <SearchInput 
+          value={search || ''} 
+          onChange={onSearchChange || (() => {})} 
+        />
+        <ArtistFilter 
+          value={artist || ''} 
+          onChange={onArtistChange || (() => {})} 
+        />
         <YearRangeFilter
           value={[
             fromYear ? new Date(fromYear, 0, 1) : null,
@@ -74,9 +84,18 @@ export function FiltersGroup({ onSearch }: FiltersGroupProps) {
           ]}
           onChange={handleYearRangeChange}
         />
-        <CategoryFilter value={categories || []} onChange={useCallback((value) => setCategories(value), [setCategories])} />
-        <KeywordFilter value={keywords || []} onChange={useCallback((value) => setKeywords(value), [setKeywords])} />
-        <ImageFilter checked={withImages || false} onChange={useCallback((value) => setWithImages(value), [setWithImages])} />
+        <CategoryFilter 
+          value={categories || []} 
+          onChange={onCategoriesChange || (() => {})} 
+        />
+        <KeywordFilter 
+          value={keywords || []} 
+          onChange={onKeywordsChange || (() => {})} 
+        />
+        <ImageFilter 
+          checked={withImages || false} 
+          onChange={onWithImagesChange || (() => {})} 
+        />
         <Button variant="filled" type="submit">
           Suchen
         </Button>
