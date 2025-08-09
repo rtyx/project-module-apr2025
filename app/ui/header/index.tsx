@@ -10,15 +10,23 @@ export function Header() {
   const theme = useMantineTheme();
   const light = colorScheme === 'light';
 
-  return <Group justify="space-between" align="center" pl={12} pr={12} h={HEADER_HEIGHT}>
+  return <Group justify="space-between" align="center" pl={12} pr={12} h={HEADER_HEIGHT} className={styles.header}>
     <Box></Box>
     <Stack gap={0} align="center">
       <Link href={'/artworks'}>
         <Image src="/logo.png" alt="Kunshaus Zürich" w={400} mt={-12}
                className={light ? undefined : styles.inverted}></Image>
       </Link>
-      <Title mt={-10} order={2} lineClamp={1} size={12} bg={theme.colors.dark[5]} c={theme.colors.gray[1]} pl={8}
-             pr={8}>
+      <Title mt={-10} order={2} lineClamp={1} size={12} 
+             className={styles.subtitle}
+             style={{ 
+               background: 'rgba(0, 0, 0, 0.6)', 
+               color: '#fff',
+               backdropFilter: 'blur(8px)',
+               WebkitBackdropFilter: 'blur(8px)',
+               border: '1px solid rgba(255, 255, 255, 0.1)'
+             }}
+             pl={8} pr={8}>
         Sammlung Online</Title>
     </Stack>
     <Box ml={-36}><ThemeSwitcher></ThemeSwitcher></Box>
