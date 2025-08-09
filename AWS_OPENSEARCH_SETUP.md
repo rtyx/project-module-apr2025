@@ -87,9 +87,20 @@ ELASTICSEARCH_PASSWORD=your_master_password
 # Setup indices and test connection
 pnpm elasticsearch:setup
 
+# Configure OpenSearch limits to access all 29,993+ artworks (optional but recommended)
+pnpm elasticsearch:configure-limits
+
 # Index all your data
 pnpm elasticsearch:index
 ```
+
+### About max_result_window Configuration
+
+By default, OpenSearch limits pagination to 10,000 results. The `configure-limits` command:
+- Increases the `max_result_window` setting from 10,000 to 50,000
+- Allows your application to display all artworks without hitting the limit
+- Applies to both artworks and artists indices
+- Has minimal performance impact for normal usage patterns
 
 ## Step 6: Test the Setup
 
