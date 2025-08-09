@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import ColorThief from 'colorthief';
+import { Vibrant } from 'node-vibrant/node';
 
 export async function GET(
   request: NextRequest,
@@ -21,24 +21,17 @@ export async function GET(
       return NextResponse.json({ error: 'No image URL found' }, { status: 404 });
     }
     
-    // Fetch the image
-    const imageResponse = await fetch(imageUrl);
-    if (!imageResponse.ok) {
-      throw new Error(`Failed to fetch image: ${imageResponse.status}`);
-    }
+    // Use node-vibrant to extract color palette
+    const palette = await Vibrant.from(imageUrl).getPalette();
     
-    const imageBuffer = await imageResponse.arrayBuffer();
-    const colorThief = new ColorThief();
-    
-    // Extract color palette using ColorThief
-    const palette = colorThief.getPalette(Buffer.from(imageBuffer), 8, 10);
-    
-    // Convert to our RGB format
-    const colors = palette.map(([r, g, b]: [number, number, number]) => ({
-      r: Math.round(r),
-      g: Math.round(g),
-      b: Math.round(b)
-    }));
+    // Convert vibrant palette to our format, filtering out null values
+    const colors = Object.values(palette)
+      .filter((swatch): swatch is NonNullable<typeof swatch> => swatch !== null)
+      .map(swatch => ({
+        r: Math.round(swatch.r),
+        g: Math.round(swatch.g),
+        b: Math.round(swatch.b)
+      }));
     
     console.log(`Extracted colors for artwork ${id}:`, colors.map(c => `rgb(${c.r},${c.g},${c.b})`));
     

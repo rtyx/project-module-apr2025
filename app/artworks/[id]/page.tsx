@@ -25,6 +25,7 @@ import { CheckedLabel } from '@/app/ui/artworks/checked-label';
 import { FavoriteButton } from '@/app/ui/artworks/favorite-button';
 import { ColorCloudBackground } from '@/app/ui/artworks/color-cloud-background';
 import { GlassContainer } from '@/app/ui/artworks/glass-container';
+import { ColorPalette } from '@/app/ui/artworks/color-palette';
 import { Footer } from '@/app/ui/homepage/footer';
 import styles from './artwork-detail.module.css';
 
@@ -174,6 +175,9 @@ export default function ArtworkDetail({ params }: PageProps) {
 
         <ArtworkDetailAttribute label="Klassifizierung" value={artwork.systematics}></ArtworkDetailAttribute>
         <ArtworkDetailAttribute label="Kunstströmung" value={artwork.movements}></ArtworkDetailAttribute>
+        <Space h={12}></Space>
+        <ColorPalette artworkId={id} />
+        <Space h={12}></Space>
         <ArtworkDetailAttribute label="Schlagworte" value={artwork.keywords}
                                 queryParam="keywords"></ArtworkDetailAttribute>
       </GlassContainer>
