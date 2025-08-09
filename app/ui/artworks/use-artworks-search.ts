@@ -1,4 +1,5 @@
-import { useQueryState } from 'next-usequerystate';
+import { useEffect } from 'react';
+import { useQueryState, parseAsInteger, parseAsBoolean, parseAsString, parseAsArrayOf } from 'next-usequerystate';
 import { useArtworksSearch as useArtworksSearchQuery } from '@/app/lib/hooks/use-artworks-cache';
 
 interface ArtworksSearchState {
@@ -10,6 +11,14 @@ interface ArtworksSearchState {
   viewType: 'grid' | 'table';
   from: number;
   to: number;
+  // Filter states
+  search: string;
+  fromYear: number | null;
+  toYear: number | null;
+  artist: string;
+  categories: string[];
+  keywords: string[];
+  withImages: boolean;
 }
 
 interface ArtworksSearchActions {
@@ -17,61 +26,79 @@ interface ArtworksSearchActions {
   setPageSize: (pageSize: number) => void;
   setViewType: (viewType: 'grid' | 'table') => void;
   handleFilterReset: () => void;
+  // Filter handlers
+  setSearch: (search: string) => void;
+  setFromYear: (year: number | null) => void;
+  setToYear: (year: number | null) => void;
+  setArtist: (artist: string) => void;
+  setCategories: (categories: string[]) => void;
+  setKeywords: (keywords: string[]) => void;
+  setWithImages: (withImages: boolean) => void;
 }
 
 export function useArtworksSearch(): ArtworksSearchState & ArtworksSearchActions {
   // URL state management with next-usequerystate
-  const [page, setPage] = useQueryState('page', { 
-    defaultValue: 1, 
-    parse: (value: string | null) => parseInt(value, 10) || 1 
-  });
-  const [pageSize, setPageSize] = useQueryState('pageSize', { 
-    defaultValue: 12, 
-    parse: (value: string | null) => parseInt(value, 10) || 12 
-  });
-  const [search, setSearch] = useQueryState('search', { 
-    defaultValue: '', 
-    throttleMs: 300 
-  });
-  const [fromYear, setFromYear] = useQueryState('from', { 
-    parse: (value: string | null) => value ? parseInt(value, 10) : undefined,
-    throttleMs: 1000
-  });
-  const [toYear, setToYear] = useQueryState('to', { 
-    parse: (value: string | null) => value ? parseInt(value, 10) : undefined,
-    throttleMs: 1000
-  });
-  const [withImages, setWithImages] = useQueryState('withImages', { 
-    parse: (value: string | null) => value === 'true',
-    defaultValue: false
-  });
-  const [viewType, setViewType] = useQueryState('view', { 
-    defaultValue: 'table' as 'grid' | 'table'
-  });
-  const [artist, setArtist] = useQueryState('artist', { 
-    defaultValue: '', 
-    throttleMs: 500 
-  });
-  const [categories, setCategories] = useQueryState('categories', { 
-    parse: (value: string | null) => value ? value.split(',') : [],
-    defaultValue: [] as string[],
-    throttleMs: 1000
-  });
-  const [keywords, setKeywords] = useQueryState('keywords', { 
-    parse: (value: string | null) => value ? value.split(',') : [],
-    defaultValue: [] as string[],
-    throttleMs: 1000
-  });
+  const [page, setPage] = useQueryState('page', 
+    parseAsInteger.withDefault(1).withOptions({ 
+      throttleMs: 100
+    })
+  );
+  const [pageSize, setPageSize] = useQueryState('pageSize', 
+    parseAsInteger.withDefault(12)
+  );
+  const [search, setSearch] = useQueryState('search', 
+    parseAsString.withDefault('').withOptions({ 
+      throttleMs: 800
+    })
+  );
+  const [fromYear, setFromYear] = useQueryState('from', 
+    parseAsInteger.withOptions({ 
+      throttleMs: 1000
+    })
+  );
+  const [toYear, setToYear] = useQueryState('to', 
+    parseAsInteger.withOptions({ 
+      throttleMs: 1000
+    })
+  );
+  const [withImages, setWithImages] = useQueryState('withImages', 
+    parseAsBoolean.withDefault(false)
+  );
+  const [viewType, setViewType] = useQueryState('view', 
+    parseAsString.withDefault('table')
+  );
+  const [artist, setArtist] = useQueryState('artist', 
+    parseAsString.withDefault('').withOptions({ 
+      throttleMs: 500
+    })
+  );
+  const [categories, setCategories] = useQueryState('categories', 
+    parseAsArrayOf(parseAsString).withDefault([]).withOptions({ 
+      throttleMs: 1000
+    })
+  );
+  const [keywords, setKeywords] = useQueryState('keywords', 
+    parseAsArrayOf(parseAsString).withDefault([]).withOptions({ 
+      throttleMs: 1000
+    })
+  );
+
+  // Reset page to 1 when search parameters change
+  useEffect(() => {
+    if (page > 1) {
+      setPage(1);
+    }
+  }, [search, fromYear, toYear, withImages, artist, categories, keywords, setPage]);
 
   // Use React Query for caching
   const { data, isLoading, error } = useArtworksSearchQuery({
     page,
     pageSize,
     search,
-    fromYear,
-    toYear,
+    fromYear: fromYear || undefined,
+    toYear: toYear || undefined,
     withImages,
-    viewType,
+    viewType: viewType as 'grid' | 'table' | undefined,
     artist,
     categories,
     keywords,
@@ -82,16 +109,49 @@ export function useArtworksSearch(): ArtworksSearchState & ArtworksSearchActions
   const from = (page - 1) * pageSize + 1;
   const to = Math.min(page * pageSize, total);
 
+  // Enhanced setters that clean up URL when setting to default values
+  const enhancedSetSearch = (value: string) => {
+    setSearch(value === '' ? null : value);
+  };
+
+  const enhancedSetArtist = (value: string) => {
+    setArtist(value === '' ? null : value);
+  };
+
+  const enhancedSetPage = (value: number) => {
+    setPage(value === 1 ? null : value);
+  };
+
+  const enhancedSetPageSize = (value: number) => {
+    setPageSize(value === 12 ? null : value);
+  };
+
+  const enhancedSetWithImages = (value: boolean) => {
+    setWithImages(value === false ? null : value);
+  };
+
+  const enhancedSetViewType = (value: 'grid' | 'table') => {
+    setViewType(value === 'table' ? null : value);
+  };
+
+  const enhancedSetCategories = (value: string[]) => {
+    setCategories(value.length === 0 ? null : value);
+  };
+
+  const enhancedSetKeywords = (value: string[]) => {
+    setKeywords(value.length === 0 ? null : value);
+  };
+
   const handleFilterReset = () => {
-    setSearch('');
-    setFromYear(undefined);
-    setToYear(undefined);
-    setWithImages(false);
-    setViewType('table');
-    setArtist('');
-    setCategories([]);
-    setKeywords([]);
-    setPage(1);
+    setSearch(null);
+    setFromYear(null);
+    setToYear(null);
+    setWithImages(null);
+    setViewType(null);
+    setArtist(null);
+    setCategories(null);
+    setKeywords(null);
+    setPage(null);
   };
 
   return {
@@ -100,12 +160,29 @@ export function useArtworksSearch(): ArtworksSearchState & ArtworksSearchActions
     total,
     page,
     pageSize,
-    viewType,
+    viewType: viewType as 'grid' | 'table',
     from,
     to,
-    setPage,
-    setPageSize,
-    setViewType,
+    // Filter states
+    search: search || '',
+    fromYear,
+    toYear,
+    artist: artist || '',
+    categories: categories || [],
+    keywords: keywords || [],
+    withImages: withImages || false,
+    // Actions
+    setPage: enhancedSetPage,
+    setPageSize: enhancedSetPageSize,
+    setViewType: enhancedSetViewType,
     handleFilterReset,
+    // Filter actions
+    setSearch: enhancedSetSearch,
+    setFromYear,
+    setToYear,
+    setArtist: enhancedSetArtist,
+    setCategories: enhancedSetCategories,
+    setKeywords: enhancedSetKeywords,
+    setWithImages: enhancedSetWithImages,
   };
 } 
