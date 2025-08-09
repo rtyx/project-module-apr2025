@@ -158,10 +158,14 @@ export async function initializeIndices() {
                 type: 'german'
               }
             }
+          },
+          // Increase max_result_window to allow pagination beyond 10,000 results
+          index: {
+            max_result_window: 50000
           }
         }
       });
-      console.log('Created artworks index');
+      console.log('Created artworks index with increased max_result_window (50,000)');
     }
 
     // Create artists index
@@ -177,10 +181,14 @@ export async function initializeIndices() {
                 type: 'german'
               }
             }
+          },
+          // Increase max_result_window to allow pagination beyond 10,000 results
+          index: {
+            max_result_window: 50000
           }
         }
       });
-      console.log('Created artists index');
+      console.log('Created artists index with increased max_result_window (50,000)');
     }
   } catch (error) {
     console.error('Error initializing Elasticsearch indices:', error);
