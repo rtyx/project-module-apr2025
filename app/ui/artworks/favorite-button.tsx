@@ -8,12 +8,16 @@ interface FavoriteButtonProps {
   artworkId: string;
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   variant?: 'default' | 'filled' | 'light' | 'outline' | 'transparent' | 'subtle';
+  className?: string;
+  'data-dark'?: boolean | undefined;
 }
 
 export function FavoriteButton({ 
   artworkId, 
   size = 'sm', 
-  variant = 'default' 
+  variant = 'default',
+  className,
+  'data-dark': dataDark
 }: FavoriteButtonProps) {
   const { isFavorited, toggleFavorite, isLoaded } = useFavorites();
   
@@ -28,7 +32,13 @@ export function FavoriteButton({
   // Don't render until favorites are loaded to prevent flickering
   if (!isLoaded) {
     return (
-      <ActionIcon variant={variant} size={size} disabled>
+      <ActionIcon 
+        variant={variant} 
+        size={size} 
+        disabled
+        className={className}
+        data-dark={dataDark}
+      >
         <IconHeart size="1rem" />
       </ActionIcon>
     );
@@ -42,6 +52,8 @@ export function FavoriteButton({
         onClick={handleClick}
         color={favorited ? 'red' : undefined}
         aria-label={favorited ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}
+        className={className}
+        data-dark={dataDark}
       >
         {favorited ? (
           <IconHeartFilled size="1rem" />
