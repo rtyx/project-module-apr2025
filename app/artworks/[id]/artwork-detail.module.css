@@ -1,0 +1,36 @@
+/* Artwork Detail Page Styles */
+
+.glassButton {
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  transition: all 200ms ease;
+}
+
+.glassButton:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-1px);
+}
+
+.glassButton[data-dark] {
+  background: rgba(0, 0, 0, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.glassButton[data-dark]:hover {
+  background: rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .glassButton {
+    transition: none;
+  }
+  
+  .glassButton:hover {
+    transform: none;
+  }
+}
