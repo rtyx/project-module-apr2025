@@ -82,6 +82,14 @@ export class AwsOpenSearchClient {
   async bulk(body: any) {
     return this.request('POST', '/_bulk', body);
   }
+
+  async updateIndexSettings(index: string, settings: any) {
+    return this.request('PUT', `/${index}/_settings`, settings);
+  }
+
+  async getIndexSettings(index: string) {
+    return this.request('GET', `/${index}/_settings`);
+  }
 }
 
 // Create AWS OpenSearch client instance
