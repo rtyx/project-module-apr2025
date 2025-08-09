@@ -15,6 +15,13 @@ export async function GET(request: Request) {
   const categories: string[] = searchParams.get('categories')?.split(',') || [];
   const keywords: string[] = searchParams.get('keywords')?.split(',') || [];
 
+  // Check if this request would exceed Elasticsearch limits
+  const skip = (page - 1) * pageSize;
+  const maxResultWindow = 50000; // Can be configured via elasticsearch:configure-limits script
+  if (skip + pageSize > maxResultWindow) {
+    console.warn(`Request would exceed Elasticsearch max_result_window (${skip + pageSize} > ${maxResultWindow}). Using fallback.`);
+  }
+
   try {
     // Use Elasticsearch for search with fallback
     const result = await searchArtworksWithFallback({
