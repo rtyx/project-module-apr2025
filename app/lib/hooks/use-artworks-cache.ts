@@ -15,8 +15,17 @@ export interface ArtworksSearchParams {
 }
 
 export function useArtworksSearch(params: ArtworksSearchParams) {
-  // Create a stable query key that includes all search parameters
-  const queryKey = ['artworks', params];
+  // Create a more stable query key by normalizing parameters
+  const normalizedParams = {
+    ...params,
+    // Normalize empty strings and empty arrays to undefined for better caching
+    search: params.search || undefined,
+    artist: params.artist || undefined,
+    categories: params.categories?.length ? params.categories : undefined,
+    keywords: params.keywords?.length ? params.keywords : undefined,
+  };
+  
+  const queryKey = ['artworks', normalizedParams];
   
   return useQuery({
     queryKey,
@@ -24,14 +33,17 @@ export function useArtworksSearch(params: ArtworksSearchParams) {
       const searchParams = new URLSearchParams();
       
       // Add all parameters to the query string
-      Object.entries(params).forEach(([key, value]) => {
+      Object.entries(normalizedParams).forEach(([key, value]) => {
         if (value !== undefined && value !== null && value !== '') {
+          // Map fromYear and toYear to from and to for the API
+          const apiKey = key === 'fromYear' ? 'from' : key === 'toYear' ? 'to' : key;
+          
           if (Array.isArray(value)) {
             if (value.length > 0) {
-              searchParams.set(key, value.join(','));
+              searchParams.set(apiKey, value.join(','));
             }
           } else {
-            searchParams.set(key, String(value));
+            searchParams.set(apiKey, String(value));
           }
         }
       });
@@ -47,10 +59,12 @@ export function useArtworksSearch(params: ArtworksSearchParams) {
       }
       return response.json();
     },
-    // Cache artworks for 4 minutes
-    staleTime: 4 * 60 * 1000,
-    gcTime: 10 * 60 * 1000, // Keep in cache for 10 minutes
+    // Increased cache time to reduce refetches
+    staleTime: 8 * 60 * 1000, // 8 minutes
+    gcTime: 15 * 60 * 1000, // Keep in cache for 15 minutes
     // Only fetch if we have valid parameters
     enabled: params.page > 0 && params.pageSize > 0,
+    // Keep previous data while fetching new data to prevent loading states
+    placeholderData: (previousData) => previousData,
   });
 } 
