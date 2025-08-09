@@ -33,10 +33,7 @@ async function setupElasticsearch() {
     console.log('4. For cloud instances, verify credentials and network access');
     process.exit(1);
   } finally {
-    // Only close if the client has a close method (regular Elasticsearch client)
-    if (typeof client.close === 'function') {
-      await client.close();
-    }
+    // AWS OpenSearch client doesn't need to be closed
   }
 }
 
