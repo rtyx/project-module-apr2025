@@ -1,0 +1,92 @@
+/* Color Cloud Background Styles */
+:root {
+  --blur-bg: 20px;
+}
+
+.wrap {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.cloud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  filter: blur(var(--blur-bg));
+  z-index: -10;
+  background-size: 120% 120%;
+  background-position: center center;
+  background-repeat: no-repeat;
+  transition: opacity 300ms ease-in-out;
+  will-change: opacity;
+  contain: layout style paint;
+}
+
+.cloud.loading {
+  opacity: 0.7;
+}
+
+.grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -9;
+  opacity: 0.08;
+  background-image: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.006) 0 3deg,
+    rgba(0, 0, 0, 0.006) 3deg 6deg
+  );
+  mix-blend-mode: overlay;
+  animation: twirl 30s linear infinite;
+  contain: layout style paint;
+}
+
+@keyframes twirl {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Performance optimizations */
+.cloud,
+.grain {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  -webkit-transform: translateZ(0);
+  transform-style: preserve-3d;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+  
+  .cloud {
+    transition: none;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  :root {
+    --blur-bg: 12px;
+  }
+  
+  .grain {
+    opacity: 0.04;
+    animation-duration: 40s;
+  }
+  
+  .cloud {
+    background-size: 110% 110%;
+  }
+}
