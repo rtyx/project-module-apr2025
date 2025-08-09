@@ -25,6 +25,7 @@ import { CheckedLabel } from '@/app/ui/artworks/checked-label';
 import { FavoriteButton } from '@/app/ui/artworks/favorite-button';
 import { ColorCloudBackground } from '@/app/ui/artworks/color-cloud-background';
 import { GlassContainer } from '@/app/ui/artworks/glass-container';
+import { Footer } from '@/app/ui/homepage/footer';
 import styles from './artwork-detail.module.css';
 
 // Use the inferred type from Prisma operations
@@ -176,6 +177,9 @@ export default function ArtworkDetail({ params }: PageProps) {
         <ArtworkDetailAttribute label="Schlagworte" value={artwork.keywords}
                                 queryParam="keywords"></ArtworkDetailAttribute>
       </GlassContainer>
+      <div style={{ margin: '-16px -16px -16px -16px' }}>
+        <Footer />
+      </div>
     </ColorCloudBackground>
   );
 } 
