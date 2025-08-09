@@ -31,11 +31,33 @@ export default function Page() {
     viewType,
     from,
     to,
+    // Filter states
+    search,
+    fromYear,
+    toYear,
+    artist,
+    categories,
+    keywords,
+    withImages,
+    // Actions
     setPage,
     setPageSize,
     setViewType,
     handleFilterReset,
+    // Filter actions
+    setSearch,
+    setFromYear,
+    setToYear,
+    setArtist,
+    setCategories,
+    setKeywords,
+    setWithImages,
   } = useArtworksSearch();
+
+  const handleYearRangeChange = (fromYear: number | null, toYear: number | null) => {
+    setFromYear(fromYear);
+    setToYear(toYear);
+  };
 
   return (
     <Container>
@@ -49,7 +71,21 @@ export default function Page() {
             <ViewSelector value={viewType} onChange={(value) => setViewType(value)} />
           </Group>
         </Group>
-        <FiltersGroup />
+        <FiltersGroup 
+          search={search}
+          onSearchChange={setSearch}
+          fromYear={fromYear}
+          toYear={toYear}
+          onYearRangeChange={handleYearRangeChange}
+          artist={artist}
+          onArtistChange={setArtist}
+          categories={categories}
+          onCategoriesChange={setCategories}
+          keywords={keywords}
+          onKeywordsChange={setKeywords}
+          withImages={withImages}
+          onWithImagesChange={setWithImages}
+        />
       </Box>
       <Space h={12} />
       <Divider />
