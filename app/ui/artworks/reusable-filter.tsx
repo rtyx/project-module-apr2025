@@ -3,8 +3,6 @@ import { ActionIcon, MultiSelect, Popover, Tooltip, Autocomplete, CloseButton, r
 import { useCategories, useKeywords, useMovements, useArtists } from '@/app/lib/hooks/use-cached-data';
 
 interface BaseFilterProps {
-  value: string | string[];
-  onChange: (value: string | string[]) => void;
   placeholder: string;
   tooltipLabel?: string;
   icon: ReactNode;
@@ -35,30 +33,58 @@ export function ReusableFilter(props: ReusableFilterProps) {
 
   if (props.apiEndpoint.includes('/api/categories')) {
     queryResult = useCategories();
-    options = queryResult.data?.map((item: any) => item.name) || [];
+    if (props.dataExtractor && queryResult.data) {
+      options = props.dataExtractor(queryResult.data) || [];
+    } else {
+      options = queryResult.data?.map((item: any) => item?.name).filter(Boolean) || [];
+    }
     loading = queryResult.isLoading;
   } else if (props.apiEndpoint.includes('/api/keywords')) {
     queryResult = useKeywords();
-    options = queryResult.data?.map((item: any) => item.name) || [];
+    if (props.dataExtractor && queryResult.data) {
+      options = props.dataExtractor(queryResult.data) || [];
+    } else {
+      options = queryResult.data?.map((item: any) => item?.name).filter(Boolean) || [];
+    }
     loading = queryResult.isLoading;
   } else if (props.apiEndpoint.includes('/api/movements')) {
     queryResult = useMovements();
-    options = queryResult.data?.map((item: any) => item.name) || [];
+    if (props.dataExtractor && queryResult.data) {
+      options = props.dataExtractor(queryResult.data) || [];
+    } else {
+      options = queryResult.data?.map((item: any) => item?.name).filter(Boolean) || [];
+    }
     loading = queryResult.isLoading;
   } else if (props.apiEndpoint.includes('/api/artists')) {
     queryResult = useArtists();
-    options = queryResult.data?.data?.map((item: any) => {
-      if (item.first && item.name) {
-        return `${item.first} ${item.name}`;
-      }
-      return item.name || item;
-    }) || [];
+    
+    // Use dataExtractor if provided, otherwise use default mapping
+    if (props.dataExtractor && queryResult.data) {
+      options = props.dataExtractor(queryResult.data) || [];
+    } else {
+      options = queryResult.data?.data?.map((item: any) => {
+        if (item?.first && item?.name) {
+          return `${item.first} ${item.name}`.trim();
+        }
+        return (item?.name || item || '').trim();
+      }).filter(Boolean) || [];
+    }
     loading = queryResult.isLoading;
   } else {
     // Fallback for other endpoints - use the original fetch logic
     // This could be enhanced with a generic hook if needed
     options = [];
     loading = false;
+  }
+
+  // Ensure options is always an array
+  if (!Array.isArray(options)) {
+    options = [];
+  }
+
+  // Prevent rendering with undefined data during initial load
+  if (loading && options.length === 0) {
+    options = [];
   }
 
   if (props.type === 'popover') {
@@ -72,7 +98,6 @@ export function ReusableFilter(props: ReusableFilterProps) {
               variant={isActive ? 'filled' : 'default'} 
               size="lg" 
               aria-label={props.placeholder}
-              loading={loading}
             >
               {props.icon}
             </ActionIcon>
@@ -87,7 +112,7 @@ export function ReusableFilter(props: ReusableFilterProps) {
             onChange={props.onChange}
             value={props.value}
             limit={props.limit || 50}
-            data={options}
+            data={options || []}
             comboboxProps={{ withinPortal: false }}
           />
         </Popover.Dropdown>
@@ -111,8 +136,9 @@ export function ReusableFilter(props: ReusableFilterProps) {
       placeholder={props.placeholder}
       value={props.value}
       onChange={props.onChange}
-      limit={props.limit || 50}
-      data={options}
+      limit={props.limit || 100}
+      data={options || []}
+      comboboxProps={{ withinPortal: false }}
     />
   );
 } 
