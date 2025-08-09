@@ -19,8 +19,7 @@ export function Header() {
       </Link>
       <Title mt={-10} order={2} lineClamp={1} size={12} bg={theme.colors.dark[5]} c={theme.colors.gray[1]} pl={8}
              pr={8}>
-        interner Gesamtkatalog des bisher digitalisierten
-        Bestandes</Title>
+        Sammlung Online</Title>
     </Stack>
     <Box ml={-36}><ThemeSwitcher></ThemeSwitcher></Box>
   </Group>;
