@@ -167,6 +167,7 @@ export default function ArtworkIIIFViewer({ params }: PageProps) {
         showControls={true}
         showFullscreenButton={false} // Already fullscreen
         fallbackImageUrl={artwork.imageUrl || undefined}
+        forceFullscreenStyle={true}
       />
     </Box>
   );
