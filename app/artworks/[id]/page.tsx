@@ -3,6 +3,7 @@
 import {
   ActionIcon,
   Box,
+  Button,
   Code,
   Container,
   Divider,
@@ -11,13 +12,14 @@ import {
   Space,
   Text,
   Title,
+  Tooltip,
   useMantineColorScheme,
   useMantineTheme
 } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { IconArrowLeft } from '@tabler/icons-react';
+import { IconArrowLeft, IconZoom } from '@tabler/icons-react';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
 import { CheckedLabel } from '@/app/ui/artworks/checked-label';
 
@@ -94,10 +96,27 @@ export default function ArtworkDetail({ params }: PageProps) {
       </Link>
       <Space h={12}></Space>
       {artwork.imageUrl && <>
-        <Box bg={colorScheme === 'dark' ? theme.colors.dark[5] : theme.colors.gray[1]}>
+        <Box bg={colorScheme === 'dark' ? theme.colors.dark[5] : theme.colors.gray[1]} style={{ position: 'relative' }}>
           <Image radius="md" src={artwork.imageUrl || 'https://placehold.co/600x400?text=Placeholder'} height={500}
                  fit="contain"
                  alt={artwork.title || 'Kein Titel'} />
+          {artwork.multimediaReference && (
+            <Box style={{ position: 'absolute', top: '10px', right: '10px' }}>
+              <Tooltip label="High-Resolution View" position="top">
+                <ActionIcon
+                  component={Link}
+                  href={`/artworks/${id}/iiif`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="filled"
+                  size="md"
+                  style={{ backgroundColor: 'rgba(0, 0, 0, 0.7)', color: 'white' }}
+                >
+                  <IconZoom size={18} />
+                </ActionIcon>
+              </Tooltip>
+            </Box>
+          )}
         </Box>
         <Space h={12}></Space>
       </>}
