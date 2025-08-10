@@ -7,35 +7,17 @@ import {
   ThemesGrid, 
   Footer 
 } from '@/app/ui/homepage';
-import { ColorCloudBackground } from '@/app/ui/artworks/color-cloud-background';
+
 import { Header } from '@/app/ui/header';
 import { AppShell, useMantineColorScheme } from '@mantine/core';
 import { HEADER_HEIGHT } from '@/app/const';
-import { useState, useEffect } from 'react';
 
 export default function Homepage() {
-  const [heroImageUrl, setHeroImageUrl] = useState<string | undefined>(undefined);
   const { colorScheme } = useMantineColorScheme();
-
-  // Fetch the hero artwork to get its image URL for the background
-  useEffect(() => {
-    fetch('/api/artworks/569')
-      .then(response => response.json())
-      .then(data => {
-        if (data.artwork?.imageUrl) {
-          setHeroImageUrl(data.artwork.imageUrl);
-        }
-      })
-      .catch(error => {
-        console.error('Failed to fetch hero artwork:', error);
-      });
-  }, []);
-
   const isLight = colorScheme === 'light';
 
   return (
-    <ColorCloudBackground imageUrl={heroImageUrl}>
-      <AppShell header={{height: HEADER_HEIGHT}} padding={0}>
+    <AppShell header={{height: HEADER_HEIGHT}} padding={0}>
         <AppShell.Header style={{
           background: isLight
             ? 'rgba(255, 255, 255, 0.7)'
@@ -60,6 +42,5 @@ export default function Homepage() {
           <Footer />
         </AppShell.Main>
       </AppShell>
-    </ColorCloudBackground>
   );
 }

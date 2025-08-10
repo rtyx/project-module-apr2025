@@ -7,14 +7,24 @@
   filter: invert(1);
 }
 
+.subtitleLink {
+  text-decoration: none;
+}
+
 .subtitle {
   border-radius: 0;
   transition: all 200ms ease;
 }
 
 .subtitle:hover {
-  background: rgba(0, 0, 0, 0.7) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: rgba(0, 0, 0, 1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Dark mode hover styles */
+[data-mantine-color-scheme="dark"] .subtitle:hover {
+  background: rgba(255, 255, 255, 1) !important;
+  border: 1px solid rgba(0, 0, 0, 0.4) !important;
 }
 
 .navLink {

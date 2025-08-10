@@ -10,7 +10,7 @@ export default function Layout({children}: { children: React.ReactNode }) {
   const isLight = colorScheme === 'light';
   
   return (
-    <AppShell header={{height: HEADER_HEIGHT}} padding="md">
+    <AppShell header={{height: HEADER_HEIGHT}} padding="md" style={{ background: 'transparent' }}>
       <AppShell.Header style={{ 
         background: isLight 
           ? 'rgba(255, 255, 255, 0.6)' 
