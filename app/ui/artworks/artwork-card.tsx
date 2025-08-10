@@ -8,7 +8,7 @@ import { FavoriteButton } from './favorite-button';
 import styles from './artwork-card.module.css';
 import type { Artwork } from '@/app/lib/types';
 
-export function ArtworkCard({ artwork }: { artwork: Artwork }) {
+export function ArtworkCard({ artwork, showArtistName = true }: { artwork: Artwork; showArtistName?: boolean }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   
@@ -34,9 +34,11 @@ export function ArtworkCard({ artwork }: { artwork: Artwork }) {
             <Text className={styles.title} size="lg" fw={600}>
               {artwork.title || 'Kein Titel'}
             </Text>
-            <Text className={styles.author} size="sm">
-              {artwork.personsDisplay}
-            </Text>
+            {showArtistName && (
+              <Text className={styles.author} size="sm">
+                {artwork.personsDisplay}
+              </Text>
+            )}
           </Box>
         </Box>
       </Link>

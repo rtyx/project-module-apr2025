@@ -1,4 +1,4 @@
-import { Container, Title, Text, Stack, Group, Code, Space, Divider, Grid, GridCol, Box, Button } from '@mantine/core';
+import { Container, Title, Text, Stack, Group, Code, Space, Divider, Grid, GridCol, Box, Button, ActionIcon } from '@mantine/core';
 import { notFound } from 'next/navigation';
 import { ArtworkCard } from '@/app/ui/artworks/artwork-card';
 import { IconArrowLeft } from '@tabler/icons-react';
@@ -77,16 +77,12 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
       <Container size="xl">
         <Stack gap="lg">
           {/* Back button */}
-          <Button
-            component={Link}
-            href="/artists"
-            leftSection={<IconArrowLeft size={16} />}
-            variant="subtle"
-            size="sm"
-          >
-            Back to Artists
-          </Button>
-
+          <Link href="/artists">
+            <ActionIcon variant="default">
+              <IconArrowLeft size={16} />
+            </ActionIcon>
+          </Link>
+          
           {/* Artist header */}
           <Group justify="space-between" align="flex-start">
             <Stack gap="xs">
@@ -100,7 +96,6 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
           {/* Artist details */}
           <Stack gap="md">
             <Box>
-              <Text size="sm" c="dimmed" mb={4}>Life Data</Text>
               <Text>{artist.lifeData}</Text>
             </Box>
           </Stack>
@@ -109,16 +104,50 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
 
           {/* Artworks section */}
           <Stack gap="lg">
-            <Title order={2}>Artworks ({artist.artworks?.length || 0})</Title>
+            <Title order={2}>Werke ({artist.artworks?.length || 0})</Title>
             
             {artist.artworks && artist.artworks.length > 0 ? (
-              <Grid>
-                {artist.artworks.map((artwork: any) => (
-                  <GridCol key={artwork.id} span={{ base: 12, sm: 6, md: 4, lg: 3 }}>
-                    <ArtworkCard artwork={artwork} />
-                  </GridCol>
-                ))}
-              </Grid>
+              <>
+                {/* Artworks with images */}
+                {artist.artworks.filter((artwork: any) => artwork.hasImageInS3).length > 0 && (
+                  <Grid>
+                    {artist.artworks
+                      .filter((artwork: any) => artwork.hasImageInS3)
+                      .map((artwork: any) => (
+                        <GridCol key={artwork.id} span={{ base: 12, sm: 6, md: 4, lg: 3 }}>
+                          <ArtworkCard artwork={artwork} showArtistName={false} />
+                        </GridCol>
+                      ))}
+                  </Grid>
+                )}
+
+                {/* Artworks without images as list of links */}
+                {artist.artworks.filter((artwork: any) => !artwork.hasImageInS3).length > 0 && (
+                  <Stack gap="xs">
+                    <Title order={3}>Weitere Werke</Title>
+                    {artist.artworks
+                      .filter((artwork: any) => !artwork.hasImageInS3)
+                      .map((artwork: any) => (
+                        <Link 
+                          key={artwork.id} 
+                          href={`/artworks/${artwork.id}`}
+                          style={{ textDecoration: 'none' }}
+                        >
+                          <Text 
+                            component="span" 
+                            c="dimmed" 
+                            style={{ cursor: 'pointer' }}
+                            td="underline"
+                            size="sm"
+                          >
+                            {artwork.title || 'Untitled'}
+                            {artwork.date && ` (${artwork.date})`}
+                          </Text>
+                        </Link>
+                      ))}
+                  </Stack>
+                )}
+              </>
             ) : (
               <Text c="dimmed">No artworks found for this artist.</Text>
             )}

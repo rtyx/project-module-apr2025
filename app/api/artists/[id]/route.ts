@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getArtist } from '@/app/lib/artists';
 import { getArtworksByArtist } from '@/app/lib/artworks';
+import { getSignedImageUrl } from '@/app/util/s3';
 
 export async function GET(
   request: NextRequest,
@@ -20,9 +21,24 @@ export async function GET(
     const artist = await getArtist(artistId);
     const artworks = await getArtworksByArtist(artistId);
     
+    // Generate signed image URLs for artworks
+    const artworksWithImages = await Promise.all(
+      artworks.map(async (artwork) => {
+        let imageUrl = null;
+        if (artwork.multimediaReference && artwork.multimediaReference !== '0.jpg') {
+          imageUrl = await getSignedImageUrl(`img/${artwork.multimediaReference}`);
+        }
+        
+        return {
+          ...artwork,
+          imageUrl
+        };
+      })
+    );
+    
     const artistWithArtworks = {
       ...artist,
-      artworks
+      artworks: artworksWithImages
     };
     
     return NextResponse.json({ artist: artistWithArtworks });
