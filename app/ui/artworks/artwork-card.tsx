@@ -17,22 +17,29 @@ export function ArtworkCard({ artwork }: { artwork: Artwork }) {
     : pathname;
 
   return (
-    <Box>
+    <Box className={styles.cardContainer}>
       <Link href={`/artworks/${artwork.id}?backUrl=${encodeURIComponent(currentUrl)}`} className={styles.link}>
-        <Box>
-          <Image radius="md" src={artwork.imageUrl || 'https://placehold.co/600x400?text=Placeholder'} h={200}
-                 fallbackSrc="https://placehold.co/600x400?text=Placeholder" alt={artwork.title || 'Kein Titel'} />
-          <Text truncate="end" size="xl" style={{ marginTop: '10px' }} title={artwork.title || 'Kein Titel'}>
-            {artwork.title}
-          </Text>
-          <Text size="sm" truncate="end">
-            {artwork.personsDisplay}
-          </Text>
+        <Box className={styles.imageContainer}>
+          <Image 
+            src={artwork.imageUrl || 'https://placehold.co/600x400?text=Placeholder'} 
+            fallbackSrc="https://placehold.co/600x400?text=Placeholder" 
+            alt={artwork.title || 'Kein Titel'}
+            className={styles.image}
+          />
+          <Box className={styles.overlay}>
+            <Text className={styles.title} size="lg" fw={600}>
+              {artwork.title || 'Kein Titel'}
+            </Text>
+            <Text className={styles.author} size="sm">
+              {artwork.personsDisplay}
+            </Text>
+          </Box>
         </Box>
       </Link>
-      <Space h={6} />
       {artwork.movements.length > 0 && (
-        <ArtworkArtisticMovement movements={artwork.movements.join(';')} />
+        <Box className={styles.movements}>
+          <ArtworkArtisticMovement movements={artwork.movements.join(';')} />
+        </Box>
       )}
     </Box>
   );

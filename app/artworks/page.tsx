@@ -1,7 +1,6 @@
 'use client';
 
 import { 
-  Container, 
   Box, 
   Group, 
   Title, 
@@ -12,25 +11,22 @@ import {
   Stack, 
   Button 
 } from '@mantine/core';
-import { ArtworkList } from '@/app/ui/artworks/artwork-list';
-import { ArtworkPagination } from '@/app/ui/artworks/artwork-pagination';
+import { ArtworkInfiniteList } from '@/app/ui/artworks/artwork-infinite-list';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
-import { PageSizeSelector } from '@/app/ui/artworks/page-size-selector';
 import { ArtworkTableSkeleton } from '@/app/ui/artworks/artwork-table-skeleton';
-import { ArtworkGridSkeleton } from '@/app/ui/artworks/artwork-grid-skeleton';
+import { ArtworkMasonrySkeleton } from '@/app/ui/artworks/artwork-masonry-skeleton';
 import { FiltersGroup } from '@/app/ui/artworks/filters-group';
-import { useArtworksSearch } from '@/app/ui/artworks/use-artworks-search';
+import { useArtworksInfiniteSearch } from '@/app/ui/artworks/use-artworks-infinite-search';
 
 export default function Page() {
   const {
     loading,
     artworks,
     total,
-    page,
+    hasNextPage,
+    isFetchingNextPage,
     pageSize,
     viewType,
-    from,
-    to,
     // Filter states
     search,
     fromYear,
@@ -40,10 +36,10 @@ export default function Page() {
     keywords,
     withImages,
     // Actions
-    setPage,
     setPageSize,
     setViewType,
     handleFilterReset,
+    fetchNextPage,
     // Filter actions
     setSearch,
     setFromYear,
@@ -52,7 +48,7 @@ export default function Page() {
     setCategories,
     setKeywords,
     setWithImages,
-  } = useArtworksSearch();
+  } = useArtworksInfiniteSearch();
 
   const handleYearRangeChange = (fromYear: number | null, toYear: number | null) => {
     setFromYear(fromYear);
@@ -60,12 +56,12 @@ export default function Page() {
   };
 
   return (
-    <Container>
+    <Box px="md">
       <Box>
         <Group justify="space-between" mb="xl">
           <Box>
             <Title>{total} Resultate</Title>
-            <Text>Zeige {from}-{to}</Text>
+            <Text>Zeige {artworks.length} von {total} Kunstwerken</Text>
           </Box>
           <Group>
             <ViewSelector value={viewType} onChange={(value) => setViewType(value)} />
@@ -102,21 +98,17 @@ export default function Page() {
       )}
       {(!artworks || artworks.length === 0) && loading && (
         viewType === 'table' ? <ArtworkTableSkeleton></ArtworkTableSkeleton> :
-          <ArtworkGridSkeleton></ArtworkGridSkeleton>
+          <ArtworkMasonrySkeleton></ArtworkMasonrySkeleton>
       )}
       {artworks && artworks.length > 0 && (
-        <ArtworkList artworks={artworks} viewType={viewType || 'table'}></ArtworkList>
+        <ArtworkInfiniteList 
+          artworks={artworks} 
+          viewType={viewType || 'grid'} 
+          hasNextPage={hasNextPage}
+          isFetchingNextPage={isFetchingNextPage}
+          onLoadMore={fetchNextPage}
+          />
       )}
-      <Space h={12} />
-      <Divider />
-      <Space h={12} />
-      <Group justify="space-between">
-        <ArtworkPagination page={page} total={total / pageSize} onPageChange={(value) => setPage(value)} />
-        <Box mt="xl">
-          <PageSizeSelector pageSize={pageSize} onChange={(value) => setPageSize(value)} />
-        </Box>
-      </Group>
-      <Space h={12} />
-    </Container>
+    </Box>
   );
 } 

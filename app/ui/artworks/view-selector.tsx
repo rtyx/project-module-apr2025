@@ -16,8 +16,8 @@ export function ViewSelector({value, onChange}: ViewSelectorProps) {
         </ActionIcon>
       </Tooltip>
 
-      <Tooltip label="Raster">
-        <ActionIcon variant={value === 'grid' ? 'filled' : 'default'} size="lg" aria-label="grid"
+      <Tooltip label="Masonry">
+        <ActionIcon variant={value === 'grid' ? 'filled' : 'default'} size="lg" aria-label="masonry"
                     onClick={() => onChange('grid')}>
           <IconLayoutGrid style={{width: rem(20)}} stroke={1.5}/>
         </ActionIcon>

@@ -106,8 +106,9 @@ export function useArtworksSearch(): ArtworksSearchState & ArtworksSearchActions
 
   const artworks = data?.artworks || [];
   const total = data?.total || 0;
-  const from = (page - 1) * pageSize + 1;
-  const to = Math.min(page * pageSize, total);
+  const currentPage = page || 1;
+  const from = (currentPage - 1) * pageSize + 1;
+  const to = Math.min(currentPage * pageSize, total);
 
   // Enhanced setters that clean up URL when setting to default values
   const enhancedSetSearch = (value: string) => {
@@ -119,7 +120,7 @@ export function useArtworksSearch(): ArtworksSearchState & ArtworksSearchActions
   };
 
   const enhancedSetPage = (value: number) => {
-    setPage(value === 1 ? null : value);
+    setPage(value);
   };
 
   const enhancedSetPageSize = (value: number) => {
@@ -151,14 +152,14 @@ export function useArtworksSearch(): ArtworksSearchState & ArtworksSearchActions
     setArtist(null);
     setCategories(null);
     setKeywords(null);
-    setPage(null);
+    setPage(1);
   };
 
   return {
     loading: isLoading,
     artworks,
     total,
-    page,
+    page: currentPage,
     pageSize,
     viewType: viewType as 'grid' | 'table',
     from,

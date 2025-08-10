@@ -1,0 +1,43 @@
+.masonry {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  width: 100%;
+  max-width: 100%;
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.item {
+  width: 100%;
+  break-inside: avoid;
+  display: block;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 1024px) {
+  .masonry {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+  }
+  
+  .column {
+    gap: 3px;
+  }
+}
+
+@media (max-width: 768px) {
+  .masonry {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  
+  .column {
+    gap: 3px;
+  }
+}
