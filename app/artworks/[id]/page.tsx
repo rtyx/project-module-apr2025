@@ -157,49 +157,83 @@ export default function ArtworkDetail({ params }: PageProps) {
               <CheckedLabel checked={!!artwork.checked}></CheckedLabel>
             </Group>
             <Space h={16}></Space>
-            <Title style={{ color: colorScheme === 'dark' ? '#fff' : '#000' }}>{artwork.title || 'Kein Titel'}</Title>
+            <Title c={colorScheme === 'dark' ? 'gray.2' : 'gray.8'} fw={600}>{artwork.title || 'Kein Titel'}</Title>
             <Space h={8}></Space>
-            <Text style={{ whiteSpace: 'break-spaces', color: colorScheme === 'dark' ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.8)' }}>{artwork.personsDisplay}</Text>
-            <Space h={16}></Space>
-            <Divider style={{ borderColor: colorScheme === 'dark' ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)' }}></Divider>
+            {artwork.personsDisplay && (
+              <Text style={{ whiteSpace: 'break-spaces' }} c={colorScheme === 'dark' ? 'gray.3' : 'gray.7'} fw={500}>
+                {artwork.personsDisplay.split(/[,;]/).map((part, index) => {
+                  const trimmedPart = part.trim();
+                  if (!trimmedPart) return null;
+                  
+                  const personId = artwork.persons?.[index] || artwork.persons?.[0];
+                  
+                  if (personId) {
+                    return (
+                      <span key={index}>
+                        {index > 0 && ', '}
+                        <Link 
+                          href={`/artists/${personId}`} 
+                          style={{ 
+                            color: 'inherit', 
+                            textDecoration: 'none',
+                            transition: 'text-decoration 0.2s ease'
+                          }}
+                          onMouseEnter={(e) => e.currentTarget.style.textDecoration = 'underline'}
+                          onMouseLeave={(e) => e.currentTarget.style.textDecoration = 'none'}
+                        >
+                          {trimmedPart}
+                        </Link>
+                      </span>
+                    );
+                  }
+                  
+                  return (
+                    <span key={index}>
+                      {index > 0 && ', '}
+                      {trimmedPart}
+                    </span>
+                  );
+                })}
+              </Text>
+            )}
             <Space h={16}></Space>
             
-            <ArtworkDetailAttribute label="Weitere Titel" value={artwork.alternativeTitles}></ArtworkDetailAttribute>
+            <ArtworkDetailAttribute label="Weitere Titel" value={artwork.alternativeTitles} persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={12}></Space>
-            <ArtworkDetailAttribute label="Datierung" value={artwork.date}></ArtworkDetailAttribute>
+            <ArtworkDetailAttribute label="Datierung" value={artwork.date} persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={12}></Space>
-            <ArtworkDetailAttribute label="Medium" value={artwork.technique}></ArtworkDetailAttribute>
+            <ArtworkDetailAttribute label="Medium" value={artwork.technique} persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={12}></Space>
             
             <Group>
-              <ArtworkDetailAttribute label="Massangaben" value={artwork.dimensions}></ArtworkDetailAttribute>
-              <ArtworkDetailAttribute label="Dauer" value={artwork.duration}></ArtworkDetailAttribute>
+              <ArtworkDetailAttribute label="Massangaben" value={artwork.dimensions} persons={artwork.persons}></ArtworkDetailAttribute>
+              <ArtworkDetailAttribute label="Dauer" value={artwork.duration} persons={artwork.persons}></ArtworkDetailAttribute>
             </Group>
             <Space h={12}></Space>
             
-            <ArtworkDetailAttribute label="Inventarnummer" value={artwork.inventoryKey}></ArtworkDetailAttribute>
+            <ArtworkDetailAttribute label="Inventarnummer" value={artwork.inventoryKey} persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={12}></Space>
-            <ArtworkDetailAttribute label="Edition Nr." value={artwork.editionNr}></ArtworkDetailAttribute>
+            <ArtworkDetailAttribute label="Edition Nr." value={artwork.editionNr} persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={12}></Space>
-            <ArtworkDetailAttribute label="Edition" value={artwork.edition}></ArtworkDetailAttribute>
-            <Space h={12}></Space>
-            
-            <ArtworkDetailAttribute label="Creditline" value={artwork.credit}></ArtworkDetailAttribute>
-            <Space h={12}></Space>
-            <ArtworkDetailAttribute label="Zugangsjahr" value={artwork.acquisitionYear}></ArtworkDetailAttribute>
-            <Space h={12}></Space>
-            <ArtworkDetailAttribute label="Gattung" value={artwork.category} queryParam="categories"></ArtworkDetailAttribute>
+            <ArtworkDetailAttribute label="Edition" value={artwork.edition} persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={12}></Space>
             
-            <ArtworkDetailAttribute label="Klassifizierung" value={artwork.systematics}></ArtworkDetailAttribute>
+            <ArtworkDetailAttribute label="Creditline" value={artwork.credit} persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={12}></Space>
-            <ArtworkDetailAttribute label="Kunstströmung" value={artwork.movements}></ArtworkDetailAttribute>
+            <ArtworkDetailAttribute label="Zugangsjahr" value={artwork.acquisitionYear} persons={artwork.persons}></ArtworkDetailAttribute>
+            <Space h={12}></Space>
+            <ArtworkDetailAttribute label="Gattung" value={artwork.category} queryParam="categories" persons={artwork.persons}></ArtworkDetailAttribute>
+            <Space h={12}></Space>
+            
+            <ArtworkDetailAttribute label="Klassifizierung" value={artwork.systematics} persons={artwork.persons}></ArtworkDetailAttribute>
+            <Space h={12}></Space>
+            <ArtworkDetailAttribute label="Kunstströmung" value={artwork.movements} persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={16}></Space>
             
             <ColorPalette artworkId={id} />
             <Space h={16}></Space>
             
-            <ArtworkDetailAttribute label="Schlagworte" value={artwork.keywords} queryParam="keywords"></ArtworkDetailAttribute>
+            <ArtworkDetailAttribute label="Schlagworte" value={artwork.keywords} queryParam="keywords" persons={artwork.persons}></ArtworkDetailAttribute>
           </Box>
         </div>
       </div>

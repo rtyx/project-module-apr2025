@@ -1,7 +1,8 @@
 'use client';
 
-import { Box, Group, Text, useMantineColorScheme } from '@mantine/core';
+import { Box, Group, useMantineColorScheme } from '@mantine/core';
 import { useEffect, useState } from 'react';
+import { ArtworkDetailAttribute } from './artwork-detail-attribute';
 import styles from './color-palette.module.css';
 
 interface Color {
@@ -49,14 +50,10 @@ export function ColorPalette({ artworkId }: ColorPaletteProps) {
 
   if (loading) {
     return (
-      <Group gap="xs" align="center">
-        <Text 
-          size="sm" 
-          style={{ color: colorScheme === 'dark' ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.6)' }}
-        >
-          Farben werden extrahiert...
-        </Text>
-      </Group>
+      <ArtworkDetailAttribute 
+        label="Dominante Farben" 
+        value="Farben werden extrahiert..."
+      />
     );
   }
 
@@ -64,32 +61,29 @@ export function ColorPalette({ artworkId }: ColorPaletteProps) {
     return null; // Don't show anything if there's an error or no colors
   }
 
-  return (
-    <Group gap="xs" align="center">
-      <Text 
-        size="sm" 
-        style={{ 
-          color: colorScheme === 'dark' ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.8)',
-          fontWeight: 500 
-        }}
-      >
-        Dominante Farben:
-      </Text>
-      <Group gap={4}>
-        {colors.map((color, index) => (
-          <Box
-            key={index}
-            className={styles.colorBox}
-            style={{
-              backgroundColor: `rgb(${color.r}, ${color.g}, ${color.b})`,
-              border: colorScheme === 'dark' 
-                ? '1px solid rgba(255,255,255,0.2)' 
-                : '1px solid rgba(0,0,0,0.1)'
-            }}
-            title={`RGB(${color.r}, ${color.g}, ${color.b})`}
-          />
-        ))}
-      </Group>
+  // Create a custom value component for the color palette
+  const colorPaletteValue = (
+    <Group gap={4} mt={4}>
+      {colors.map((color, index) => (
+        <Box
+          key={index}
+          className={styles.colorBox}
+          style={{
+            backgroundColor: `rgb(${color.r}, ${color.g}, ${color.b})`,
+            border: colorScheme === 'dark' 
+              ? '1px solid rgba(255,255,255,0.2)' 
+              : '1px solid rgba(0,0,0,0.1)'
+          }}
+          title={`RGB(${color.r}, ${color.g}, ${color.b})`}
+        />
+      ))}
     </Group>
+  );
+
+  return (
+    <ArtworkDetailAttribute 
+      label="Dominante Farben" 
+      value={colorPaletteValue}
+    />
   );
 }
