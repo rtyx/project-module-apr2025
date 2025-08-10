@@ -167,14 +167,10 @@ export async function searchArtworks(params: {
     filter.push({ range: { dateFrom: range } });
   }
 
-  // Image filter
+  // Image filter - use hasImageInS3 field for accurate image availability
   if (withImages) {
     filter.push({
-      bool: {
-        must_not: [
-          { term: { multimediaReference: '0.jpg' } }
-        ]
-      }
+      term: { hasImageInS3: true }
     });
   }
 
@@ -255,7 +251,7 @@ export async function searchArtworks(params: {
       function_score: {
         query: { match_all: {} },
         random_score: {
-          seed: Math.floor(Date.now() / (1000 * 60 * 60 * 24)) // Changes daily
+          seed: Math.floor(Date.now() / (1000 * 60 * 5)) // Changes every 5 minutes for more variety
         }
       }
     });

@@ -13,4 +13,9 @@ export async function getSignedImageUrl(Key: string): Promise<string> {
 
   const command = new GetObjectCommand(getObjectParams);
   return await getSignedUrl(s3Client, command, { expiresIn: 3600 }); // URL expires in 1 hour
+}
+
+export async function getSignedCloudBackgroundUrl(artworkId: string): Promise<string> {
+  const key = `cloud-backgrounds/${artworkId}.webp`;
+  return await getSignedImageUrl(key);
 } 

@@ -15,6 +15,7 @@ export interface Artwork {
   systematics: string | null;
   dateFrom: number | null;
   multimediaReference: string | null;
+  hasImageInS3: boolean | null;
   duration: string | null;
   date: string | null;
   keywords: string[];
@@ -71,6 +72,7 @@ export interface ArtworkWhereInput {
   movements?: { has: string };
   keywords?: { has: string } | { hasSome: string[] };
   multimediaReference?: { not: string };
+  hasImageInS3?: boolean;
   personsDisplay?: { contains: string; mode?: 'insensitive' };
 }
 

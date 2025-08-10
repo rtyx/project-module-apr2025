@@ -63,9 +63,7 @@ export async function fallbackSearchArtworks(params: {
   }
 
   if (withImages) {
-    whereClause.multimediaReference = {
-      not: '0.jpg'
-    };
+    whereClause.hasImageInS3 = true;
   }
 
   if (search) {
@@ -194,9 +192,9 @@ export async function fallbackSearchArtworks(params: {
       orderBy: { id: 'asc' }
     });
     
-    // Create a daily seed for consistent shuffling
-    const dailySeed = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
-    const shuffledIds = shuffleArray(allIds.map(a => a.id), dailySeed);
+    // Create a 5-minute seed for consistent shuffling
+    const fiveMinuteSeed = Math.floor(Date.now() / (1000 * 60 * 5)); // Changes every 5 minutes for more variety
+    const shuffledIds = shuffleArray(allIds.map(a => a.id), fiveMinuteSeed);
     
     // Get the specific page from shuffled IDs
     const pageIds = shuffledIds.slice(skip, skip + take);
@@ -281,6 +279,12 @@ export async function fallbackSearchArtists(params: {
 
 // Wrapper function that tries Elasticsearch first, falls back to Prisma
 export async function searchArtworksWithFallback(params: any) {
+  // If withImages is true, use Prisma directly since Elasticsearch might not have hasImageInS3 field yet
+  if (params.withImages === true) {
+    console.log('Using Prisma fallback for withImages=true to ensure accurate hasImageInS3 filtering');
+    return await fallbackSearchArtworks(params);
+  }
+
   try {
     const result = await elasticsearchSearchArtworks(params);
     

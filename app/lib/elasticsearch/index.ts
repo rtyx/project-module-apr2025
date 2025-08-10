@@ -53,6 +53,7 @@ export const ARTWORK_MAPPING = {
     systematics: { type: 'text' },
     dateFrom: { type: 'integer' },
     multimediaReference: { type: 'keyword' },
+    hasImageInS3: { type: 'boolean' },
     duration: { type: 'text' },
     date: { type: 'text' },
     keywords: { type: 'keyword' },
