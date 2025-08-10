@@ -23,15 +23,15 @@ export function Header() {
           <Image src="/logo.png" alt="Kunshaus Zürich" w={300} mt={-12}
                  className={light ? undefined : styles.inverted}></Image>
         </Link>
-        <Link href={'/'}>
+        <Link href={'/'} className={styles.subtitleLink}>
           <Title mt={-10} order={2} lineClamp={1} size={12} 
                  className={styles.subtitle}
                  style={{ 
-                   background: 'rgba(0, 0, 0, 0.6)', 
-                   color: '#fff',
+                   background: light ? 'rgba(0, 0, 0, 0.9)' : 'rgba(255, 255, 255, 0.9)', 
+                   color: light ? '#fff' : '#000',
                    backdropFilter: 'blur(8px)',
                    WebkitBackdropFilter: 'blur(8px)',
-                   border: '1px solid rgba(255, 255, 255, 0.1)',
+                   border: light ? '1px solid rgba(255, 255, 255, 0.2)' : '1px solid rgba(0, 0, 0, 0.2)',
                    borderRadius: 0,
                    marginLeft: '16px'
                  }}
