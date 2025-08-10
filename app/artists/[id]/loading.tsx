@@ -1,4 +1,4 @@
-import { Box, Container, Skeleton, Stack, Divider, Grid, ActionIcon, Space, Group } from '@mantine/core';
+import { Box, Container, Skeleton, Stack, Divider, Grid, GridCol, ActionIcon, Space, Group } from '@mantine/core';
 import { IconArrowLeft } from '@tabler/icons-react';
 
 export default function Loading() {
@@ -40,13 +40,13 @@ export default function Loading() {
         
         <Grid gutter="md">
           {Array.from({ length: 8 }).map((_, index) => (
-            <Grid.Col key={index} span={{ base: 12, sm: 6, md: 4, lg: 3 }}>
+            <GridCol key={index} span={{ base: 12, sm: 6, md: 4, lg: 3 }}>
               <Box>
                 <Skeleton height={200} radius="md" mb="xs" />
                 <Skeleton height={16} width="80%" mb={4} />
                 <Skeleton height={14} width="60%" />
               </Box>
-            </Grid.Col>
+            </GridCol>
           ))}
         </Grid>
       </Box>

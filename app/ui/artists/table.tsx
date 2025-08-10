@@ -16,13 +16,12 @@ export function ArtistsTable({ artists }: ArtistsTableProps) {
       </Table.Thead>
       <Table.Tbody>
         {artists.map((artist) => (
-          <Link 
-            key={artist.id} 
-            href={`/artists/${artist.id}`}
-            style={{ textDecoration: 'none', display: 'contents', color: 'inherit' }}
-          >
-            <Table.Tr style={{ cursor: 'pointer' }}>
-              <Table.Td>
+          <Table.Tr key={artist.id} style={{ cursor: 'pointer' }}>
+            <Table.Td>
+              <Link 
+                href={`/artists/${artist.id}`}
+                style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
+              >
                 <Stack gap={4}>
                   <Text fw={600} size="md">
                     {artist.first && `${artist.first} `}{artist.name}
@@ -33,9 +32,9 @@ export function ArtistsTable({ artists }: ArtistsTableProps) {
                     </Text>
                   )}
                 </Stack>
-              </Table.Td>
-            </Table.Tr>
-          </Link>
+              </Link>
+            </Table.Td>
+          </Table.Tr>
         ))}
       </Table.Tbody>
     </Table>
