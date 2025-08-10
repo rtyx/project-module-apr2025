@@ -23,10 +23,9 @@ import { IconArrowLeft, IconZoom } from '@tabler/icons-react';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
 import { CheckedLabel } from '@/app/ui/artworks/checked-label';
 import { FavoriteButton } from '@/app/ui/artworks/favorite-button';
-
 import { GlassContainer } from '@/app/ui/artworks/glass-container';
 import { ColorPalette } from '@/app/ui/artworks/color-palette';
-import { Footer } from '@/app/ui/homepage/footer';
+
 import { CloudBackground } from '@/app/ui/artworks/cloud-background';
 import styles from './artwork-detail.module.css';
 
@@ -96,93 +95,115 @@ export default function ArtworkDetail({ params }: PageProps) {
 
   return (
     <CloudBackground artworkId={id} opacity={0.5} blur={true}>
-      <GlassContainer variant={colorScheme === 'dark' ? 'dark' : 'light'}>
-          <Group justify="space-between" align="center">
-            <Link href={decodeURIComponent(backUrl)}>
-              <ActionIcon 
-                variant="default" 
-                className={styles.glassButton}
-                data-dark={colorScheme === 'dark' || undefined}
-              >
-                <IconArrowLeft></IconArrowLeft>
-              </ActionIcon>
-            </Link>
-            <Group gap="xs">
-              <FavoriteButton 
-                artworkId={id} 
-                size="md" 
-                variant="default" 
-                className={styles.glassButton}
-                data-dark={colorScheme === 'dark' || undefined}
-              />
-              {artwork.multimediaReference && (
-                <Tooltip label="Hochauflösende Ansicht" position="top">
-                  <ActionIcon
-                    component={Link}
-                    href={`/artworks/${id}/iiif`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    variant="default"
-                    size="md"
-                    className={styles.glassButton}
-                    data-dark={colorScheme === 'dark' || undefined}
-                  >
-                    <IconZoom size={18} />
-                  </ActionIcon>
-                </Tooltip>
-              )}
+      <div className={styles.artworkDetailLayout}>
+        {/* Left Column - Image */}
+        <div className={styles.imageColumn}>
+          <GlassContainer variant={colorScheme === 'dark' ? 'dark' : 'light'}>
+            <Group justify="space-between" align="center">
+              <Link href={decodeURIComponent(backUrl)}>
+                <ActionIcon 
+                  variant="default" 
+                  className={styles.glassButton}
+                  data-dark={colorScheme === 'dark' || undefined}
+                >
+                  <IconArrowLeft></IconArrowLeft>
+                </ActionIcon>
+              </Link>
+              <Group gap="xs">
+                <FavoriteButton 
+                  artworkId={id} 
+                  size="md" 
+                  variant="default" 
+                  className={styles.glassButton}
+                  data-dark={colorScheme === 'dark' || undefined}
+                />
+                {artwork.multimediaReference && (
+                  <Tooltip label="Hochauflösende Ansicht" position="top">
+                    <ActionIcon
+                      component={Link}
+                      href={`/artworks/${id}/iiif`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      variant="default"
+                      size="md"
+                      className={styles.glassButton}
+                      data-dark={colorScheme === 'dark' || undefined}
+                    >
+                      <IconZoom size={18} />
+                    </ActionIcon>
+                  </Tooltip>
+                )}
+              </Group>
             </Group>
-          </Group>
-          <Space h={12}></Space>
-          {artwork.imageUrl && <>
-            <Box bg={colorScheme === 'dark' ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)'} style={{ borderRadius: '12px', overflow: 'hidden' }}>
-              <Image radius="md" src={artwork.imageUrl || 'https://placehold.co/600x400?text=Placeholder'} height={500}
-                     fit="contain"
-                     alt={artwork.title || 'Kein Titel'} />
-            </Box>
             <Space h={12}></Space>
-          </>}
-          <Group justify="space-between">
-            <Code style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)' }}>{artwork.inventoryKey}</Code>
-            <CheckedLabel checked={!!artwork.checked}></CheckedLabel>
-          </Group>
-          <Group>
+            {artwork.imageUrl && (
+              <Box bg={colorScheme === 'dark' ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)'} style={{ borderRadius: '12px', overflow: 'hidden' }}>
+                <Image 
+                  radius="md" 
+                  src={artwork.imageUrl || 'https://placehold.co/600x400?text=Placeholder'} 
+                  height={800}
+                  fit="contain"
+                  alt={artwork.title || 'Kein Titel'} 
+                />
+              </Box>
+            )}
+          </GlassContainer>
+        </div>
+
+        {/* Right Column - Artwork Details */}
+        <div className={styles.detailsColumn}>
+          <GlassContainer variant={colorScheme === 'dark' ? 'dark' : 'light'}>
+            <Group justify="space-between">
+              <Code style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)' }}>{artwork.inventoryKey}</Code>
+              <CheckedLabel checked={!!artwork.checked}></CheckedLabel>
+            </Group>
+            <Space h={16}></Space>
             <Title style={{ color: colorScheme === 'dark' ? '#fff' : '#000' }}>{artwork.title || 'Kein Titel'}</Title>
-          </Group>
-          <Group>
+            <Space h={8}></Space>
             <Text style={{ whiteSpace: 'break-spaces', color: colorScheme === 'dark' ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.8)' }}>{artwork.personsDisplay}</Text>
-          </Group>
-          <Space h={12}></Space>
-          <Divider style={{ borderColor: colorScheme === 'dark' ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)' }}></Divider>
-          <Space h={12}></Space>
-          <ArtworkDetailAttribute label="Weitere Titel" value={artwork.alternativeTitles}></ArtworkDetailAttribute>
-          <Space h={12}></Space>
-          <ArtworkDetailAttribute label="Datierung" value={artwork.date}></ArtworkDetailAttribute>
-
-          <ArtworkDetailAttribute label="Medium" value={artwork.technique}></ArtworkDetailAttribute>
-          <Group>
-            <ArtworkDetailAttribute label="Massangaben" value={artwork.dimensions}></ArtworkDetailAttribute>
-            <ArtworkDetailAttribute label="Dauer" value={artwork.duration}></ArtworkDetailAttribute>
-          </Group>
-          <ArtworkDetailAttribute label="Inventarnummer" value={artwork.inventoryKey}></ArtworkDetailAttribute>
-
-          <ArtworkDetailAttribute label="Edition Nr." value={artwork.editionNr}></ArtworkDetailAttribute>
-          <ArtworkDetailAttribute label="Edition" value={artwork.edition}></ArtworkDetailAttribute>
-
-
-          <ArtworkDetailAttribute label="Creditline" value={artwork.credit}></ArtworkDetailAttribute>
-          <ArtworkDetailAttribute label="Zugangsjahr" value={artwork.acquisitionYear}></ArtworkDetailAttribute>
-          <ArtworkDetailAttribute label="Gattung" value={artwork.category} queryParam="categories"></ArtworkDetailAttribute>
-
-          <ArtworkDetailAttribute label="Klassifizierung" value={artwork.systematics}></ArtworkDetailAttribute>
-          <ArtworkDetailAttribute label="Kunstströmung" value={artwork.movements}></ArtworkDetailAttribute>
-          <Space h={12}></Space>
-          <ColorPalette artworkId={id} />
-          <Space h={12}></Space>
-          <ArtworkDetailAttribute label="Schlagworte" value={artwork.keywords}
-                                  queryParam="keywords"></ArtworkDetailAttribute>
-      </GlassContainer>
-      <Footer />
+            <Space h={16}></Space>
+            <Divider style={{ borderColor: colorScheme === 'dark' ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)' }}></Divider>
+            <Space h={16}></Space>
+            
+            <ArtworkDetailAttribute label="Weitere Titel" value={artwork.alternativeTitles}></ArtworkDetailAttribute>
+            <Space h={12}></Space>
+            <ArtworkDetailAttribute label="Datierung" value={artwork.date}></ArtworkDetailAttribute>
+            <Space h={12}></Space>
+            <ArtworkDetailAttribute label="Medium" value={artwork.technique}></ArtworkDetailAttribute>
+            <Space h={12}></Space>
+            
+            <Group>
+              <ArtworkDetailAttribute label="Massangaben" value={artwork.dimensions}></ArtworkDetailAttribute>
+              <ArtworkDetailAttribute label="Dauer" value={artwork.duration}></ArtworkDetailAttribute>
+            </Group>
+            <Space h={12}></Space>
+            
+            <ArtworkDetailAttribute label="Inventarnummer" value={artwork.inventoryKey}></ArtworkDetailAttribute>
+            <Space h={12}></Space>
+            <ArtworkDetailAttribute label="Edition Nr." value={artwork.editionNr}></ArtworkDetailAttribute>
+            <Space h={12}></Space>
+            <ArtworkDetailAttribute label="Edition" value={artwork.edition}></ArtworkDetailAttribute>
+            <Space h={12}></Space>
+            
+            <ArtworkDetailAttribute label="Creditline" value={artwork.credit}></ArtworkDetailAttribute>
+            <Space h={12}></Space>
+            <ArtworkDetailAttribute label="Zugangsjahr" value={artwork.acquisitionYear}></ArtworkDetailAttribute>
+            <Space h={12}></Space>
+            <ArtworkDetailAttribute label="Gattung" value={artwork.category} queryParam="categories"></ArtworkDetailAttribute>
+            <Space h={12}></Space>
+            
+            <ArtworkDetailAttribute label="Klassifizierung" value={artwork.systematics}></ArtworkDetailAttribute>
+            <Space h={12}></Space>
+            <ArtworkDetailAttribute label="Kunstströmung" value={artwork.movements}></ArtworkDetailAttribute>
+            <Space h={16}></Space>
+            
+            <ColorPalette artworkId={id} />
+            <Space h={16}></Space>
+            
+            <ArtworkDetailAttribute label="Schlagworte" value={artwork.keywords} queryParam="keywords"></ArtworkDetailAttribute>
+          </GlassContainer>
+        </div>
+      </div>
     </CloudBackground>
   );
 } 

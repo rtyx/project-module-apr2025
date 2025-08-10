@@ -1,5 +1,145 @@
 /* Artwork Detail Page Styles */
 
+/* Reset any default margins/padding that might cause overflow */
+.artworkDetailLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.imageColumn {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  max-height: 100vh;
+  box-sizing: border-box;
+}
+
+.imageColumn > * {
+  max-height: 100vh;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Override GlassContainer styles specifically for image column */
+.imageColumn .glass {
+  margin: 0 !important;
+  padding: 16px !important;
+  max-height: 100vh !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.imageColumn .glass > * {
+  max-height: calc(100vh - 32px) !important;
+  overflow: hidden !important;
+}
+
+/* Make the image container take up most of the available space */
+.imageColumn .glass > div:last-child {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imageColumn .glass img {
+  max-height: calc(100vh - 120px) !important;
+  width: auto;
+  object-fit: contain;
+}
+
+.detailsColumn {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+  padding-right: 8px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Custom scrollbar for details column */
+.detailsColumn::-webkit-scrollbar {
+  width: 6px;
+}
+
+.detailsColumn::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.detailsColumn::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.detailsColumn::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 1200px) {
+  .artworkDetailLayout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    height: auto;
+    overflow: visible;
+  }
+  
+  .imageColumn {
+    position: static;
+    height: auto;
+    overflow: visible;
+    max-height: none;
+  }
+  
+  .imageColumn > * {
+    max-height: none;
+    overflow: visible;
+  }
+  
+  .imageColumn .glass {
+    margin: 0 auto 40px auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block;
+  }
+  
+  .imageColumn .glass > * {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  
+  .imageColumn .glass > div:last-child {
+    flex: none;
+    display: block;
+  }
+  
+  .imageColumn .glass img {
+    max-height: none !important;
+  }
+  
+  .detailsColumn {
+    height: auto;
+    overflow: visible;
+    padding-right: 0;
+  }
+}
+
 .glassButton {
   background: rgba(255, 255, 255, 0.15) !important;
   backdrop-filter: blur(8px) saturate(120%);
