@@ -182,9 +182,7 @@ export default function ArtworkDetail({ params }: PageProps) {
           <ArtworkDetailAttribute label="Schlagworte" value={artwork.keywords}
                                   queryParam="keywords"></ArtworkDetailAttribute>
       </GlassContainer>
-      <div style={{ margin: '-16px -16px -16px -16px' }}>
-        <Footer />
-      </div>
+      <Footer />
     </CloudBackground>
   );
 } 

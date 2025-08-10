@@ -1,7 +1,13 @@
 .footer {
-  background: light-dark(#f8f9fa, #25262b);
+  background: light-dark(rgba(248, 249, 250, 0.8), rgba(37, 38, 43, 0.8));
   border-top: 1px solid light-dark(#e9ecef, #373A40);
   margin-top: auto;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  margin-left: -16px;
+  margin-right: -16px;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
 .footerLink {
