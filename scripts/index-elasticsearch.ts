@@ -20,18 +20,23 @@ async function indexAllData() {
     for (let i = 0; i < artworks.length; i += batchSize) {
       const batch = artworks.slice(i, i + batchSize);
       
-      // Add image URLs to artworks
+      // Add image URLs to artworks that actually have images in S3
       const artworksWithImages = await Promise.all(
         batch.map(async (artwork) => {
-          if (!artwork.multimediaReference) {
+          if (!artwork.hasImageInS3) {
             return artwork;
           }
 
-          const url = `img/${artwork.id}.jpg`;
-          return {
-            ...artwork,
-            imageUrl: await getSignedImageUrl(url)
-          };
+          // Only add imageUrl if we have a multimediaReference
+          if (artwork.multimediaReference && artwork.multimediaReference !== '0.jpg') {
+            const url = `img/${artwork.multimediaReference}`;
+            return {
+              ...artwork,
+              imageUrl: await getSignedImageUrl(url)
+            };
+          }
+
+          return artwork;
         })
       );
 
