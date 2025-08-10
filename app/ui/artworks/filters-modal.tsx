@@ -32,14 +32,14 @@ export function FiltersModal({
   onKeywordsChange,
 }: FiltersModalProps) {
   const [opened, setOpened] = useState(false);
-  const [localArtist, setLocalArtist] = useState(artist);
+  const [localArtist, setLocalArtist] = useState(artist || null);
   const [localFromYear, setLocalFromYear] = useState(fromYear);
   const [localToYear, setLocalToYear] = useState(toYear);
   const [localCategories, setLocalCategories] = useState(categories || []);
   const [localKeywords, setLocalKeywords] = useState(keywords || []);
 
   useEffect(() => {
-    setLocalArtist(artist);
+    setLocalArtist(artist || null);
     setLocalFromYear(fromYear);
     setLocalToYear(toYear);
     setLocalCategories(categories || []);
@@ -52,13 +52,13 @@ export function FiltersModal({
     setLocalToYear(toDate ? toDate.getFullYear() : null);
   };
 
-  const handleArtistChange = (value: number | null) => {
+  const handleArtistChange = (value: number) => {
     setLocalArtist(value);
   };
 
   const handleArtistSelect = (artistId: number | null, artistName: string) => {
     // Store the artist ID in localArtist (this will be used for the URL)
-    setLocalArtist(artistId);
+    setLocalArtist(artistId ? artistId : null);
   };
 
   const handleCategoriesChange = (value: string[]) => {
@@ -79,7 +79,7 @@ export function FiltersModal({
   };
 
   const handleCancel = () => {
-    setLocalArtist(artist);
+    setLocalArtist(artist || null);
     setLocalFromYear(fromYear);
     setLocalToYear(toYear);
     setLocalCategories(categories || []);

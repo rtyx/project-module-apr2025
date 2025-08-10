@@ -97,3 +97,29 @@ export async function getArtwork(id: number): Promise<Artwork> {
     throw new Error('Failed to fetch artwork');
   }
 } 
+
+export async function getArtworksByArtist(artistId: number): Promise<Artwork[]> {
+  try {
+    console.log('Fetching artworks for artist ID:', artistId);
+    
+    const artworks = await prisma.artwork.findMany({
+      where: {
+        persons: {
+          has: artistId
+        }
+      },
+      orderBy: { title: 'asc' },
+    });
+
+    console.log('Found artworks:', artworks.length);
+    return artworks;
+  } catch (error) {
+    console.error('Error fetching artworks by artist:', error);
+    console.error('Error details:', {
+      message: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
+      artistId
+    });
+    throw new Error('Failed to fetch artworks by artist');
+  }
+} 

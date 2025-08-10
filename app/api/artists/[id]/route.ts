@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getArtist } from '@/app/lib/artists';
+import { getArtworksByArtist } from '@/app/lib/artworks';
 
 export async function GET(
   request: NextRequest,
@@ -17,7 +18,14 @@ export async function GET(
     }
 
     const artist = await getArtist(artistId);
-    return NextResponse.json({ artist });
+    const artworks = await getArtworksByArtist(artistId);
+    
+    const artistWithArtworks = {
+      ...artist,
+      artworks
+    };
+    
+    return NextResponse.json({ artist: artistWithArtworks });
   } catch (error) {
     if (error instanceof Error && error.message === 'Artist not found') {
       return NextResponse.json(

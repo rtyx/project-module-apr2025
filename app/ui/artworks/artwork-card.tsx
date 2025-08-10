@@ -29,7 +29,7 @@ export function ArtworkCard({ artwork }: { artwork: Artwork }) {
           />
           <Box className={styles.overlay}>
             <Box className={styles.favoriteButton}>
-              <FavoriteButton artworkId={artwork.id} size="sm" variant="transparent" className={styles.whiteHeart} />
+              <FavoriteButton artworkId={artwork.id.toString()} size="sm" variant="transparent" className={styles.whiteHeart} />
             </Box>
             <Text className={styles.title} size="lg" fw={600}>
               {artwork.title || 'Kein Titel'}
