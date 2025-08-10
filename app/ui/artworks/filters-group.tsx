@@ -8,7 +8,7 @@ import { ArtistFilter } from './artist-filter';
 import { YearRangeFilter } from './year-range-filter';
 import { CategoryFilter } from './category-filter';
 import { KeywordFilter } from './keyword-filter';
-import { ImageFilter } from './image-filter';
+
 
 interface FiltersGroupProps {
   onSearch?: () => void;
@@ -27,8 +27,9 @@ interface FiltersGroupProps {
   onCategoriesChange?: (categories: string[]) => void;
   keywords?: string[];
   onKeywordsChange?: (keywords: string[]) => void;
-  withImages?: boolean;
-  onWithImagesChange?: (withImages: boolean) => void;
+
+  // Exploratory mode state
+  isExploratoryMode?: boolean;
 }
 
 export function FiltersGroup({ 
@@ -44,8 +45,8 @@ export function FiltersGroup({
   onCategoriesChange,
   keywords,
   onKeywordsChange,
-  withImages,
-  onWithImagesChange
+
+  isExploratoryMode = false
 }: FiltersGroupProps) {
   const handleYearRangeChange = useCallback((value: [Date | null, Date | null]) => {
     const [fromDate, toDate] = value;
@@ -72,6 +73,7 @@ export function FiltersGroup({
         <SearchInput 
           value={search || ''} 
           onChange={onSearchChange || (() => {})} 
+          isExploratoryMode={isExploratoryMode}
         />
         <ArtistFilter 
           value={artist || ''} 
@@ -92,10 +94,7 @@ export function FiltersGroup({
           value={keywords || []} 
           onChange={onKeywordsChange || (() => {})} 
         />
-        <ImageFilter 
-          checked={withImages || true} 
-          onChange={onWithImagesChange || (() => {})} 
-        />
+
         <Button variant="filled" type="submit">
           Suchen
         </Button>

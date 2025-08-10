@@ -235,7 +235,10 @@ export async function searchArtworks(params: {
     throw new Error('Pagination exceeds Elasticsearch limits');
   }
 
-  const body = {
+  // Determine if we should use exploratory mode (no search criteria)
+  const isExploratoryMode = !search && !from && !to && !artist && categories.length === 0 && keywords.length === 0;
+  
+  const body: any = {
     from: skip,
     size,
     query: {
@@ -243,12 +246,26 @@ export async function searchArtworks(params: {
         must,
         filter
       }
-    },
-    sort: [
+    }
+  };
+
+  if (isExploratoryMode) {
+    // Use random scoring for exploratory mode
+    body.query.bool.must.push({
+      function_score: {
+        query: { match_all: {} },
+        random_score: {
+          seed: Math.floor(Date.now() / (1000 * 60 * 60 * 24)) // Changes daily
+        }
+      }
+    });
+  } else {
+    // Use normal sorting for search mode
+    body.sort = [
       { multimediaReference: { order: 'asc' } },
       { title: { order: 'asc' } }
-    ]
-  };
+    ];
+  }
 
   try {
     const result = await getClient().search(INDICES.ARTWORKS, body);

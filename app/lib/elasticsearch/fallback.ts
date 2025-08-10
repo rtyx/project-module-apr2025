@@ -2,6 +2,22 @@ import { prisma } from '../db';
 import { searchArtworks as elasticsearchSearchArtworks, searchArtists as elasticsearchSearchArtists } from './search';
 import type { ArtworkWhereInput } from '../types';
 
+// Fisher-Yates shuffle with seed for consistent randomization
+function shuffleArray<T>(array: T[], seed: number): T[] {
+  const shuffled = [...array];
+  const random = (seed: number) => {
+    const x = Math.sin(seed++) * 10000;
+    return x - Math.floor(x);
+  };
+  
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(random(seed + i) * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  
+  return shuffled;
+}
+
 // Fallback search using Prisma
 export async function fallbackSearchArtworks(params: {
   search?: string;
@@ -166,8 +182,31 @@ export async function fallbackSearchArtworks(params: {
     };
   }
 
-  const [artworks, total] = await Promise.all([
-    prisma.artwork.findMany({
+  // Determine if we should use exploratory mode (no search criteria)
+  const isExploratoryMode = !search && !from && !to && !artist && categories.length === 0 && keywords.length === 0;
+  
+  let artworks;
+  if (isExploratoryMode) {
+    // For exploratory mode, get all IDs first, shuffle them, then get the specific page
+    const allIds = await prisma.artwork.findMany({
+      where: whereClause,
+      select: { id: true },
+      orderBy: { id: 'asc' }
+    });
+    
+    // Create a daily seed for consistent shuffling
+    const dailySeed = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+    const shuffledIds = shuffleArray(allIds.map(a => a.id), dailySeed);
+    
+    // Get the specific page from shuffled IDs
+    const pageIds = shuffledIds.slice(skip, skip + take);
+    artworks = await prisma.artwork.findMany({
+      where: { ...whereClause, id: { in: pageIds } },
+      orderBy: { id: 'asc' } // This will maintain the shuffled order
+    });
+  } else {
+    // Normal search mode with standard ordering
+    artworks = await prisma.artwork.findMany({
       skip,
       take,
       where: whereClause,
@@ -175,11 +214,10 @@ export async function fallbackSearchArtworks(params: {
         { multimediaReference: { sort: 'asc', nulls: 'last' } },
         { title: { sort: 'asc', nulls: 'last' } }
       ]
-    }),
-    prisma.artwork.count({
-      where: whereClause
-    })
-  ]);
+    });
+  }
+  
+  const total = await prisma.artwork.count({ where: whereClause });
 
   return {
     artworks,

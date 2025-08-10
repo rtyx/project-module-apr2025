@@ -34,7 +34,7 @@ export default function Page() {
     artist,
     categories,
     keywords,
-    withImages,
+
     // Actions
     setPageSize,
     setViewType,
@@ -47,7 +47,7 @@ export default function Page() {
     setArtist,
     setCategories,
     setKeywords,
-    setWithImages,
+
   } = useArtworksInfiniteSearch();
 
   const handleYearRangeChange = (fromYear: number | null, toYear: number | null) => {
@@ -79,8 +79,8 @@ export default function Page() {
           onCategoriesChange={setCategories}
           keywords={keywords}
           onKeywordsChange={setKeywords}
-          withImages={withImages}
-          onWithImagesChange={setWithImages}
+
+          isExploratoryMode={!search && !fromYear && !toYear && !artist && categories.length === 0 && keywords.length === 0}
         />
       </Box>
       <Space h={12} />

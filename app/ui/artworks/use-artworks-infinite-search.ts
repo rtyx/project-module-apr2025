@@ -17,7 +17,7 @@ interface ArtworksInfiniteSearchState {
   artist: string;
   categories: string[];
   keywords: string[];
-  withImages: boolean; // Defaults to true (show only artworks with images)
+
 }
 
 interface ArtworksInfiniteSearchActions {
@@ -32,7 +32,7 @@ interface ArtworksInfiniteSearchActions {
   setArtist: (artist: string) => void;
   setCategories: (categories: string[]) => void;
   setKeywords: (keywords: string[]) => void;
-  setWithImages: (withImages: boolean) => void;
+  
 }
 
 export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & ArtworksInfiniteSearchActions {
@@ -55,9 +55,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
       throttleMs: 1000
     })
   );
-  const [withImages, setWithImages] = useQueryState('withImages', 
-    parseAsBoolean.withDefault(true)
-  );
+
   const [viewType, setViewType] = useQueryState('view', 
     parseAsString.withDefault('grid') // Default to grid view for masonry layout
   );
@@ -90,7 +88,6 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     search: search || undefined,
     fromYear: fromYear || undefined,
     toYear: toYear || undefined,
-    withImages: withImages || true,
     viewType: viewType as 'grid' | 'table' | undefined,
     artist: artist || undefined,
     categories: categories || undefined,
@@ -114,9 +111,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     setPageSize(value === 24 ? null : value);
   };
 
-  const enhancedSetWithImages = (value: boolean) => {
-    setWithImages(value === true ? null : value);
-  };
+
 
   const enhancedSetViewType = (value: 'grid' | 'table') => {
     setViewType(value === 'grid' ? null : value);
@@ -134,7 +129,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     setSearch(null);
     setFromYear(null);
     setToYear(null);
-    setWithImages(true); // Reset to true (show only artworks with images)
+
     setViewType(null);
     setArtist(null);
     setCategories(null);
@@ -157,7 +152,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     artist: artist || '',
     categories: categories || [],
     keywords: keywords || [],
-    withImages: withImages || true,
+
     // Actions
     setPageSize: enhancedSetPageSize,
     setViewType: enhancedSetViewType,
@@ -170,6 +165,6 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     setArtist: enhancedSetArtist,
     setCategories: enhancedSetCategories,
     setKeywords: enhancedSetKeywords,
-    setWithImages: enhancedSetWithImages,
+
   };
 }

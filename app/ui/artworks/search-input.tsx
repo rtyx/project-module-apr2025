@@ -5,9 +5,10 @@ import { useState, useEffect } from 'react';
 interface SearchInputProps {
   value: string;
   onChange: (value: string) => void;
+  isExploratoryMode?: boolean;
 }
 
-export function SearchInput({ value, onChange }: SearchInputProps) {
+export function SearchInput({ value, onChange, isExploratoryMode = false }: SearchInputProps) {
   const [localValue, setLocalValue] = useState(value);
 
   // Update local value when external value changes
@@ -33,7 +34,7 @@ export function SearchInput({ value, onChange }: SearchInputProps) {
 
   return (
     <TextInput
-      placeholder="Suchen..."
+      placeholder={isExploratoryMode ? "Suchen... (oder lass dich überraschen!)" : "Suchen..."}
       leftSection={<IconSearch size={16} />}
       rightSection={
         <CloseButton
