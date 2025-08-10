@@ -4,16 +4,16 @@ import { useState, useEffect, useMemo } from 'react';
 import { useArtists } from '@/app/lib/hooks/use-cached-data';
 
 interface ArtistFilterProps {
-  value: string;
-  onChange: (value: string) => void;
-  onArtistSelect?: (artistId: number | null, artistName: string) => void;
+  value: number | null;
+  onChange: (value: number) => void;
+  onArtistSelect?: (artistId: number | null) => void;
 }
 
 export function ArtistFilter({ value, onChange, onArtistSelect }: ArtistFilterProps) {
   const icon = <IconUser style={{ width: rem(18), height: rem(18) }} stroke={1.5} />;
   
   // Local state for the input value to enable debouncing
-  const [localValue, setLocalValue] = useState(value);
+  const [localValue, setLocalValue] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState('');
 
   // Sync with external value changes
@@ -23,7 +23,7 @@ export function ArtistFilter({ value, onChange, onArtistSelect }: ArtistFilterPr
       // We need to wait for artistOptions to be available
       // This will be handled in the artistOptions effect below
     } else {
-      setLocalValue(value);
+      setLocalValue('');
     }
   }, [value]);
 
@@ -46,7 +46,7 @@ export function ArtistFilter({ value, onChange, onArtistSelect }: ArtistFilterPr
     const timer = setTimeout(() => {
       // Only call onChange if we're clearing the value
       if (localValue === '') {
-        onChange('');
+        onChange(0); // Use 0 as sentinel value for clearing
       }
       // Don't call onChange for typing - only for selection or clearing
     }, 500);
@@ -106,7 +106,7 @@ export function ArtistFilter({ value, onChange, onArtistSelect }: ArtistFilterPr
   // Update localValue when artistOptions change and we have an artist ID value
   useEffect(() => {
     if (value && !isNaN(Number(value)) && artistOptions.length > 0) {
-      const artist = artistOptions.find(opt => opt.value === value);
+      const artist = artistOptions.find(opt => opt.artistId === value);
       if (artist) {
         setLocalValue(artist.label);
       }
@@ -115,9 +115,9 @@ export function ArtistFilter({ value, onChange, onArtistSelect }: ArtistFilterPr
 
   const handleClear = () => {
     setLocalValue('');
-    onChange(''); // Pass empty string to clear the artist ID
+    onChange(0); // Use 0 as sentinel value for clearing
     if (onArtistSelect) {
-      onArtistSelect(null, '');
+      onArtistSelect(null);
     }
   };
 
@@ -130,11 +130,11 @@ export function ArtistFilter({ value, onChange, onArtistSelect }: ArtistFilterPr
         setLocalValue(displayName);
         
         // Call onChange with the artist ID (the actual value) - this should be used for the URL
-        onChange(selectedValue);
+        onChange(selectedArtist.artistId);
         
         // If onArtistSelect is provided, call it with the artist ID and display name
         if (onArtistSelect) {
-          onArtistSelect(selectedArtist.artistId, displayName);
+          onArtistSelect(selectedArtist.artistId);
         }
       }
     }
@@ -144,12 +144,12 @@ export function ArtistFilter({ value, onChange, onArtistSelect }: ArtistFilterPr
     setLocalValue(inputValue);
     
     // If user is typing and it doesn't match the current selection, clear it
-    const currentArtist = artistOptions.find(opt => opt.value === value);
+    const currentArtist = artistOptions.find(opt => opt.artistId === value);
     if (currentArtist && inputValue !== currentArtist.label) {
       // User is typing something different, clear the selection
-      onChange('');
+      onChange(0); // Use 0 as sentinel value for clearing
       if (onArtistSelect) {
-        onArtistSelect(null, '');
+        onArtistSelect(null);
       }
     }
   };
