@@ -25,8 +25,9 @@ export async function GET(
     const artworksWithImages = await Promise.all(
       artworks.map(async (artwork) => {
         let imageUrl = null;
-        if (artwork.multimediaReference && artwork.multimediaReference !== '0.jpg') {
-          imageUrl = await getSignedImageUrl(`img/${artwork.multimediaReference}`);
+        if (artwork.hasImageInS3) {
+          // Use the artwork ID directly instead of the unreliable multimediaReference
+          imageUrl = await getSignedImageUrl(`img/${artwork.id}.jpg`);
         }
         
         return {

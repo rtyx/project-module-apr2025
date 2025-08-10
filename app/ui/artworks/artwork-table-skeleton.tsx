@@ -21,7 +21,7 @@ export function ArtworkTableSkeleton() {
         <Skeleton height={16} width="60%" />
       </Table.Td>
       <Table.Td>
-        <Skeleton height={20} width="80px" />
+        <Skeleton height={20} width={80} />
       </Table.Td>
     </Table.Tr>
   ));

@@ -40,7 +40,7 @@ export function Sidebar() {
   ];
 
   const libraryLinks = [
-    { label: 'Favoriten', href: '/favorites', icon: <IconHeart size={18} /> },
+    { label: 'Favoriten', href: '/artworks/favorites', icon: <IconHeart size={18} /> },
   ];
 
   return (

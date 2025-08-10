@@ -43,20 +43,20 @@ export async function GET(request: Request) {
     const artworks = await Promise.all(
       result.artworks.map(async (artwork: any) => {
         // Since we're filtering by hasImageInS3 in the search, all returned artworks should have images
-        // But we still need to check multimediaReference for the actual filename
-        if (!artwork.multimediaReference || artwork.multimediaReference === '0.jpg') {
+        // Use the artwork ID directly instead of the unreliable multimediaReference
+        if (!artwork.hasImageInS3) {
           return artwork;
         }
 
-        // Use the actual filename from multimediaReference, not the artwork ID
-        let url = `img/${artwork.multimediaReference}`;
+        // Use the artwork ID directly instead of the unreliable multimediaReference
+        let url = `img/${artwork.id}.jpg`;
 
         if (imgSize === '200') {
-          url = `thumbnails_200/${artwork.multimediaReference}`;
+          url = `thumbnails_200/${artwork.id}.jpg`;
         }
 
         if (imgSize === '400') {
-          url = `thumbnails_400/${artwork.multimediaReference}`;
+          url = `thumbnails_400/${artwork.id}.jpg`;
         }
 
         return ({
