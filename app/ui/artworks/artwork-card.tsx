@@ -31,9 +31,9 @@ export function ArtworkCard({ artwork }: { artwork: Artwork }) {
         </Box>
       </Link>
       <Space h={6} />
-      {artwork.movements.map((movement, index) => (
-        <ArtworkArtisticMovement key={index} movements={movement} />
-      ))}
+      {artwork.movements.length > 0 && (
+        <ArtworkArtisticMovement movements={artwork.movements.join(';')} />
+      )}
     </Box>
   );
 } 
