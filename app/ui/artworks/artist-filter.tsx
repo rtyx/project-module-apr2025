@@ -84,13 +84,13 @@ export function ArtistFilter({ value, onChange, onArtistSelect }: ArtistFilterPr
           label: displayName, // Use display name as label
           artistId: artist.id
         };
-      }).filter((item): item is { value: string; label: string; artistId: number } => 
+      }).filter((item: any): item is { value: string; label: string; artistId: number } => 
         Boolean(item.value) && typeof item.artistId === 'number'
       );
       
       // Remove duplicates based on artistId
       const uniqueArtists = new Map();
-      processed.forEach(artist => {
+      processed.forEach((artist: any) => {
         if (!uniqueArtists.has(artist.artistId)) {
           uniqueArtists.set(artist.artistId, artist);
         }

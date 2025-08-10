@@ -6,16 +6,12 @@ export async function GET(request: Request) {
   const page = parseInt(searchParams.get('page') || '1');
   const limit = parseInt(searchParams.get('limit') || '10');
   const search = searchParams.get('search');
-  const nationality = searchParams.get('nationality');
-  const gender = searchParams.get('gender');
 
   try {
     const result = await searchArtistsWithFallback({
       search: search || undefined,
       page,
       pageSize: limit,
-      nationality: nationality || undefined,
-      gender: gender || undefined,
     });
 
     return Response.json({

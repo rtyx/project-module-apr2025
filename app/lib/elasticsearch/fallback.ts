@@ -199,15 +199,11 @@ export async function fallbackSearchArtists(params: {
   search?: string;
   page?: number;
   pageSize?: number;
-  nationality?: string;
-  gender?: string;
 }) {
   const {
     search = '',
     page = 1,
-    pageSize = 10,
-    nationality,
-    gender
+    pageSize = 10
   } = params;
 
   const skip = (page - 1) * pageSize;
@@ -222,14 +218,6 @@ export async function fallbackSearchArtists(params: {
       { birthPlace: { contains: search, mode: 'insensitive' } },
       { birthCountry: { contains: search, mode: 'insensitive' } },
     ];
-  }
-
-  if (nationality) {
-    where.nationality = nationality;
-  }
-
-  if (gender) {
-    where.gender = gender;
   }
 
   const [artists, total] = await Promise.all([
