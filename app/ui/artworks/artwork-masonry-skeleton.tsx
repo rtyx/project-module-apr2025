@@ -2,18 +2,18 @@ import { Box, Skeleton, Stack } from '@mantine/core';
 import styles from './artwork-masonry.module.css';
 
 export function ArtworkMasonrySkeleton() {
-  const generateSkeletonCards = (count: number) => {
+  const generateSkeletonCards = (count: number, baseHeight: number) => {
     return Array.from({ length: count }).map((_, index) => (
       <Box key={index} className={styles.item}>
-        <Skeleton height={Math.random() * 200 + 150} />
+        <Skeleton height={baseHeight + (index * 20)} />
       </Box>
     ));
   };
 
-  // Generate different numbers of cards for each column to simulate varying heights
-  const column1Cards = generateSkeletonCards(4);
-  const column2Cards = generateSkeletonCards(5);
-  const column3Cards = generateSkeletonCards(4);
+  // Generate different numbers of cards for each column with deterministic heights
+  const column1Cards = generateSkeletonCards(4, 150);
+  const column2Cards = generateSkeletonCards(5, 160);
+  const column3Cards = generateSkeletonCards(4, 170);
 
   return (
     <Box className={styles.masonry}>

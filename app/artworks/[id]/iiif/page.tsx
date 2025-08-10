@@ -76,15 +76,19 @@ export default function ArtworkIIIFViewer({ params }: PageProps) {
   // Set viewer height to full viewport
   useEffect(() => {
     const updateHeight = () => {
-      setViewerHeight(window.innerHeight); // Full viewport height
+      if (typeof window !== 'undefined') {
+        setViewerHeight(window.innerHeight); // Full viewport height
+      }
     };
 
     // Set initial height
     updateHeight();
 
     // Update on resize
-    window.addEventListener('resize', updateHeight);
-    return () => window.removeEventListener('resize', updateHeight);
+    if (typeof window !== 'undefined') {
+      window.addEventListener('resize', updateHeight);
+      return () => window.removeEventListener('resize', updateHeight);
+    }
   }, []);
 
   if (loading) {

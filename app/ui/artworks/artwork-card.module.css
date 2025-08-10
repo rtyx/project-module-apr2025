@@ -33,6 +33,22 @@
   pointer-events: none;
 }
 
+.favoriteButton {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 30;
+  pointer-events: auto;
+}
+
+.whiteHeart {
+  color: white !important;
+}
+
+.whiteHeart svg {
+  color: white !important;
+}
+
 .title {
   color: white;
   margin-bottom: 6px;

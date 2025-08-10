@@ -36,21 +36,24 @@ export async function GET(request: Request) {
       keywords: keywords.length > 0 ? keywords : undefined,
     });
 
-    // Process image URLs for artworks
+    // Process image URLs for artworks that have images
     const artworks = await Promise.all(
       result.artworks.map(async (artwork: any) => {
-        if (!artwork.multimediaReference) {
+        // Since we're filtering by hasImageInS3 in the search, all returned artworks should have images
+        // But we still need to check multimediaReference for the actual filename
+        if (!artwork.multimediaReference || artwork.multimediaReference === '0.jpg') {
           return artwork;
         }
 
-        let url = `img/${artwork.id}.jpg`;
+        // Use the actual filename from multimediaReference, not the artwork ID
+        let url = `img/${artwork.multimediaReference}`;
 
         if (imgSize === '200') {
-          url = `thumbnails_200/${artwork.id}.jpg`;
+          url = `thumbnails_200/${artwork.multimediaReference}`;
         }
 
         if (imgSize === '400') {
-          url = `thumbnails_400/${artwork.id}.jpg`;
+          url = `thumbnails_400/${artwork.multimediaReference}`;
         }
 
         return ({

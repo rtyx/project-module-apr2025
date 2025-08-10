@@ -56,12 +56,13 @@ export default function Page() {
   };
 
   return (
-    <Box px="md">
+    <Box>
       <Box>
         <Group justify="space-between" mb="xl">
           <Box>
-            <Title>{total} Resultate</Title>
-            <Text>Zeige {artworks.length} von {total} Kunstwerken</Text>
+            {(!search && !fromYear && !toYear && !artist && categories.length === 0 && keywords.length === 0) ? null : (
+              <Title>{total} Resultate</Title>
+            )}
           </Box>
           <Group>
             <ViewSelector value={viewType} onChange={(value) => setViewType(value)} />
@@ -83,8 +84,6 @@ export default function Page() {
           isExploratoryMode={!search && !fromYear && !toYear && !artist && categories.length === 0 && keywords.length === 0}
         />
       </Box>
-      <Space h={12} />
-      <Divider />
       <Space h={12} />
       {(!artworks || artworks.length === 0) && !loading && (
         <Center h={300}>

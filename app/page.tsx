@@ -8,9 +8,9 @@ import {
   Footer 
 } from '@/app/ui/homepage';
 
-import { Header } from '@/app/ui/header';
+import { Sidebar } from '@/app/ui/sidebar';
 import { AppShell, useMantineColorScheme } from '@mantine/core';
-import { HEADER_HEIGHT } from '@/app/const';
+import { SIDEBAR_WIDTH, SIDEBAR_GAP } from '@/app/const';
 import { CloudBackground } from '@/app/ui/artworks/cloud-background';
 
 export default function Homepage() {
@@ -19,31 +19,41 @@ export default function Homepage() {
 
   return (
     <CloudBackground artworkId="569" opacity={0.3} blur={true}>
-      <AppShell header={{height: HEADER_HEIGHT}} padding={0}>
-          <AppShell.Header style={{
+      <AppShell 
+        navbar={{ 
+          width: SIDEBAR_WIDTH, 
+          breakpoint: 'md',
+          collapsed: { mobile: true }
+        }} 
+        padding={0}
+        style={{
+          '--sidebar-width': `${SIDEBAR_WIDTH}px`,
+          '--sidebar-gap': `${SIDEBAR_GAP}px`
+        } as React.CSSProperties}
+      >
+        <AppShell.Navbar 
+          style={{
             background: isLight
               ? 'rgba(255, 255, 255, 0.7)'
               : 'rgba(26, 27, 30, 0.7)',
             backdropFilter: 'blur(20px) saturate(150%)',
             WebkitBackdropFilter: 'blur(20px) saturate(150%)',
-            borderBottom: isLight
-              ? '1px solid rgba(0, 0, 0, 0.1)'
-              : '1px solid rgba(255, 255, 255, 0.15)',
-            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)'
-          }}>
-            <Header />
-          </AppShell.Header>
+            border: 'none'
+          }}
+        >
+          <Sidebar />
+        </AppShell.Navbar>
 
-          <AppShell.Main style={{ background: 'transparent' }}>
-            <HeroImage artworkId={569} />
-            <HeroSection />
-            <main>
-              <FavoritesSection />
-              <ThemesGrid />
-            </main>
-            <Footer />
-          </AppShell.Main>
-        </AppShell>
+        <AppShell.Main style={{ background: 'transparent' }}>
+          <HeroImage artworkId={569} />
+          <HeroSection />
+          <main>
+            <FavoritesSection />
+            <ThemesGrid />
+          </main>
+          <Footer />
+        </AppShell.Main>
+      </AppShell>
     </CloudBackground>
   );
 }

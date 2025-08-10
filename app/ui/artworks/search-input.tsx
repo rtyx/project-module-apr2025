@@ -34,7 +34,7 @@ export function SearchInput({ value, onChange, isExploratoryMode = false }: Sear
 
   return (
     <TextInput
-      placeholder={isExploratoryMode ? "Suchen... (oder lass dich überraschen!)" : "Suchen..."}
+              placeholder="Suchen..."
       leftSection={<IconSearch size={16} />}
       rightSection={
         <CloseButton

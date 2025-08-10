@@ -4,6 +4,7 @@ import { Card, Image, Text, Stack, Box, Space } from '@mantine/core';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { ArtworkArtisticMovement } from './artwork-artistic-movement';
+import { FavoriteButton } from './favorite-button';
 import styles from './artwork-card.module.css';
 import type { Artwork } from '@/app/lib/types';
 
@@ -27,6 +28,9 @@ export function ArtworkCard({ artwork }: { artwork: Artwork }) {
             className={styles.image}
           />
           <Box className={styles.overlay}>
+            <Box className={styles.favoriteButton}>
+              <FavoriteButton artworkId={artwork.id} size="sm" variant="transparent" className={styles.whiteHeart} />
+            </Box>
             <Text className={styles.title} size="lg" fw={600}>
               {artwork.title || 'Kein Titel'}
             </Text>

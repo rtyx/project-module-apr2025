@@ -51,6 +51,9 @@ export function useArtworksInfinite(params: ArtworksInfiniteParams) {
       searchParams.set('page', String(pageParam));
       searchParams.set('pageSize', String(params.pageSize));
       
+      // Always request artworks with images
+      searchParams.set('withImages', 'true');
+      
       // Don't set default imgSize to preserve original aspect ratios
       
       const response = await fetch(`/api/artworks?${searchParams.toString()}`);

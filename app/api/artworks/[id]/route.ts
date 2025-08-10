@@ -20,9 +20,14 @@ export async function GET(
     const artwork = await getArtwork(artworkId);
     
     // Add signed S3 URL for the artwork image
+    let imageUrl = null;
+    if (artwork.multimediaReference && artwork.multimediaReference !== '0.jpg') {
+      imageUrl = await getSignedImageUrl(`img/${artwork.multimediaReference}`);
+    }
+    
     const artworkWithImage = {
       ...artwork,
-      imageUrl: await getSignedImageUrl(`img/${artworkId}.jpg`)
+      imageUrl
     };
     
     return NextResponse.json({ artwork: artworkWithImage });
