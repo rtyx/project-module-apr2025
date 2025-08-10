@@ -5,7 +5,13 @@ import { ArtworkCard } from './artwork-card';
 import styles from './artwork-masonry.module.css';
 import type { Artwork } from '@/app/lib/types';
 
-export function ArtworkMasonry({ artworks }: { artworks: Artwork[] }) {
+export function ArtworkMasonry({ 
+  artworks, 
+  showArtistName = true 
+}: { 
+  artworks: Artwork[];
+  showArtistName?: boolean;
+}) {
   // Split artworks into three columns for masonry layout
   const column1: Artwork[] = [];
   const column2: Artwork[] = [];
@@ -26,21 +32,21 @@ export function ArtworkMasonry({ artworks }: { artworks: Artwork[] }) {
       <Box className={styles.column}>
         {column1.map((artwork) => (
           <Box key={artwork.id} className={styles.item}>
-            <ArtworkCard artwork={artwork} />
+            <ArtworkCard artwork={artwork} showArtistName={showArtistName} />
           </Box>
         ))}
       </Box>
       <Box className={styles.column}>
         {column2.map((artwork) => (
           <Box key={artwork.id} className={styles.item}>
-            <ArtworkCard artwork={artwork} />
+            <ArtworkCard artwork={artwork} showArtistName={showArtistName} />
           </Box>
         ))}
       </Box>
       <Box className={styles.column}>
         {column3.map((artwork) => (
           <Box key={artwork.id} className={styles.item}>
-            <ArtworkCard artwork={artwork} />
+            <ArtworkCard artwork={artwork} showArtistName={showArtistName} />
           </Box>
         ))}
       </Box>

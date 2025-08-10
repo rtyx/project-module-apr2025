@@ -1,6 +1,7 @@
 import { Container, Title, Text, Stack, Group, Code, Space, Divider, Grid, GridCol, Box, Button, ActionIcon } from '@mantine/core';
 import { notFound } from 'next/navigation';
 import { ArtworkCard } from '@/app/ui/artworks/artwork-card';
+import { ArtworkMasonry } from '@/app/ui/artworks/artwork-masonry';
 import { IconArrowLeft } from '@tabler/icons-react';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -108,17 +109,11 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
             
             {artist.artworks && artist.artworks.length > 0 ? (
               <>
-                {/* Artworks with images */}
+                {/* Artworks with images using masonry layout */}
                 {artist.artworks.filter((artwork: any) => artwork.hasImageInS3).length > 0 && (
-                  <Grid>
-                    {artist.artworks
-                      .filter((artwork: any) => artwork.hasImageInS3)
-                      .map((artwork: any) => (
-                        <GridCol key={artwork.id} span={{ base: 12, sm: 6, md: 4, lg: 3 }}>
-                          <ArtworkCard artwork={artwork} showArtistName={false} />
-                        </GridCol>
-                      ))}
-                  </Grid>
+                  <ArtworkMasonry 
+                    artworks={artist.artworks.filter((artwork: any) => artwork.hasImageInS3)} 
+                  />
                 )}
 
                 {/* Artworks without images as list of links */}
