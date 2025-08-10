@@ -14,7 +14,7 @@ interface ArtworksInfiniteSearchState {
   search: string;
   fromYear: number | null;
   toYear: number | null;
-  artist: string;
+  artist: number | null;
   categories: string[];
   keywords: string[];
 
@@ -29,7 +29,7 @@ interface ArtworksInfiniteSearchActions {
   setSearch: (search: string) => void;
   setFromYear: (year: number | null) => void;
   setToYear: (year: number | null) => void;
-  setArtist: (artist: string) => void;
+  setArtist: (artist: number | null) => void;
   setCategories: (categories: string[]) => void;
   setKeywords: (keywords: string[]) => void;
   
@@ -60,7 +60,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     parseAsString.withDefault('grid') // Default to grid view for masonry layout
   );
   const [artist, setArtist] = useQueryState('artist', 
-    parseAsString.withDefault('').withOptions({ 
+    parseAsInteger.withOptions({ 
       throttleMs: 500
     })
   );
@@ -103,8 +103,8 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     setSearch(value === '' ? null : value);
   };
 
-  const enhancedSetArtist = (value: string) => {
-    setArtist(value === '' ? null : value);
+  const enhancedSetArtist = (value: number | null) => {
+    setArtist(value);
   };
 
   const enhancedSetPageSize = (value: number) => {
@@ -149,7 +149,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     search: search || '',
     fromYear,
     toYear,
-    artist: artist || '',
+    artist: artist,
     categories: categories || [],
     keywords: keywords || [],
 

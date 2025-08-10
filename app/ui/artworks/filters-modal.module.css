@@ -1,0 +1,56 @@
+/* Filters Modal Styles */
+.modalContent {
+  background: #ffffff;
+  border: 1px solid #e1e5e9;
+}
+
+.modalHeader {
+  background: #ffffff;
+  border-bottom: 1px solid #e1e5e9;
+}
+
+.modalBody {
+  background: #ffffff;
+}
+
+/* Dark theme adjustments */
+[data-mantine-color-scheme="dark"] .modalContent {
+  background: #2c2e33;
+  border: 1px solid #4c4e53;
+}
+
+[data-mantine-color-scheme="dark"] .modalHeader {
+  background: #2c2e33;
+  border-bottom: 1px solid #4c4e53;
+}
+
+[data-mantine-color-scheme="dark"] .modalBody {
+  background: #2c2e33;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .modalContent {
+    margin: 16px;
+    border-radius: 12px;
+  }
+  
+  .modalHeader {
+    border-radius: 12px 12px 0 0;
+    padding: 16px 20px 12px 20px;
+  }
+  
+  .modalBody {
+    padding: 20px;
+    border-radius: 0 0 12px 12px;
+  }
+}
+
+/* Accessibility - reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .modalContent,
+  .modalHeader,
+  .modalBody {
+    transition: none;
+  }
+}

@@ -63,10 +63,21 @@ export function ReusableFilter(props: ReusableFilterProps) {
       options = props.dataExtractor(queryResult.data) || [];
     } else {
       options = queryResult.data?.data?.map((item: any) => {
+        let displayName = '';
         if (item?.first && item?.name) {
-          return `${item.first} ${item.name}`.trim();
+          displayName = `${item.first} ${item.name}`.trim();
+        } else {
+          displayName = (item?.name || item || '').trim();
         }
-        return (item?.name || item || '').trim();
+        
+        // Add birth date in parentheses to differentiate artists with the same name
+        if (item?.birthDate) {
+          displayName += ` (${item.birthDate})`;
+        }
+        
+        // For artists, we need to return an object with value (ID) and label (display name)
+        // This is handled by the dataExtractor prop when needed
+        return displayName;
       }).filter(Boolean) || [];
     }
     loading = queryResult.isLoading;
