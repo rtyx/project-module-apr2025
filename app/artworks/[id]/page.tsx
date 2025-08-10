@@ -23,7 +23,6 @@ import { IconArrowLeft, IconZoom } from '@tabler/icons-react';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
 import { CheckedLabel } from '@/app/ui/artworks/checked-label';
 import { FavoriteButton } from '@/app/ui/artworks/favorite-button';
-import { GlassContainer } from '@/app/ui/artworks/glass-container';
 import { ColorPalette } from '@/app/ui/artworks/color-palette';
 
 import { CloudBackground } from '@/app/ui/artworks/cloud-background';
@@ -98,7 +97,7 @@ export default function ArtworkDetail({ params }: PageProps) {
       <div className={styles.artworkDetailLayout}>
         {/* Left Column - Image */}
         <div className={styles.imageColumn}>
-          <GlassContainer variant={colorScheme === 'dark' ? 'dark' : 'light'}>
+          <Box p="md">
             <Group justify="space-between" align="center">
               <Link href={decodeURIComponent(backUrl)}>
                 <ActionIcon 
@@ -137,9 +136,9 @@ export default function ArtworkDetail({ params }: PageProps) {
             </Group>
             <Space h={12}></Space>
             {artwork.imageUrl && (
-              <Box bg={colorScheme === 'dark' ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)'} style={{ borderRadius: '12px', overflow: 'hidden' }}>
+              <Box bg={colorScheme === 'dark' ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)'} style={{ borderRadius: '0', overflow: 'hidden' }}>
                 <Image 
-                  radius="md" 
+                  radius={0}
                   src={artwork.imageUrl || 'https://placehold.co/600x400?text=Placeholder'} 
                   height={800}
                   fit="contain"
@@ -147,12 +146,12 @@ export default function ArtworkDetail({ params }: PageProps) {
                 />
               </Box>
             )}
-          </GlassContainer>
+          </Box>
         </div>
 
         {/* Right Column - Artwork Details */}
         <div className={styles.detailsColumn}>
-          <GlassContainer variant={colorScheme === 'dark' ? 'dark' : 'light'}>
+          <Box p="md">
             <Group justify="space-between">
               <Code style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)' }}>{artwork.inventoryKey}</Code>
               <CheckedLabel checked={!!artwork.checked}></CheckedLabel>
@@ -201,7 +200,7 @@ export default function ArtworkDetail({ params }: PageProps) {
             <Space h={16}></Space>
             
             <ArtworkDetailAttribute label="Schlagworte" value={artwork.keywords} queryParam="keywords"></ArtworkDetailAttribute>
-          </GlassContainer>
+          </Box>
         </div>
       </div>
     </CloudBackground>

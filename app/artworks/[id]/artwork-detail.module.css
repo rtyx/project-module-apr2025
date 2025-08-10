@@ -32,34 +32,36 @@
   box-sizing: border-box;
 }
 
-/* Override GlassContainer styles specifically for image column */
-.imageColumn .glass {
-  margin: 0 !important;
-  padding: 16px !important;
-  max-height: 100vh !important;
-  overflow: hidden !important;
-  box-sizing: border-box !important;
+/* Simplified image column styles */
+.imageColumn > div {
+  margin: 0;
+  padding: 16px;
+  max-height: 100vh;
+  overflow: hidden;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
 }
 
-.imageColumn .glass > * {
-  max-height: calc(100vh - 32px) !important;
-  overflow: hidden !important;
+.imageColumn > div > * {
+  max-height: calc(100vh - 32px);
+  overflow: hidden;
 }
 
 /* Make the image container take up most of the available space */
-.imageColumn .glass > div:last-child {
+.imageColumn > div > div:last-child {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 0;
 }
 
-.imageColumn .glass img {
-  max-height: calc(100vh - 120px) !important;
+.imageColumn > div img {
+  max-height: calc(100vh - 120px);
   width: auto;
   object-fit: contain;
+  border-radius: 0;
 }
 
 .detailsColumn {
@@ -112,25 +114,25 @@
     overflow: visible;
   }
   
-  .imageColumn .glass {
-    margin: 0 auto 40px auto !important;
-    max-height: none !important;
-    overflow: visible !important;
+  .imageColumn > div {
+    margin: 0 auto 40px auto;
+    max-height: none;
+    overflow: visible;
     display: block;
   }
   
-  .imageColumn .glass > * {
-    max-height: none !important;
-    overflow: visible !important;
+  .imageColumn > div > * {
+    max-height: none;
+    overflow: visible;
   }
   
-  .imageColumn .glass > div:last-child {
+  .imageColumn > div > div:last-child {
     flex: none;
     display: block;
   }
   
-  .imageColumn .glass img {
-    max-height: none !important;
+  .imageColumn > div img {
+    max-height: none;
   }
   
   .detailsColumn {
@@ -141,27 +143,26 @@
 }
 
 .glassButton {
-  background: rgba(255, 255, 255, 0.15) !important;
-  backdrop-filter: blur(8px) saturate(120%);
-  -webkit-backdrop-filter: blur(8px) saturate(120%);
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  transition: all 200ms ease;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 50% !important;
+  transition: none !important;
 }
 
 .glassButton:hover {
-  background: rgba(255, 255, 255, 0.25) !important;
-  border: 1px solid rgba(255, 255, 255, 0.3) !important;
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: none !important;
+  transform: none !important;
 }
 
 .glassButton[data-dark] {
-  background: rgba(0, 0, 0, 0.15) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: transparent !important;
+  border: none !important;
 }
 
 .glassButton[data-dark]:hover {
-  background: rgba(0, 0, 0, 0.25) !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: none !important;
 }
 
 /* Respect reduced motion preferences */
