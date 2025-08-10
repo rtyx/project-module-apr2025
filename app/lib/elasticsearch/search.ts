@@ -24,7 +24,7 @@ export async function searchArtworks(params: {
   from?: number;
   to?: number;
   withImages?: boolean;
-  artist?: string;
+  artist?: number; // Always an integer ID
   categories?: string[];
   keywords?: string[];
 }) {
@@ -174,43 +174,12 @@ export async function searchArtworks(params: {
     });
   }
 
-  // Artist filter (exact match only)
+  // Artist filter - artist parameter is always an integer ID
   if (artist) {
-    try {
-      const name = artist.replace(/\s*\(\d{4}\)$/, '').trim();
-      const yearMatch = artist.match(/\((\d{4})\)/);
-
-      if (yearMatch) {
-        const year = parseInt(yearMatch[1]);
-        filter.push({
-          bool: {
-            must: [
-              { 
-                match_phrase: { 
-                  personsDisplay: {
-                    query: name,
-                    slop: 0 // No word reordering allowed
-                  }
-                }
-              },
-              { range: { dateFrom: { gte: year - 10, lte: year + 10 } } }
-            ]
-          }
-        });
-      } else {
-        // Use exact phrase matching for artist names
-        filter.push({ 
-          match_phrase: { 
-            personsDisplay: {
-              query: name,
-              slop: 0 // Exact phrase match, no word reordering
-            }
-          }
-        });
-      }
-    } catch (error) {
-      console.warn('Error parsing artist filter:', error);
-    }
+    // Filter by persons array using the artist ID
+    filter.push({
+      term: { persons: artist }
+    });
   }
 
   // Categories filter

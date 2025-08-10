@@ -11,6 +11,9 @@ export async function GET(request: Request) {
   const to = searchParams.get('to');
   const withImages = searchParams.get('withImages');
   const artist = searchParams.get('artist');
+  
+  // Parse artist parameter as integer - it should always be an ID
+  const artistId = artist ? parseInt(artist) : undefined;
   const imgSize = searchParams.get('imgSize');
   const categories: string[] = searchParams.get('categories')?.split(',') || [];
   const keywords: string[] = searchParams.get('keywords')?.split(',') || [];
@@ -31,7 +34,7 @@ export async function GET(request: Request) {
       from: from ? parseInt(from) : undefined,
       to: to ? parseInt(to) : undefined,
       withImages: withImages === 'true',
-      artist: artist || undefined,
+      artist: artistId, // Always pass as integer ID
       categories: categories.length > 0 ? categories : undefined,
       keywords: keywords.length > 0 ? keywords : undefined,
     });

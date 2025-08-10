@@ -26,7 +26,7 @@ export async function fallbackSearchArtworks(params: {
   from?: number;
   to?: number;
   withImages?: boolean;
-  artist?: string;
+  artist?: number; // Always an integer ID
   categories?: string[];
   keywords?: string[];
 }) {
@@ -133,39 +133,10 @@ export async function fallbackSearchArtworks(params: {
   }
 
   if (artist) {
-    try {
-      const name = artist.replace(/\s*\(\d{4}\)$/, '').trim();
-      const yearMatch = artist.match(/\((\d{4})\)/);
-
-      if (yearMatch) {
-        const year = parseInt(yearMatch[1]);
-
-        // For artists with years, match both name and year exactly
-        whereClause.AND = [
-          {
-            personsDisplay: {
-              contains: name,
-              mode: 'insensitive'
-            }
-          },
-          {
-            personsDisplay: {
-              contains: year.toString(),
-              mode: 'insensitive'
-            }
-          }
-        ];
-      } else {
-        // For exact artist matching, use contains but only for the specific artist
-        // This is more precise than the general search but not as loose as before
-        whereClause.personsDisplay = {
-          contains: artist,
-          mode: 'insensitive'
-        };
-      }
-    } catch (error) {
-      console.error('Failed to parse artist year:', error);
-    }
+    // Artist parameter is always an integer ID, use it directly
+    whereClause.persons = {
+      hasSome: [artist]
+    };
   }
 
   if (categories && categories.length > 0) {

@@ -15,7 +15,8 @@ import { ArtworkInfiniteList } from '@/app/ui/artworks/artwork-infinite-list';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
 import { ArtworkTableSkeleton } from '@/app/ui/artworks/artwork-table-skeleton';
 import { ArtworkMasonrySkeleton } from '@/app/ui/artworks/artwork-masonry-skeleton';
-import { FiltersGroup } from '@/app/ui/artworks/filters-group';
+import { SimplifiedFilters } from '@/app/ui/artworks/simplified-filters';
+import { FiltersModal } from '@/app/ui/artworks/filters-modal';
 import { useArtworksInfiniteSearch } from '@/app/ui/artworks/use-artworks-infinite-search';
 
 export default function Page() {
@@ -65,22 +66,23 @@ export default function Page() {
             )}
           </Box>
           <Group>
+            <FiltersModal
+              fromYear={fromYear}
+              toYear={toYear}
+              onYearRangeChange={handleYearRangeChange}
+              artist={artist}
+              onArtistChange={setArtist}
+              categories={categories}
+              onCategoriesChange={setCategories}
+              keywords={keywords}
+              onKeywordsChange={setKeywords}
+            />
             <ViewSelector value={viewType} onChange={(value) => setViewType(value)} />
           </Group>
         </Group>
-        <FiltersGroup 
+        <SimplifiedFilters 
           search={search}
           onSearchChange={setSearch}
-          fromYear={fromYear}
-          toYear={toYear}
-          onYearRangeChange={handleYearRangeChange}
-          artist={artist}
-          onArtistChange={setArtist}
-          categories={categories}
-          onCategoriesChange={setCategories}
-          keywords={keywords}
-          onKeywordsChange={setKeywords}
-
           isExploratoryMode={!search && !fromYear && !toYear && !artist && categories.length === 0 && keywords.length === 0}
         />
       </Box>

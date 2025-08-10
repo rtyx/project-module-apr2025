@@ -7,7 +7,7 @@ export interface ArtworksInfiniteParams {
   toYear?: number;
   withImages?: boolean;
   viewType?: 'grid' | 'table';
-  artist?: string;
+  artist?: number;
   categories?: string[];
   keywords?: string[];
   imgSize?: string;

@@ -74,6 +74,7 @@ export interface ArtworkWhereInput {
   multimediaReference?: { not: string };
   hasImageInS3?: boolean;
   personsDisplay?: { contains: string; mode?: 'insensitive' };
+  persons?: { hasSome: number[] };
 }
 
 export interface ArtistWhereInput {
