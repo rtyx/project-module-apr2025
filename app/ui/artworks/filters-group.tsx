@@ -93,7 +93,7 @@ export function FiltersGroup({
           onChange={onKeywordsChange || (() => {})} 
         />
         <ImageFilter 
-          checked={withImages || false} 
+          checked={withImages || true} 
           onChange={onWithImagesChange || (() => {})} 
         />
         <Button variant="filled" type="submit">

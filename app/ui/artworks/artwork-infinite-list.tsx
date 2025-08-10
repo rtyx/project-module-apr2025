@@ -1,4 +1,5 @@
-import { Box, Button, Center, Stack } from '@mantine/core';
+import { Box } from '@mantine/core';
+import { useEffect, useRef } from 'react';
 import { ArtworkMasonry } from './artwork-masonry';
 import { ArtworkTable } from './artwork-table';
 import { Artwork } from '@prisma/client';
@@ -18,22 +19,41 @@ export function ArtworkInfiniteList({
   isFetchingNextPage, 
   onLoadMore 
 }: ArtworkInfiniteListProps) {
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!hasNextPage || isFetchingNextPage) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          onLoadMore();
+        }
+      },
+      {
+        rootMargin: '1000px', // Very large buffer to start loading early
+        threshold: 0.1,
+      }
+    );
+
+    if (sentinelRef.current) {
+      observer.observe(sentinelRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [hasNextPage, isFetchingNextPage, onLoadMore]);
+
   return (
     <div>
       {viewType === 'grid' ? (
         <Box>
           <ArtworkMasonry artworks={artworks} />
           {hasNextPage && (
-            <Center mt="xl">
-              <Button
-                onClick={onLoadMore}
-                loading={isFetchingNextPage}
-                variant="outline"
-                size="lg"
-              >
-                {isFetchingNextPage ? 'Lade mehr...' : 'Mehr laden'}
-              </Button>
-            </Center>
+            <Box 
+              ref={sentinelRef} 
+              h={20} 
+              style={{ visibility: 'hidden' }}
+            />
           )}
         </Box>
       ) : (

@@ -17,7 +17,7 @@ interface ArtworksInfiniteSearchState {
   artist: string;
   categories: string[];
   keywords: string[];
-  withImages: boolean;
+  withImages: boolean; // Defaults to true (show only artworks with images)
 }
 
 interface ArtworksInfiniteSearchActions {
@@ -56,7 +56,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     })
   );
   const [withImages, setWithImages] = useQueryState('withImages', 
-    parseAsBoolean.withDefault(false)
+    parseAsBoolean.withDefault(true)
   );
   const [viewType, setViewType] = useQueryState('view', 
     parseAsString.withDefault('grid') // Default to grid view for masonry layout
@@ -90,7 +90,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     search: search || undefined,
     fromYear: fromYear || undefined,
     toYear: toYear || undefined,
-    withImages: withImages || false,
+    withImages: withImages || true,
     viewType: viewType as 'grid' | 'table' | undefined,
     artist: artist || undefined,
     categories: categories || undefined,
@@ -115,7 +115,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
   };
 
   const enhancedSetWithImages = (value: boolean) => {
-    setWithImages(value === false ? null : value);
+    setWithImages(value === true ? null : value);
   };
 
   const enhancedSetViewType = (value: 'grid' | 'table') => {
@@ -134,7 +134,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     setSearch(null);
     setFromYear(null);
     setToYear(null);
-    setWithImages(null);
+    setWithImages(true); // Reset to true (show only artworks with images)
     setViewType(null);
     setArtist(null);
     setCategories(null);
@@ -157,7 +157,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     artist: artist || '',
     categories: categories || [],
     keywords: keywords || [],
-    withImages: withImages || false,
+    withImages: withImages || true,
     // Actions
     setPageSize: enhancedSetPageSize,
     setViewType: enhancedSetViewType,
