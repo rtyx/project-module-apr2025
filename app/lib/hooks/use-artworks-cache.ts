@@ -50,7 +50,7 @@ export function useArtworksSearch(params: ArtworksSearchParams) {
       
       // Set default imgSize if not provided
       if (!params.imgSize) {
-        searchParams.set('imgSize', '400');
+        searchParams.set('imgSize', '514');
       }
       
       const response = await fetch(`/api/artworks?${searchParams.toString()}`);

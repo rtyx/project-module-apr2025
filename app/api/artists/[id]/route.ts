@@ -26,8 +26,8 @@ export async function GET(
       artworks.map(async (artwork) => {
         let imageUrl = null;
         if (artwork.hasImageInS3) {
-          // Use the artwork ID directly instead of the unreliable multimediaReference
-          imageUrl = await getSignedImageUrl(`img/${artwork.id}.jpg`);
+          // Use 514px thumbnails for artist artwork grids
+          imageUrl = await getSignedImageUrl(`thumbnails_514/${artwork.id}.jpg`);
         }
         
         return {

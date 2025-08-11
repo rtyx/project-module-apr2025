@@ -35,9 +35,9 @@ export function FavoritesSection() {
     const fetchFavorites = async () => {
       setLoading(true);
       try {
-        // Fetch artworks for all favorite IDs
+        // Fetch artworks for all favorite IDs with 514px thumbnails
         const artworkPromises = favoriteIds.map(id => 
-          fetch(`/api/artworks/${id}`)
+          fetch(`/api/artworks/${id}?imgSize=514`)
             .then(response => response.json())
             .then(data => data.artwork)
             .catch(error => {

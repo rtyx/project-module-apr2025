@@ -30,8 +30,8 @@ export default function FavoritesPage() {
 
       try {
         setLoading(true);
-        // Fetch artworks by IDs
-        const response = await fetch(`/api/artworks/by-ids?ids=${favoriteIds.join(',')}`);
+        // Fetch artworks by IDs with 514px thumbnails
+        const response = await fetch(`/api/artworks/by-ids?ids=${favoriteIds.join(',')}&imgSize=514`);
         if (!response.ok) {
           throw new Error('Failed to fetch favorites');
         }

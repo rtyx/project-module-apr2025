@@ -59,6 +59,10 @@ export async function GET(request: Request) {
           url = `thumbnails_400/${artwork.id}.jpg`;
         }
 
+        if (imgSize === '514') {
+          url = `thumbnails_514/${artwork.id}.jpg`;
+        }
+
         return ({
           ...artwork,
           imageUrl: await getSignedImageUrl(url)

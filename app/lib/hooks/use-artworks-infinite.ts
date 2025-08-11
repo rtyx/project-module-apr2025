@@ -54,7 +54,10 @@ export function useArtworksInfinite(params: ArtworksInfiniteParams) {
       // Always request artworks with images
       searchParams.set('withImages', 'true');
       
-      // Don't set default imgSize to preserve original aspect ratios
+      // Use 514px thumbnails by default for better performance in grid view
+      if (!params.imgSize) {
+        searchParams.set('imgSize', '514');
+      }
       
       const response = await fetch(`/api/artworks?${searchParams.toString()}`);
       if (!response.ok) {

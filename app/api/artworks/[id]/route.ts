@@ -17,13 +17,28 @@ export async function GET(
       );
     }
 
+    // Check if imgSize parameter is provided
+    const { searchParams } = new URL(request.url);
+    const imgSize = searchParams.get('imgSize');
+
     const artwork = await getArtwork(artworkId);
     
     // Add signed S3 URL for the artwork image
     // Use the artwork ID directly instead of the unreliable multimediaReference
     let imageUrl = null;
     if (artwork.hasImageInS3) {
-      imageUrl = await getSignedImageUrl(`img/${artworkId}.jpg`);
+      // Determine which image size to use
+      let url = `img/${artworkId}.jpg`; // Default to full resolution
+      
+      if (imgSize === '200') {
+        url = `thumbnails_200/${artworkId}.jpg`;
+      } else if (imgSize === '400') {
+        url = `thumbnails_400/${artworkId}.jpg`;
+      } else if (imgSize === '514') {
+        url = `thumbnails_514/${artworkId}.jpg`;
+      }
+      
+      imageUrl = await getSignedImageUrl(url);
     }
     
     const artworkWithImage = {
