@@ -2,6 +2,7 @@ import { Modal, TextInput, useMantineColorScheme } from '@mantine/core';
 import { IconSearch } from '@tabler/icons-react';
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useModalBackdrop } from './shared/modal-backdrop';
 
 interface SearchModalProps {
   opened: boolean;
@@ -13,6 +14,7 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { colorScheme } = useMantineColorScheme();
+  const backdropStyles = useModalBackdrop();
 
   // Initialize search value from URL params
   useEffect(() => {
@@ -57,9 +59,7 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
       closeOnClickOutside={true}
       closeOnEscape={true}
       styles={{
-        overlay: {
-          backgroundColor: colorScheme === 'dark' ? 'rgba(0, 0, 0, 0.85)' : 'rgba(255, 255, 255, 0.85)',
-        },
+        ...backdropStyles,
         content: {
           backgroundColor: 'transparent',
           border: 'none',

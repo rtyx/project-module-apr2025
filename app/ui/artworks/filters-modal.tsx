@@ -7,6 +7,7 @@ import { ArtistFilter } from './artist-filter';
 import { YearRangeFilter } from './year-range-filter';
 import { CategoryInputFilter } from './category-input-filter';
 import { KeywordInputFilter } from './keyword-input-filter';
+import { useModalBackdrop } from '../shared/modal-backdrop';
 import styles from './filters-modal.module.css';
 
 interface FiltersModalProps {
@@ -38,6 +39,7 @@ export function FiltersModal({
   const [localToYear, setLocalToYear] = useState(toYear);
   const [localCategories, setLocalCategories] = useState(categories || []);
   const [localKeywords, setLocalKeywords] = useState(keywords || []);
+  const backdropStyles = useModalBackdrop();
 
   useEffect(() => {
     setLocalArtist(artist || null);
@@ -97,10 +99,7 @@ export function FiltersModal({
         onClose={handleCancel} 
         size="lg" 
         centered 
-        overlayProps={{ 
-          backgroundOpacity: 0.55, 
-          blur: 3 
-        }} 
+        styles={backdropStyles}
         classNames={{ 
           content: styles.modalContent, 
           header: styles.modalHeader, 
