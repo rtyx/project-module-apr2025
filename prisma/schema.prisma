@@ -37,19 +37,31 @@ model Artwork {
 
 model Artist {
   id               Int     @id
+  perPersonTxtEn   String? @map("per_person_txt_en")
+  perPersonTxtDe   String? @map("per_person_txt_de")
+  perPersonSortTxt String? @map("per_person_sort_txt")
+  perBirthYearTxt  Int?    @map("per_birth_year_txt")
+  perDateTxtEn     String? @map("per_date_txt_en")
+  perDateTxtDe     String? @map("per_date_txt_de")
+  perGndLinkTxt    String? @map("per_gnd_link_txt")
+  perUrlGrp        Json?   @map("per_url_grp")
+  perObjectRef     Json?   @map("per_object_ref")
+  lastModified     DateTime? @map("last_modified")
+  
+  // Legacy fields for backward compatibility (optional)
   first            String?
   name             String?
-  birthPrefix      String?
-  birthDate        String?
-  birthPlace       String?
-  birthCountry     String?
-  deathPrefix      String?
-  deathDate        String?
-  deathPlace       String?
-  deathCountry     String?
-  lifeDataCombined String?
+  birthPrefix      String? @map("birth_prefix")
+  birthDate        String? @map("birth_date")
+  birthPlace       String? @map("birth_place")
+  birthCountry     String? @map("birth_country")
+  deathPrefix      String? @map("death_prefix")
+  deathDate        String? @map("death_date")
+  deathPlace       String? @map("death_place")
+  deathCountry     String? @map("death_country")
+  lifeDataCombined String? @map("life_data_combined")
   nationality      String?
-  currentLocation  String?
+  currentLocation  String? @map("current_location")
   gender           String?
   type             String?
 }
