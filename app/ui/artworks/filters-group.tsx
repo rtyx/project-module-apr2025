@@ -20,8 +20,8 @@ interface FiltersGroupProps {
   search?: string;
   onSearchChange?: (search: string) => void;
   // Artist state
-  artist?: string;
-  onArtistChange?: (artist: string) => void;
+  artist?: number | null;
+  onArtistChange?: (artist: number | null) => void;
   onArtistSelect?: (artistId: number | null, artistName: string) => void;
   // Other filter states
   categories?: string[];
@@ -78,9 +78,9 @@ export function FiltersGroup({
           isExploratoryMode={isExploratoryMode}
         />
         <ArtistFilter 
-          value={artist || ''} 
+          value={artist || null} 
           onChange={onArtistChange || (() => {})} 
-          onArtistSelect={onArtistSelect}
+          onArtistSelect={onArtistSelect ? (artistId: number | null) => onArtistSelect(artistId, '') : undefined}
         />
         <YearRangeFilter
           value={[

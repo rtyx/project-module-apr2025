@@ -15,7 +15,7 @@ import { ArtworkInfiniteList } from '@/app/ui/artworks/artwork-infinite-list';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
 import { ArtworkTableSkeleton } from '@/app/ui/artworks/artwork-table-skeleton';
 import { ArtworkMasonrySkeleton } from '@/app/ui/artworks/artwork-masonry-skeleton';
-import { SimplifiedFilters } from '@/app/ui/artworks/simplified-filters';
+
 import { FiltersModal } from '@/app/ui/artworks/filters-modal';
 import { useArtworksInfiniteSearch } from '@/app/ui/artworks/use-artworks-infinite-search';
 
@@ -80,11 +80,7 @@ export default function Page() {
             <ViewSelector value={viewType} onChange={(value) => setViewType(value)} />
           </Group>
         </Group>
-        <SimplifiedFilters 
-          search={search}
-          onSearchChange={setSearch}
-          isExploratoryMode={!search && !fromYear && !toYear && !artist && categories.length === 0 && keywords.length === 0}
-        />
+
       </Box>
       <Space h={12} />
       {(!artworks || artworks.length === 0) && !loading && (

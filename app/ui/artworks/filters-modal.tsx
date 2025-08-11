@@ -57,9 +57,9 @@ export function FiltersModal({
     setLocalArtist(value);
   };
 
-  const handleArtistSelect = (artistId: number | null, artistName: string) => {
+  const handleArtistSelect = (artistId: number | null) => {
     // Store the artist ID in localArtist (this will be used for the URL)
-    setLocalArtist(artistId ? artistId : null);
+    setLocalArtist(artistId);
   };
 
   const handleCategoriesChange = (value: string[]) => {
@@ -73,7 +73,7 @@ export function FiltersModal({
   const handleApply = () => {
     if (onArtistChange) onArtistChange(localArtist);
     // We no longer need onArtistIdChange since artist field now contains the ID
-    if (onYearRangeChange) onYearRangeChange(localFromYear, localToYear);
+    if (onYearRangeChange) onYearRangeChange(localFromYear || null, localToYear || null);
     if (onCategoriesChange) onCategoriesChange(localCategories);
     if (onKeywordsChange) onKeywordsChange(localKeywords);
     setOpened(false);

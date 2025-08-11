@@ -7,14 +7,14 @@ import {
   Title, 
   Text,
   Group,
-  TextInput,
   useMantineColorScheme, 
   useMantineTheme 
 } from '@mantine/core';
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import styles from './sidebar.module.css';
 import { ThemeSwitcher } from '@/app/ui/theme-switcher';
 import { SIDEBAR_WIDTH } from '@/app/const';
+import { SearchModal } from '@/app/ui/search-modal';
 import { 
   IconSearch, 
   IconPalette, 
@@ -30,6 +30,20 @@ export function Sidebar() {
   const { colorScheme } = useMantineColorScheme();
   const theme = useMantineTheme();
   const light = colorScheme === 'light';
+  const [searchModalOpened, setSearchModalOpened] = useState(false);
+
+  // Handle Cmd+K shortcut
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
+        event.preventDefault();
+        setSearchModalOpened(true);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const navigationLinks = [
     { label: 'Sammlung', href: '/artworks', icon: <IconPalette size={18} /> },
@@ -60,10 +74,12 @@ export function Sidebar() {
           </Link>
         </Box>
 
-        {/* Search input */}
+        {/* Search button */}
         <Box className={styles.searchSection}>
-          <TextInput
-            placeholder="Suche..."
+          <Button
+            variant="filled"
+            size="sm"
+            radius="xl"
             leftSection={<IconSearch size={18} />}
             rightSection={
               <Group gap={2} className={styles.shortcut}>
@@ -71,11 +87,12 @@ export function Sidebar() {
                 <Text size="xs" c="dimmed">K</Text>
               </Group>
             }
-            className={styles.searchInput}
-            size="sm"
-            radius="xl"
-            variant="filled"
-          />
+            className={styles.searchButton}
+            onClick={() => setSearchModalOpened(true)}
+            fullWidth
+          >
+            Suche...
+          </Button>
         </Box>
 
         {/* Main navigation */}
@@ -114,6 +131,12 @@ export function Sidebar() {
           <ThemeSwitcher />
         </Box>
       </Stack>
+
+      {/* Search Modal */}
+      <SearchModal 
+        opened={searchModalOpened} 
+        onClose={() => setSearchModalOpened(false)} 
+      />
     </Box>
   );
 }
