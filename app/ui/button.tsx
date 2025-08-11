@@ -1,4 +1,11 @@
+'use client';
+
 import clsx from 'clsx';
+import { ActionIcon, ActionIconProps, Button as MantineButton, ButtonProps as MantineButtonProps, MantineSize } from '@mantine/core';
+import { IconArrowLeft, IconFilter } from '@tabler/icons-react';
+import Link from 'next/link';
+import { useMantineColorScheme } from '@mantine/core';
+import styles from '../artworks/[id]/artwork-detail.module.css';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
@@ -15,5 +22,66 @@ export function Button({ children, className, ...rest }: ButtonProps) {
     >
       {children}
     </button>
+  );
+}
+
+interface BackButtonProps {
+  href: string;
+  size?: ActionIconProps['size'];
+  variant?: ActionIconProps['variant'];
+  className?: string;
+}
+
+export function BackButton({ 
+  href, 
+  size = 'md', 
+  variant = 'default',
+  className 
+}: BackButtonProps) {
+  const { colorScheme } = useMantineColorScheme();
+  
+  return (
+    <Link href={href}>
+      <ActionIcon 
+        variant={variant} 
+        size={size}
+        className={styles.glassButton}
+        data-dark={colorScheme === 'dark' || undefined}
+      >
+        <IconArrowLeft size={18} />
+      </ActionIcon>
+    </Link>
+  );
+}
+
+interface FilterButtonProps {
+  onClick: () => void;
+  size?: MantineSize;
+  variant?: 'subtle' | 'outline' | 'filled' | 'light' | 'default' | 'gradient';
+  className?: string;
+  hasActiveFilters?: boolean;
+}
+
+export function FilterButton({ 
+  onClick, 
+  size = 'md', 
+  variant = 'subtle',
+  className,
+  hasActiveFilters = false
+}: FilterButtonProps) {
+  return (
+    <MantineButton 
+      variant={variant} 
+      onClick={onClick} 
+      size={size} 
+      radius="xl" 
+      p={0} 
+      w={40} 
+      h={40} 
+      style={{ minWidth: 'unset' }}
+      className={className}
+    >
+      <IconFilter size={18} />
+    </MantineButton>
   );
 }

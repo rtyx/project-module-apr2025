@@ -1,20 +1,9 @@
 'use client';
 
+import { Box, Container, Group, Stack, Text, Alert, LoadingOverlay } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import Link from 'next/link';
-import {
-  Container,
-  Box,
-  Group,
-  ActionIcon,
-  Text,
-  Title,
-  LoadingOverlay,
-  Alert,
-  Stack
-} from '@mantine/core';
-import { IconArrowLeft } from '@tabler/icons-react';
+import { BackButton } from '@/app/ui/button';
 import { IIIFViewer } from '@/app/ui/artworks/iiif-viewer';
 import styles from './iiif-page.module.css';
 
@@ -103,11 +92,7 @@ export default function ArtworkIIIFViewer({ params }: PageProps) {
     return (
       <Container size="xl" py="xl">
         <Group mb="md">
-          <Link href={decodeURIComponent(backUrl)}>
-            <ActionIcon variant="default">
-              <IconArrowLeft />
-            </ActionIcon>
-          </Link>
+          <BackButton href={decodeURIComponent(backUrl)} />
           <Text size="sm" c="dimmed">Back to artwork</Text>
         </Group>
         <Alert color="red" title="Error Loading IIIF Viewer">
@@ -126,11 +111,7 @@ export default function ArtworkIIIFViewer({ params }: PageProps) {
     return (
       <Container size="xl" py="xl">
         <Group mb="md">
-          <Link href={decodeURIComponent(backUrl)}>
-            <ActionIcon variant="default">
-              <IconArrowLeft />
-            </ActionIcon>
-          </Link>
+          <BackButton href={decodeURIComponent(backUrl)} />
           <Text size="sm" c="dimmed">Back to artwork</Text>
         </Group>
         <Alert color="yellow" title="No High-Resolution Image Available">
@@ -145,11 +126,7 @@ export default function ArtworkIIIFViewer({ params }: PageProps) {
       {/* Combined Back Button and Title */}
       <Box className={styles.topLeftOverlay}>
         <Group gap="md" align="flex-start">
-          <Link href={decodeURIComponent(backUrl)}>
-            <ActionIcon variant="transparent" size="lg" className={styles.backButtonIcon}>
-              <IconArrowLeft size={24} />
-            </ActionIcon>
-          </Link>
+          <BackButton href={decodeURIComponent(backUrl)} />
           <Stack gap={4}>
             <Text size="sm" fw={600} className={styles.titleText}>
               {artwork.title || 'Untitled'}

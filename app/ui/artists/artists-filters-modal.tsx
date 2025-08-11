@@ -6,10 +6,9 @@ import {
   Button, 
   Group, 
   Stack, 
-  Text,
-  Box
+  Text
 } from '@mantine/core';
-import { IconFilter } from '@tabler/icons-react';
+import { FilterButton } from '@/app/ui/button';
 
 interface ArtistsFiltersModalProps {
   // Removed nationality and gender props as they're no longer needed
@@ -22,19 +21,7 @@ export function ArtistsFiltersModal({}: ArtistsFiltersModalProps) {
 
   return (
     <>
-      <Button
-        variant={hasActiveFilters ? "filled" : "outline"}
-        leftSection={<IconFilter size={16} />}
-        onClick={() => setOpened(true)}
-        color={hasActiveFilters ? "blue" : undefined}
-      >
-        Filter
-        {hasActiveFilters && (
-          <Box ml={8} bg="white" c="blue" px={6} py={2} style={{ borderRadius: 10, fontSize: 12 }}>
-            0
-          </Box>
-        )}
-      </Button>
+      <FilterButton onClick={() => setOpened(true)} />
 
       <Modal 
         opened={opened} 

@@ -1,13 +1,11 @@
-import { Box, Container, Skeleton, Stack, Divider, Grid, GridCol, ActionIcon, Space, Group } from '@mantine/core';
-import { IconArrowLeft } from '@tabler/icons-react';
+import { Box, Container, Skeleton, Stack, Divider, Grid, GridCol, Space, Group } from '@mantine/core';
+import { BackButton } from '@/app/ui/button';
 
 export default function Loading() {
   return (
     <Container>
       {/* Back Button Skeleton */}
-      <ActionIcon variant="default" disabled>
-        <IconArrowLeft />
-      </ActionIcon>
+      <BackButton href="/artists" />
       <Space h={12} />
       
       {/* Artist Header Skeleton */}

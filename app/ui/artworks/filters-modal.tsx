@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { Modal, Button, Group, Stack, Title } from '@mantine/core';
 import { IconFilter } from '@tabler/icons-react';
+import { FilterButton } from '@/app/ui/button';
 import { ArtistFilter } from './artist-filter';
 import { YearRangeFilter } from './year-range-filter';
 import { CategoryInputFilter } from './category-input-filter';
@@ -89,18 +90,7 @@ export function FiltersModal({
 
   return (
     <>
-      <Button 
-        variant="subtle" 
-        onClick={() => setOpened(true)} 
-        size="md" 
-        radius="xl" 
-        p={0} 
-        w={40} 
-        h={40} 
-        style={{ minWidth: 'unset' }}
-      >
-        <IconFilter size={18} />
-      </Button>
+      <FilterButton onClick={() => setOpened(true)} />
       
       <Modal 
         opened={opened} 

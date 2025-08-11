@@ -17,8 +17,7 @@ import {
 import { useEffect, useState } from 'react';
 import { Artwork } from '@prisma/client';
 import { redirect, useSearchParams } from 'next/navigation';
-import Link from 'next/link';
-import { IconArrowLeft } from '@tabler/icons-react';
+import { BackButton } from '@/app/ui/button';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
 import { CheckedLabel } from '@/app/ui/artworks/checked-label';
 
@@ -63,11 +62,7 @@ export default function ArtworkDetail({ params: { id } }: { params: { id: string
 
   return (
     <Container>
-      <Link href={decodeURIComponent(backUrl)}>
-        <ActionIcon variant="default">
-          <IconArrowLeft></IconArrowLeft>
-        </ActionIcon>
-      </Link>
+      <BackButton href={decodeURIComponent(backUrl)} />
       <Space h={12}></Space>
       {artwork.imageUrl && <>
         <Box bg={colorScheme === 'dark' ? theme.colors.dark[5] : theme.colors.gray[1]}>

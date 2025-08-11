@@ -1,8 +1,8 @@
-import { Container, Title, Text, Stack, Group, Code, Space, Divider, Grid, GridCol, Box, Button, ActionIcon } from '@mantine/core';
+import { Container, Title, Text, Stack, Group, Code, Space, Divider, Grid, GridCol, Box, Button } from '@mantine/core';
 import { notFound } from 'next/navigation';
 import { ArtworkCard } from '@/app/ui/artworks/artwork-card';
 import { ArtworkMasonry } from '@/app/ui/artworks/artwork-masonry';
-import { IconArrowLeft } from '@tabler/icons-react';
+import { BackButton } from '@/app/ui/button';
 import Link from 'next/link';
 import { Metadata } from 'next';
 
@@ -78,11 +78,7 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
       <Container size="xl">
         <Stack gap="lg">
           {/* Back button */}
-          <Link href="/artists">
-            <ActionIcon variant="default">
-              <IconArrowLeft size={16} />
-            </ActionIcon>
-          </Link>
+          <BackButton href="/artists" />
           
           {/* Artist header */}
           <Group justify="space-between" align="flex-start">
@@ -112,7 +108,8 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
                 {/* Artworks with images using masonry layout */}
                 {artist.artworks.filter((artwork: any) => artwork.hasImageInS3).length > 0 && (
                   <ArtworkMasonry 
-                    artworks={artist.artworks.filter((artwork: any) => artwork.hasImageInS3)} 
+                    artworks={artist.artworks.filter((artwork: any) => artwork.hasImageInS3)}
+                    showArtistName={false}
                   />
                 )}
 
