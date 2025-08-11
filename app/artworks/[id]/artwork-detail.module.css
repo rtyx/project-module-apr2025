@@ -19,7 +19,7 @@
   position: sticky;
   top: 0;
   height: 100vh;
-  overflow: hidden;
+  overflow: visible;
   margin: 0;
   padding: 0;
   max-height: 100vh;
@@ -28,7 +28,7 @@
 
 .imageColumn > * {
   max-height: 100vh;
-  overflow: hidden;
+  overflow: visible;
   box-sizing: border-box;
 }
 
@@ -37,7 +37,7 @@
   margin: 0;
   padding: 16px;
   max-height: 100vh;
-  overflow: hidden;
+  overflow: visible;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -45,7 +45,7 @@
 
 .imageColumn > div > * {
   max-height: calc(100vh - 32px);
-  overflow: hidden;
+  overflow: visible;
 }
 
 /* Make the image container take up most of the available space */

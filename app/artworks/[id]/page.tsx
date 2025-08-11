@@ -19,13 +19,14 @@ import {
 import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { IconZoom } from '@tabler/icons-react';
+
 import { BackButton } from '@/app/ui/button';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
 import { CheckedLabel } from '@/app/ui/artworks/checked-label';
 import { FavoriteButton } from '@/app/ui/artworks/favorite-button';
 import { ColorPalette } from '@/app/ui/artworks/color-palette';
-import { IIIFViewerModal } from '@/app/ui/artworks/iiif-viewer-modal';
+import { IIIFViewerButton } from '@/app/ui/artworks/iiif-viewer-button';
+import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
 
 import { CloudBackground } from '@/app/ui/artworks/cloud-background';
 import styles from './artwork-detail.module.css';
@@ -47,6 +48,7 @@ export default function ArtworkDetail({ params }: PageProps) {
   const { colorScheme } = useMantineColorScheme();
 
   const backUrl = searchParams.get('backUrl') || '/artworks';
+
 
   useEffect(() => {
     const getParams = async () => {
@@ -95,8 +97,9 @@ export default function ArtworkDetail({ params }: PageProps) {
   }
 
   return (
-    <CloudBackground artworkId={id} opacity={0.5} blur={true}>
-      <div className={styles.artworkDetailLayout}>
+    <IIIFViewerProvider currentArtworkId={id}>
+      <CloudBackground artworkId={id} opacity={0.5} blur={true}>
+        <div className={styles.artworkDetailLayout}>
         {/* Left Column - Image */}
         <div className={styles.imageColumn}>
           <Box p="md">
@@ -111,30 +114,24 @@ export default function ArtworkDetail({ params }: PageProps) {
                   data-dark={colorScheme === 'dark' || undefined}
                 />
                 {artwork.multimediaReference && (
-                  <Tooltip label="Hochauflösende Ansicht" position="top">
-                    <ActionIcon
-                      component={Link}
-                      href={`/artworks/${id}/iiif`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      variant="default"
-                      size="md"
-                      className={styles.glassButton}
-                      data-dark={colorScheme === 'dark' || undefined}
-                    >
-                      <IconZoom size={18} />
-                    </ActionIcon>
-                  </Tooltip>
+                  <IIIFViewerButton
+                    artworkId={id}
+                    size="md"
+                    variant="default"
+                    className={styles.glassButton}
+                  />
                 )}
               </Group>
             </Group>
             <Space h={12}></Space>
             {artwork.imageUrl && (
-              <Box bg={colorScheme === 'dark' ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)'} style={{ borderRadius: '0', overflow: 'hidden' }}>
+              <Box bg={colorScheme === 'dark' ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)'} style={{ borderRadius: '0', overflow: 'visible' }}>
                 <Image 
                   radius={0}
                   src={artwork.imageUrl || 'https://placehold.co/600x400?text=Placeholder'} 
-                  height={800}
+                  h="80vh"
+                  w="auto"
+                  maw="100%"
                   fit="contain"
                   alt={artwork.title || 'Kein Titel'} 
                 />
@@ -232,5 +229,6 @@ export default function ArtworkDetail({ params }: PageProps) {
         </div>
       </div>
     </CloudBackground>
+    </IIIFViewerProvider>
   );
 } 
