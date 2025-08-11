@@ -1,12 +1,12 @@
 import { seedArtistsNew } from './seedArtistsNew';
-import { seedArtworks } from './seedArtworks';
+import { seedArtworksNew } from './seedArtworksNew';
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
 async function main() {
   await seedArtistsNew();
-  await seedArtworks();
+  await seedArtworksNew();
 }
 
 main()

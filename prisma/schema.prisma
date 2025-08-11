@@ -10,29 +10,106 @@ datasource db {
 
 model Artwork {
   id                  Int      @id
-  title               String?
-  alternativeTitles   String?
-  technique           String?
-  dimensions          String?
-  inventoryKey        String?
-  credit              String?
-  editionNr           String?
-  edition             String?
-  acquisitionYear     String?
-  category            String?
-  systematics         String?
-  dateFrom            Int?
-  multimediaReference String?
-  duration            String?
-  date                String?
-  keywords            String[]
-  movements           String[]
-  place               String?
-  imageUrl            String?
-  persons             Int[]
-  checked             Boolean?
-  personsDisplay      String?
-  hasImageInS3        Boolean? @default(false)
+  
+  // Core artwork information
+  titleTxt            String?  @map("title_txt")
+  titleDateEn         String?  @map("title_date_en")
+  titleDateDe         String?  @map("title_date_de")
+  titleFurtherEn      String?  @map("title_further_en")
+  titleFurtherDe      String?  @map("title_further_de")
+  
+  // Dates and chronology
+  dateEn              String?  @map("date_en")
+  dateDe              String?  @map("date_de")
+  dateSort            String?  @map("date_sort")
+  
+  // Descriptions
+  briefDescriptionEn  String?  @map("brief_description_en")
+  briefDescriptionDe  String?  @map("brief_description_de")
+  briefDescriptionSourceEn String? @map("brief_description_source_en")
+  briefDescriptionSourceDe String? @map("brief_description_source_de")
+  
+  // Technical details
+  materialTechniqueEn String?  @map("material_technique_en")
+  materialTechniqueDe String?  @map("material_technique_de")
+  dimensionsEn        String?  @map("dimensions_en")
+  dimensionsDe        String?  @map("dimensions_de")
+  durationEn          String?  @map("duration_en")
+  durationDe          String?  @map("duration_de")
+  
+  // Credits and inscriptions
+  creditlineEn        String?  @map("creditline_en")
+  creditlineDe        String?  @map("creditline_de")
+  inscriptionEn       String?  @map("inscription_en")
+  inscriptionDe       String?  @map("inscription_de")
+  inscriptionsMarksEn String?  @map("inscriptions_marks_en")
+  inscriptionsMarksDe String?  @map("inscriptions_marks_de")
+  
+  // Documentation
+  literature          String?  @map("literature")
+  
+  // Display and location
+  onViewEn            String?  @map("on_view_en")
+  onViewDe            String?  @map("on_view_de")
+  currentLocation     String?  @map("current_location")
+  locationCount       Int?     @map("location_count")
+  
+  // Inventory and identification
+  inventoryKey        String?  @map("inventory_key")  // Maps to "Inv. Nr."
+  objectNumber        String?  @map("object_number")
+  otherNumber         String?  @map("other_number")
+  encodedId           String?  @map("encoded_id")
+  
+  // Provenance and acquisition
+  aboutProvenanceEn   String?  @map("about_provenance_en")
+  aboutProvenanceDe   String?  @map("about_provenance_de")
+  provenanceCategoryEn String? @map("provenance_category_en")
+  provenanceCategoryDe String? @map("provenance_category_de")
+  provenancePlaceholderEn String? @map("provenance_placeholder_en")
+  provenancePlaceholderDe String? @map("provenance_placeholder_de")
+  provenanceWithoutDateEn String? @map("provenance_without_date_en")
+  provenanceWithoutDateDe String? @map("provenance_without_date_de")
+  provenanceLiterature String? @map("provenance_literature")
+  provenanceInternetPublic Boolean? @map("provenance_internet_public")
+  recentAcquisition   Boolean? @map("recent_acquisition")
+  acquisitionYear     String?  @map("acquisition_year")
+  
+  // Artist and person information
+  personSort          String?  @map("person_sort")
+  personListEn        String?  @map("person_list_en")
+  personListDe        String?  @map("person_list_de")
+  personMasonryEn     String?  @map("person_masonry_en")
+  personMasonryDe     String?  @map("person_masonry_de")
+  personWorksCountEn  String?  @map("person_works_count_en")
+  personWorksCountDe  String?  @map("person_works_count_de")
+  worksCountEn        String?  @map("works_count_en")
+  worksCountDe        String?  @map("works_count_de")
+  multiplePersons     Boolean? @map("multiple_persons")
+  
+  // Status and flags
+  bernerAmpelEn       String?  @map("berner_ampel_en")
+  bernerAmpelDe       String?  @map("berner_ampel_de")
+  
+  // Complex nested structures as JSON fields
+  categoryVoc         Json?    @map("category_voc")
+  systematicsVoc      Json?    @map("systematics_voc")
+  contentDescription  Json?    @map("content_description")
+  multimediaRef       Json?    @map("multimedia_ref")
+  multimediaMainImage Json?    @map("multimedia_main_image")
+  personRef           Json?    @map("person_ref")
+  personMultipleRef   Json?    @map("person_multiple_ref")
+  objectARef          Json?    @map("object_a_ref")
+  objectBRef          Json?    @map("object_b_ref")
+  objectGroupRef      Json?    @map("object_group_ref")
+  currentLocationGroup Json?   @map("current_location_group")
+  ownershipGroup      Json?    @map("ownership_group")
+  ownershipStatusGroup Json?   @map("ownership_status_group")
+  onlineCollectionRef Json?    @map("online_collection_ref")
+  objectAMulRef       Json?    @map("object_a_mul_ref")
+  objectBMulRef       Json?    @map("object_b_mul_ref")
+  
+  // Timestamp
+  lastModified        DateTime? @map("last_modified")
 }
 
 model Artist {
