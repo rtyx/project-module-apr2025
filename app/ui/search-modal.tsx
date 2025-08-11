@@ -1,4 +1,4 @@
-import { Modal, TextInput } from '@mantine/core';
+import { Modal, TextInput, useMantineColorScheme } from '@mantine/core';
 import { IconSearch } from '@tabler/icons-react';
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -12,6 +12,7 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
   const [searchValue, setSearchValue] = useState('');
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { colorScheme } = useMantineColorScheme();
 
   // Initialize search value from URL params
   useEffect(() => {
@@ -57,31 +58,51 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
       closeOnEscape={true}
       styles={{
         overlay: {
-          backgroundColor: 'rgba(0, 0, 0, 0.3)',
+          backgroundColor: colorScheme === 'dark' ? 'rgba(0, 0, 0, 0.85)' : 'rgba(255, 255, 255, 0.85)',
         },
         content: {
-          borderRadius: '24px',
-          padding: '24px',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+          backgroundColor: 'transparent',
+          border: 'none',
+          boxShadow: 'none',
+          padding: 0,
         },
       }}
     >
-      <div className="flex flex-col truncate">
-        <div className="px-1.5">
-          <div className="flex items-center gap-4 px-4">
-            <IconSearch size={20} />
-            <TextInput
-              placeholder="Search images and videos"
-              value={searchValue}
-              onChange={(e) => setSearchValue(e.target.value)}
-              onKeyDown={handleKeyDown}
-              classNames={{
-                input: 'flex w-full focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 border-none bg-transparent h-[50px] text-lg',
-              }}
-              maxLength={128}
-              autoFocus
-            />
-          </div>
+      <div className="flex items-center justify-center w-full">
+        <div className="w-full max-w-xl">
+          <TextInput
+            placeholder="In der Sammlung suchen"
+            value={searchValue}
+            onChange={(e) => setSearchValue(e.target.value)}
+            onKeyDown={handleKeyDown}
+            leftSection={<IconSearch size={20} />}
+            size="lg"
+            radius="xl"
+            styles={(theme) => ({
+              input: {
+                backgroundColor: colorScheme === 'dark' ? theme.colors.dark[6] : 'white',
+                border: 'none',
+                fontSize: '18px',
+                height: '56px',
+                color: colorScheme === 'dark' ? theme.white : theme.colors.gray[9],
+                '&::placeholder': {
+                  color: colorScheme === 'dark' ? theme.colors.gray[5] : theme.colors.gray[6],
+                },
+              },
+              leftSection: {
+                color: colorScheme === 'dark' ? theme.colors.gray[5] : theme.colors.gray[6],
+              },
+              wrapper: {
+                backgroundColor: colorScheme === 'dark' ? theme.colors.dark[6] : 'white',
+                borderRadius: '12px',
+                boxShadow: colorScheme === 'dark' 
+                  ? '0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2)'
+                  : '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+              },
+            })}
+            maxLength={128}
+            autoFocus
+          />
         </div>
       </div>
     </Modal>
