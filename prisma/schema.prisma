@@ -125,22 +125,14 @@ model Artist {
   perObjectRef     Json?   @map("per_object_ref")
   lastModified     DateTime? @map("last_modified")
   
-  // Legacy fields for backward compatibility (optional)
-  first            String?
-  name             String?
-  birthPrefix      String? @map("birth_prefix")
-  birthDate        String? @map("birth_date")
-  birthPlace       String? @map("birth_place")
-  birthCountry     String? @map("birth_country")
-  deathPrefix      String? @map("death_prefix")
-  deathDate        String? @map("death_date")
-  deathPlace       String? @map("death_place")
-  deathCountry     String? @map("death_country")
-  lifeDataCombined String? @map("life_data_combined")
-  nationality      String?
-  currentLocation  String? @map("current_location")
-  gender           String?
-  type             String?
+  // Derived fields from available data
+  first            String?  // Extracted from PerPersonTxt_en
+  name             String?  // Extracted from PerPersonTxt_en
+  birthDate        String?  @map("birth_date")  // From PerBirthYearTxt
+  birthPlace       String?  @map("birth_place") // Extracted from PerDateTxt_en
+  deathDate        String?  @map("death_date")  // Extracted from PerDateTxt_en
+  deathPlace       String?  @map("death_place") // Extracted from PerDateTxt_en
+  lifeDataCombined String?  @map("life_data_combined") // From PerDateTxt_en
 }
 
 model Category {
