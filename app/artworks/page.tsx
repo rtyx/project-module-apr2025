@@ -17,6 +17,7 @@ import { ArtworkTableSkeleton } from '@/app/ui/artworks/artwork-table-skeleton';
 import { ArtworkMasonrySkeleton } from '@/app/ui/artworks/artwork-masonry-skeleton';
 
 import { FiltersModal } from '@/app/ui/artworks/filters-modal';
+import { SearchChip } from '@/app/ui/artworks/search-chip';
 import { useArtworksInfiniteSearch } from '@/app/ui/artworks/use-artworks-infinite-search';
 
 export default function Page() {
@@ -58,11 +59,23 @@ export default function Page() {
 
   return (
     <Box>
-      <Box>
-        <Group justify="space-between" mb="xl">
+      {/* Sticky Header with Search Chip, Filters, and View Selector */}
+              <Box 
+          style={{ 
+            position: 'sticky', 
+            top: 0, 
+            zIndex: 100,
+            padding: '8px 8px',
+          }}
+        >
+        <Group justify="space-between">
           <Box>
-            {(!search && !fromYear && !toYear && !artist && categories.length === 0 && keywords.length === 0) ? null : (
-              <Title>{total} Resultate</Title>
+            {search && (
+              <SearchChip
+                searchTerm={search}
+                resultCount={total}
+                onClear={() => setSearch('')}
+              />
             )}
           </Box>
           <Group>
@@ -80,9 +93,8 @@ export default function Page() {
             <ViewSelector value={viewType} onChange={(value) => setViewType(value)} />
           </Group>
         </Group>
-
       </Box>
-      <Space h={12} />
+
       {(!artworks || artworks.length === 0) && !loading && (
         <Center h={300}>
           <Stack>

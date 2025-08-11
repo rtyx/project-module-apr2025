@@ -69,9 +69,11 @@ export function FilterButton({
   className,
   hasActiveFilters = false
 }: FilterButtonProps) {
+  const { colorScheme } = useMantineColorScheme();
+  
   return (
     <MantineButton 
-      variant={variant} 
+      variant="subtle" 
       onClick={onClick} 
       size={size} 
       radius="xl" 
@@ -80,6 +82,15 @@ export function FilterButton({
       h={40} 
       style={{ minWidth: 'unset' }}
       className={className}
+      styles={(theme) => ({
+        root: {
+          backgroundColor: colorScheme === 'dark' ? theme.black : theme.white,
+          color: colorScheme === 'dark' ? theme.white : theme.black,
+          '&:hover': {
+            backgroundColor: colorScheme === 'dark' ? theme.colors.gray[8] : theme.colors.gray[1],
+          },
+        },
+      })}
     >
       <IconFilter size={18} />
     </MantineButton>
