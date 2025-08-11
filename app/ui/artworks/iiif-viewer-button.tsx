@@ -23,9 +23,15 @@ export function IIIFViewerButton({
 }: IIIFViewerButtonProps) {
   const { openViewer } = useIIIFViewer();
 
+  const handleClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    openViewer(artworkId);
+  };
+
   const button = (
     <ActionIcon
-      onClick={() => openViewer(artworkId)}
+      onClick={handleClick}
       variant={variant}
       size={size}
       className={className}

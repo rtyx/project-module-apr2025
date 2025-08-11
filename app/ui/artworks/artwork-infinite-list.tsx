@@ -2,6 +2,7 @@ import { Box } from '@mantine/core';
 import { useEffect, useRef } from 'react';
 import { ArtworkMasonry } from './artwork-masonry';
 import { ArtworkTable } from './artwork-table';
+import { IIIFViewerProvider } from './iiif-viewer-provider';
 import { Artwork } from '@prisma/client';
 
 interface ArtworkInfiniteListProps {
@@ -44,21 +45,23 @@ export function ArtworkInfiniteList({
   }, [hasNextPage, isFetchingNextPage, onLoadMore]);
 
   return (
-    <div>
-      {viewType === 'grid' ? (
-        <Box>
-          <ArtworkMasonry artworks={artworks} />
-          {hasNextPage && (
-            <Box 
-              ref={sentinelRef} 
-              h={20} 
-              style={{ visibility: 'hidden' }}
-            />
-          )}
-        </Box>
-      ) : (
-        <ArtworkTable artworks={artworks} />
-      )}
-    </div>
+    <IIIFViewerProvider>
+      <div>
+        {viewType === 'grid' ? (
+          <Box>
+            <ArtworkMasonry artworks={artworks} />
+            {hasNextPage && (
+              <Box 
+                ref={sentinelRef} 
+                h={20} 
+                style={{ visibility: 'hidden' }}
+              />
+            )}
+          </Box>
+        ) : (
+          <ArtworkTable artworks={artworks} />
+        )}
+      </div>
+    </IIIFViewerProvider>
   );
 }

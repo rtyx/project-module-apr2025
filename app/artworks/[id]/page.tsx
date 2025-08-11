@@ -49,7 +49,6 @@ export default function ArtworkDetail({ params }: PageProps) {
 
   const backUrl = searchParams.get('backUrl') || '/artworks';
 
-
   useEffect(() => {
     const getParams = async () => {
       const { id: artworkId } = await params;
@@ -119,6 +118,8 @@ export default function ArtworkDetail({ params }: PageProps) {
                     size="md"
                     variant="default"
                     className={styles.glassButton}
+                    showTooltip={true}
+                    tooltipLabel="Hochauflösende Ansicht"
                   />
                 )}
               </Group>

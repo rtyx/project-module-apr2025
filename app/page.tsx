@@ -7,6 +7,7 @@ import {
   ThemesGrid, 
   Footer 
 } from '@/app/ui/homepage';
+import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
 
 import { Sidebar } from '@/app/ui/sidebar';
 import { AppShell, useMantineColorScheme } from '@mantine/core';
@@ -45,13 +46,15 @@ export default function Homepage() {
         </AppShell.Navbar>
 
         <AppShell.Main style={{ background: 'transparent' }}>
-          <HeroImage artworkId={569} />
-          <HeroSection />
-          <main>
-            <FavoritesSection />
-            <ThemesGrid />
-          </main>
-          <Footer />
+          <IIIFViewerProvider>
+            <HeroImage artworkId={569} />
+            <HeroSection />
+            <main>
+              <FavoritesSection />
+              <ThemesGrid />
+            </main>
+            <Footer />
+          </IIIFViewerProvider>
         </AppShell.Main>
       </AppShell>
     </CloudBackground>

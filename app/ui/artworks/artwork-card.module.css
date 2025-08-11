@@ -33,7 +33,7 @@
   pointer-events: none;
 }
 
-.favoriteButton {
+.buttonsGroup {
   position: absolute;
   bottom: 12px;
   right: 12px;

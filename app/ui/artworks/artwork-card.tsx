@@ -1,10 +1,11 @@
 'use client';
 
-import { Card, Image, Text, Stack, Box, Space } from '@mantine/core';
+import { Card, Image, Text, Stack, Box, Space, Group } from '@mantine/core';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { ArtworkArtisticMovement } from './artwork-artistic-movement';
 import { FavoriteButton } from './favorite-button';
+import { IIIFViewerButton } from './iiif-viewer-button';
 import styles from './artwork-card.module.css';
 import type { Artwork } from '@/app/lib/types';
 
@@ -28,9 +29,19 @@ export function ArtworkCard({ artwork, showArtistName = true }: { artwork: Artwo
             className={styles.image}
           />
           <Box className={styles.overlay}>
-            <Box className={styles.favoriteButton}>
+            <Group gap="xs" className={styles.buttonsGroup}>
+              {artwork.multimediaReference && (
+                <IIIFViewerButton
+                  artworkId={artwork.id.toString()}
+                  size="sm"
+                  variant="transparent"
+                  className={styles.whiteHeart}
+                  showTooltip={true}
+                  tooltipLabel="Hochauflösende Ansicht"
+                />
+              )}
               <FavoriteButton artworkId={artwork.id.toString()} size="sm" variant="transparent" className={styles.whiteHeart} />
-            </Box>
+            </Group>
             <Text className={styles.title} size="lg" fw={600}>
               {artwork.title || 'Kein Titel'}
             </Text>

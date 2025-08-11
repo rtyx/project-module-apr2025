@@ -15,14 +15,18 @@ export function useIIIFViewer() {
     const params = new URLSearchParams(searchParams);
     params.set('viewer', 'open');
     params.set('artworkId', id);
-    router.push(`${pathname}?${params.toString()}`);
+    
+    // Use replace with scroll: false to prevent scroll reset
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   }, [searchParams, router, pathname]);
 
   const closeViewer = useCallback(() => {
     const params = new URLSearchParams(searchParams);
     params.delete('viewer');
     params.delete('artworkId');
-    router.push(`${pathname}?${params.toString()}`);
+    
+    // Use replace with scroll: false to prevent scroll reset
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   }, [searchParams, router, pathname]);
 
   return {

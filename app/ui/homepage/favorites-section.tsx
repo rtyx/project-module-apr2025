@@ -78,11 +78,11 @@ export function FavoritesSection() {
             <Text size="md" c="dimmed">
               Favoriten werden geladen...
             </Text>
-          ) : favoriteArtworks.length === 0 ? (
+            ) : favoriteArtworks.length === 0 ? (
             <Text size="md" c="dimmed">
               Keine Favoriten gefunden.
             </Text>
-          ) : (
+            ) : (
             <SimpleGrid 
               cols={{ base: 1, xs: 2, sm: 3, md: 4, lg: 5 }}
               spacing={{ base: "md", sm: "lg" }}
@@ -91,7 +91,7 @@ export function FavoritesSection() {
                 <ArtworkCard key={artwork.id} artwork={artwork} />
               ))}
             </SimpleGrid>
-          )}
+            )}
         </Stack>
       </Container>
     </section>
