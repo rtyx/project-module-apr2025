@@ -22,13 +22,12 @@ import Link from 'next/link';
 
 import { BackButton } from '@/app/ui/button';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
-import { CheckedLabel } from '@/app/ui/artworks/checked-label';
 import { FavoriteButton } from '@/app/ui/artworks/favorite-button';
-import { ColorPalette } from '@/app/ui/artworks/color-palette';
 import { IIIFViewerButton } from '@/app/ui/artworks/iiif-viewer-button';
 import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
 
 import { CloudBackground } from '@/app/ui/artworks/cloud-background';
+import { RelatedMultimediaObjects } from '@/app/ui/artworks/related-multimedia-objects';
 import styles from './artwork-detail.module.css';
 
 // Use the inferred type from Prisma operations
@@ -331,13 +330,9 @@ export default function ArtworkDetail({ params }: PageProps) {
             
             {/* Related Objects */}
             {artwork.multimediaObjectReferences && artwork.multimediaObjectReferences.length > 0 && (
-              <ArtworkDetailAttribute 
-                label={`Verwandte Objekte (${artwork.multimediaObjectReferences.length})`} 
-                value={artwork.multimediaObjectReferences.map((ref: any, index: number) => 
-                  `Objekt ${ref.mulObjectId} (${ref.itemCount} Elemente)${ref.referenceType ? ` (Typ: ${ref.referenceType})` : ''}`
-                ).join(', ')} 
-                persons={artwork.persons}
-              ></ArtworkDetailAttribute>
+              <RelatedMultimediaObjects 
+                multimediaObjectReferences={artwork.multimediaObjectReferences}
+              />
             )}
           </Box>
         </div>

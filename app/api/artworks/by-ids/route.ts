@@ -24,43 +24,86 @@ export async function GET(request: Request) {
     }
 
     // Fetch artworks by IDs
-    const artworks = await prisma.artwork.findMany({
+    const artworks = await (prisma as any).object.findMany({
       where: {
         id: {
           in: ids
         }
       },
+      include: {
+        category: true,
+        systematic: true,
+        personReferences: {
+          include: {
+            person: true
+          },
+          orderBy: {
+            sortOrder: 'asc'
+          }
+        },
+        contentDescriptions: {
+          include: {
+            artisticMovement: true,
+            keyword: true,
+            place: true,
+            contentType: true
+          }
+        },
+        multimediaItems: {
+          where: {
+            isMainImage: true
+          }
+        }
+      },
       orderBy: {
-        title: 'asc'
+        titleTxt: 'asc'
       }
     });
 
-    // Process image URLs for artworks that have images
+    // Transform the data to match the Artwork interface and process image URLs
     const processedArtworks = await Promise.all(
       artworks.map(async (artwork: any) => {
-        if (!artwork.hasImageInS3) {
-          return artwork;
-        }
-
-        // Use the artwork ID directly instead of the unreliable multimediaReference
-        let url = `img/${artwork.id}.jpg`;
-
-        if (imgSize === '200') {
-          url = `thumbnails_200/${artwork.id}.jpg`;
-        }
-
-        if (imgSize === '400') {
-          url = `thumbnails_400/${artwork.id}.jpg`;
-        }
-
-        if (imgSize === '514') {
-          url = `thumbnails_514/${artwork.id}.jpg`;
-        }
-
-        return ({
+        // Transform to match Artwork interface
+        const transformedArtwork = {
           ...artwork,
-          imageUrl: await getSignedImageUrl(url)
-        });
+          // Computed fields for backward compatibility
+          title: artwork.titleTxt || artwork.titleDateEn || artwork.titleDateDe,
+          technique: artwork.materialTechniqueEn || artwork.materialTechniqueDe,
+          dimensions: artwork.dimensionsEn || artwork.dimensionsDe,
+          credit: artwork.creditlineEn || artwork.creditlineDe,
+          date: artwork.dateEn || artwork.dateDe,
+          duration: artwork.durationEn || artwork.durationDe,
+          hasImageInS3: artwork.multimediaItems.length > 0,
+          persons: artwork.personReferences.map((pr: any) => pr.personId),
+          personsDisplay: artwork.personListEn || artwork.personListDe,
+          keywords: artwork.contentDescriptions
+            .filter((cd: any) => cd.keyword)
+            .map((cd: any) => cd.keyword!.nameEn || cd.keyword!.nameDe),
+          movements: artwork.contentDescriptions
+            .filter((cd: any) => cd.artisticMovement)
+            .map((cd: any) => cd.artisticMovement!.nameEn || cd.artisticMovement!.nameDe),
+          place: artwork.contentDescriptions
+            .find((cd: any) => cd.place)?.place?.nameEn || 
+            artwork.contentDescriptions
+              .find((cd: any) => cd.place)?.place?.nameDe || null
+        };
+
+        // Add image URL if the artwork has images
+        if (transformedArtwork.hasImageInS3) {
+          let url = `img/${artwork.id}.jpg`;
+
+          if (imgSize === '200') {
+            url = `thumbnails_200/${artwork.id}.jpg`;
+          } else if (imgSize === '400') {
+            url = `thumbnails_400/${artwork.id}.jpg`;
+          } else if (imgSize === '514') {
+            url = `thumbnails_514/${artwork.id}.jpg`;
+          }
+
+          transformedArtwork.imageUrl = await getSignedImageUrl(url);
+        }
+
+        return transformedArtwork;
       })
     );
 

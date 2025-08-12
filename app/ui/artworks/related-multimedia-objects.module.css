@@ -1,0 +1,37 @@
+.container {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.masonry {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.item {
+  width: 100%;
+  break-inside: avoid;
+  display: block;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+  .masonry {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .column {
+    gap: 16px;
+  }
+}
