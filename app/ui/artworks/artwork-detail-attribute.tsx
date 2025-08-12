@@ -1,4 +1,4 @@
-import { Stack, Text } from '@mantine/core';
+import { Box, Text, useMantineColorScheme } from '@mantine/core';
 import { ReactNode, isValidElement } from 'react';
 import { isArray } from 'is-what';
 import Link from 'next/link';
@@ -26,6 +26,8 @@ export function ArtworkDetailAttribute({ label, value, queryParam, persons }: {
   queryParam?: string,
   persons?: number[]
 }) {
+  const { colorScheme } = useMantineColorScheme();
+  
   if (!value || (typeof value === 'string' && value.length === 0) || (Array.isArray(value) && value.length === 0)) {
     return <></>;
   }
@@ -33,14 +35,14 @@ export function ArtworkDetailAttribute({ label, value, queryParam, persons }: {
   // Special handling for person names - make them clickable links
   const renderPersonNames = (displayText: string, personIds: number[]) => {
     if (!personIds || personIds.length === 0) {
-      return <Text>{displayText}</Text>;
+      return <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"}>{displayText}</Text>;
     }
 
     // Split the display text by common separators and create clickable links
     const parts = displayText.split(/[,;]/).map(part => part.trim()).filter(part => part);
     
     return (
-      <Text>
+      <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"}>
         {parts.map((part, index) => {
           // Find the corresponding person ID (this is a simplified approach)
           // In a real implementation, you might want to map names to IDs more precisely
@@ -68,29 +70,31 @@ export function ArtworkDetailAttribute({ label, value, queryParam, persons }: {
     );
   };
 
-  return <Stack mb={12} align="flex-start" gap={0}>
-    <Text size="sm" c="gray.6" fw={500}>
-      {label}
-    </Text>
-    {typeof value === 'string' && persons && (label.toLowerCase().includes('künstler') || label.toLowerCase().includes('artist')) ? (
-      renderPersonNames(value, persons)
-    ) : typeof value === 'string' ? (
-      <ArtworkDetailAttributeValue value={value} queryParam={queryParam}></ArtworkDetailAttributeValue>
-    ) : isArray(value) ? (
-      value.map((v, index) =>
-        <ArtworkDetailAttributeValue key={index} value={v as string} queryParam={queryParam}></ArtworkDetailAttributeValue>
-      )
-    ) : typeof value === 'object' && value !== null ? (
-      // Handle object values (like category, systematic, etc.)
-      <ArtworkDetailAttributeValue 
-        value={getDisplayNameFromObject(value)} 
-        queryParam={queryParam}
-      />
-    ) : isValidElement(value) ? (
-      // Handle React components (like color palette)
-      <div>{value}</div>
-    ) : (
-      <div>{String(value)}</div>
-    )}
-  </Stack>;
+  return (
+    <Box mb={8}>
+      <Text size="xs" c="gray.5" fw={400}>
+        {label}
+      </Text>
+      {typeof value === 'string' && persons && (label.toLowerCase().includes('künstler') || label.toLowerCase().includes('artist')) ? (
+        renderPersonNames(value, persons)
+      ) : typeof value === 'string' ? (
+        <ArtworkDetailAttributeValue value={value} queryParam={queryParam}></ArtworkDetailAttributeValue>
+      ) : isArray(value) ? (
+        value.map((v, index) =>
+          <ArtworkDetailAttributeValue key={index} value={v as string} queryParam={queryParam}></ArtworkDetailAttributeValue>
+        )
+      ) : typeof value === 'object' && value !== null ? (
+        // Handle object values (like category, systematic, etc.)
+        <ArtworkDetailAttributeValue 
+          value={getDisplayNameFromObject(value)} 
+          queryParam={queryParam}
+        />
+      ) : isValidElement(value) ? (
+        // Handle React components (like color palette)
+        <div>{value}</div>
+      ) : (
+        <div>{String(value)}</div>
+      )}
+    </Box>
+  );
 } 

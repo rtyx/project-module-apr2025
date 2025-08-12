@@ -201,36 +201,22 @@ export default function ArtworkDetail({ params }: PageProps) {
               <ArtworkDetailAttribute label="Massangaben" value={artwork.dimensions} persons={artwork.persons}></ArtworkDetailAttribute>
               <ArtworkDetailAttribute label="Dauer" value={artwork.duration} persons={artwork.persons}></ArtworkDetailAttribute>
             </Group>
-            <Space h={12}></Space>
             
             <ArtworkDetailAttribute label="Inventarnummer" value={artwork.id} persons={artwork.persons}></ArtworkDetailAttribute>
-            <Space h={12}></Space>
             <ArtworkDetailAttribute label="Edition Nr." value={artwork.editionTextNumber} persons={artwork.persons}></ArtworkDetailAttribute>
-            <Space h={12}></Space>
             <ArtworkDetailAttribute label="Edition" value={artwork.editionText} persons={artwork.persons}></ArtworkDetailAttribute>
-            <Space h={12}></Space>
             
             <ArtworkDetailAttribute label="Creditline" value={artwork.credit} persons={artwork.persons}></ArtworkDetailAttribute>
-            <Space h={12}></Space>
             <ArtworkDetailAttribute label="Zugangsjahr" value={artwork.acquisitionYear} persons={artwork.persons}></ArtworkDetailAttribute>
-            <Space h={12}></Space>
             <ArtworkDetailAttribute label="Gattung" value={artwork.category} queryParam="categories" persons={artwork.persons}></ArtworkDetailAttribute>
-            <Space h={12}></Space>
             
             <ArtworkDetailAttribute label="Klassifizierung" value={artwork.systematic} persons={artwork.persons}></ArtworkDetailAttribute>
-            <Space h={12}></Space>
             <ArtworkDetailAttribute label="Kunstströmung" value={artwork.movements} persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={16}></Space>
             
             <Space h={16}></Space>
             
             <ArtworkDetailAttribute label="Schlagworte" value={artwork.keywords} queryParam="keywords" persons={artwork.persons}></ArtworkDetailAttribute>
-            
-            {/* Detailed Provenance Chain */}
-                        {/* Additional Information Section */}
-            <Space h={24}></Space>
-            <Divider />
-            <Space h={16}></Space>
             
             {/* Brief Description */}
             {artwork.briefDescriptionDe && (
