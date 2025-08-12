@@ -1,5 +1,5 @@
 import { Stack, Text } from '@mantine/core';
-import { ReactNode } from 'react';
+import { ReactNode, isValidElement } from 'react';
 import { isArray } from 'is-what';
 import Link from 'next/link';
 import { ArtworkDetailAttributeValue } from '@/app/ui/artworks/artwork-detail-attribute-value';
@@ -86,6 +86,9 @@ export function ArtworkDetailAttribute({ label, value, queryParam, persons }: {
         value={getDisplayNameFromObject(value)} 
         queryParam={queryParam}
       />
+    ) : isValidElement(value) ? (
+      // Handle React components (like color palette)
+      <div>{value}</div>
     ) : (
       <div>{String(value)}</div>
     )}

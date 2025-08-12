@@ -38,6 +38,7 @@ export interface Artwork {
   contentDescriptions?: ContentDescription[];
   multimediaObjectReferences?: MultimediaObjectReference[];
   multimediaItems?: MultimediaItem[];
+  ownershipEntries?: OwnershipEntry[];
   
   // Computed fields for backward compatibility
   title?: string | null;
@@ -48,6 +49,20 @@ export interface Artwork {
   duration?: string | null;
   hasImageInS3?: boolean;
   imageUrl?: string | null;
+  
+  // Additional fields from API response
+  provenanceLiterature?: string | null;
+  aboutProvenanceDe?: string | null;
+  aboutProvenanceEn?: string | null;
+  multimediaReference?: string | null;
+  briefDescriptionSourceDe?: string | null;
+  briefDescriptionSourceEn?: string | null;
+  provenanceWithoutDateDe?: string | null;
+  provenanceWithoutDateEn?: string | null;
+  provenanceText?: string | null;
+  inscriptionDe?: string | null;
+  inscriptionEn?: string | null;
+  currentLocation?: string | null;
   persons?: number[];
   personsDisplay?: string | null;
   keywords?: string[];

@@ -30,7 +30,12 @@ export async function getArtwork(id: number): Promise<Artwork> {
             { isDefault: 'desc' }
           ]
         },
-        multimediaObjectReferences: true
+        multimediaObjectReferences: true,
+        ownershipEntries: {
+          orderBy: {
+            sortOrder: "asc"
+          }
+        }
       }
     });
 
