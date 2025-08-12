@@ -8,10 +8,10 @@ datasource db {
   url      = env("POSTGRES_URL_NON_POOLING")
 }
 
-model Artwork {
+model Object {
   id                  Int      @id
   
-  // Core artwork information
+  // Core object information
   titleTxt            String?  @map("title_txt")
   titleDateEn         String?  @map("title_date_en")
   titleDateDe         String?  @map("title_date_de")
@@ -90,6 +90,26 @@ model Artwork {
   bernerAmpelEn       String?  @map("berner_ampel_en")
   bernerAmpelDe       String?  @map("berner_ampel_de")
   
+  // Category relationship
+  categoryId          Int?     @map("category_id")
+  category            Category? @relation(fields: [categoryId], references: [id])
+  
+  // Systematic relationship
+  systematicId        Int?     @map("systematic_id")
+  systematic          Systematic? @relation(fields: [systematicId], references: [id])
+  
+  // Reverse relationships
+  personReferences           PersonReference[]
+  objectReferences           ObjectReference[]
+  objectGroupReferences      ObjectGroupReference[]
+  currentLocationReferences  CurrentLocationReference[]
+  ownershipStatusReferences  OwnershipStatusReference[]
+  ownershipEntries           OwnershipEntry[]
+  onlineCollectionReferences OnlineCollectionReference[]
+  multimediaObjectReferences MultimediaObjectReference[]
+  contentDescriptions        ContentDescription[]
+  multimediaItems            MultimediaItem[]
+  
   // Complex nested structures as JSON fields
   categoryVoc         Json?    @map("category_voc")
   systematicsVoc      Json?    @map("systematics_voc")
@@ -112,37 +132,354 @@ model Artwork {
   lastModified        DateTime? @map("last_modified")
 }
 
-model Artist {
-  id               Int     @id
-  perPersonTxtEn   String? @map("per_person_txt_en")
-  perPersonTxtDe   String? @map("per_person_txt_de")
-  perPersonSortTxt String? @map("per_person_sort_txt")
-  perBirthYearTxt  Int?    @map("per_birth_year_txt")
-  perDateTxtEn     String? @map("per_date_txt_en")
-  perDateTxtDe     String? @map("per_date_txt_de")
-  perGndLinkTxt    String? @map("per_gnd_link_txt")
-  perUrlGrp        Json?   @map("per_url_grp")
-  perObjectRef     Json?   @map("per_object_ref")
-  lastModified     DateTime? @map("last_modified")
-  
-  // Derived fields from available data
-  first            String?  // Extracted from PerPersonTxt_en
-  name             String?  // Extracted from PerPersonTxt_en
-  birthDate        String?  @map("birth_date")  // From PerBirthYearTxt
-  birthPlace       String?  @map("birth_place") // Extracted from PerDateTxt_en
-  deathDate        String?  @map("death_date")  // Extracted from PerDateTxt_en
-  deathPlace       String?  @map("death_place") // Extracted from PerDateTxt_en
-  lifeDataCombined String?  @map("life_data_combined") // From PerDateTxt_en
-}
+
 
 model Category {
-  name String @id
+  id        Int      @id // Use nodeId as primary key
+  nameEn    String?  // From categoryVoc.LabelTxt_en
+  nameDe    String   // From categoryVoc.LabelTxt_de
+  nameEnPl  String?  // From categoryVoc.LabelTxt_ab
+  nameDePl  String?  // From categoryVoc.LabelTxt_aa
+  
+  objects   Object[]
+}
+
+model Systematic {
+  id        Int      @id // Use nodeId as primary key
+  nameEn    String   // From systematicsVoc.LabelTxt_en
+  nameDe    String   // From systematicsVoc.LabelTxt_de
+  
+  objects   Object[]
 }
 
 model Keyword {
-  name String @id
+  id        Int      @id // Use nodeId as primary key
+  nameEn    String?  @map("name_en") // Optional since some keywords might only have German names
+  nameDe    String   @map("name_de")
+  
+  contentDescriptions ContentDescription[]
 }
 
-model Movement {
-  name String @id
+// New models for content descriptions
+model ArtisticMovement {
+  id        Int      @id // Use nodeId as primary key
+  nameEn    String   @map("name_en")
+  nameDe    String   @map("name_de")
+  
+  contentDescriptions ContentDescription[]
+}
+
+model Place {
+  id        Int      @id // Use nodeId as primary key
+  nameEn    String?  @map("name_en") // Optional since some places only have German names
+  nameDe    String   @map("name_de")
+  
+  contentDescriptions ContentDescription[]
+}
+
+model ContentType {
+  id        Int      @id // Use nodeId as primary key
+  nameEn    String?  @map("name_en") // Optional since some places only have German names
+  nameDe    String   @map("name_de")
+  
+  contentDescriptions ContentDescription[]
+}
+
+// New models for person references
+model Person {
+  id        Int      @id // Use ReferencedId as primary key
+  nameEn    String   @map("name_en") // From LinkLabelTxt_en
+  nameDe    String   @map("name_de") // From LinkLabelTxt_de
+  dateEn    String?  @map("date_en") // From PerDateTxt_en
+  dateDe    String?  @map("date_de") // From PerDateTxt_de
+  
+  // Additional fields from persons JSON
+  birthYear         Int?     @map("birth_year")        // From PerBirthYearTxt
+  gndLink           String?  @map("gnd_link")          // From PerGNDLinkTxt
+  sortName          String?  @map("sort_name")         // From PerPersonSortTxt
+  urls              Json?    @map("urls")              // From PerURLGrp (array of URLs)
+  objectReferences  Json?    @map("object_references") // From PerObjectRef (objects created by person)
+  
+  // Relations
+  personReferences PersonReference[]
+  
+  @@index([nameEn])
+  @@index([nameDe])
+  @@index([birthYear])
+  @@index([sortName])
+}
+
+model PersonReference {
+  id                Int      @id @default(autoincrement())
+  objectId          Int
+  object            Object   @relation(fields: [objectId], references: [id])
+  
+  // Relations to normalized tables
+  personId          Int
+  person            Person   @relation(fields: [personId], references: [id])
+  
+  // Core person reference data
+  referencedId      Int      @map("referenced_id") // From ReferencedId (same as person.id)
+  
+  // Additional fields from personMultipleRef
+  roleEn            String?  @map("role_en")      // From LinkLabelTxt_en (extracted role)
+  roleDe            String?  @map("role_de")      // From LinkLabelTxt_de (extracted role)
+  sortOrder         Int?     @map("sort_order")   // From SortLnu
+  
+  // Preserve original JSON
+  originalData      Json     @map("original_data")
+  
+  @@index([objectId])
+  @@index([personId])
+  @@index([referencedId])
+  @@index([sortOrder])
+}
+
+// New models for object references
+model ObjectReference {
+  id                Int      @id @default(autoincrement())
+  objectId          Int
+  object            Object   @relation(fields: [objectId], references: [id])
+  
+  // Core object reference data
+  referencedId      Int      @map("referenced_id") // From ReferencedId
+  referenceType     String   @map("reference_type") // "A" or "B" to distinguish the source field
+  
+  // Object metadata
+  titleEn           String?  @map("title_en")     // From ObjTitleDateTxt_en
+  titleDe           String?  @map("title_de")     // From ObjTitleDateTxt_de
+  linkLabelEn       String?  @map("link_label_en") // From LinkLabelTxt_en
+  linkLabelDe       String?  @map("link_label_de") // From LinkLabelTxt_de
+  
+  // Thumbnail information
+  hasThumbnails     Boolean  @default(false)      @map("has_thumbnails")
+  thumbnailCount    Int      @default(0)          @map("thumbnail_count")
+  
+  // Preserve original JSON
+  originalData      Json     @map("original_data")
+  
+  @@index([objectId])
+  @@index([referencedId])
+  @@index([referenceType])
+  @@index([hasThumbnails])
+}
+
+// New model for object group references
+model ObjectGroupReference {
+  id                Int      @id @default(autoincrement())
+  objectId          Int
+  object            Object   @relation(fields: [objectId], references: [id])
+  
+  // Core group reference data
+  groupId           String   @map("group_id")     // Generated unique identifier for the group
+  groupSize         Int      @map("group_size")   // Number of objects in this group
+  
+  // Group metadata
+  referencedIds     Int[]    @map("referenced_ids") // Array of all ReferencedIds in the group
+  
+  // Preserve original JSON
+  originalData      Json     @map("original_data")
+  
+  @@index([objectId])
+  @@index([groupSize])
+  @@index([groupId])
+}
+
+model CurrentLocation {
+  id        Int      @id // Uses NodeId from LocationRoomVoc as primary key
+  nameEn    String?  @map("name_en") // From LabelTxt_en
+  nameDe    String?  @map("name_de") // From LabelTxt_de
+  
+  // Relations
+  currentLocationReferences CurrentLocationReference[]
+}
+
+model CurrentLocationReference {
+  id                Int      @id @default(autoincrement())
+  objectId          Int
+  object            Object   @relation(fields: [objectId], references: [id])
+  
+  // Relations to normalized tables
+  locationId        Int?
+  location          CurrentLocation? @relation(fields: [locationId], references: [id])
+  
+  // Core location data
+  locationVoc       String   @map("location_voc")     // From LocationVoc
+  locationTextEn    String?  @map("location_text_en") // From LocationTxt_en
+  locationTextDe    String?  @map("location_text_de") // From LocationTxt_de
+  
+  // Preserve original JSON
+  originalData      Json     @map("original_data")
+  
+  @@index([objectId])
+  @@index([locationId])
+  @@index([locationVoc])
+}
+
+model OwnershipStatusCategory {
+  id        Int      @id // Uses NodeId from CategoryVoc as primary key
+  nameEn    String?  @map("name_en") // From LabelTxt_en
+  nameDe    String   @map("name_de") // From LabelTxt_de
+  
+  // Relations
+  ownershipStatusReferences OwnershipStatusReference[]
+}
+
+model OwnershipStatusReference {
+  id                Int      @id @default(autoincrement())
+  objectId          Int
+  object            Object   @relation(fields: [objectId], references: [id])
+  
+  // Relations to normalized tables
+  statusCategoryId  Int
+  statusCategory    OwnershipStatusCategory @relation(fields: [statusCategoryId], references: [id])
+  
+  // Preserve original JSON
+  originalData      Json     @map("original_data")
+  
+  @@index([objectId])
+  @@index([statusCategoryId])
+}
+
+model OwnershipEntry {
+  id                Int      @id @default(autoincrement())
+  objectId          Int
+  object            Object   @relation(fields: [objectId], references: [id])
+  
+  // Core ownership data
+  provenanceText   String   @map("provenance_text")   // From ObjProvenanceTxt
+  sourceText       String?  @map("source_text")       // From ObjSourceTxt
+  sortOrder        Int      @map("sort_order")        // From ObjSortLnu
+  
+  // Preserve original JSON
+  originalData      Json     @map("original_data")
+  
+  @@index([objectId])
+  @@index([sortOrder])
+}
+
+model OnlineCollectionReference {
+  id                Int      @id @default(autoincrement())
+  objectId          Int
+  object            Object   @relation(fields: [objectId], references: [id])
+  
+  // Core online collection data
+  referencedId      Int      @map("referenced_id")    // From ReferencedId
+  moduleText        String   @map("module_text")      // From ModuleTxt (should be "OnlineCollection")
+  totalSize         Int      @map("total_size")       // From TotalSizeLnu
+  
+  // Preserve original JSON
+  originalData      Json     @map("original_data")
+  
+  @@index([objectId])
+  @@index([referencedId])
+  @@index([moduleText])
+}
+
+model MultimediaObjectReference {
+  id                Int      @id @default(autoincrement())
+  objectId          Int
+  object            Object   @relation(fields: [objectId], references: [id])
+  
+  // Core multimedia object data
+  referencedId      Int      @map("referenced_id")    // From Referenced_Id
+  mulObjectId       String?  @map("mul_object_id")   // From MulObjectId
+  mulOnlineBoo      String?  @map("mul_online_boo")  // From MulOnlineBoo
+  referenceType     String   @map("reference_type")   // "A" or "B" to distinguish the source field
+  
+  // Thumbnail information
+  hasThumbnails     Boolean  @default(false)          @map("has_thumbnails")
+  thumbnailCount    Int      @default(0)              @map("thumbnail_count")
+  isDefault         Boolean  @default(false)          @map("is_default")
+  
+  // Thumbnail URLs
+  extraSmallUri     String?  @map("extra_small_uri")
+  smallUri          String?  @map("small_uri")
+  mediumUri         String?  @map("medium_uri")
+  largeUri          String?  @map("large_uri")
+  extraLargeUri     String?  @map("extra_large_uri")
+  
+  // Metadata
+  lastModified      DateTime? @map("last_modified")
+  
+  // Preserve original JSON
+  originalData      Json     @map("original_data")
+  
+  @@index([objectId])
+  @@index([referencedId])
+  @@index([referenceType])
+  @@index([hasThumbnails])
+  @@index([mulObjectId])
+}
+
+model ContentDescription {
+  id                Int      @id @default(autoincrement())
+  objectId          Int
+  object            Object   @relation(fields: [objectId], references: [id])
+  
+  // Relations to normalized tables
+  artisticMovementId Int?
+  artisticMovement   ArtisticMovement? @relation(fields: [artisticMovementId], references: [id])
+  
+  keywordId         Int?
+  keyword           Keyword? @relation(fields: [keywordId], references: [id])
+  
+  placeId           Int?
+  place             Place? @relation(fields: [placeId], references: [id])
+  
+  contentTypeId     Int?
+  contentType       ContentType? @relation(fields: [contentTypeId], references: [id])
+  
+  personText        String? @map("person_text") // From ObjPersonTxt
+  
+  // Preserve original JSON
+  originalData      Json     @map("original_data")
+  
+  @@index([objectId])
+  @@index([artisticMovementId])
+  @@index([keywordId])
+  @@index([placeId])
+  @@index([contentTypeId])
+}
+
+// New models for multimedia references
+model MultimediaInternetVoc {
+  id        Int      @id // Use nodeId as primary key
+  nameDe    String   @map("name_de")
+  
+  multimediaItems MultimediaItem[]
+}
+
+model MultimediaItem {
+  id                Int      @id @default(autoincrement())
+  objectId          Int
+  object            Object   @relation(fields: [objectId], references: [id])
+  
+  // Relations to normalized tables
+  internetVocId     Int?
+  internetVoc       MultimediaInternetVoc? @relation(fields: [internetVocId], references: [id])
+  
+  // Core multimedia data
+  referencedId      Int      @map("referenced_id") // From ReferencedId
+  photoCredit       String?  @map("photo_credit")  // From MulPhotocreditTxt
+  isDefault         Boolean  @map("is_default")    // From DefaultBoo
+  isMainImage       Boolean  @default(false)       // NEW: Distinguishes main images from additional images
+  
+  // Thumbnail URLs
+  extraSmallUri     String?  @map("extra_small_uri")
+  smallUri          String?  @map("small_uri")
+  mediumUri         String?  @map("medium_uri")
+  largeUri          String?  @map("large_uri")
+  extraLargeUri     String?  @map("extra_large_uri")
+  
+  // Metadata
+  lastModified      DateTime? @map("last_modified")
+  
+  // Preserve original JSON
+  originalData      Json     @map("original_data")
+  
+  @@index([objectId])
+  @@index([internetVocId])
+  @@index([referencedId])
+  @@index([isMainImage]) // NEW: Index for main image queries
 }

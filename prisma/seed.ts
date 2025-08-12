@@ -1,21 +1,28 @@
-import { seedArtistsNew } from './seedArtistsNew';
-import { seedArtworksNew } from './seedArtworksNew';
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
 async function main() {
-  await seedArtistsNew();
-  await seedArtworksNew();
+  // This is the main seed entry point
+  // Import and run the consolidated seed function
+  console.log('🌱 Starting consolidated seeding process...');
+  
+  try {
+    // Import the consolidated seed function
+    const { seedConsolidated } = await import('./seed-consolidated');
+    await seedConsolidated();
+    console.log('✅ Seeding completed successfully!');
+  } catch (error) {
+    console.error('❌ Error during seeding:', error);
+    throw error;
+  }
 }
 
 main()
-  .then(async () => {
-    console.log('All data successfully seeded!!!');
-    await prisma.$disconnect();
-  })
-  .catch(async (e) => {
+  .catch((e) => {
     console.error(e);
-    await prisma.$disconnect();
     process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
   });
