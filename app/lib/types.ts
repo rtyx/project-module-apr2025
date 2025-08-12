@@ -133,6 +133,14 @@ export interface ContentType {
   nameDe: string;
 }
 
+export interface OwnershipEntry {
+  id: number;
+  objectId: number;
+  sortOrder: number | null;
+  provenanceText: string | null;
+  originalData: any;
+}
+
 export interface ContentDescription {
   id: number;
   objectId: number;
@@ -151,12 +159,20 @@ export interface ContentDescription {
 export interface MultimediaObjectReference {
   id: number;
   objectId: number;
-  referencedId: number;
-  mulObjectId: string | null;
+  mulObjectId: string;
   mulOnlineBoo: string | null;
   referenceType: string;
-  hasThumbnails: boolean;
-  thumbnailCount: number;
+  itemCount: number;
+  sampleThumbnailUri: string | null;
+  lastModified: Date | null;
+  originalData: any;
+}
+
+export interface MultimediaObjectItem {
+  id: number;
+  objectId: number;
+  mulObjectId: string;
+  referencedId: number;
   isDefault: boolean;
   extraSmallUri: string | null;
   smallUri: string | null;

@@ -107,6 +107,7 @@ model Object {
   ownershipEntries           OwnershipEntry[]
   onlineCollectionReferences OnlineCollectionReference[]
   multimediaObjectReferences MultimediaObjectReference[]
+  multimediaObjectItems      MultimediaObjectItem[]
   contentDescriptions        ContentDescription[]
   multimediaItems            MultimediaItem[]
   
@@ -381,15 +382,42 @@ model MultimediaObjectReference {
   objectId          Int
   object            Object   @relation(fields: [objectId], references: [id])
   
-  // Core multimedia object data
-  referencedId      Int      @map("referenced_id")    // From Referenced_Id
-  mulObjectId       String?  @map("mul_object_id")   // From MulObjectId
+  // Core multimedia object data - now grouped by mulObjectId
+  mulObjectId       String   @map("mul_object_id")   // From MulObjectId - this is now the main identifier
   mulOnlineBoo      String?  @map("mul_online_boo")  // From MulOnlineBoo
   referenceType     String   @map("reference_type")   // "A" or "B" to distinguish the source field
   
-  // Thumbnail information
-  hasThumbnails     Boolean  @default(false)          @map("has_thumbnails")
-  thumbnailCount    Int      @default(0)              @map("thumbnail_count")
+  // Count of items within this object
+  itemCount         Int      @default(0)              @map("item_count")
+  
+  // Sample thumbnail from the first item (for display purposes)
+  sampleThumbnailUri String? @map("sample_thumbnail_uri")
+  
+  // Metadata
+  lastModified      DateTime? @map("last_modified")
+  
+  // Preserve original JSON
+  originalData      Json     @map("original_data")
+  
+  @@index([objectId])
+  @@index([mulObjectId])
+  @@index([referenceType])
+  
+  // Ensure uniqueness per object per mulObjectId
+  @@unique([objectId, mulObjectId, referenceType])
+}
+
+// New model for individual multimedia items within objects
+model MultimediaObjectItem {
+  id                Int      @id @default(autoincrement())
+  objectId          Int
+  object            Object   @relation(fields: [objectId], references: [id])
+  
+  // Reference to the parent multimedia object
+  mulObjectId       String   @map("mul_object_id")
+  
+  // Individual item data
+  referencedId      Int      @map("referenced_id")    // From Referenced_Id
   isDefault         Boolean  @default(false)          @map("is_default")
   
   // Thumbnail URLs
@@ -406,10 +434,8 @@ model MultimediaObjectReference {
   originalData      Json     @map("original_data")
   
   @@index([objectId])
-  @@index([referencedId])
-  @@index([referenceType])
-  @@index([hasThumbnails])
   @@index([mulObjectId])
+  @@index([referencedId])
 }
 
 model ContentDescription {
@@ -462,7 +488,7 @@ model MultimediaItem {
   // Core multimedia data
   referencedId      Int      @map("referenced_id") // From ReferencedId
   photoCredit       String?  @map("photo_credit")  // From MulPhotocreditTxt
-  isDefault         Boolean  @map("is_default")    // From DefaultBoo
+  isDefault         Boolean  @default(false)       // From DefaultBoo
   isMainImage       Boolean  @default(false)       // NEW: Distinguishes main images from additional images
   
   // Thumbnail URLs

@@ -21,7 +21,7 @@ function getDisplayNameFromObject(obj: any): string {
 }
 
 export function ArtworkDetailAttribute({ label, value, queryParam, persons }: {
-  label: string,
+  label?: string,
   value: string | null | string[] | ReactNode | any, // Allow any type to handle Category, Systematic, etc.
   queryParam?: string,
   persons?: number[]
@@ -72,10 +72,12 @@ export function ArtworkDetailAttribute({ label, value, queryParam, persons }: {
 
   return (
     <Box mb={8}>
-      <Text size="xs" c="gray.5" fw={400}>
-        {label}
-      </Text>
-      {typeof value === 'string' && persons && (label.toLowerCase().includes('künstler') || label.toLowerCase().includes('artist')) ? (
+      {label && (
+        <Text size="xs" c="gray.5" fw={400}>
+          {label}
+        </Text>
+      )}
+      {typeof value === 'string' && persons && label && (label.toLowerCase().includes('künstler') || label.toLowerCase().includes('artist')) ? (
         renderPersonNames(value, persons)
       ) : typeof value === 'string' ? (
         <ArtworkDetailAttributeValue value={value} queryParam={queryParam}></ArtworkDetailAttributeValue>

@@ -920,27 +920,113 @@ export async function seedConsolidated() {
     // Multimedia object references
     console.log('  🔗 Processing multimedia object references...');
     const multimediaObjectReferenceData = [];
+    const multimediaObjectItemData = [];
+    
     artworks.forEach(artwork => {
-      // Object A multimedia references
+      // Group by MulObjectId for Object A multimedia references
       if (artwork.ObjObjectAMulRef && Array.isArray(artwork.ObjObjectAMulRef)) {
+        const groupedByMulObjectId = new Map();
+        
         artwork.ObjObjectAMulRef.forEach(item => {
+          const mulObjectId = item.MulObjectId;
+          if (!groupedByMulObjectId.has(mulObjectId)) {
+            groupedByMulObjectId.set(mulObjectId, {
+              items: [],
+              sampleThumbnail: null,
+              mulOnlineBoo: item.MulOnlineBoo
+            });
+          }
+          
+          const group = groupedByMulObjectId.get(mulObjectId);
+          group.items.push(item);
+          
+          // Use the first item with thumbnails as sample
+          if (!group.sampleThumbnail && item.Thumbnails && item.Thumbnails.length > 0) {
+            group.sampleThumbnail = item.Thumbnails[0].Sizes?.SmallUri || null;
+          }
+        });
+        
+        // Create one MultimediaObjectReference per MulObjectId
+        groupedByMulObjectId.forEach((group, mulObjectId) => {
           multimediaObjectReferenceData.push({
             objectId: artwork.Id,
-            referencedId: item.Referenced_Id || item.ReferencedId,
+            mulObjectId: mulObjectId,
             referenceType: 'A',
-            originalData: item
+            itemCount: group.items.length,
+            sampleThumbnailUri: group.sampleThumbnail,
+            mulOnlineBoo: group.mulOnlineBoo,
+            originalData: { items: group.items }
+          });
+          
+          // Create individual MultimediaObjectItem records
+          group.items.forEach(item => {
+            multimediaObjectItemData.push({
+              objectId: artwork.Id,
+              mulObjectId: mulObjectId,
+              referencedId: item.Referenced_Id || item.ReferencedId,
+              isDefault: item.DefaultBoo === true,
+              extraSmallUri: item.Thumbnails?.[0]?.Sizes?.ExtraSmallUri || null,
+              smallUri: item.Thumbnails?.[0]?.Sizes?.SmallUri || null,
+              mediumUri: item.Thumbnails?.[0]?.Sizes?.MediumUri || null,
+              largeUri: item.Thumbnails?.[0]?.Sizes?.LargeUri || null,
+              extraLargeUri: item.Thumbnails?.[0]?.Sizes?.ExtraLargeUri || null,
+              lastModified: item.__lastModified ? new Date(item.__lastModified) : null,
+              originalData: item
+            });
           });
         });
       }
       
-      // Object B multimedia references
+      // Group by MulObjectId for Object B multimedia references
       if (artwork.ObjObjectBMulRef && Array.isArray(artwork.ObjObjectBMulRef)) {
+        const groupedByMulObjectId = new Map();
+        
         artwork.ObjObjectBMulRef.forEach(item => {
+          const mulObjectId = item.MulObjectId;
+          if (!groupedByMulObjectId.has(mulObjectId)) {
+            groupedByMulObjectId.set(mulObjectId, {
+              items: [],
+              sampleThumbnail: null,
+              mulOnlineBoo: item.MulOnlineBoo
+            });
+          }
+          
+          const group = groupedByMulObjectId.get(mulObjectId);
+          group.items.push(item);
+          
+          // Use the first item with thumbnails as sample
+          if (!group.sampleThumbnail && item.Thumbnails && item.Thumbnails.length > 0) {
+            group.sampleThumbnail = item.Thumbnails[0].Sizes?.SmallUri || null;
+          }
+        });
+        
+        // Create one MultimediaObjectReference per MulObjectId
+        groupedByMulObjectId.forEach((group, mulObjectId) => {
           multimediaObjectReferenceData.push({
             objectId: artwork.Id,
-            referencedId: item.Referenced_Id || item.ReferencedId,
+            mulObjectId: mulObjectId,
             referenceType: 'B',
-            originalData: item
+            itemCount: group.items.length,
+            sampleThumbnailUri: group.sampleThumbnail,
+            mulOnlineBoo: group.mulOnlineBoo,
+            originalData: { items: group.items }
+          });
+          
+          // Create individual MultimediaObjectItem records
+          group.items.forEach(item => {
+            multimediaObjectItemData.push({
+              objectId: artwork.Id,
+              mulObjectId: mulObjectId,
+              referencedId: item.Referenced_Id || item.ReferencedId,
+              isDefault: item.DefaultBoo === true,
+              extraSmallUri: item.Thumbnails?.[0]?.Sizes?.ExtraSmallUri || null,
+              smallUri: item.Thumbnails?.[0]?.Sizes?.SmallUri || null,
+              mediumUri: item.Thumbnails?.[0]?.Sizes?.MediumUri || null,
+              largeUri: item.Thumbnails?.[0]?.Sizes?.LargeUri || null,
+              extraLargeUri: item.Thumbnails?.[0]?.Sizes?.ExtraLargeUri || null,
+              lastModified: item.__lastModified ? new Date(item.__lastModified) : null,
+              originalData: item
+            });
           });
         });
       }
@@ -954,7 +1040,18 @@ export async function seedConsolidated() {
           skipDuplicates: true
         });
       }
-      console.log(`    ✅ Inserted ${multimediaObjectReferenceData.length} multimedia object references`);
+      console.log(`    ✅ Inserted ${multimediaObjectReferenceData.length} multimedia object references (grouped)`);
+    }
+    
+    if (multimediaObjectItemData.length > 0) {
+      for (let i = 0; i < multimediaObjectItemData.length; i += batchSize) {
+        const batch = multimediaObjectItemData.slice(i, i + batchSize);
+        await prisma.multimediaObjectItem.createMany({
+          data: batch,
+          skipDuplicates: true
+        });
+      }
+      console.log(`    ✅ Inserted ${multimediaObjectItemData.length} multimedia object items`);
     }
 
     console.log('\n🎉 Consolidated seeding completed successfully!');
@@ -973,6 +1070,7 @@ export async function seedConsolidated() {
       prisma.multimediaInternetVoc.count(),
       prisma.multimediaItem.count(),
       prisma.multimediaObjectReference.count(),
+      prisma.multimediaObjectItem.count(),
       prisma.objectGroupReference.count(),
       prisma.objectReference.count(),
       prisma.onlineCollectionReference.count(),
@@ -988,7 +1086,7 @@ export async function seedConsolidated() {
     const entityNames = [
       'ArtisticMovement', 'Object', 'Category', 'ContentDescription', 'ContentType',
       'CurrentLocation', 'CurrentLocationReference', 'Keyword', 'MultimediaInternetVoc',
-      'MultimediaItem', 'MultimediaObjectReference', 'ObjectGroupReference', 'ObjectReference',
+      'MultimediaItem', 'MultimediaObjectReference', 'MultimediaObjectItem', 'ObjectGroupReference', 'ObjectReference',
       'OnlineCollectionReference', 'OwnershipEntry', 'OwnershipStatusCategory',
       'OwnershipStatusReference', 'Person', 'PersonReference', 'Place', 'Systematic'
     ];
@@ -998,7 +1096,7 @@ export async function seedConsolidated() {
     });
 
     // Check if we match the expected counts from the image
-    const expectedCounts = [62, 4160, 33, 14509, 4, 871, 4152, 677, 2, 5463, 8796, 3883, 1558, 1450, 18366, 16, 3697, 1195, 4407, 361, 19];
+    const expectedCounts = [62, 4160, 33, 14509, 4, 871, 4152, 677, 2, 5463, 8796, 0, 3883, 1558, 1450, 18366, 16, 3697, 1195, 4407, 361, 19];
     
     console.log('\n🎯 Comparison with expected counts:');
     entityNames.forEach((name, index) => {

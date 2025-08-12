@@ -149,6 +149,8 @@ export default function ArtworkDetail({ params }: PageProps) {
             </Group>
             <Space h={16}></Space>
             <Title c={colorScheme === 'dark' ? 'gray.2' : 'gray.8'} fw={600}>{artwork.title || 'Kein Titel'}</Title>
+            {/* Date */}
+            {artwork.date}
             <Space h={8}></Space>
 
             {artwork.personsDisplay && (
@@ -189,12 +191,12 @@ export default function ArtworkDetail({ params }: PageProps) {
               </Text>
             )}
             <Space h={16}></Space>
-            
-            {/* Date */}
-            {artwork.date && (
-              <ArtworkDetailAttribute label="Datierung" value={artwork.date} persons={artwork.persons}></ArtworkDetailAttribute>
+
+            {/* Brief Description */}
+            {artwork.briefDescriptionDe && (
+              <ArtworkDetailAttribute value={artwork.briefDescriptionDe} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
-            
+
             {/* Further Titles */}
             {artwork.titleFurtherDe && (
               <ArtworkDetailAttribute label="Weitere Titel" value={artwork.titleFurtherDe} persons={artwork.persons}></ArtworkDetailAttribute>
@@ -207,7 +209,7 @@ export default function ArtworkDetail({ params }: PageProps) {
             
             {/* Dimensions */}
             {artwork.dimensions && (
-              <ArtworkDetailAttribute label="Dimensionen" value={artwork.dimensions} persons={artwork.persons}></ArtworkDetailAttribute>
+              <ArtworkDetailAttribute label="Dimensionen" value={artwork.dimensionsDe} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
             
             {/* Duration (if applicable) */}
@@ -216,12 +218,15 @@ export default function ArtworkDetail({ params }: PageProps) {
             )}
             
             {/* Inventory Number */}
-            <ArtworkDetailAttribute label="Inventarnummer" value={artwork.id} persons={artwork.persons}></ArtworkDetailAttribute>
+            <ArtworkDetailAttribute label="Inventarnummer" value={artwork.inventoryKey} persons={artwork.persons}></ArtworkDetailAttribute>
             
             {/* Creditline */}
             {artwork.credit && (
-              <ArtworkDetailAttribute label="Creditline" value={artwork.credit} persons={artwork.persons}></ArtworkDetailAttribute>
+              <ArtworkDetailAttribute label="Creditline" value={artwork.creditlineDe} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
+
+            {/* Divider */}
+            <Divider my="md" />
             
             {/* Signature/Inscription */}
             {artwork.inscriptionDe && (
@@ -232,6 +237,39 @@ export default function ArtworkDetail({ params }: PageProps) {
             {artwork.acquisitionYear && (
               <ArtworkDetailAttribute label="Zugangsjahr" value={artwork.acquisitionYear} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
+
+            {/* Provenance */}
+            {artwork.ownershipEntries && artwork.ownershipEntries.length > 0 && (
+              <>
+                <Space h={16}></Space>
+                <Text size="xs" c="gray.5" fw={500}>Provenienz</Text>
+                <ul style={{ listStyleType: "decimal", paddingLeft: "1.5rem" }}>
+                  {artwork.ownershipEntries.map((entry: any, index: number) => (
+                    <li key={index} style={{ 
+                      fontSize: "0.875rem", 
+                      color: colorScheme === "dark" ? "#d1d5db" : "#374151",
+                      marginBottom: "0.25rem" 
+                    }}>
+                      {entry.provenanceText}
+                    </li>
+                  ))}
+                </ul>
+                <Space h={16}></Space>
+              </>
+            )}
+
+             {/* Provenance Literature */}
+             {artwork.provenanceLiterature && (
+              <ArtworkDetailAttribute label="Literatur (Provenienz)" value={artwork.provenanceLiterature} persons={artwork.persons}></ArtworkDetailAttribute>
+            )}
+            
+            {/* About Provenance */}
+            {artwork.aboutProvenanceDe && (
+              <ArtworkDetailAttribute label="Zur Provenienz" value={artwork.aboutProvenanceDe} persons={artwork.persons}></ArtworkDetailAttribute>
+            )}
+
+            {/* Divider */}
+            <Divider my="md" />
             
             {/* Category/Object Type */}
             {artwork.category && (
@@ -268,23 +306,6 @@ export default function ArtworkDetail({ params }: PageProps) {
               <ArtworkDetailAttribute label="Inventarschlüssel" value={artwork.inventoryKey} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
             
-            {/* Brief Description */}
-            {artwork.briefDescriptionDe && (
-              <ArtworkDetailAttribute label="Beschreibung" value={artwork.briefDescriptionDe} persons={artwork.persons}></ArtworkDetailAttribute>
-            )}
-            
-
-            
-            {/* Provenance Literature */}
-            {artwork.provenanceLiterature && (
-              <ArtworkDetailAttribute label="Literatur (Provenienz)" value={artwork.provenanceLiterature} persons={artwork.persons}></ArtworkDetailAttribute>
-            )}
-            
-            {/* About Provenance */}
-            {artwork.aboutProvenanceDe && (
-              <ArtworkDetailAttribute label="Zur Provenienz" value={artwork.aboutProvenanceDe} persons={artwork.persons}></ArtworkDetailAttribute>
-            )}
-            
             {/* Content Descriptions */}
             {artwork.contentDescriptions && artwork.contentDescriptions.length > 0 && (
               <>
@@ -303,43 +324,20 @@ export default function ArtworkDetail({ params }: PageProps) {
               </>
             )}
             
-
-            
             {/* Current Location */}
             {artwork.currentLocation && (
               <ArtworkDetailAttribute label="Aktueller Standort" value={artwork.currentLocation} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
-            
-
             
             {/* Related Objects */}
             {artwork.multimediaObjectReferences && artwork.multimediaObjectReferences.length > 0 && (
               <ArtworkDetailAttribute 
                 label={`Verwandte Objekte (${artwork.multimediaObjectReferences.length})`} 
                 value={artwork.multimediaObjectReferences.map((ref: any, index: number) => 
-                  `Referenz-ID: ${ref.referencedId}${ref.referenceType ? ` (Typ: ${ref.referenceType})` : ''}`
+                  `Objekt ${ref.mulObjectId} (${ref.itemCount} Elemente)${ref.referenceType ? ` (Typ: ${ref.referenceType})` : ''}`
                 ).join(', ')} 
                 persons={artwork.persons}
               ></ArtworkDetailAttribute>
-            )}
-            
-            {artwork.ownershipEntries && artwork.ownershipEntries.length > 0 && (
-              <>
-                <Space h={16}></Space>
-                <Text size="sm" c="gray.6" fw={500}>Provenienz (Detailliert)</Text>
-                <ul style={{ listStyleType: "decimal", paddingLeft: "1.5rem" }}>
-                  {artwork.ownershipEntries.map((entry: any, index: number) => (
-                    <li key={index} style={{ 
-                      fontSize: "0.875rem", 
-                      color: colorScheme === "dark" ? "#d1d5db" : "#374151",
-                      marginBottom: "0.25rem" 
-                    }}>
-                      {entry.provenanceText}
-                    </li>
-                  ))}
-                </ul>
-                <Space h={16}></Space>
-              </>
             )}
           </Box>
         </div>
