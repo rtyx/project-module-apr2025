@@ -18,14 +18,12 @@
     "dev": "next dev --turbopack",
     "start": "next start",
     "prisma:generate": "prisma generate",
-    "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",
-    "prisma:reset": "prisma migrate reset --force",
+    "db:reset": "prisma db push --force-reset && pnpm run db:seed",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:setup": "pnpm run db:reset",
     "elasticsearch:index": "tsx scripts/index-elasticsearch.ts",
     "elasticsearch:setup": "tsx scripts/setup-elasticsearch.ts",
-    "elasticsearch:configure-limits": "tsx scripts/configure-opensearch-limits.ts",
-    "aws:create-opensearch": "node scripts/create-opensearch-domain.js",
-    "aws:get-endpoint": "node scripts/get-opensearch-endpoint.js",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage"
@@ -53,6 +51,7 @@
     "@types/openseadragon": "^4.1.0",
     "bcrypt": "^5.1.1",
     "clsx": "^2.1.1",
+    "fast-glob": "^3.3.3",
     "is-what": "^5.2.1",
     "next": "^15.4.1",
     "next-auth": "5.0.0-beta.25",
@@ -62,6 +61,7 @@
     "postgres": "^3.4.6",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "sharp": "^0.34.3",
     "tailwind-merge": "^3.3.1",
     "typescript": "5.7.3",
     "use-debounce": "^10.0.4",
@@ -88,8 +88,7 @@
   },
   "pnpm": {
     "onlyBuiltDependencies": [
-      "bcrypt",
-      "sharp"
+      "bcrypt"
     ]
   },
   "packageManager": "pnpm@10.14.0+sha512.ad27a79641b49c3e481a16a805baa71817a04bbe06a38d17e60e2eaee83f6a146c6a688125f5792e48dd5ba30e7da52a5cda4c3992b9ccf333f9ce223af84748"
