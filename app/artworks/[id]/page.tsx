@@ -112,7 +112,7 @@ export default function ArtworkDetail({ params }: PageProps) {
                   className={styles.glassButton}
                   data-dark={colorScheme === 'dark' || undefined}
                 />
-                {artwork.multimediaReference && (
+                {artwork.hasImageInS3 && (
                   <IIIFViewerButton
                     artworkId={id}
                     size="md"
@@ -145,7 +145,7 @@ export default function ArtworkDetail({ params }: PageProps) {
         <div className={styles.detailsColumn}>
           <Box p="md">
             <Group justify="space-between">
-              <Code style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)' }}>{artwork.inventoryKey}</Code>
+              <Code style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)' }}>{artwork.id}</Code>
               <CheckedLabel checked={!!artwork.checked}></CheckedLabel>
             </Group>
             <Space h={16}></Space>
@@ -190,7 +190,7 @@ export default function ArtworkDetail({ params }: PageProps) {
             )}
             <Space h={16}></Space>
             
-            <ArtworkDetailAttribute label="Weitere Titel" value={artwork.alternativeTitles} persons={artwork.persons}></ArtworkDetailAttribute>
+            <ArtworkDetailAttribute label="Weitere Titel" value={artwork.titleFurtherDe} persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={12}></Space>
             <ArtworkDetailAttribute label="Datierung" value={artwork.date} persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={12}></Space>
@@ -203,11 +203,11 @@ export default function ArtworkDetail({ params }: PageProps) {
             </Group>
             <Space h={12}></Space>
             
-            <ArtworkDetailAttribute label="Inventarnummer" value={artwork.inventoryKey} persons={artwork.persons}></ArtworkDetailAttribute>
+            <ArtworkDetailAttribute label="Inventarnummer" value={artwork.id} persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={12}></Space>
-            <ArtworkDetailAttribute label="Edition Nr." value={artwork.editionNr} persons={artwork.persons}></ArtworkDetailAttribute>
+            <ArtworkDetailAttribute label="Edition Nr." value={artwork.editionTextNumber} persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={12}></Space>
-            <ArtworkDetailAttribute label="Edition" value={artwork.edition} persons={artwork.persons}></ArtworkDetailAttribute>
+            <ArtworkDetailAttribute label="Edition" value={artwork.editionText} persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={12}></Space>
             
             <ArtworkDetailAttribute label="Creditline" value={artwork.credit} persons={artwork.persons}></ArtworkDetailAttribute>
@@ -217,15 +217,160 @@ export default function ArtworkDetail({ params }: PageProps) {
             <ArtworkDetailAttribute label="Gattung" value={artwork.category} queryParam="categories" persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={12}></Space>
             
-            <ArtworkDetailAttribute label="Klassifizierung" value={artwork.systematics} persons={artwork.persons}></ArtworkDetailAttribute>
+            <ArtworkDetailAttribute label="Klassifizierung" value={artwork.systematic} persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={12}></Space>
             <ArtworkDetailAttribute label="Kunstströmung" value={artwork.movements} persons={artwork.persons}></ArtworkDetailAttribute>
             <Space h={16}></Space>
             
-            <ColorPalette artworkId={id} />
             <Space h={16}></Space>
             
             <ArtworkDetailAttribute label="Schlagworte" value={artwork.keywords} queryParam="keywords" persons={artwork.persons}></ArtworkDetailAttribute>
+            
+            {/* Detailed Provenance Chain */}
+                        {/* Additional Information Section */}
+            <Space h={24}></Space>
+            <Divider />
+            <Space h={16}></Space>
+            
+            {/* Brief Description */}
+            {artwork.briefDescriptionDe && (
+              <>
+                <Text size="sm" c="gray.6" fw={500}>Beschreibung</Text>
+                <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"} style={{ whiteSpace: "pre-line" }}>
+                  {artwork.briefDescriptionDe}
+                </Text>
+                <Space h={16}></Space>
+              </>
+            )}
+            
+            {/* Further Titles */}
+            {artwork.titleFurtherDe && (
+              <>
+                <Text size="sm" c="gray.6" fw={500}>Weitere Titel</Text>
+                <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"} style={{ whiteSpace: "pre-line" }}>
+                  {artwork.titleFurtherDe}
+                </Text>
+                <Space h={16}></Space>
+              </>
+            )}
+            
+            {/* Provenance Literature */}
+            {artwork.provenanceLiterature && (
+              <>
+                <Text size="sm" c="gray.6" fw={500}>Literatur (Provenienz)</Text>
+                <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"} style={{ whiteSpace: "pre-line" }}>
+                  {artwork.provenanceLiterature}
+                </Text>
+                <Space h={16}></Space>
+              </>
+            )}
+            
+            {/* About Provenance */}
+            {artwork.aboutProvenanceDe && (
+              <>
+                <Text size="sm" c="gray.6" fw={500}>Zur Provenienz</Text>
+                <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"} style={{ whiteSpace: "pre-line" }}>
+                  {artwork.aboutProvenanceDe}
+                </Text>
+                <Space h={16}></Space>
+              </>
+            )}
+            
+            {/* Content Descriptions */}
+            {artwork.contentDescriptions && artwork.contentDescriptions.length > 0 && (
+              <>
+                <Text size="sm" c="gray.6" fw={500}>Inhaltliche Beschreibungen</Text>
+                {artwork.contentDescriptions.map((cd: any, index: number) => (
+                  <Box key={index} mb={8}>
+                    <Text size="xs" c="gray.5" fw={400}>
+                      {cd.contentType?.nameDe || cd.contentType?.nameEn || "Unbekannt"}
+                    </Text>
+                    <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"}>
+                      {cd.keyword?.nameDe || cd.keyword?.nameEn || cd.artisticMovement?.nameDe || cd.artisticMovement?.nameEn || "Keine Angabe"}
+                    </Text>
+                  </Box>
+                ))}
+                <Space h={16}></Space>
+              </>
+            )}
+            
+            {/* Object Type */}
+            <Space h={16}></Space>
+            <Text size="sm" c="gray.6" fw={500}>Objekttyp</Text>
+            <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"}>
+              {artwork.category?.nameDe || artwork.category?.nameEn || "Keine Angabe"}
+            </Text>
+            
+            {/* Signature/Inscription */}
+            {artwork.inscriptionDe && (
+              <>
+                <Space h={16}></Space>
+                <Text size="sm" c="gray.6" fw={500}>Signatur/Inschrift</Text>
+                <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"} style={{ whiteSpace: "pre-line" }}>
+                  {artwork.inscriptionDe}
+                </Text>
+              </>
+            )}
+            
+            {/* Current Location */}
+            {artwork.currentLocation && (
+              <>
+                <Space h={16}></Space>
+                <Text size="sm" c="gray.6" fw={500}>Aktueller Standort</Text>
+                <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"}>
+                  {artwork.currentLocation}
+                </Text>
+              </>
+            )}
+            
+            {/* Acquisition Information */}
+            {artwork.acquisitionYear && (
+              <>
+                <Space h={16}></Space>
+                <Text size="sm" c="gray.6" fw={500}>Erwerb</Text>
+                <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"}>
+                  {artwork.acquisitionYear}, {artwork.credit}
+                </Text>
+                <Space h={12}></Space>
+              </>
+            )}
+            
+            {/* Related Objects */}
+            {artwork.multimediaObjectReferences && artwork.multimediaObjectReferences.length > 0 && (
+              <>
+                <Space h={16}></Space>
+                <Text size="sm" c="gray.6" fw={500}>Verwandte Objekte ({artwork.multimediaObjectReferences.length})</Text>
+                <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"}>
+                  {artwork.multimediaObjectReferences.map((ref: any, index: number) => (
+                    <span key={index}>
+                      {index > 0 && ", "}
+                      Referenz-ID: {ref.referencedId}
+                      {ref.referenceType && ` (Typ: ${ref.referenceType})`}
+                    </span>
+                  ))}
+                </Text>
+                <Space h={16}></Space>
+              </>
+            )}
+            
+            {artwork.ownershipEntries && artwork.ownershipEntries.length > 0 && (
+              <>
+                <Space h={16}></Space>
+                <Text size="sm" c="gray.6" fw={500}>Provenienz (Detailliert)</Text>
+                <ul style={{ listStyleType: "decimal", paddingLeft: "1.5rem" }}>
+                  {artwork.ownershipEntries.map((entry: any, index: number) => (
+                    <li key={index} style={{ 
+                      fontSize: "0.875rem", 
+                      color: colorScheme === "dark" ? "#d1d5db" : "#374151",
+                      marginBottom: "0.25rem" 
+                    }}>
+                      {entry.provenanceText}
+                    </li>
+                  ))}
+                </ul>
+                <Space h={16}></Space>
+              </>
+            )}
           </Box>
         </div>
       </div>
