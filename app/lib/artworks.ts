@@ -1,118 +1,143 @@
 import { prisma } from './db';
-import type { Artwork, ArtworkWhereInput, ArtworksResponse } from './types';
-
-export async function getArtworks(
-  query: string, 
-  currentPage: number,
-  filters?: {
-    category?: string;
-    technique?: string;
-    dateFrom?: string;
-    dateTo?: string;
-    movement?: string;
-    keyword?: string;
-  }
-): Promise<ArtworksResponse> {
-  try {
-    const limit = 10;
-    const skip = (currentPage - 1) * limit;
-
-    // Build where clause
-    const where: ArtworkWhereInput = {};
-    
-    if (query) {
-      where.OR = [
-        { title: { contains: query, mode: 'insensitive' } },
-        { alternativeTitles: { contains: query, mode: 'insensitive' } },
-        { technique: { contains: query, mode: 'insensitive' } },
-        { credit: { contains: query, mode: 'insensitive' } },
-        { place: { contains: query, mode: 'insensitive' } },
-      ];
-    }
-
-    if (filters?.category) {
-      where.category = filters.category;
-    }
-
-    if (filters?.technique) {
-      where.technique = { contains: filters.technique, mode: 'insensitive' };
-    }
-
-    if (filters?.dateFrom || filters?.dateTo) {
-      where.dateFrom = {};
-      if (filters.dateFrom) {
-        where.dateFrom.gte = parseInt(filters.dateFrom);
-      }
-      if (filters.dateTo) {
-        where.dateFrom.lte = parseInt(filters.dateTo);
-      }
-    }
-
-    if (filters?.movement) {
-      where.movements = { has: filters.movement };
-    }
-
-    if (filters?.keyword) {
-      where.keywords = { has: filters.keyword };
-    }
-
-    const [artworks, total] = await Promise.all([
-      prisma.artwork.findMany({
-        where,
-        skip,
-        take: limit,
-        orderBy: { title: 'asc' },
-      }),
-      prisma.artwork.count({ where }),
-    ]);
-
-    return {
-      data: artworks,
-      pagination: {
-        page: currentPage,
-        limit,
-        total,
-        totalPages: Math.ceil(total / limit),
-      },
-    };
-  } catch (error) {
-    console.error('Error fetching artworks:', error);
-    throw new Error('Failed to fetch artworks');
-  }
-}
+import type { Artwork } from './types';
 
 export async function getArtwork(id: number): Promise<Artwork> {
   try {
-    const artwork = await prisma.artwork.findUnique({
+    const artwork = await (prisma as any).object.findUnique({
       where: { id },
+      include: {
+        category: true,
+        systematic: true,
+        personReferences: {
+          include: {
+            person: true
+          },
+          orderBy: {
+            sortOrder: 'asc'
+          }
+        },
+        contentDescriptions: {
+          include: {
+            artisticMovement: true,
+            keyword: true,
+            place: true,
+            contentType: true
+          }
+        },
+        multimediaItems: {
+          orderBy: [
+            { isMainImage: 'desc' },
+            { isDefault: 'desc' }
+          ]
+        },
+        multimediaObjectReferences: true
+      }
     });
 
     if (!artwork) {
       throw new Error('Artwork not found');
     }
 
-    return artwork;
+    // Transform the data to match the Artwork interface
+    const transformedArtwork: Artwork = {
+      ...artwork,
+      // Computed fields for backward compatibility
+      title: artwork.titleTxt || artwork.titleDateEn || artwork.titleDateDe,
+      technique: artwork.materialTechniqueEn || artwork.materialTechniqueDe,
+      dimensions: artwork.dimensionsEn || artwork.dimensionsDe,
+      credit: artwork.creditlineEn || artwork.creditlineDe,
+      date: artwork.dateEn || artwork.dateDe,
+      duration: artwork.durationEn || artwork.durationDe,
+      hasImageInS3: artwork.multimediaItems.length > 0,
+      persons: artwork.personReferences.map((pr: any) => pr.personId),
+      personsDisplay: artwork.personListEn || artwork.personListDe,
+      keywords: artwork.contentDescriptions
+        .filter((cd: any) => cd.keyword)
+        .map((cd: any) => cd.keyword!.nameEn || cd.keyword!.nameDe),
+      movements: artwork.contentDescriptions
+        .filter((cd: any) => cd.artisticMovement)
+        .map((cd: any) => cd.artisticMovement!.nameEn || cd.artisticMovement!.nameDe),
+      place: artwork.contentDescriptions
+        .find((cd: any) => cd.place)?.place?.nameEn || 
+        artwork.contentDescriptions
+          .find((cd: any) => cd.place)?.place?.nameDe || null
+    };
+
+    return transformedArtwork;
   } catch (error) {
     console.error('Error fetching artwork:', error);
     throw new Error('Failed to fetch artwork');
   }
-} 
+}
 
 export async function getArtworksByArtist(artistId: number): Promise<Artwork[]> {
   try {
     console.log('Fetching artworks for artist ID:', artistId);
     
-    const artworks = await prisma.artwork.findMany({
+    const artworks = await (prisma as any).object.findMany({
       where: {
-        persons: {
-          has: artistId
+        personReferences: {
+          some: {
+            personId: artistId
+          }
         }
       },
-      orderBy: { title: 'asc' },
+      include: {
+        category: true,
+        systematic: true,
+        personReferences: {
+          include: {
+            person: true
+          },
+          orderBy: {
+            sortOrder: 'asc'
+          }
+        },
+        contentDescriptions: {
+          include: {
+            artisticMovement: true,
+            keyword: true,
+            place: true,
+            contentType: true
+          }
+        },
+        multimediaItems: {
+          where: {
+            isMainImage: true
+          }
+        }
+      },
+      orderBy: { titleTxt: 'asc' },
     });
 
     console.log('Found artworks:', artworks.length);
-    return artworks;
+    
+    // Transform the data to match the Artwork interface
+    const transformedArtworks: Artwork[] = artworks.map((artwork: any) => ({
+      ...artwork,
+      // Computed fields for backward compatibility
+      title: artwork.titleTxt || artwork.titleDateEn || artwork.titleDateDe,
+      technique: artwork.materialTechniqueEn || artwork.materialTechniqueDe,
+      dimensions: artwork.dimensionsEn || artwork.dimensionsDe,
+      credit: artwork.creditlineEn || artwork.creditlineDe,
+      date: artwork.dateEn || artwork.dateDe,
+      duration: artwork.durationEn || artwork.durationDe,
+      hasImageInS3: artwork.multimediaItems.length > 0,
+      persons: artwork.personReferences.map((pr: any) => pr.personId),
+      personsDisplay: artwork.personListEn || artwork.personListDe,
+      keywords: artwork.contentDescriptions
+        .filter((cd: any) => cd.keyword)
+        .map((cd: any) => cd.keyword!.nameEn || cd.keyword!.nameDe),
+      movements: artwork.contentDescriptions
+        .filter((cd: any) => cd.artisticMovement)
+        .map((cd: any) => cd.artisticMovement!.nameEn || cd.artisticMovement!.nameDe),
+      place: artwork.contentDescriptions
+        .find((cd: any) => cd.place)?.place?.nameEn || 
+        artwork.contentDescriptions
+          .find((cd: any) => cd.place)?.place?.nameDe || null
+    }));
+
+    return transformedArtworks;
   } catch (error) {
     console.error('Error fetching artworks by artist:', error);
     console.error('Error details:', {

@@ -4,6 +4,22 @@ import { isArray } from 'is-what';
 import Link from 'next/link';
 import { ArtworkDetailAttributeValue } from '@/app/ui/artworks/artwork-detail-attribute-value';
 
+// Helper function to extract display name from object values
+function getDisplayNameFromObject(obj: any): string {
+  if (!obj || typeof obj !== 'object') return '';
+  
+  // Try to get the most appropriate display name
+  if (obj.nameEn) return obj.nameEn;
+  if (obj.nameDe) return obj.nameDe;
+  if (obj.nameEnPl) return obj.nameEnPl;
+  if (obj.nameDePl) return obj.nameDePl;
+  if (obj.title) return obj.title;
+  if (obj.label) return obj.label;
+  
+  // Fallback to string representation
+  return String(obj);
+}
+
 export function ArtworkDetailAttribute({ label, value, queryParam, persons }: {
   label: string,
   value: string | null | string[] | ReactNode,
@@ -64,8 +80,14 @@ export function ArtworkDetailAttribute({ label, value, queryParam, persons }: {
       value.map((v, index) =>
         <ArtworkDetailAttributeValue key={index} value={v as string} queryParam={queryParam}></ArtworkDetailAttributeValue>
       )
+    ) : typeof value === 'object' && value !== null ? (
+      // Handle object values (like category, systematic, etc.)
+      <ArtworkDetailAttributeValue 
+        value={getDisplayNameFromObject(value)} 
+        queryParam={queryParam}
+      />
     ) : (
-      <div>{value}</div>
+      <div>{String(value)}</div>
     )}
   </Stack>;
 } 

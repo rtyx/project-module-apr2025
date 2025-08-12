@@ -1,5 +1,5 @@
 import { getSignedImageUrl } from '@/app/util/s3';
-import { searchArtworksWithFallback } from '@/app/lib/elasticsearch/fallback';
+import { searchArtworks as elasticsearchSearchArtworks } from '@/app/lib/elasticsearch/search';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -18,16 +18,9 @@ export async function GET(request: Request) {
   const categories: string[] = searchParams.get('categories')?.split(',') || [];
   const keywords: string[] = searchParams.get('keywords')?.split(',') || [];
 
-  // Check if this request would exceed Elasticsearch limits
-  const skip = (page - 1) * pageSize;
-  const maxResultWindow = 50000; // Can be configured via elasticsearch:configure-limits script
-  if (skip + pageSize > maxResultWindow) {
-    console.warn(`Request would exceed Elasticsearch max_result_window (${skip + pageSize} > ${maxResultWindow}). Using fallback.`);
-  }
-
   try {
-    // Use Elasticsearch for search with fallback
-    const result = await searchArtworksWithFallback({
+    // Use Elasticsearch for search operations
+    const result = await elasticsearchSearchArtworks({
       search: search || undefined,
       page,
       pageSize,

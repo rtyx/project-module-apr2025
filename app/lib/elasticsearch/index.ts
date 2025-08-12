@@ -2,17 +2,17 @@ import { createAwsOpenSearchClient } from './aws';
 import { INDICES } from './search';
 
 // Re-export the main functions for easier imports
-export { searchArtworksWithFallback, searchArtistsWithFallback } from './fallback';
 export { searchArtworks, searchArtists, INDICES } from './search';
 
 // Create AWS OpenSearch client
 const client = createAwsOpenSearchClient();
 
-// Artwork mapping for Elasticsearch
-export const ARTWORK_MAPPING = {
+// Object (Artwork) mapping for Elasticsearch - updated for new schema
+export const OBJECT_MAPPING = {
   properties: {
     id: { type: 'integer' },
-    title: { 
+    // Core object information
+    titleTxt: { 
       type: 'text',
       analyzer: 'standard',
       fielddata: true,
@@ -21,7 +21,135 @@ export const ARTWORK_MAPPING = {
         german: { type: 'text', analyzer: 'german' },
       }
     },
-    alternativeTitles: { 
+    titleDateEn: { 
+      type: 'text',
+      analyzer: 'standard',
+      fields: {
+        keyword: { type: 'keyword' },
+        german: { type: 'text', analyzer: 'german' },
+      }
+    },
+    titleDateDe: { 
+      type: 'text',
+      analyzer: 'standard',
+      fields: {
+        keyword: { type: 'keyword' },
+        german: { type: 'text', analyzer: 'german' },
+      }
+    },
+    titleFurtherEn: { 
+      type: 'text',
+      analyzer: 'standard',
+      fields: {
+        keyword: { type: 'keyword' },
+        german: { type: 'text', analyzer: 'german' },
+      }
+    },
+    titleFurtherDe: { 
+      type: 'text',
+      analyzer: 'standard',
+      fields: {
+        keyword: { type: 'keyword' },
+        german: { type: 'text', analyzer: 'german' },
+      }
+    },
+    
+    // Dates and chronology
+    dateEn: { type: 'text' },
+    dateDe: { type: 'text' },
+    dateSort: { type: 'text' },
+    
+    // Descriptions
+    briefDescriptionEn: { 
+      type: 'text',
+      analyzer: 'standard',
+      fields: {
+        keyword: { type: 'keyword' },
+        german: { type: 'text', analyzer: 'german' },
+      }
+    },
+    briefDescriptionDe: { 
+      type: 'text',
+      analyzer: 'standard',
+      fields: {
+        keyword: { type: 'keyword' },
+        german: { type: 'text', analyzer: 'german' },
+      }
+    },
+    
+    // Technical details
+    materialTechniqueEn: { 
+      type: 'text',
+      analyzer: 'standard',
+      fields: {
+        keyword: { type: 'keyword' },
+        german: { type: 'text', analyzer: 'german' },
+      }
+    },
+    materialTechniqueDe: { 
+      type: 'text',
+      analyzer: 'standard',
+      fields: {
+        keyword: { type: 'keyword' },
+        german: { type: 'text', analyzer: 'german' },
+      }
+    },
+    dimensionsEn: { type: 'text' },
+    dimensionsDe: { type: 'text' },
+    durationEn: { type: 'text' },
+    durationDe: { type: 'text' },
+    
+    // Credits and inscriptions
+    creditlineEn: { 
+      type: 'text',
+      analyzer: 'standard',
+      fields: {
+        keyword: { type: 'keyword' },
+      }
+    },
+    creditlineDe: { 
+      type: 'text',
+      analyzer: 'standard',
+      fields: {
+        keyword: { type: 'keyword' },
+      }
+    },
+    
+    // Inventory and identification
+    inventoryKey: { type: 'keyword' },
+    objectNumber: { type: 'text' },
+    acquisitionYear: { type: 'text' },
+    
+    // Artist and person information
+    personSort: { type: 'text' },
+    personListEn: { 
+      type: 'text',
+      analyzer: 'standard',
+      fields: {
+        keyword: { type: 'keyword' },
+        german: { type: 'text', analyzer: 'german' },
+      }
+    },
+    personListDe: { 
+      type: 'text',
+      analyzer: 'standard',
+      fields: {
+        keyword: { type: 'keyword' },
+        german: { type: 'text', analyzer: 'german' },
+      }
+    },
+    multiplePersons: { type: 'boolean' },
+    
+    // Category and systematic relationships
+    categoryId: { type: 'integer' },
+    systematicId: { type: 'integer' },
+    
+    // Multimedia information
+    hasImageInS3: { type: 'boolean' },
+    imageUrl: { type: 'keyword' },
+    
+    // Computed fields for backward compatibility and search
+    title: { 
       type: 'text',
       analyzer: 'standard',
       fields: {
@@ -38,7 +166,6 @@ export const ARTWORK_MAPPING = {
       }
     },
     dimensions: { type: 'text' },
-    inventoryKey: { type: 'keyword' },
     credit: { 
       type: 'text',
       analyzer: 'standard',
@@ -46,16 +173,17 @@ export const ARTWORK_MAPPING = {
         keyword: { type: 'keyword' },
       }
     },
-    editionNr: { type: 'text' },
-    edition: { type: 'text' },
-    acquisitionYear: { type: 'text' },
-    category: { type: 'keyword' },
-    systematics: { type: 'text' },
-    dateFrom: { type: 'integer' },
-    multimediaReference: { type: 'keyword' },
-    hasImageInS3: { type: 'boolean' },
-    duration: { type: 'text' },
     date: { type: 'text' },
+    duration: { type: 'text' },
+    persons: { type: 'integer' },
+    personsDisplay: { 
+      type: 'text',
+      analyzer: 'standard',
+      fields: {
+        keyword: { type: 'keyword' },
+        german: { type: 'text', analyzer: 'german' },
+      }
+    },
     keywords: { type: 'keyword' },
     movements: { type: 'keyword' },
     place: { 
@@ -65,17 +193,7 @@ export const ARTWORK_MAPPING = {
         keyword: { type: 'keyword' },
       }
     },
-    imageUrl: { type: 'keyword' },
-    persons: { type: 'integer' },
-    checked: { type: 'boolean' },
-    personsDisplay: { 
-      type: 'text',
-      analyzer: 'standard',
-      fields: {
-        keyword: { type: 'keyword' },
-        german: { type: 'text', analyzer: 'german' },
-      }
-    },
+    
     // Computed fields for better search
     searchText: {
       type: 'text',
@@ -87,10 +205,40 @@ export const ARTWORK_MAPPING = {
   }
 };
 
-// Artist mapping for Elasticsearch
-export const ARTIST_MAPPING = {
+// Person (Artist) mapping for Elasticsearch - updated for new schema
+export const PERSON_MAPPING = {
   properties: {
     id: { type: 'integer' },
+    nameEn: { 
+      type: 'text',
+      analyzer: 'standard',
+      fields: {
+        keyword: { type: 'keyword' },
+        german: { type: 'text', analyzer: 'german' },
+      }
+    },
+    nameDe: { 
+      type: 'text',
+      analyzer: 'standard',
+      fields: {
+        keyword: { type: 'keyword' },
+        german: { type: 'text', analyzer: 'german' },
+      }
+    },
+    dateEn: { type: 'text' },
+    dateDe: { type: 'text' },
+    birthYear: { type: 'integer' },
+    gndLink: { type: 'keyword' },
+    sortName: { 
+      type: 'text',
+      analyzer: 'standard',
+      fields: {
+        keyword: { type: 'keyword' },
+        german: { type: 'text', analyzer: 'german' },
+      }
+    },
+    
+    // Computed fields for backward compatibility
     first: { 
       type: 'text',
       analyzer: 'standard',
@@ -107,31 +255,7 @@ export const ARTIST_MAPPING = {
         german: { type: 'text', analyzer: 'german' },
       }
     },
-    birthPrefix: { type: 'text' },
-    birthDate: { type: 'text' },
-    birthPlace: { 
-      type: 'text',
-      analyzer: 'standard',
-      fields: {
-        keyword: { type: 'keyword' },
-      }
-    },
-    birthCountry: { type: 'keyword' },
-    deathPrefix: { type: 'text' },
-    deathDate: { type: 'text' },
-    deathPlace: { 
-      type: 'text',
-      analyzer: 'standard',
-      fields: {
-        keyword: { type: 'keyword' },
-      }
-    },
-    deathCountry: { type: 'keyword' },
-    lifeDataCombined: { type: 'text' },
-    nationality: { type: 'keyword' },
-    currentLocation: { type: 'text' },
-    gender: { type: 'keyword' },
-    type: { type: 'keyword' },
+    
     // Computed fields for better search
     searchText: {
       type: 'text',
@@ -146,12 +270,12 @@ export const ARTIST_MAPPING = {
 // Initialize Elasticsearch indices
 export async function initializeIndices() {
   try {
-    // Create artworks index
-    const artworksIndexExists = await client.indexExists(INDICES.ARTWORKS);
+    // Create objects index (replaces artworks)
+    const objectsIndexExists = await client.indexExists(INDICES.ARTWORKS);
 
-    if (!artworksIndexExists) {
+    if (!objectsIndexExists) {
       await client.createIndex(INDICES.ARTWORKS, {
-        mappings: ARTWORK_MAPPING,
+        mappings: OBJECT_MAPPING,
         settings: {
           analysis: {
             analyzer: {
@@ -166,15 +290,15 @@ export async function initializeIndices() {
           }
         }
       });
-      console.log('Created artworks index with increased max_result_window (50,000)');
+      console.log('Created objects index with increased max_result_window (50,000)');
     }
 
-    // Create artists index
-    const artistsIndexExists = await client.indexExists(INDICES.ARTISTS);
+    // Create persons index (replaces artists)
+    const personsIndexExists = await client.indexExists(INDICES.ARTISTS);
 
-    if (!artistsIndexExists) {
+    if (!personsIndexExists) {
       await client.createIndex(INDICES.ARTISTS, {
-        mappings: ARTIST_MAPPING,
+        mappings: PERSON_MAPPING,
         settings: {
           analysis: {
             analyzer: {
@@ -189,7 +313,7 @@ export async function initializeIndices() {
           }
         }
       });
-      console.log('Created artists index with increased max_result_window (50,000)');
+      console.log('Created persons index with increased max_result_window (50,000)');
     }
   } catch (error) {
     console.error('Error initializing Elasticsearch indices:', error);
@@ -197,20 +321,50 @@ export async function initializeIndices() {
   }
 }
 
-// Index all artworks
-export async function indexArtworks(artworks: any[]) {
+// Index all objects (artworks) - updated for new schema
+export async function indexObjects(objects: any[]) {
   try {
-    const operations = artworks.flatMap((artwork) => [
-      { index: { _index: INDICES.ARTWORKS, _id: artwork.id } },
+    const operations = objects.flatMap((object) => [
+      { index: { _index: INDICES.ARTWORKS, _id: object.id } },
       {
-        ...artwork,
+        ...object,
+        // Computed fields for backward compatibility
+        title: object.titleTxt || object.titleDateEn || object.titleDateDe,
+        technique: object.materialTechniqueEn || object.materialTechniqueDe,
+        dimensions: object.dimensionsEn || object.dimensionsDe,
+        credit: object.creditlineEn || object.creditlineDe,
+        date: object.dateEn || object.dateDe,
+        duration: object.durationEn || object.durationDe,
+        persons: object.personReferences?.map((pr: any) => pr.personId) || [],
+        personsDisplay: object.personListEn || object.personListDe,
+        keywords: object.contentDescriptions
+          ?.filter((cd: any) => cd.keyword)
+          .map((cd: any) => cd.keyword.nameEn || cd.keyword.nameDe) || [],
+        movements: object.contentDescriptions
+          ?.filter((cd: any) => cd.artisticMovement)
+          .map((cd: any) => cd.artisticMovement.nameEn || cd.artisticMovement.nameDe) || [],
+        place: object.contentDescriptions
+          ?.find((cd: any) => cd.place)?.place?.nameEn || 
+          object.contentDescriptions
+            ?.find((cd: any) => cd.place)?.place?.nameDe || null,
+        // Set hasImageInS3 based on multimediaItems (the reliable source)
+        hasImageInS3: !!(object.multimediaItems && object.multimediaItems.length > 0),
+        // Set multimediaReference to artwork ID (since S3 uses artwork ID)
+        multimediaReference: object.multimediaItems && object.multimediaItems.length > 0 ? 
+          `${object.id}.jpg` : null,
+        // Computed search text
         searchText: [
-          artwork.title,
-          artwork.alternativeTitles,
-          artwork.technique,
-          artwork.credit,
-          artwork.personsDisplay,
-          artwork.place,
+          object.titleTxt,
+          object.titleDateEn,
+          object.titleDateDe,
+          object.materialTechniqueEn,
+          object.materialTechniqueDe,
+          object.creditlineEn,
+          object.creditlineDe,
+          object.briefDescriptionEn,
+          object.briefDescriptionDe,
+          object.personListEn,
+          object.personListDe,
         ].filter(Boolean).join(' ')
       }
     ]);
@@ -219,28 +373,32 @@ export async function indexArtworks(artworks: any[]) {
       const bulkBody = operations.map(op => JSON.stringify(op)).join('\n') + '\n';
       const result = await client.bulk(bulkBody);
       
-      console.log(`Indexed ${artworks.length} artworks`);
+      console.log(`Indexed ${objects.length} objects`);
       return result;
     }
   } catch (error) {
-    console.error('Error indexing artworks:', error);
+    console.error('Error indexing objects:', error);
     throw error;
   }
 }
 
-// Index all artists
-export async function indexArtists(artists: any[]) {
+// Index all persons (artists) - updated for new schema
+export async function indexPersons(persons: any[]) {
   try {
-    const operations = artists.flatMap((artist) => [
-      { index: { _index: INDICES.ARTISTS, _id: artist.id } },
+    const operations = persons.flatMap((person) => [
+      { index: { _index: INDICES.ARTISTS, _id: person.id } },
       {
-        ...artist,
+        ...person,
+        // Computed fields for backward compatibility
+        first: person.nameEn?.split(' ')[0] || null,
+        name: person.nameEn || person.nameDe,
+        // Computed search text
         searchText: [
-          artist.first,
-          artist.name,
-          artist.birthPlace,
-          artist.birthCountry,
-          artist.lifeDataCombined,
+          person.nameEn,
+          person.nameDe,
+          person.sortName,
+          person.dateEn,
+          person.dateDe,
         ].filter(Boolean).join(' ')
       }
     ]);
@@ -249,13 +407,17 @@ export async function indexArtists(artists: any[]) {
       const bulkBody = operations.map(op => JSON.stringify(op)).join('\n') + '\n';
       const result = await client.bulk(bulkBody);
       
-      console.log(`Indexed ${artists.length} artists`);
+      console.log(`Indexed ${persons.length} persons`);
       return result;
     }
   } catch (error) {
-    console.error('Error indexing artists:', error);
+    console.error('Error indexing persons:', error);
     throw error;
   }
 }
+
+// Keep backward compatibility aliases
+export const indexArtworks = indexObjects;
+export const indexArtists = indexPersons;
 
 export { client };

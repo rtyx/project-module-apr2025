@@ -1,4 +1,4 @@
-import { searchArtworksWithFallback } from '@/app/lib/elasticsearch/fallback';
+import { searchArtworks } from '@/app/lib/elasticsearch/search';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -13,14 +13,14 @@ export async function GET(request: Request) {
 
   try {
     // Get just the count with a minimal page size
-    const result = await searchArtworksWithFallback({
+    const result = await searchArtworks({
       search: search || undefined,
       page: 1,
       pageSize: 1, // Just get 1 result to get the total count
-      from: from ? parseInt(from) : undefined,
-      to: to ? parseInt(to) : undefined,
+      from: from || undefined,
+      to: to || undefined,
       withImages: withImages === 'true',
-      artist: artist || undefined,
+      artist: artist ? parseInt(artist) : undefined,
       categories: categories.length > 0 ? categories : undefined,
       keywords: keywords.length > 0 ? keywords : undefined,
     });

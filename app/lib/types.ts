@@ -2,89 +2,226 @@
 
 export interface Artwork {
   id: number;
-  title: string | null;
-  alternativeTitles: string | null;
-  technique: string | null;
-  dimensions: string | null;
+  titleTxt: string | null;
+  titleDateEn: string | null;
+  titleDateDe: string | null;
+  titleFurtherEn: string | null;
+  titleFurtherDe: string | null;
+  dateEn: string | null;
+  dateDe: string | null;
+  dateSort: string | null;
+  briefDescriptionEn: string | null;
+  briefDescriptionDe: string | null;
+  materialTechniqueEn: string | null;
+  materialTechniqueDe: string | null;
+  dimensionsEn: string | null;
+  dimensionsDe: string | null;
+  durationEn: string | null;
+  durationDe: string | null;
+  creditlineEn: string | null;
+  creditlineDe: string | null;
   inventoryKey: string | null;
-  credit: string | null;
-  editionNr: string | null;
-  edition: string | null;
+  objectNumber: string | null;
   acquisitionYear: string | null;
-  category: string | null;
-  systematics: string | null;
-  dateFrom: number | null;
-  multimediaReference: string | null;
-  hasImageInS3: boolean | null;
-  duration: string | null;
-  date: string | null;
-  keywords: string[];
-  movements: string[];
-  place: string | null;
-  imageUrl: string | null;
-  persons: number[];
-  checked: boolean | null;
-  personsDisplay: string | null;
+  personSort: string | null;
+  personListEn: string | null;
+  personListDe: string | null;
+  multiplePersons: boolean | null;
+  categoryId: number | null;
+  systematicId: number | null;
+  lastModified: Date | null;
+  
+  // Relations
+  category?: Category | null;
+  systematic?: Systematic | null;
+  personReferences?: PersonReference[];
+  contentDescriptions?: ContentDescription[];
+  multimediaObjectReferences?: MultimediaObjectReference[];
+  multimediaItems?: MultimediaItem[];
+  
+  // Computed fields for backward compatibility
+  title?: string | null;
+  technique?: string | null;
+  dimensions?: string | null;
+  credit?: string | null;
+  date?: string | null;
+  duration?: string | null;
+  hasImageInS3?: boolean;
+  imageUrl?: string | null;
+  persons?: number[];
+  personsDisplay?: string | null;
+  keywords?: string[];
+  movements?: string[];
+  place?: string | null;
 }
 
-export interface Artist {
+export interface Person {
   id: number;
-  first: string | null;
-  name: string | null;
-  birthPrefix: string | null;
-  birthDate: string | null;
-  birthPlace: string | null;
-  birthCountry: string | null;
-  deathPrefix: string | null;
-  deathDate: string | null;
-  deathPlace: string | null;
-  deathCountry: string | null;
-  lifeDataCombined: string | null;
-  nationality: string | null;
-  currentLocation: string | null;
-  gender: string | null;
-  type: string | null;
+  nameEn: string;
+  nameDe: string;
+  dateEn: string | null;
+  dateDe: string | null;
+  birthYear: number | null;
+  gndLink: string | null;
+  sortName: string | null;
+  urls: any | null;
+  objectReferences: any | null;
+}
+
+export interface PersonReference {
+  id: number;
+  objectId: number;
+  personId: number;
+  referencedId: number;
+  roleEn: string | null;
+  roleDe: string | null;
+  sortOrder: number | null;
+  originalData: any;
+  person: Person;
 }
 
 export interface Category {
-  name: string;
+  id: number;
+  nameEn: string | null;
+  nameDe: string;
+  nameEnPl: string | null;
+  nameDePl: string | null;
+}
+
+export interface Systematic {
+  id: number;
+  nameEn: string;
+  nameDe: string;
 }
 
 export interface Keyword {
-  name: string;
+  id: number;
+  nameEn: string | null;
+  nameDe: string;
 }
 
-export interface Movement {
-  name: string;
+export interface ArtisticMovement {
+  id: number;
+  nameEn: string;
+  nameDe: string;
 }
 
-// Prisma where clause types for filtering
+export interface Place {
+  id: number;
+  nameEn: string | null;
+  nameDe: string;
+}
+
+export interface ContentType {
+  id: number;
+  nameEn: string | null;
+  nameDe: string;
+}
+
+export interface ContentDescription {
+  id: number;
+  objectId: number;
+  artisticMovementId: number | null;
+  keywordId: number | null;
+  placeId: number | null;
+  contentTypeId: number | null;
+  personText: string | null;
+  originalData: any;
+  artisticMovement?: ArtisticMovement | null;
+  keyword?: Keyword | null;
+  place?: Place | null;
+  contentType?: ContentType | null;
+}
+
+export interface MultimediaObjectReference {
+  id: number;
+  objectId: number;
+  referencedId: number;
+  mulObjectId: string | null;
+  mulOnlineBoo: string | null;
+  referenceType: string;
+  hasThumbnails: boolean;
+  thumbnailCount: number;
+  isDefault: boolean;
+  extraSmallUri: string | null;
+  smallUri: string | null;
+  mediumUri: string | null;
+  largeUri: string | null;
+  extraLargeUri: string | null;
+  lastModified: Date | null;
+  originalData: any;
+}
+
+export interface MultimediaItem {
+  id: number;
+  objectId: number;
+  internetVocId: number | null;
+  referencedId: number;
+  photoCredit: string | null;
+  isDefault: boolean;
+  isMainImage: boolean;
+  extraSmallUri: string | null;
+  smallUri: string | null;
+  mediumUri: string | null;
+  largeUri: string | null;
+  extraLargeUri: string | null;
+  lastModified: Date | null;
+  originalData: any;
+}
+
+// Prisma where clause types for filtering (used by Elasticsearch)
 export interface ArtworkWhereInput {
   OR?: ArtworkWhereInput[];
   AND?: ArtworkWhereInput[];
-  title?: { contains: string; mode?: 'insensitive' };
-  alternativeTitles?: { contains: string; mode?: 'insensitive' };
-  technique?: { contains: string; mode?: 'insensitive' } | string;
-  credit?: { contains: string; mode?: 'insensitive' };
-  place?: { contains: string; mode?: 'insensitive' };
-  category?: string | { in: string[] };
-  dateFrom?: { gte?: number; lte?: number };
-  movements?: { has: string };
-  keywords?: { has: string } | { hasSome: string[] };
-  multimediaReference?: { not: string };
-  hasImageInS3?: boolean;
-  personsDisplay?: { contains: string; mode?: 'insensitive' };
-  persons?: { hasSome: number[] };
+  titleTxt?: { contains: string; mode?: 'insensitive' };
+  titleDateEn?: { contains: string; mode?: 'insensitive' };
+  titleDateDe?: { contains: string; mode?: 'insensitive' };
+  materialTechniqueEn?: { contains: string; mode?: 'insensitive' } | string;
+  materialTechniqueDe?: { contains: string; mode?: 'insensitive' };
+  creditlineEn?: { contains: string; mode?: 'insensitive' };
+  creditlineDe?: { contains: string; mode?: 'insensitive' };
+  briefDescriptionEn?: { contains: string; mode?: 'insensitive' };
+  briefDescriptionDe?: { contains: string; mode?: 'insensitive' };
+  categoryId?: number | { in: number[] };
+  systematicId?: number | { in: number[] };
+  dateSort?: { gte?: string; lte?: string };
+  dateEn?: { gte?: string; lte?: string };
+  dateDe?: { gte?: string; lte?: string };
+  personReferences?: {
+    some?: {
+      personId?: number;
+      person?: {
+        OR?: Array<{
+          nameEn?: { contains: string; mode?: 'insensitive' };
+          nameDe?: { contains: string; mode?: 'insensitive' };
+        }>;
+        nameEn?: { contains: string; mode?: 'insensitive' };
+        nameDe?: { contains: string; mode?: 'insensitive' };
+      };
+    };
+  };
+  contentDescriptions?: {
+    some?: {
+      keywordId?: number;
+      artisticMovementId?: number;
+      placeId?: number;
+    };
+  };
+  multimediaItems?: {
+    some?: {
+      isMainImage?: boolean;
+    };
+  };
 }
 
 export interface ArtistWhereInput {
   OR?: ArtistWhereInput[];
-  first?: { contains: string; mode?: 'insensitive' };
-  name?: { contains: string; mode?: 'insensitive' };
-  birthPlace?: { contains: string; mode?: 'insensitive' };
-  birthCountry?: { contains: string; mode?: 'insensitive' };
-  nationality?: string;
-  gender?: string;
+  nameEn?: { contains: string; mode?: 'insensitive' };
+  nameDe?: { contains: string; mode?: 'insensitive' };
+  dateEn?: { contains: string; mode?: 'insensitive' };
+  dateDe?: { contains: string; mode?: 'insensitive' };
+  birthYear?: { gte?: number; lte?: number };
+  sortName?: { contains: string; mode?: 'insensitive' };
 }
 
 // Pagination types

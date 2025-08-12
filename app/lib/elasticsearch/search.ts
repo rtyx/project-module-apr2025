@@ -12,17 +12,17 @@ function getClient() {
 
 // Index names
 export const INDICES = {
-  ARTWORKS: 'artworks',
-  ARTISTS: 'artists',
+  ARTWORKS: 'artworks', // Keep the same index name for backward compatibility
+  ARTISTS: 'artists',   // Keep the same index name for backward compatibility
 } as const;
 
-// Search artworks using AWS OpenSearch
+// Search objects (artworks) using AWS OpenSearch - updated for new schema
 export async function searchArtworks(params: {
   search?: string;
   page?: number;
   pageSize?: number;
-  from?: number;
-  to?: number;
+  from?: string;
+  to?: string;
   withImages?: boolean;
   artist?: number; // Always an integer ID
   categories?: string[];
@@ -64,7 +64,9 @@ export async function searchArtworks(params: {
                 fields: [
                   'personsDisplay^20', // Very high boost for exact artist matches
                   'title^5',
-                  'alternativeTitles^3'
+                  'titleTxt^5',
+                  'titleDateEn^5',
+                  'titleDateDe^5'
                 ],
                 type: 'phrase',
                 boost: 10
@@ -76,7 +78,10 @@ export async function searchArtworks(params: {
                 query: search,
                 fields: [
                   'personsDisplay^10',
-                  'title^3'
+                  'title^3',
+                  'titleTxt^3',
+                  'titleDateEn^3',
+                  'titleDateDe^3'
                 ],
                 type: 'phrase_prefix',
                 boost: 5
@@ -98,9 +103,15 @@ export async function searchArtworks(params: {
                 fields: [
                   'personsDisplay^8',
                   'title^5',
-                  'alternativeTitles^3',
+                  'titleTxt^5',
+                  'titleDateEn^5',
+                  'titleDateDe^5',
                   'technique^2',
+                  'materialTechniqueEn^2',
+                  'materialTechniqueDe^2',
                   'credit^2',
+                  'creditlineEn^2',
+                  'creditlineDe^2',
                   'searchText'
                 ],
                 type: 'phrase',
@@ -114,9 +125,15 @@ export async function searchArtworks(params: {
                 fields: [
                   'personsDisplay^6',
                   'title^4',
-                  'alternativeTitles^3',
+                  'titleTxt^4',
+                  'titleDateEn^4',
+                  'titleDateDe^4',
                   'technique^2',
+                  'materialTechniqueEn^2',
+                  'materialTechniqueDe^2',
                   'credit^2',
+                  'creditlineEn^2',
+                  'creditlineDe^2',
                   'searchText'
                 ],
                 type: 'phrase_prefix',
@@ -130,9 +147,15 @@ export async function searchArtworks(params: {
                 fields: [
                   'personsDisplay^3',
                   'title^2',
-                  'alternativeTitles^1.5',
+                  'titleTxt^2',
+                  'titleDateEn^2',
+                  'titleDateDe^2',
                   'technique^1',
+                  'materialTechniqueEn^1',
+                  'materialTechniqueDe^1',
                   'credit^1',
+                  'creditlineEn^1',
+                  'creditlineDe^1',
                   'searchText^1'
                 ],
                 type: 'best_fields',
@@ -151,7 +174,8 @@ export async function searchArtworks(params: {
           bool: {
             should: [
               { wildcard: { 'personsDisplay': { value: `*${search.toLowerCase()}*`, boost: 1 } } },
-              { wildcard: { 'title': { value: `*${search.toLowerCase()}*`, boost: 1 } } }
+              { wildcard: { 'title': { value: `*${search.toLowerCase()}*`, boost: 1 } } },
+              { wildcard: { 'titleTxt': { value: `*${search.toLowerCase()}*`, boost: 1 } } }
             ]
           }
         });
@@ -159,12 +183,12 @@ export async function searchArtworks(params: {
     }
   }
 
-  // Date range filter
+  // Date range filter - updated for new schema
   if (from || to) {
     const range: any = {};
     if (from) range.gte = from;
     if (to) range.lte = to;
-    filter.push({ range: { dateFrom: range } });
+    filter.push({ range: { dateSort: range } }); // Use dateSort instead of dateFrom
   }
 
   // Image filter - use hasImageInS3 field for accurate image availability
@@ -182,12 +206,12 @@ export async function searchArtworks(params: {
     });
   }
 
-  // Categories filter
+  // Categories filter - updated for new schema
   if (categories.length > 0) {
-    filter.push({ terms: { category: categories } });
+    filter.push({ terms: { categoryId: categories.map(cat => parseInt(cat)) } });
   }
 
-  // Keywords filter
+  // Keywords filter - updated for new schema
   if (keywords.length > 0) {
     filter.push({ terms: { keywords: keywords } });
   }
@@ -225,10 +249,11 @@ export async function searchArtworks(params: {
       }
     });
   } else {
-    // Use normal sorting for search mode
+    // Use normal sorting for search mode - updated for new schema
     body.sort = [
-      { multimediaReference: { order: 'asc' } },
-      { title: { order: 'asc' } }
+      { title: { order: 'asc' } },
+      { titleTxt: { order: 'asc' } },
+      { id: { order: 'asc' } }
     ];
   }
 
@@ -255,7 +280,7 @@ export async function searchArtworks(params: {
   }
 }
 
-// Search artists using AWS OpenSearch
+// Search persons (artists) using AWS OpenSearch - updated for new schema
 export async function searchArtists(params: {
   search?: string;
   page?: number;
@@ -277,16 +302,19 @@ export async function searchArtists(params: {
   const must: any[] = [];
   const filter: any[] = [];
 
-  // Text search
+  // Text search - updated for new schema
   if (search) {
     must.push({
       multi_match: {
         query: search,
         fields: [
+          'nameEn^2',
+          'nameDe^2',
           'first^2',
           'name^2',
-          'birthPlace',
-          'birthCountry'
+          'sortName^1.5',
+          'dateEn^1',
+          'dateDe^1'
         ],
         type: 'best_fields',
         fuzziness: 'AUTO'
@@ -294,15 +322,15 @@ export async function searchArtists(params: {
     });
   }
 
-  // Nationality filter
-  if (nationality) {
-    filter.push({ term: { nationality } });
-  }
+  // Nationality filter - removed since it's not in the new schema
+  // if (nationality) {
+  //   filter.push({ term: { nationality } });
+  // }
 
-  // Gender filter
-  if (gender) {
-    filter.push({ term: { gender } });
-  }
+  // Gender filter - removed since it's not in the new schema
+  // if (gender) {
+  //   filter.push({ term: { gender } });
+  // }
 
   const body = {
     from: skip,
@@ -314,7 +342,9 @@ export async function searchArtists(params: {
       }
     },
     sort: [
-      { 'name.keyword': { order: 'asc' } }
+      { 'name.keyword': { order: 'asc' } },
+      { 'nameEn.keyword': { order: 'asc' } },
+      { 'nameDe.keyword': { order: 'asc' } }
     ]
   };
 
