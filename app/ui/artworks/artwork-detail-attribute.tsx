@@ -22,7 +22,7 @@ function getDisplayNameFromObject(obj: any): string {
 
 export function ArtworkDetailAttribute({ label, value, queryParam, persons }: {
   label: string,
-  value: string | null | string[] | ReactNode,
+  value: string | null | string[] | ReactNode | any, // Allow any type to handle Category, Systematic, etc.
   queryParam?: string,
   persons?: number[]
 }) {

@@ -146,11 +146,11 @@ export default function ArtworkDetail({ params }: PageProps) {
           <Box p="md">
             <Group justify="space-between">
               <Code style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)' }}>{artwork.id}</Code>
-              <CheckedLabel checked={!!artwork.checked}></CheckedLabel>
             </Group>
             <Space h={16}></Space>
             <Title c={colorScheme === 'dark' ? 'gray.2' : 'gray.8'} fw={600}>{artwork.title || 'Kein Titel'}</Title>
             <Space h={8}></Space>
+
             {artwork.personsDisplay && (
               <Text style={{ whiteSpace: 'break-spaces' }} c={colorScheme === 'dark' ? 'gray.3' : 'gray.7'} fw={500}>
                 {artwork.personsDisplay.split(/[,;]/).map((part, index) => {
@@ -190,76 +190,99 @@ export default function ArtworkDetail({ params }: PageProps) {
             )}
             <Space h={16}></Space>
             
-            <ArtworkDetailAttribute label="Weitere Titel" value={artwork.titleFurtherDe} persons={artwork.persons}></ArtworkDetailAttribute>
-            <Space h={12}></Space>
-            <ArtworkDetailAttribute label="Datierung" value={artwork.date} persons={artwork.persons}></ArtworkDetailAttribute>
-            <Space h={12}></Space>
-            <ArtworkDetailAttribute label="Medium" value={artwork.technique} persons={artwork.persons}></ArtworkDetailAttribute>
-            <Space h={12}></Space>
-            
-            <Group>
-              <ArtworkDetailAttribute label="Massangaben" value={artwork.dimensions} persons={artwork.persons}></ArtworkDetailAttribute>
-              <ArtworkDetailAttribute label="Dauer" value={artwork.duration} persons={artwork.persons}></ArtworkDetailAttribute>
-            </Group>
-            
-            <ArtworkDetailAttribute label="Inventarnummer" value={artwork.id} persons={artwork.persons}></ArtworkDetailAttribute>
-            <ArtworkDetailAttribute label="Edition Nr." value={artwork.editionTextNumber} persons={artwork.persons}></ArtworkDetailAttribute>
-            <ArtworkDetailAttribute label="Edition" value={artwork.editionText} persons={artwork.persons}></ArtworkDetailAttribute>
-            
-            <ArtworkDetailAttribute label="Creditline" value={artwork.credit} persons={artwork.persons}></ArtworkDetailAttribute>
-            <ArtworkDetailAttribute label="Zugangsjahr" value={artwork.acquisitionYear} persons={artwork.persons}></ArtworkDetailAttribute>
-            <ArtworkDetailAttribute label="Gattung" value={artwork.category} queryParam="categories" persons={artwork.persons}></ArtworkDetailAttribute>
-            
-            <ArtworkDetailAttribute label="Klassifizierung" value={artwork.systematic} persons={artwork.persons}></ArtworkDetailAttribute>
-            <ArtworkDetailAttribute label="Kunstströmung" value={artwork.movements} persons={artwork.persons}></ArtworkDetailAttribute>
-            <Space h={16}></Space>
-            
-            <Space h={16}></Space>
-            
-            <ArtworkDetailAttribute label="Schlagworte" value={artwork.keywords} queryParam="keywords" persons={artwork.persons}></ArtworkDetailAttribute>
-            
-            {/* Brief Description */}
-            {artwork.briefDescriptionDe && (
-              <>
-                <Text size="sm" c="gray.6" fw={500}>Beschreibung</Text>
-                <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"} style={{ whiteSpace: "pre-line" }}>
-                  {artwork.briefDescriptionDe}
-                </Text>
-                <Space h={16}></Space>
-              </>
+            {/* Date */}
+            {artwork.date && (
+              <ArtworkDetailAttribute label="Datierung" value={artwork.date} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
             
             {/* Further Titles */}
             {artwork.titleFurtherDe && (
-              <>
-                <Text size="sm" c="gray.6" fw={500}>Weitere Titel</Text>
-                <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"} style={{ whiteSpace: "pre-line" }}>
-                  {artwork.titleFurtherDe}
-                </Text>
-                <Space h={16}></Space>
-              </>
+              <ArtworkDetailAttribute label="Weitere Titel" value={artwork.titleFurtherDe} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
+            
+            {/* Material/Technique */}
+            {artwork.materialTechniqueDe && (
+              <ArtworkDetailAttribute label="Medium" value={artwork.materialTechniqueDe} persons={artwork.persons}></ArtworkDetailAttribute>
+            )}
+            
+            {/* Dimensions */}
+            {artwork.dimensions && (
+              <ArtworkDetailAttribute label="Dimensionen" value={artwork.dimensions} persons={artwork.persons}></ArtworkDetailAttribute>
+            )}
+            
+            {/* Duration (if applicable) */}
+            {artwork.duration && (
+              <ArtworkDetailAttribute label="Dauer" value={artwork.duration} persons={artwork.persons}></ArtworkDetailAttribute>
+            )}
+            
+            {/* Inventory Number */}
+            <ArtworkDetailAttribute label="Inventarnummer" value={artwork.id} persons={artwork.persons}></ArtworkDetailAttribute>
+            
+            {/* Creditline */}
+            {artwork.credit && (
+              <ArtworkDetailAttribute label="Creditline" value={artwork.credit} persons={artwork.persons}></ArtworkDetailAttribute>
+            )}
+            
+            {/* Signature/Inscription */}
+            {artwork.inscriptionDe && (
+              <ArtworkDetailAttribute label="Signatur/Inschrift" value={artwork.inscriptionDe} persons={artwork.persons}></ArtworkDetailAttribute>
+            )}
+            
+            {/* Acquisition Year */}
+            {artwork.acquisitionYear && (
+              <ArtworkDetailAttribute label="Zugangsjahr" value={artwork.acquisitionYear} persons={artwork.persons}></ArtworkDetailAttribute>
+            )}
+            
+            {/* Category/Object Type */}
+            {artwork.category && (
+              <ArtworkDetailAttribute label="Objekttyp" value={artwork.category} queryParam="categories" persons={artwork.persons}></ArtworkDetailAttribute>
+            )}
+            
+            {/* Classification/Systematic */}
+            {artwork.systematic && (
+              <ArtworkDetailAttribute label="Klassifizierung" value={artwork.systematic} persons={artwork.persons}></ArtworkDetailAttribute>
+            )}
+            
+            {/* Keywords */}
+            {artwork.keywords && artwork.keywords.length > 0 && (
+              <ArtworkDetailAttribute label="Stichworte" value={artwork.keywords} queryParam="keywords" persons={artwork.persons}></ArtworkDetailAttribute>
+            )}
+            
+            {/* Artistic Movements */}
+            {artwork.movements && artwork.movements.length > 0 && (
+              <ArtworkDetailAttribute label="Kunstströmung" value={artwork.movements} persons={artwork.persons}></ArtworkDetailAttribute>
+            )}
+            
+            {/* Place */}
+            {artwork.place && (
+              <ArtworkDetailAttribute label="Ort" value={artwork.place} persons={artwork.persons}></ArtworkDetailAttribute>
+            )}
+            
+            {/* Object Number */}
+            {artwork.objectNumber && (
+              <ArtworkDetailAttribute label="Objektnummer" value={artwork.objectNumber} persons={artwork.persons}></ArtworkDetailAttribute>
+            )}
+            
+            {/* Inventory Key */}
+            {artwork.inventoryKey && (
+              <ArtworkDetailAttribute label="Inventarschlüssel" value={artwork.inventoryKey} persons={artwork.persons}></ArtworkDetailAttribute>
+            )}
+            
+            {/* Brief Description */}
+            {artwork.briefDescriptionDe && (
+              <ArtworkDetailAttribute label="Beschreibung" value={artwork.briefDescriptionDe} persons={artwork.persons}></ArtworkDetailAttribute>
+            )}
+            
+
             
             {/* Provenance Literature */}
             {artwork.provenanceLiterature && (
-              <>
-                <Text size="sm" c="gray.6" fw={500}>Literatur (Provenienz)</Text>
-                <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"} style={{ whiteSpace: "pre-line" }}>
-                  {artwork.provenanceLiterature}
-                </Text>
-                <Space h={16}></Space>
-              </>
+              <ArtworkDetailAttribute label="Literatur (Provenienz)" value={artwork.provenanceLiterature} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
             
             {/* About Provenance */}
             {artwork.aboutProvenanceDe && (
-              <>
-                <Text size="sm" c="gray.6" fw={500}>Zur Provenienz</Text>
-                <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"} style={{ whiteSpace: "pre-line" }}>
-                  {artwork.aboutProvenanceDe}
-                </Text>
-                <Space h={16}></Space>
-              </>
+              <ArtworkDetailAttribute label="Zur Provenienz" value={artwork.aboutProvenanceDe} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
             
             {/* Content Descriptions */}
@@ -280,63 +303,24 @@ export default function ArtworkDetail({ params }: PageProps) {
               </>
             )}
             
-            {/* Object Type */}
-            <Space h={16}></Space>
-            <Text size="sm" c="gray.6" fw={500}>Objekttyp</Text>
-            <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"}>
-              {artwork.category?.nameDe || artwork.category?.nameEn || "Keine Angabe"}
-            </Text>
-            
-            {/* Signature/Inscription */}
-            {artwork.inscriptionDe && (
-              <>
-                <Space h={16}></Space>
-                <Text size="sm" c="gray.6" fw={500}>Signatur/Inschrift</Text>
-                <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"} style={{ whiteSpace: "pre-line" }}>
-                  {artwork.inscriptionDe}
-                </Text>
-              </>
-            )}
+
             
             {/* Current Location */}
             {artwork.currentLocation && (
-              <>
-                <Space h={16}></Space>
-                <Text size="sm" c="gray.6" fw={500}>Aktueller Standort</Text>
-                <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"}>
-                  {artwork.currentLocation}
-                </Text>
-              </>
+              <ArtworkDetailAttribute label="Aktueller Standort" value={artwork.currentLocation} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
             
-            {/* Acquisition Information */}
-            {artwork.acquisitionYear && (
-              <>
-                <Space h={16}></Space>
-                <Text size="sm" c="gray.6" fw={500}>Erwerb</Text>
-                <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"}>
-                  {artwork.acquisitionYear}, {artwork.credit}
-                </Text>
-                <Space h={12}></Space>
-              </>
-            )}
+
             
             {/* Related Objects */}
             {artwork.multimediaObjectReferences && artwork.multimediaObjectReferences.length > 0 && (
-              <>
-                <Space h={16}></Space>
-                <Text size="sm" c="gray.6" fw={500}>Verwandte Objekte ({artwork.multimediaObjectReferences.length})</Text>
-                <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"}>
-                  {artwork.multimediaObjectReferences.map((ref: any, index: number) => (
-                    <span key={index}>
-                      {index > 0 && ", "}
-                      Referenz-ID: {ref.referencedId}
-                      {ref.referenceType && ` (Typ: ${ref.referenceType})`}
-                    </span>
-                  ))}
-                </Text>
-                <Space h={16}></Space>
-              </>
+              <ArtworkDetailAttribute 
+                label={`Verwandte Objekte (${artwork.multimediaObjectReferences.length})`} 
+                value={artwork.multimediaObjectReferences.map((ref: any, index: number) => 
+                  `Referenz-ID: ${ref.referencedId}${ref.referenceType ? ` (Typ: ${ref.referenceType})` : ''}`
+                ).join(', ')} 
+                persons={artwork.persons}
+              ></ArtworkDetailAttribute>
             )}
             
             {artwork.ownershipEntries && artwork.ownershipEntries.length > 0 && (
