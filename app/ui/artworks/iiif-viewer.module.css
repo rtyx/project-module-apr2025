@@ -9,14 +9,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #f8f9fa;
-  border: 1px solid #dee2e6;
+  background-color: var(--mantine-color-body);
+  border: 1px solid var(--mantine-color-gray-3);
   border-radius: 8px;
 }
 
 .errorContent {
   text-align: center;
-  color: #6c757d;
+  color: var(--mantine-color-text);
   padding: 20px;
 }
 
@@ -33,7 +33,7 @@
 
 .errorHint {
   font-size: 0.75rem;
-  color: #9ca3af;
+  color: var(--mantine-color-dimmed);
 }
 
 .viewerContainer {

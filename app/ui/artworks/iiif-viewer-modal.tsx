@@ -122,7 +122,7 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
         }}
         classNames={{
           content: styles.modalContent,
-          body: styles.modalBody
+          body: styles.modalBodyError
         }}
       >
         <Box className={styles.errorContainer}>
@@ -145,7 +145,7 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
     );
   }
 
-  if (!artwork.multimediaReference) {
+  if (!artwork.imageUrl) {
     return (
       <Modal
         opened={opened}
@@ -162,7 +162,7 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
         }}
         classNames={{
           content: styles.modalContent,
-          body: styles.modalBody
+          body: styles.modalBodyError
         }}
       >
         <Box className={styles.noImageContainer}>
@@ -170,10 +170,10 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
             <ActionIcon variant="transparent" size="lg" className={styles.closeButtonIcon} onClick={handleClose}>
               <IconX size={24} />
             </ActionIcon>
-            <Text size="sm" c="dimmed">Close</Text>
+            <Text size="sm" c="dimmed">Schließen</Text>
           </Group>
-          <Alert color="yellow" title="No High-Resolution Image Available">
-            This artwork doesn't have a high-resolution image available for IIIF viewing.
+          <Alert color="yellow" title="Keine hochauflösende Abbildung verfügbar">
+            Für dieses Kunstwerk ist keine hochauflösende Abbildung für die IIIF-Ansicht verfügbar.
           </Alert>
         </Box>
       </Modal>
