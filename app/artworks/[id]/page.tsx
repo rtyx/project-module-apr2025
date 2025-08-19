@@ -2,7 +2,6 @@
 
 import {
   Box,
-  Button,
   Code,
   Container,
   Divider,
@@ -11,10 +10,8 @@ import {
   Space,
   Text,
   Title,
-  Tooltip,
   useMantineColorScheme,
   useMantineTheme,
-  ActionIcon
 } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -192,23 +189,23 @@ export default function ArtworkDetail({ params }: PageProps) {
             <Space h={16}></Space>
 
             {/* Brief Description */}
-            {artwork.briefDescriptionDe && (
-              <ArtworkDetailAttribute value={artwork.briefDescriptionDe} persons={artwork.persons}></ArtworkDetailAttribute>
+            {artwork.briefDescription && (
+              <ArtworkDetailAttribute value={artwork.briefDescription} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
 
             {/* Further Titles */}
-            {artwork.titleFurtherDe && (
-              <ArtworkDetailAttribute label="Weitere Titel" value={artwork.titleFurtherDe} persons={artwork.persons}></ArtworkDetailAttribute>
+            {artwork.titleFurther && (
+              <ArtworkDetailAttribute label="Weitere Titel" value={artwork.titleFurther} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
             
             {/* Material/Technique */}
-            {artwork.materialTechniqueDe && (
-              <ArtworkDetailAttribute label="Medium" value={artwork.materialTechniqueDe} persons={artwork.persons}></ArtworkDetailAttribute>
+            {artwork.materialTechnique && (
+              <ArtworkDetailAttribute label="Medium" value={artwork.materialTechnique} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
             
             {/* Dimensions */}
             {artwork.dimensions && (
-              <ArtworkDetailAttribute label="Dimensionen" value={artwork.dimensionsDe} persons={artwork.persons}></ArtworkDetailAttribute>
+              <ArtworkDetailAttribute label="Dimensionen" value={artwork.dimensions} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
             
             {/* Duration (if applicable) */}
@@ -220,16 +217,16 @@ export default function ArtworkDetail({ params }: PageProps) {
             <ArtworkDetailAttribute label="Inventarnummer" value={artwork.inventoryKey} persons={artwork.persons}></ArtworkDetailAttribute>
             
             {/* Creditline */}
-            {artwork.credit && (
-              <ArtworkDetailAttribute label="Creditline" value={artwork.creditlineDe} persons={artwork.persons}></ArtworkDetailAttribute>
+            {artwork.creditline && (
+              <ArtworkDetailAttribute label="Creditline" value={artwork.creditline} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
 
             {/* Divider */}
             <Divider my="md" />
             
             {/* Signature/Inscription */}
-            {artwork.inscriptionDe && (
-              <ArtworkDetailAttribute label="Signatur/Inschrift" value={artwork.inscriptionDe} persons={artwork.persons}></ArtworkDetailAttribute>
+            {artwork.inscription && (
+              <ArtworkDetailAttribute label="Signatur/Inschrift" value={artwork.inscription} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
             
             {/* Acquisition Year */}
@@ -263,8 +260,8 @@ export default function ArtworkDetail({ params }: PageProps) {
             )}
             
             {/* About Provenance */}
-            {artwork.aboutProvenanceDe && (
-              <ArtworkDetailAttribute label="Zur Provenienz" value={artwork.aboutProvenanceDe} persons={artwork.persons}></ArtworkDetailAttribute>
+            {artwork.aboutProvenance && (
+              <ArtworkDetailAttribute label="Zur Provenienz" value={artwork.aboutProvenance} persons={artwork.persons}></ArtworkDetailAttribute>
             )}
 
             {/* Divider */}
