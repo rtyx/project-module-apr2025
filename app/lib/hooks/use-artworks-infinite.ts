@@ -5,11 +5,11 @@ export interface ArtworksInfiniteParams {
   search?: string;
   fromYear?: number;
   toYear?: number;
-  withImages?: boolean;
   viewType?: 'grid' | 'table';
   artist?: number;
   categories?: string[];
   keywords?: string[];
+  artisticMovements?: string[];
   imgSize?: string;
 }
 
@@ -26,7 +26,15 @@ export function useArtworksInfinite(params: ArtworksInfiniteParams) {
   
   const queryKey = ['artworks-infinite', normalizedParams];
   
-  return useInfiniteQuery({
+  // Use React Query for infinite loading
+  const { 
+    data, 
+    isLoading, 
+    error, 
+    hasNextPage, 
+    isFetchingNextPage, 
+    fetchNextPage 
+  } = useInfiniteQuery({
     queryKey,
     queryFn: async ({ pageParam = 1 }) => {
       const searchParams = new URLSearchParams();
@@ -70,10 +78,14 @@ export function useArtworksInfinite(params: ArtworksInfiniteParams) {
       const hasMore = lastPage.artworks.length === params.pageSize;
       return hasMore ? allPages.length + 1 : undefined;
     },
-    // Increased cache time to reduce refetches
-    staleTime: 8 * 60 * 1000, // 8 minutes
-    gcTime: 15 * 60 * 1000, // Keep in cache for 15 minutes
-    // Keep previous data while fetching new data to prevent loading states
-    placeholderData: (previousData) => previousData,
   });
+
+  return {
+    data,
+    isLoading,
+    error,
+    hasNextPage: hasNextPage || false,
+    isFetchingNextPage: isFetchingNextPage || false,
+    fetchNextPage,
+  };
 }

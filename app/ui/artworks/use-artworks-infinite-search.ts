@@ -17,7 +17,7 @@ interface ArtworksInfiniteSearchState {
   artist: number | null;
   categories: string[];
   keywords: string[];
-
+  artisticMovements: string[];
 }
 
 interface ArtworksInfiniteSearchActions {
@@ -25,14 +25,14 @@ interface ArtworksInfiniteSearchActions {
   setViewType: (viewType: 'grid' | 'table') => void;
   handleFilterReset: () => void;
   fetchNextPage: () => void;
-  // Filter handlers
+  // Filter actions
   setSearch: (search: string) => void;
-  setFromYear: (year: number | null) => void;
-  setToYear: (year: number | null) => void;
+  setFromYear: (fromYear: number | null) => void;
+  setToYear: (toYear: number | null) => void;
   setArtist: (artist: number | null) => void;
   setCategories: (categories: string[]) => void;
   setKeywords: (keywords: string[]) => void;
-  
+  setArtisticMovements: (artisticMovements: string[]) => void;
 }
 
 export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & ArtworksInfiniteSearchActions {
@@ -74,6 +74,11 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
       throttleMs: 1000
     })
   );
+  const [artisticMovements, setArtisticMovements] = useQueryState('artisticMovements', 
+    parseAsArrayOf(parseAsString).withDefault([]).withOptions({ 
+      throttleMs: 1000
+    })
+  );
 
   // Use React Query for infinite loading
   const { 
@@ -92,6 +97,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     artist: artist || undefined,
     categories: categories || undefined,
     keywords: keywords || undefined,
+    artisticMovements: artisticMovements || undefined,
   });
 
   // Flatten all pages into a single array
@@ -152,6 +158,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     artist: artist,
     categories: categories || [],
     keywords: keywords || [],
+    artisticMovements: artisticMovements || [],
 
     // Actions
     setPageSize: enhancedSetPageSize,
@@ -165,6 +172,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     setArtist: enhancedSetArtist,
     setCategories: enhancedSetCategories,
     setKeywords: enhancedSetKeywords,
+    setArtisticMovements: setArtisticMovements,
 
   };
 }
