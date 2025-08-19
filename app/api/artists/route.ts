@@ -7,12 +7,12 @@ export async function GET(request: NextRequest) {
     
     const page = parseInt(searchParams.get('page') || '1');
     const pageSize = parseInt(searchParams.get('pageSize') || '20');
-    const search = searchParams.get('search') || '';
+    const q = searchParams.get('q') || '';
     const limit = parseInt(searchParams.get('limit') || '20');
 
     // Build Solr search parameters for artists
     const solrParams = {
-      query: search || undefined,
+      query: q || undefined,
       pageSize: limit || pageSize,
       start: (page - 1) * (limit || pageSize),
     };

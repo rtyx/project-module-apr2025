@@ -20,7 +20,7 @@ describe('Artists API Endpoints', () => {
     }, 10000);
 
     it('should search artists by name', async () => {
-      const response = await fetch(`${baseUrl}/api/artists?search=picasso&pageSize=3`);
+      const response = await fetch(`${baseUrl}/api/artists?q=picasso&pageSize=3`);
       const data = await response.json();
 
       expect(response.status).toBe(200);

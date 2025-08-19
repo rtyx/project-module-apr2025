@@ -42,8 +42,8 @@ export function useArtworksInfinite(params: ArtworksInfiniteParams) {
       // Add all parameters to the query string
       Object.entries(normalizedParams).forEach(([key, value]) => {
         if (value !== undefined && value !== null && value !== '') {
-          // Map fromYear and toYear to from and to for the API
-          const apiKey = key === 'fromYear' ? 'from' : key === 'toYear' ? 'to' : key;
+          // Map fromYear and toYear to from and to for the API, and search to q
+          const apiKey = key === 'fromYear' ? 'from' : key === 'toYear' ? 'to' : key === 'search' ? 'q' : key;
           
           if (Array.isArray(value)) {
             if (value.length > 0) {

@@ -23,7 +23,9 @@ export function useArtistsInfinite(params: ArtistsInfiniteParams) {
       // Add all parameters to the query string
       Object.entries(normalizedParams).forEach(([key, value]) => {
         if (value !== undefined && value !== null && value !== '') {
-          searchParams.set(key, String(value));
+          // Map 'search' parameter to 'q' for the API
+          const apiKey = key === 'search' ? 'q' : key;
+          searchParams.set(apiKey, String(value));
         }
       });
       

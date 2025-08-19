@@ -5,7 +5,7 @@ export async function GET(request: Request) {
 
   const page = parseInt(searchParams.get('page') || '1');
   const pageSize = parseInt(searchParams.get('pageSize') || '12');
-  const search = searchParams.get('search');
+  const q = searchParams.get('q');
   const from = searchParams.get('from');
   const to = searchParams.get('to');
   const withImages = searchParams.get('withImages');
@@ -21,7 +21,7 @@ export async function GET(request: Request) {
   try {
     // Build Solr search parameters
     const solrParams = {
-      query: search || undefined,
+      query: q || undefined,
       pageSize,
       start: (page - 1) * pageSize,
       dateFrom: from ? parseInt(from) : undefined,
