@@ -1,0 +1,222 @@
+import type { SolrSearchParams, SolrSearchResponse, SolrArtwork } from './types';
+
+/**
+ * Solr Client for Kunsthaus Zürich Collection
+ * Based on the Solr endpoint: https://collection.kunsthaus.ch/solr/published/select
+ */
+
+export class SolrClient {
+  private baseUrl: string;
+
+  constructor() {
+    this.baseUrl = 'https://collection.kunsthaus.ch/solr/published/select';
+  }
+
+  /**
+   * Search artworks using Solr
+   */
+  async searchArtworks(params: SolrSearchParams): Promise<SolrSearchResponse> {
+    const searchParams = new URLSearchParams();
+
+    // Base search parameters
+    searchParams.set('q', params.query || '*:*');
+    searchParams.set('fq', 'type:Object');
+    searchParams.set('rows', params.pageSize?.toString() || '18');
+    searchParams.set('start', params.start?.toString() || '0');
+    searchParams.set('sort', params.sort || 'last_modified_sml desc');
+
+    // Faceting
+    searchParams.set('facet', 'true');
+    searchParams.set('facet.field', 'art_currenc_de_ss');
+    searchParams.set('facet.field', 'category_de_s');
+    searchParams.set('facet.field', 'category_provenance_de_s');
+    searchParams.set('facet.field', 'key_word_de_ss');
+    searchParams.set('facet.field', 'location_de_ss');
+    searchParams.set('facet.field', 'systematics_de_s');
+    searchParams.set('facet.sort', 'index');
+    searchParams.set('facet.mincount', '0');
+    searchParams.set('facet.limit', '-1');
+
+    // Output format
+    searchParams.set('fl', '*,score');
+    searchParams.set('json.nl', 'arrarr');
+
+    // Add custom filters
+    if (params.filters) {
+      Object.entries(params.filters).forEach(([key, value]) => {
+        if (value && Array.isArray(value) && value.length > 0) {
+          searchParams.append('fq', `${key}:(${value.map(v => `"${v}"`).join(' OR ')})`);
+        }
+      });
+    }
+
+    // Add date range filter
+    if (params.dateFrom || params.dateTo) {
+      let dateFilter = '';
+      if (params.dateFrom && params.dateTo) {
+        dateFilter = `date_n:[${params.dateFrom} TO ${params.dateTo}]`;
+      } else if (params.dateFrom) {
+        dateFilter = `date_n:[${params.dateFrom} TO *]`;
+      } else if (params.dateTo) {
+        dateFilter = `date_n:[* TO ${params.dateTo}]`;
+      }
+      if (dateFilter) {
+        searchParams.append('fq', dateFilter);
+      }
+    }
+
+    // Add artist filter - map to person_ns field
+    if (params.artistId) {
+      searchParams.append('fq', `person_ns:${params.artistId}`);
+    }
+
+    // Add category filter - map to category_de_s field
+    if (params.categories && params.categories.length > 0) {
+      const categoryFilter = params.categories.map((cat: string) => `"${cat}"`).join(' OR ');
+      searchParams.append('fq', `category_de_s:(${categoryFilter})`);
+    }
+
+    // Add keyword filter - map to key_word_de_ss field
+    if (params.keywords && params.keywords.length > 0) {
+      const keywordFilter = params.keywords.map((keyword: string) => `"${keyword}"`).join(' OR ');
+      searchParams.append('fq', `key_word_de_ss:(${keywordFilter})`);
+    }
+
+    // Add artistic movements filter - map to art_currenc_de_ss field
+    if (params.artisticMovements && params.artisticMovements.length > 0) {
+      const movementFilter = params.artisticMovements.map((movement: string) => `"${movement}"`).join(' OR ');
+      searchParams.append('fq', `art_currenc_de_ss:(${movementFilter})`);
+    }
+
+    // Add image filter
+    if (params.withImages === 'true') {
+      searchParams.append('fq', 'img_s:*');
+    }
+
+    const url = `${this.baseUrl}?${searchParams.toString()}`;
+
+    try {
+      const response = await fetch(url);
+      
+      if (!response.ok) {
+        throw new Error(`Solr search failed: ${response.status} ${response.statusText}`);
+      }
+
+      const data = await response.json();
+      return this.parseSolrResponse(data);
+    } catch (error) {
+      console.error('Error searching Solr:', error);
+      throw new Error(`Failed to search Solr: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    }
+  }
+
+  /**
+   * Get artwork by ID
+   */
+  async getArtworkById(id: string): Promise<SolrArtwork | null> {
+    const params: SolrSearchParams = {
+      query: `oid:"${id}"`,
+      pageSize: 1,
+      start: 0
+    };
+
+    const response = await this.searchArtworks(params);
+    return response.artworks[0] || null;
+  }
+
+  /**
+   * Parse Solr response into our standard format
+   */
+  private parseSolrResponse(solrData: any): SolrSearchResponse {
+    const response = solrData.response;
+    const facets = solrData.facet_counts?.facet_fields || {};
+
+    // Debug logging to see what facets are actually returned
+    console.log('Raw Solr facets:', JSON.stringify(facets, null, 2));
+
+    const artworks: SolrArtwork[] = response.docs.map((doc: any) => ({
+      id: doc.id,
+      oid: doc.oid,
+      title: doc.title_s,
+      titleDate: doc.title_date_en_s,
+      titleFurther: doc.title_further_en_s,
+      date: doc.date_en_s,
+      dateSort: doc.date_n,
+      briefDescription: doc.brief_description_en_s,
+      materialTechnique: doc.material_tech_en_s,
+      dimensions: doc.dimensions_en_s,
+      duration: doc.duration_en_s,
+      creditline: doc.creditline_en_s,
+      inventoryKey: doc.inventory_key_s,
+      objectNumber: doc.number_s,
+      acquisitionYear: doc.acquisition_year_s,
+      personSort: doc.person_masonry_en_s,
+      personList: doc.person_list_en_s,
+      multiplePersons: doc.person_ns?.length > 1,
+      category: doc.category_en_s,
+      systematic: doc.systematics_en_s,
+      artisticMovements: doc.art_currenc_en_ss || [],
+      keywords: doc.key_word_de_ss || [],
+      location: doc.location_en_ss || [],
+      provenance: doc.provenance_ss || [],
+      literature: doc.literature_s,
+      source: doc.source_ss || [],
+      onView: doc.on_view_s_en_s,
+      recentAcquisition: doc.recent_acquisition_s === 'true',
+      thumbnailUrl: doc.thumb_s ? `https://collection.kunsthaus.ch/${doc.thumb_s}` : null,
+      imageUrl: doc.img_s ? `https://collection.kunsthaus.ch/${doc.img_s}` : null,
+      extraLargeImageUrl: doc.img_s?.includes('extra-large') ? `https://collection.kunsthaus.ch/${doc.img_s}` : null,
+      lastModified: doc.modified ? new Date(doc.modified) : null,
+      score: doc.score,
+      persons: doc.person_ns || [],
+      personNames: doc.person_name_en_ss || [],
+      personDates: doc.person_date_en_ss || [],
+      encodedId: doc.encoded_id_s,
+      groupRefs: doc.group_ref_ns || [],
+      onViewTest: doc.on_view_test_s
+    }));
+
+    return {
+      artworks,
+      total: response.numFound,
+      start: response.start,
+      pageSize: response.docs.length,
+      facets: {
+        artisticMovements: this.parseFacetArray(facets.art_currenc_de_ss),
+        categories: this.parseFacetArray(facets.category_de_s),
+        provenanceCategories: this.parseFacetArray(facets.category_provenance_de_s),
+        keywords: this.parseFacetArray(facets.key_word_de_ss),
+        locations: this.parseFacetArray(facets.location_de_ss),
+        systematics: this.parseFacetArray(facets.systematics_de_s)
+      }
+    };
+  }
+
+  /**
+   * Parse Solr facet array format [value1, count1, value2, count2, ...]
+   */
+  private parseFacetArray(facetArray: any[]): Array<{ value: string; count: number }> {
+    if (!Array.isArray(facetArray)) return [];
+    
+    const result = [];
+    for (let i = 0; i < facetArray.length; i += 2) {
+      if (facetArray[i] && facetArray[i + 1] !== undefined) {
+        result.push({
+          value: facetArray[i],
+          count: facetArray[i + 1]
+        });
+      }
+    }
+    return result;
+  }
+
+  /**
+   * Get base URL for debugging
+   */
+  getBaseUrl(): string {
+    return this.baseUrl;
+  }
+}
+
+// Export a singleton instance
+export const solrClient = new SolrClient();
