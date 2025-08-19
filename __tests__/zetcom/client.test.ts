@@ -80,10 +80,10 @@ describe('ZetcomClient', () => {
       expect(artwork).toBeDefined();
       expect(typeof artwork).toBe('object');
       expect(artwork.id).toBe(4161);
-      expect(artwork.titleTxt).toContain('Tête qui regarde');
+      expect(artwork.title).toContain('Tête qui regarde');
       expect(artwork.personSort).toContain('Alberto Giacometti');
-      expect(artwork.dateEn).toBe(1928);
-      expect(artwork.materialTechniqueEn).toContain('Marmor'); // The parser extracts 'Marmor', not 'Marble'
+      expect(artwork.date).toBe(1928);
+      expect(artwork.materialTechnique).toContain('Marble');
       expect(artwork.objectNumber).toBe('GS 012');
     });
 

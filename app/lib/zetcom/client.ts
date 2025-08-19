@@ -70,9 +70,9 @@ export class ZetcomClient {
   /**
    * Get artwork by ID and return parsed JSON
    */
-  async getArtworkByIdAsJSON(id: string): Promise<Artwork> {
+  async getArtworkByIdAsJSON(id: string, language: string = 'en'): Promise<Artwork> {
     const xmlData = await this.getArtworkById(id);
-    return parseZetcomXML(xmlData);
+    return parseZetcomXML(xmlData, language);
   }
 
   /**
