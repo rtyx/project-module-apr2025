@@ -39,7 +39,7 @@ export function FavoritesSection() {
         const artworkPromises = favoriteIds.map(id => 
           fetch(`/api/artworks/${id}?imgSize=514`)
             .then(response => response.json())
-            .then(data => data.artwork)
+            .then(data => data.success ? data.data : null)
             .catch(error => {
               console.error(`Failed to fetch artwork ${id}:`, error);
               return null;
@@ -47,8 +47,8 @@ export function FavoritesSection() {
         );
 
         const artworks = await Promise.all(artworkPromises);
-        // Filter out any null results (failed requests)
-        const validArtworks = artworks.filter(artwork => artwork !== null);
+        // Filter out any null results (failed requests) and ensure artwork has required properties
+        const validArtworks = artworks.filter(artwork => artwork !== null && artwork.id);
         setFavoriteArtworks(validArtworks);
       } catch (error) {
         console.error('Failed to fetch favorite artworks:', error);
@@ -87,9 +87,11 @@ export function FavoritesSection() {
               cols={{ base: 1, xs: 2, sm: 3, md: 4, lg: 5 }}
               spacing={{ base: "md", sm: "lg" }}
             >
-              {favoriteArtworks.map((artwork) => (
-                <ArtworkCard key={artwork.id} artwork={artwork} />
-              ))}
+              {favoriteArtworks
+                .filter(artwork => artwork && artwork.id)
+                .map((artwork) => (
+                  <ArtworkCard key={artwork.id} artwork={artwork} />
+                ))}
             </SimpleGrid>
             )}
         </Stack>
