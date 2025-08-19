@@ -25,8 +25,8 @@ export function HeroImage({ artworkId }: HeroImageProps) {
     fetch(`/api/artworks/${artworkId}`)
       .then(response => response.json())
       .then(data => {
-        if (data.artwork) {
-          setArtwork(data.artwork);
+        if (data.success && data.data) {
+          setArtwork(data.data);
         }
         setLoading(false);
       })
