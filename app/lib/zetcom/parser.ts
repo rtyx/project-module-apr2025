@@ -3,8 +3,10 @@ import type { Artwork } from '../types';
 
 /**
  * Parses Zetcom XML response into a structured JSON object
+ * @param xmlString - The XML string to parse
+ * @param language - The language to extract data in ('en', 'de', 'fr', etc.)
  */
-export function parseZetcomXML(xmlString: string): Artwork {
+export function parseZetcomXML(xmlString: string, language: string = 'en'): Artwork {
   const parser = new XMLParser({
     ignoreAttributes: false,
     attributeNamePrefix: '@_',
@@ -50,6 +52,18 @@ export function parseZetcomXML(xmlString: string): Artwork {
     return '';
   };
 
+  // Helper function to get language-specific field value
+  const getLanguageFieldValue = (baseFieldName: string, lang: string): string => {
+    const langSuffix = lang.toUpperCase();
+    
+    // Try language-specific field first
+    const langSpecificField = getFieldValue(`${baseFieldName}${langSuffix}Vrt`);
+    if (langSpecificField) return langSpecificField;
+    
+    // Fall back to base field
+    return getFieldValue(`${baseFieldName}Vrt`);
+  };
+
   // Helper function to get repeatable group data
   const getRepeatableGroupData = (groupName: string): any[] => {
     const groups = Array.isArray(moduleItem.repeatableGroup) ? moduleItem.repeatableGroup : [moduleItem.repeatableGroup];
@@ -79,69 +93,59 @@ export function parseZetcomXML(xmlString: string): Artwork {
     })
     .filter(Boolean);
 
-  // Get title (try different title fields)
-  const title = getFieldValue('ObjTitleVrt') || 
+  // Get title based on language
+  const title = getLanguageFieldValue('ObjTitle', language) || 
                getFieldValue('ObjObjectTitleVrt') ||
                getRepeatableGroupData('ObjObjectTitleGrp')[0]?.dataField?.find((f: any) => f?.['@_name'] === 'TitleTxt')?.value ||
                '';
 
   // Get artist from person association
-  const artist = getFieldValue('ObjPerAssociationVrt') || 
-                getFieldValue('ObjPerAssociationOnlineVrt') ||
+  const artist = getLanguageFieldValue('ObjPerAssociation', language) || 
+                getFieldValue('ObjPerAssociationVrt') ||
                 '';
 
-  // Get dimensions
-  const dimensions = getFieldValue('ObjObjectDim3DOnlineVrt') ||
-                    getFieldValue('ObjObjectDim3DENOnlineVrt') ||
+  // Get dimensions based on language
+  const dimensions = getLanguageFieldValue('ObjObjectDim3D', language) ||
+                    getFieldValue('ObjObjectDim3DOnlineVrt') ||
                     '';
 
-  // Get material/technique
-  const material = getFieldValue('ObjMaterialTechniqueVrt') ||
-                  getFieldValue('ObjMaterialTechniqueENVrt') ||
+  // Get material/technique based on language
+  const material = getLanguageFieldValue('ObjMaterialTechnique', language) ||
+                  getFieldValue('ObjMaterialTechniqueVrt') ||
                   '';
 
-  // Get inscriptions
-  const inscriptions = getFieldValue('ObjInscriptionDEVrt') ||
-                      getFieldValue('ObjInscriptionENVrt') ||
+  // Get inscriptions based on language
+  const inscriptions = getLanguageFieldValue('ObjInscription', language) ||
                       getFieldValue('ObjInscriptionClb') ||
                       '';
 
-  // Get credit line
-  const creditLine = getFieldValue('ObjCreditlineDEVrt') ||
-                    getFieldValue('ObjCreditlineENVrt') ||
+  // Get credit line based on language
+  const creditLine = getLanguageFieldValue('ObjCreditline', language) ||
+                    getFieldValue('ObjCreditlineVrt') ||
                     '';
 
-  // Get description
-  const description = getFieldValue('ObjBriefDescriptionOnlineVrt') ||
-                     getFieldValue('ObjBriefDescriptionENOnlineVrt') ||
+  // Get description based on language
+  const description = getLanguageFieldValue('ObjBriefDescription', language) ||
+                     getFieldValue('ObjBriefDescriptionOnlineVrt') ||
                      '';
 
   return {
     id: Number(moduleItem?.['@_id'] || 0),
-    titleTxt: title,
-    titleDateEn: getFieldValue('ObjDateYearFromVrt') || null,
-    titleDateDe: getFieldValue('YearFromLnu') || null,
+    title: title,
+    titleDate: getFieldValue('ObjDateYearFromVrt') || null,
+    titleFurther: title,
+    date: getFieldValue('ObjDateYearFromVrt') || null,
     dateSort: getFieldValue('ObjDateYearFromVrt') || null,
-    titleFurtherEn: title,
-    titleFurtherDe: title,
-    dateEn: getFieldValue('ObjDateYearFromVrt') || null,
-    dateDe: getFieldValue('YearFromLnu') || null,
-    briefDescriptionEn: description,
-    briefDescriptionDe: description,
-    materialTechniqueEn: material,
-    materialTechniqueDe: material,
-    dimensionsEn: dimensions,
-    dimensionsDe: dimensions,
-    durationEn: null,
-    durationDe: null,
-    creditlineEn: creditLine,
-    creditlineDe: creditLine,
+    briefDescription: description,
+    materialTechnique: material,
+    dimensions: dimensions,
+    duration: null,
+    creditline: creditLine,
     inventoryKey: null,
     objectNumber: getFieldValue('ObjObjectNumberTxt') || getFieldValue('ObjObjectNumberVrt') || null,
     acquisitionYear: getFieldValue('ObjDateYearFromVrt') || null,
     personSort: artist,
-    personListEn: artist,
-    personListDe: artist,
+    personList: artist,
     multiplePersons: false,
     categoryId: null,
     systematicId: null,
@@ -156,34 +160,26 @@ export function parseZetcomXML(xmlString: string): Artwork {
     multimediaItems: [],
     ownershipEntries: [],
     
-    // Computed fields
-    title: title,
-    technique: material,
-    dimensions: dimensions,
-    credit: creditLine,
-    date: getFieldValue('ObjDateYearFromVrt') || null,
-    duration: null,
-    hasImageInS3: false,
-    imageUrl: null,
-    
     // Additional fields
     provenanceLiterature: provenance.join('; '),
-    aboutProvenanceDe: provenance.join('; '),
-    aboutProvenanceEn: provenance.join('; '),
+    aboutProvenance: provenance.join('; '),
     multimediaReference: null,
-    briefDescriptionSourceDe: null,
-    briefDescriptionSourceEn: null,
-    provenanceWithoutDateDe: null,
-    provenanceWithoutDateEn: null,
+    briefDescriptionSource: null,
+    provenanceWithoutDate: null,
     provenanceText: provenance.join('; '),
-    inscriptionDe: inscriptions,
-    inscriptionEn: inscriptions,
+    inscription: inscriptions,
     currentLocation: getFieldValue('ObjCurrentLocationVrt') || null,
     persons: [],
     personsDisplay: artist,
     keywords: [],
     movements: [],
     place: null,
+    
+    // Legacy computed fields for backward compatibility
+    technique: material,
+    credit: creditLine,
+    hasImageInS3: false,
+    imageUrl: null,
   };
 }
 
