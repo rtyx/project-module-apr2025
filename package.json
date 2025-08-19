@@ -24,6 +24,7 @@
     "db:setup": "pnpm run db:reset",
     "elasticsearch:index": "tsx scripts/index-elasticsearch.ts",
     "elasticsearch:setup": "tsx scripts/setup-elasticsearch.ts",
+    "zetcom:test": "tsx scripts/test-zetcom-connection.ts",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage"
@@ -51,7 +52,9 @@
     "@types/openseadragon": "^4.1.0",
     "bcrypt": "^5.1.1",
     "clsx": "^2.1.1",
+    "dotenv": "^17.2.1",
     "fast-glob": "^3.3.3",
+    "fast-xml-parser": "^5.2.5",
     "is-what": "^5.2.1",
     "next": "^15.4.1",
     "next-auth": "5.0.0-beta.25",
