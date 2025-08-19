@@ -106,19 +106,19 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
             {artist.artworks && artist.artworks.length > 0 ? (
               <>
                 {/* Artworks with images using masonry layout */}
-                {artist.artworks.filter((artwork: any) => artwork.hasImageInS3).length > 0 && (
+                {artist.artworks.filter((artwork: any) => artwork.multimediaItems && artwork.multimediaItems.length > 0).length > 0 && (
                   <ArtworkMasonry 
-                    artworks={artist.artworks.filter((artwork: any) => artwork.hasImageInS3)}
+                    artworks={artist.artworks.filter((artwork: any) => artwork.multimediaItems && artwork.multimediaItems.length > 0)}
                     showArtistName={false}
                   />
                 )}
 
                 {/* Artworks without images as list of links */}
-                {artist.artworks.filter((artwork: any) => !artwork.hasImageInS3).length > 0 && (
+                {artist.artworks.filter((artwork: any) => !artwork.multimediaItems || artwork.multimediaItems.length === 0).length > 0 && (
                   <Stack gap="xs">
                     <Title order={3}>Weitere Werke</Title>
                     {artist.artworks
-                      .filter((artwork: any) => !artwork.hasImageInS3)
+                      .filter((artwork: any) => !artwork.multimediaItems || artwork.multimediaItems.length === 0)
                       .map((artwork: any) => (
                         <Link 
                           key={artwork.id} 

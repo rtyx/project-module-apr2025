@@ -39,7 +39,6 @@ export async function GET(request: Request) {
           credit: artwork.creditline,
           date: artwork.date,
           duration: artwork.duration,
-          hasImageInS3: artwork.multimediaItems.length > 0,
           persons: artwork.personReferences.map((pr: any) => pr.personId),
           personsDisplay: artwork.personList,
           keywords: artwork.contentDescriptions

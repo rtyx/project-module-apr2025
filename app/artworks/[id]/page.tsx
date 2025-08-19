@@ -6,7 +6,6 @@ import {
   Container,
   Divider,
   Group,
-  Image,
   Space,
   Text,
   Title,
@@ -22,6 +21,7 @@ import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribu
 import { FavoriteButton } from '@/app/ui/artworks/favorite-button';
 import { IIIFViewerButton } from '@/app/ui/artworks/iiif-viewer-button';
 import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
+import { Image } from '@mantine/core';
 
 import { CloudBackground } from '@/app/ui/artworks/cloud-background';
 import { RelatedMultimediaObjects } from '@/app/ui/artworks/related-multimedia-objects';
@@ -108,7 +108,7 @@ export default function ArtworkDetail({ params }: PageProps) {
                   className={styles.glassButton}
                   data-dark={colorScheme === 'dark' || undefined}
                 />
-                {artwork.hasImageInS3 && (
+                {artwork.multimediaItems && artwork.multimediaItems.length > 0 && (
                   <IIIFViewerButton
                     artworkId={id}
                     size="md"
@@ -121,17 +121,18 @@ export default function ArtworkDetail({ params }: PageProps) {
               </Group>
             </Group>
             <Space h={12}></Space>
-            {artwork.imageUrl && (
-              <Box bg={colorScheme === 'dark' ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)'} style={{ borderRadius: '0', overflow: 'visible' }}>
-                <Image 
-                  radius={0}
-                  src={artwork.imageUrl || 'https://placehold.co/600x400?text=Placeholder'} 
-                  h="80vh"
-                  w="auto"
-                  maw="100%"
-                  fit="contain"
-                  alt={artwork.title || 'Kein Titel'} 
+            {artwork.multimediaItems && artwork.multimediaItems.length > 0 ? (
+              <Box bg="gray.1" ta="center" style={{ borderRadius: 8, minHeight: '400px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Image
+                  src={`/api/zetcom-images/ria-ws/application/module/Multimedia/${artwork.multimediaItems.find(item => item.isMainImage)?.id || artwork.multimediaItems[0].id}/thumbnail?size=LARGE`}
+                  alt={artwork.title || 'Artwork'}
+                  radius="md"
+                  style={{ width: '100%', maxHeight: '70vh', objectFit: 'contain' }}
                 />
+              </Box>
+            ) : (
+              <Box bg="gray.1" p="xl" ta="center" style={{ borderRadius: 8 }}>
+                <Text c="dimmed">Kein Bild verfügbar</Text>
               </Box>
             )}
           </Box>

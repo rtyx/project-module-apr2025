@@ -49,7 +49,7 @@ export interface Artwork {
   // Legacy computed fields for backward compatibility
   technique?: string | null;
   credit?: string | null;
-  hasImageInS3?: boolean;
+
   imageUrl?: string | null;
 }
 
@@ -183,9 +183,9 @@ export interface MultimediaItem {
   extraLargeUri: string | null;
   lastModified: Date | null;
   originalData: any;
+  imageIdentifier?: string;
+  isThumbnail?: boolean;
 }
-
-// TODO: These types may need to be updated for Zetcom API integration
 
 // Pagination types
 export interface PaginationInfo {
