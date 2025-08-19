@@ -69,8 +69,8 @@ export default function ArtworkDetail({ params }: PageProps) {
         return response.json();
       })
       .then(data => {
-        if (data.artwork) {
-          setArtwork(data.artwork);
+        if (data.success && data.data) {
+          setArtwork(data.data);
         } else {
           setArtwork(null);
         }
