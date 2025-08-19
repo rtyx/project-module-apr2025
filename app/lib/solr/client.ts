@@ -202,7 +202,7 @@ export class SolrClient {
       dimensions: doc.dimensions_en_s,
       duration: doc.duration_en_s,
       creditline: doc.creditline_en_s,
-      inventoryKey: doc.inventory_key_s,
+      inventoryKey: doc.number_s, // Map number_s to inventoryKey for backward compatibility
       objectNumber: doc.number_s,
       acquisitionYear: doc.acquisition_year_s,
       personSort: doc.person_masonry_en_s,
