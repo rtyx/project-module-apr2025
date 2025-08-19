@@ -7,6 +7,7 @@ import { ArtistFilter } from './artist-filter';
 import { YearRangeFilter } from './year-range-filter';
 import { CategoryInputFilter } from './category-input-filter';
 import { KeywordInputFilter } from './keyword-input-filter';
+import { ArtisticMovementFilter } from './artistic-movement-filter';
 import { useModalBackdrop } from '../shared/modal-backdrop';
 import styles from './filters-modal.module.css';
 
@@ -20,6 +21,8 @@ interface FiltersModalProps {
   onCategoriesChange?: (categories: string[]) => void;
   keywords?: string[];
   onKeywordsChange?: (keywords: string[]) => void;
+  artisticMovements?: string[];
+  onArtisticMovementsChange?: (artisticMovements: string[]) => void;
 }
 
 export function FiltersModal({
@@ -32,6 +35,8 @@ export function FiltersModal({
   onCategoriesChange,
   keywords,
   onKeywordsChange,
+  artisticMovements,
+  onArtisticMovementsChange,
 }: FiltersModalProps) {
   const [opened, setOpened] = useState(false);
   const [localArtist, setLocalArtist] = useState(artist || null);
@@ -39,6 +44,7 @@ export function FiltersModal({
   const [localToYear, setLocalToYear] = useState(toYear);
   const [localCategories, setLocalCategories] = useState(categories || []);
   const [localKeywords, setLocalKeywords] = useState(keywords || []);
+  const [localArtisticMovements, setLocalArtisticMovements] = useState(artisticMovements || []);
   const backdropStyles = useModalBackdrop();
 
   useEffect(() => {
@@ -47,7 +53,8 @@ export function FiltersModal({
     setLocalToYear(toYear);
     setLocalCategories(categories || []);
     setLocalKeywords(keywords || []);
-  }, [artist, fromYear, toYear, categories, keywords]);
+    setLocalArtisticMovements(artisticMovements || []);
+  }, [artist, fromYear, toYear, categories, keywords, artisticMovements]);
 
   const handleYearRangeChange = (value: [Date | null, Date | null]) => {
     const [fromDate, toDate] = value;
@@ -72,12 +79,17 @@ export function FiltersModal({
     setLocalKeywords(value);
   };
 
+  const handleArtisticMovementsChange = (value: string[]) => {
+    setLocalArtisticMovements(value);
+  };
+
   const handleApply = () => {
     if (onArtistChange) onArtistChange(localArtist);
     // We no longer need onArtistIdChange since artist field now contains the ID
     if (onYearRangeChange) onYearRangeChange(localFromYear || null, localToYear || null);
     if (onCategoriesChange) onCategoriesChange(localCategories);
     if (onKeywordsChange) onKeywordsChange(localKeywords);
+    if (onArtisticMovementsChange) onArtisticMovementsChange(localArtisticMovements);
     setOpened(false);
   };
 
@@ -87,6 +99,7 @@ export function FiltersModal({
     setLocalToYear(toYear);
     setLocalCategories(categories || []);
     setLocalKeywords(keywords || []);
+    setLocalArtisticMovements(artisticMovements || []);
     setOpened(false);
   };
 
@@ -136,6 +149,11 @@ export function FiltersModal({
           <div>
             <Title order={4} mb="xs">Schlüsselwörter</Title>
             <KeywordInputFilter value={localKeywords} onChange={handleKeywordsChange} />
+          </div>
+          
+          <div>
+            <Title order={4} mb="xs">Kunstrichtungen</Title>
+            <ArtisticMovementFilter value={localArtisticMovements} onChange={handleArtisticMovementsChange} />
           </div>
           
           <Group justify="flex-end" mt="xl">
