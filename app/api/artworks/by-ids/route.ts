@@ -33,25 +33,23 @@ export async function GET(request: Request) {
         const transformedArtwork = {
           ...artwork,
           // Computed fields for backward compatibility
-          title: artwork.titleTxt || artwork.titleDateEn || artwork.titleDateDe,
-          technique: artwork.materialTechniqueEn || artwork.materialTechniqueDe,
-          dimensions: artwork.dimensionsEn || artwork.dimensionsDe,
-          credit: artwork.creditlineEn || artwork.creditlineDe,
-          date: artwork.dateEn || artwork.dateDe,
-          duration: artwork.durationEn || artwork.durationDe,
+          title: artwork.title,
+          technique: artwork.materialTechnique,
+          dimensions: artwork.dimensions,
+          credit: artwork.creditline,
+          date: artwork.date,
+          duration: artwork.duration,
           hasImageInS3: artwork.multimediaItems.length > 0,
           persons: artwork.personReferences.map((pr: any) => pr.personId),
-          personsDisplay: artwork.personListEn || artwork.personListDe,
+          personsDisplay: artwork.personList,
           keywords: artwork.contentDescriptions
             .filter((cd: any) => cd.keyword)
-            .map((cd: any) => cd.keyword!.nameEn || cd.keyword!.nameDe),
+            .map((cd: any) => cd.keyword!.name),
           movements: artwork.contentDescriptions
             .filter((cd: any) => cd.artisticMovement)
-            .map((cd: any) => cd.artisticMovement!.nameEn || cd.artisticMovement!.nameDe),
+            .map((cd: any) => cd.artisticMovement!.name),
           place: artwork.contentDescriptions
-            .find((cd: any) => cd.place)?.place?.nameEn || 
-            artwork.contentDescriptions
-              .find((cd: any) => cd.place)?.place?.nameDe || null
+            .find((cd: any) => cd.place)?.place?.name || null
         };
 
         // TODO: Add image URL handling for Zetcom API integration
