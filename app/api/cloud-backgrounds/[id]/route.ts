@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { existsSync } from 'fs';
+import { join } from 'path';
 
 export async function GET(
   request: NextRequest,
@@ -14,11 +16,20 @@ export async function GET(
       );
     }
 
-    // TODO: Replace with Zetcom API call
-    // For now, return error until Zetcom integration is implemented
+    // Check if cloud background image exists in public directory
+    const cloudBackgroundPath = join(process.cwd(), 'public', 'cloud-overlays', `${id}.webp`);
+    
+    if (existsSync(cloudBackgroundPath)) {
+      // Return the cloud background URL
+      return NextResponse.json({
+        cloudBackgroundUrl: `/cloud-overlays/${id}.webp`
+      });
+    }
+
+    // If no cloud background exists, return 404
     return NextResponse.json(
-      { error: 'Zetcom API integration not yet implemented' },
-      { status: 501 }
+      { error: 'Cloud background not found' },
+      { status: 404 }
     );
   } catch (error) {
     console.error('Error fetching cloud background:', error);
