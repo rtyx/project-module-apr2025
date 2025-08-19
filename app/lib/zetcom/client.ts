@@ -1,4 +1,6 @@
-import { ZetcomConfig, ZetcomSearchResponse, ZetcomModuleDefinition } from './types';
+import type { ZetcomConfig, ZetcomSearchResponse, ZetcomModuleDefinition } from './types';
+import type { Artwork } from '../types';
+import { parseZetcomXML } from './parser';
 
 /**
  * Minimal Zetcom API Client
@@ -18,9 +20,8 @@ export class ZetcomClient {
       application: process.env.ZETCOM_APPLICATION || '',
     };
 
-    // Remove the /v/ prefix from the application path for the API
-    const appPath = this.config.application === 'v' ? '' : `/${this.config.application}`;
-    this.baseUrl = `${this.config.host}${appPath}/ria-ws/application`;
+    // Build the base URL - use the correct API endpoint structure
+    this.baseUrl = `${this.config.host}/ria-ws/application`;
   }
 
   /**
@@ -46,7 +47,7 @@ export class ZetcomClient {
   }
 
   /**
-   * Get artwork by ID
+   * Get artwork by ID (returns raw XML)
    */
   async getArtworkById(id: string): Promise<string> {
     const authHeader = `Basic ${Buffer.from(`${this.config.username}:${this.config.password}`).toString('base64')}`;
@@ -64,6 +65,14 @@ export class ZetcomClient {
     }
 
     return response.text();
+  }
+
+  /**
+   * Get artwork by ID and return parsed JSON
+   */
+  async getArtworkByIdAsJSON(id: string): Promise<Artwork> {
+    const xmlData = await this.getArtworkById(id);
+    return parseZetcomXML(xmlData);
   }
 
   /**
