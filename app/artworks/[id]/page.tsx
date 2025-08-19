@@ -122,16 +122,34 @@ export default function ArtworkDetail({ params }: PageProps) {
             </Group>
             <Space h={12}></Space>
             {artwork.multimediaItems && artwork.multimediaItems.length > 0 ? (
-              <Box bg="gray.1" ta="center" style={{ borderRadius: 8, minHeight: '400px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Box 
+                ta="center" 
+                style={{ 
+                  minHeight: '400px', 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  justifyContent: 'center' 
+                }}
+              >
                 <Image
-                  src={`/api/zetcom-images/ria-ws/application/module/Multimedia/${artwork.multimediaItems.find(item => item.isMainImage)?.id || artwork.multimediaItems[0].id}/thumbnail?size=LARGE`}
+                  src={`/api/zetcom-images/ria-ws/application/module/Multimedia/${artwork.multimediaItems.find(item => item.isMainImage)?.id || artwork.multimediaItems[0].id}/thumbnail?size=EXTRA_LARGE`}
                   alt={artwork.title || 'Artwork'}
                   radius="md"
-                  style={{ width: '100%', maxHeight: '70vh', objectFit: 'contain' }}
+                  style={{ 
+                    width: '100%', 
+                    maxHeight: '80vh', 
+                    objectFit: 'contain' 
+                  }}
                 />
               </Box>
             ) : (
-              <Box bg="gray.1" p="xl" ta="center" style={{ borderRadius: 8 }}>
+              <Box 
+                p="xl" 
+                ta="center" 
+                style={{ 
+                  borderRadius: 'var(--mantine-radius-md)' 
+                }}
+              >
                 <Text c="dimmed">Kein Bild verfügbar</Text>
               </Box>
             )}
