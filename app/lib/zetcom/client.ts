@@ -1,14 +1,9 @@
+import { ZetcomConfig, ZetcomSearchResponse, ZetcomModuleDefinition } from './types';
+
 /**
  * Minimal Zetcom API Client
  * Based on: https://docs.zetcom.com/framework-public/ws/ws-api-module.html
  */
-
-interface ZetcomConfig {
-  host: string;
-  username: string;
-  password: string;
-  application: string;
-}
 
 export class ZetcomClient {
   private config: ZetcomConfig;
@@ -23,58 +18,59 @@ export class ZetcomClient {
       application: process.env.ZETCOM_APPLICATION || '',
     };
 
-    this.baseUrl = `${this.config.host}/${this.config.application}/ria-ws/application`;
+    // Remove the /v/ prefix from the application path for the API
+    const appPath = this.config.application === 'v' ? '' : `/${this.config.application}`;
+    this.baseUrl = `${this.config.host}${appPath}/ria-ws/application`;
   }
 
   /**
-   * Test basic connection by getting module definitions
+   * Search for module items
    */
-  async testConnection(): Promise<{ success: boolean; message: string; data?: any }> {
-    try {
-      console.log('🔌 Testing Zetcom connection...');
-      console.log('📍 Base URL:', this.baseUrl);
-      
-      // Test 1: Try to get Object module definition
-      console.log('\n📋 Testing Object module definition...');
-      const objectDefinition = await this.getModuleDefinition('Object');
-      
-      return {
-        success: true,
-        message: 'Connection successful! Retrieved Object module definition.',
-        data: {
-          objectDefinitionLength: objectDefinition.length,
-          baseUrl: this.baseUrl
-        }
-      };
-
-    } catch (error) {
-      console.error('❌ Connection failed:', error);
-      return {
-        success: false,
-        message: `Connection failed: ${error}`,
-      };
-    }
-  }
-
-  /**
-   * Get module definition
-   */
-  async getModuleDefinition(moduleName: string): Promise<string> {
+  async searchModule(moduleName: string, searchQuery: string): Promise<string> {
     const authHeader = `Basic ${Buffer.from(`${this.config.username}:${this.config.password}`).toString('base64')}`;
     
-    const response = await fetch(`${this.baseUrl}/module/${moduleName}/definition`, {
-      method: 'GET',
+    const response = await fetch(`${this.baseUrl}/module/${moduleName}/search`, {
+      method: 'POST',
       headers: {
         'Authorization': authHeader,
         'Content-Type': 'application/xml',
       },
+      body: searchQuery,
     });
 
     if (!response.ok) {
-      throw new Error(`Failed to get module definition: ${response.status} ${response.statusText}`);
+      throw new Error(`Search failed: ${response.status} ${response.statusText}`);
     }
 
     return response.text();
+  }
+
+  /**
+   * Get artwork by ID
+   */
+  async getArtworkById(id: string): Promise<string> {
+    const authHeader = `Basic ${Buffer.from(`${this.config.username}:${this.config.password}`).toString('base64')}`;
+    
+    const response = await fetch(`${this.baseUrl}/module/Object/${id}`, {
+      method: 'GET',
+      headers: {
+        'Authorization': authHeader,
+        'Accept': 'application/xml',
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`Failed to get artwork ${id}: ${response.status} ${response.statusText}`);
+    }
+
+    return response.text();
+  }
+
+  /**
+   * Get the base URL for debugging
+   */
+  getBaseUrl(): string {
+    return this.baseUrl;
   }
 
   /**

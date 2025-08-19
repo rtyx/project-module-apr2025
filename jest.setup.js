@@ -1,4 +1,5 @@
 import '@testing-library/jest-dom'
+import 'dotenv/config'
 
 // Mock Next.js router
 jest.mock('next/navigation', () => ({
