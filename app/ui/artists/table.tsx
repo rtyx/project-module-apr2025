@@ -22,13 +22,14 @@ export function ArtistsTable({ artists }: ArtistsTableProps) {
                 href={`/artists/${artist.id}`}
                 style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
               >
-                <Stack gap={4}>
-                  <Text fw={600} size="md">
-                    {artist.nameEn || artist.nameDe}
+                <Stack gap="xs">
+                  <Text size="lg" fw={600} lineClamp={2}>
+                    {artist.name}
                   </Text>
-                  {artist.dateEn && (
+                  
+                  {artist.date && (
                     <Text size="sm" c="dimmed">
-                      {artist.dateEn}
+                      {artist.date}
                     </Text>
                   )}
                 </Stack>
