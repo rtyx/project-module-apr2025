@@ -84,6 +84,74 @@ export function parseZetcomXML(xmlString: string, language: string = 'en'): Artw
     return Array.isArray(ref.moduleReferenceItem) ? ref.moduleReferenceItem : [ref.moduleReferenceItem];
   };
 
+  // Helper function to extract multimedia items
+  const getMultimediaItems = (): any[] => {
+    const multimediaRefs = getModuleReference('ObjMultimediaRef');
+    
+    return multimediaRefs.map((ref: any) => {
+      // Handle dataField which might be an array or single object
+      const dataFields = Array.isArray(ref.dataField) ? ref.dataField : [ref.dataField];
+      const thumbnailField = dataFields.find((f: any) => f?.['@_name'] === 'ThumbnailBoo');
+      const isThumbnail = thumbnailField?.value === 'true' || thumbnailField?.value === true;
+      
+      // Extract thumbnail URLs from the original data
+      let extraSmallUri = null;
+      let smallUri = null;
+      let mediumUri = null;
+      let largeUri = null;
+      let extraLargeUri = null;
+      
+      // Check if we have thumbnail data in the original XML structure
+      if (ref.originalData?.Thumbnails) {
+        const thumbnails = Array.isArray(ref.originalData.Thumbnails) ? ref.originalData.Thumbnails : [ref.originalData.Thumbnails];
+        const thumbnail = thumbnails.find((t: any) => t.DefaultBoo === true) || thumbnails[0];
+        
+        if (thumbnail?.Sizes) {
+          extraSmallUri = thumbnail.Sizes.ExtraSmallUri || null;
+          smallUri = thumbnail.Sizes.SmallUri || null;
+          mediumUri = thumbnail.Sizes.MediumUri || null;
+          largeUri = thumbnail.Sizes.LargeUri || null;
+          extraLargeUri = thumbnail.Sizes.ExtraLargeUri || null;
+        }
+      }
+      
+      // If no URLs found in the original data, construct them using the moduleItemId
+      // This follows the Zetcom API pattern: /ria-ws/application/module/Multimedia/{id}/thumbnail?size={SIZE}
+      if (!extraSmallUri && !smallUri && !mediumUri && !largeUri && !extraLargeUri) {
+        const multimediaId = ref['@_moduleItemId'];
+        if (multimediaId) {
+          const baseUrl = `/ria-ws/application/module/Multimedia/${multimediaId}/thumbnail`;
+          extraSmallUri = `${baseUrl}?size=EXTRA_SMALL`;
+          smallUri = `${baseUrl}?size=SMALL`;
+          mediumUri = `${baseUrl}?size=MEDIUM`;
+          largeUri = `${baseUrl}?size=LARGE`;
+          extraLargeUri = `${baseUrl}?size=EXTRA_LARGE`;
+        }
+      }
+      
+      return {
+        id: Number(ref['@_moduleItemId'] || 0),
+        objectId: Number(moduleItem?.['@_id'] || 0),
+        internetVocId: null,
+        referencedId: Number(ref['@_moduleItemId'] || 0),
+        photoCredit: ref.originalData?.MulPhotocreditTxt || null,
+        isDefault: isThumbnail,
+        isMainImage: isThumbnail,
+        extraSmallUri,
+        smallUri,
+        mediumUri,
+        largeUri,
+        extraLargeUri,
+        lastModified: new Date(),
+        originalData: ref,
+        // Extract the formatted value as a potential image identifier
+        imageIdentifier: typeof ref.formattedValue === 'object' ? ref.formattedValue['#text'] || 'Image' : ref.formattedValue || 'Image',
+        // Check if this is a thumbnail
+        isThumbnail: isThumbnail
+      };
+    });
+  };
+
   // Extract provenance from ownership group
   const ownershipGroup = getRepeatableGroupData('ObjOwnershipGrp');
   const provenance = ownershipGroup
@@ -157,7 +225,7 @@ export function parseZetcomXML(xmlString: string, language: string = 'en'): Artw
     personReferences: [],
     contentDescriptions: [],
     multimediaObjectReferences: [],
-    multimediaItems: [],
+    multimediaItems: getMultimediaItems(),
     ownershipEntries: [],
     
     // Additional fields
@@ -178,7 +246,6 @@ export function parseZetcomXML(xmlString: string, language: string = 'en'): Artw
     // Legacy computed fields for backward compatibility
     technique: material,
     credit: creditLine,
-    hasImageInS3: false,
     imageUrl: null,
   };
 }

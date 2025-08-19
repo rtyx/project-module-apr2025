@@ -65,7 +65,6 @@ describe('parseZetcomXML', () => {
     expect(artwork.categoryId).toBeNull();
     expect(artwork.systematicId).toBeNull();
     expect(artwork.duration).toBeNull();
-    expect(artwork.hasImageInS3).toBe(false);
     expect(artwork.imageUrl).toBeNull();
   });
 
@@ -92,6 +91,30 @@ describe('parseZetcomXML', () => {
     expect(artwork.creditline).toBe('');
     expect(artwork.briefDescription).toBe('');
     expect(artwork.provenanceLiterature).toBe('');
+  });
+
+  it('should extract multimedia items correctly', () => {
+    const artwork = parseZetcomXML(artwork4161XML);
+    
+    expect(artwork.multimediaItems).toBeDefined();
+    expect(artwork.multimediaItems).toHaveLength(3);
+    
+    // Check first multimedia item
+    expect(artwork.multimediaItems![0].id).toBe(3528);
+    expect(artwork.multimediaItems![0].imageIdentifier).toBe('Image');
+    expect(artwork.multimediaItems![0].isThumbnail).toBe(false);
+    expect(artwork.multimediaItems![0].mediumUri).toBe('/ria-ws/application/module/Multimedia/3528/thumbnail?size=MEDIUM');
+    
+    // Check second multimedia item
+    expect(artwork.multimediaItems![1].id).toBe(369209);
+    expect(artwork.multimediaItems![1].imageIdentifier).toBe('Image');
+    expect(artwork.multimediaItems![1].isThumbnail).toBe(false);
+    
+    // Check third multimedia item (main thumbnail)
+    expect(artwork.multimediaItems![2].id).toBe(369226);
+    expect(artwork.multimediaItems![2].imageIdentifier).toBe('Werkabbildung High KHZ');
+    expect(artwork.multimediaItems![2].isThumbnail).toBe(true);
+    expect(artwork.multimediaItems![2].mediumUri).toBe('/ria-ws/application/module/Multimedia/369226/thumbnail?size=MEDIUM');
   });
 
   it('should throw error for invalid XML structure', () => {
