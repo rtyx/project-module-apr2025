@@ -20,12 +20,12 @@ export function ArtistsGrid({ artists }: ArtistsGridProps) {
           <Card shadow="sm" padding="lg" radius="md" withBorder style={{ cursor: 'pointer' }}>
             <Stack gap="xs">
               <Text size="lg" fw={600} lineClamp={2}>
-                {artist.nameEn || artist.nameDe}
+                {artist.name}
               </Text>
               
-              {artist.dateEn && (
+              {artist.date && (
                 <Text size="sm" c="dimmed">
-                  {artist.dateEn}
+                  {artist.date}
                 </Text>
               )}
               
