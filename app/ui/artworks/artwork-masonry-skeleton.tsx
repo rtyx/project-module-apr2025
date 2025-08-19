@@ -5,7 +5,7 @@ export function ArtworkMasonrySkeleton() {
   const generateSkeletonCards = (count: number, baseHeight: number) => {
     return Array.from({ length: count }).map((_, index) => (
       <Box key={index} className={styles.item}>
-        <Skeleton height={baseHeight + (index * 20)} />
+        <Skeleton height={baseHeight + index * 20} />
       </Box>
     ));
   };
@@ -17,15 +17,9 @@ export function ArtworkMasonrySkeleton() {
 
   return (
     <Box className={styles.masonry}>
-      <Box className={styles.column}>
-        {column1Cards}
-      </Box>
-      <Box className={styles.column}>
-        {column2Cards}
-      </Box>
-      <Box className={styles.column}>
-        {column3Cards}
-      </Box>
+      <Box className={styles.column}>{column1Cards}</Box>
+      <Box className={styles.column}>{column2Cards}</Box>
+      <Box className={styles.column}>{column3Cards}</Box>
     </Box>
   );
 }

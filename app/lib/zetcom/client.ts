@@ -1,4 +1,8 @@
-import type { ZetcomConfig, ZetcomSearchResponse, ZetcomModuleDefinition } from './types';
+import type {
+  ZetcomConfig,
+  ZetcomSearchResponse,
+  ZetcomModuleDefinition,
+} from './types';
 import type { Artwork } from '../types';
 import { parseZetcomXML } from './parser';
 
@@ -29,18 +33,23 @@ export class ZetcomClient {
    */
   async searchModule(moduleName: string, searchQuery: string): Promise<string> {
     const authHeader = `Basic ${Buffer.from(`${this.config.username}:${this.config.password}`).toString('base64')}`;
-    
-    const response = await fetch(`${this.baseUrl}/module/${moduleName}/search`, {
-      method: 'POST',
-      headers: {
-        'Authorization': authHeader,
-        'Content-Type': 'application/xml',
-      },
-      body: searchQuery,
-    });
+
+    const response = await fetch(
+      `${this.baseUrl}/module/${moduleName}/search`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: authHeader,
+          'Content-Type': 'application/xml',
+        },
+        body: searchQuery,
+      }
+    );
 
     if (!response.ok) {
-      throw new Error(`Search failed: ${response.status} ${response.statusText}`);
+      throw new Error(
+        `Search failed: ${response.status} ${response.statusText}`
+      );
     }
 
     return response.text();
@@ -51,17 +60,19 @@ export class ZetcomClient {
    */
   async getArtworkById(id: string): Promise<string> {
     const authHeader = `Basic ${Buffer.from(`${this.config.username}:${this.config.password}`).toString('base64')}`;
-    
+
     const response = await fetch(`${this.baseUrl}/module/Object/${id}`, {
       method: 'GET',
       headers: {
-        'Authorization': authHeader,
-        'Accept': 'application/xml',
+        Authorization: authHeader,
+        Accept: 'application/xml',
       },
     });
 
     if (!response.ok) {
-      throw new Error(`Failed to get artwork ${id}: ${response.status} ${response.statusText}`);
+      throw new Error(
+        `Failed to get artwork ${id}: ${response.status} ${response.statusText}`
+      );
     }
 
     return response.text();
@@ -70,7 +81,10 @@ export class ZetcomClient {
   /**
    * Get artwork by ID and return parsed JSON
    */
-  async getArtworkByIdAsJSON(id: string, language: string = 'en'): Promise<Artwork> {
+  async getArtworkByIdAsJSON(
+    id: string,
+    language: string = 'en'
+  ): Promise<Artwork> {
     const xmlData = await this.getArtworkById(id);
     return parseZetcomXML(xmlData, language);
   }
@@ -95,7 +109,7 @@ export class ZetcomClient {
 
     return {
       isValid: errors.length === 0,
-      errors
+      errors,
     };
   }
 }

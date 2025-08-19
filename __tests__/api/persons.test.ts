@@ -1,5 +1,3 @@
-
-
 describe('Persons API Endpoints', () => {
   const baseUrl = 'http://localhost:3000';
 
@@ -20,15 +18,18 @@ describe('Persons API Endpoints', () => {
     }, 10000);
 
     it('should search persons by name', async () => {
-      const response = await fetch(`${baseUrl}/api/persons?q=picasso&pageSize=3`);
+      const response = await fetch(
+        `${baseUrl}/api/persons?q=picasso&pageSize=3`
+      );
       const data = await response.json();
 
       expect(response.status).toBe(200);
       expect(data.data.length).toBeGreaterThan(0);
-      
+
       // Check that returned persons contain Picasso
-      const hasPicasso = data.data.some((person: any) => 
-        person.name && person.name.toLowerCase().includes('picasso')
+      const hasPicasso = data.data.some(
+        (person: any) =>
+          person.name && person.name.toLowerCase().includes('picasso')
       );
       expect(hasPicasso).toBe(true);
     }, 10000);
@@ -45,8 +46,12 @@ describe('Persons API Endpoints', () => {
 
     it('should handle pagination correctly', async () => {
       const pageSize = 3;
-      const firstPage = await fetch(`${baseUrl}/api/persons?pageSize=${pageSize}&page=1`);
-      const secondPage = await fetch(`${baseUrl}/api/persons?pageSize=${pageSize}&page=2`);
+      const firstPage = await fetch(
+        `${baseUrl}/api/persons?pageSize=${pageSize}&page=1`
+      );
+      const secondPage = await fetch(
+        `${baseUrl}/api/persons?pageSize=${pageSize}&page=2`
+      );
 
       const firstPageData = await firstPage.json();
       const secondPageData = await secondPage.json();
@@ -56,12 +61,14 @@ describe('Persons API Endpoints', () => {
       expect(secondPageData.data.length).toBe(20);
       expect(firstPageData.pagination.page).toBe(1);
       expect(secondPageData.pagination.page).toBe(2);
-      
+
       // Check that pages don't have overlapping persons
       const firstPageIds = firstPageData.data.map((a: any) => a.id);
       const secondPageIds = secondPageData.data.map((a: any) => a.id);
-      
-      const hasOverlap = firstPageIds.some((id: number) => secondPageIds.includes(id));
+
+      const hasOverlap = firstPageIds.some((id: number) =>
+        secondPageIds.includes(id)
+      );
       expect(hasOverlap).toBe(false);
     }, 15000);
   });
@@ -71,7 +78,7 @@ describe('Persons API Endpoints', () => {
       // First get an person ID from the list
       const listResponse = await fetch(`${baseUrl}/api/persons?pageSize=1`);
       const listData = await listResponse.json();
-      
+
       if (listData.data.length > 0) {
         const artistId = listData.data[0].id;
         const response = await fetch(`${baseUrl}/api/persons/${artistId}`);
@@ -115,14 +122,14 @@ describe('Persons API Endpoints', () => {
 
       if (data.data.length > 0) {
         const person = data.data[0];
-        
+
         expect(person).toHaveProperty('id');
         expect(person).toHaveProperty('name');
         expect(person).toHaveProperty('date');
         expect(person).toHaveProperty('birthYear');
         expect(person).toHaveProperty('sortName');
         expect(person).toHaveProperty('objectReferences');
-        
+
         // Check data types
         expect(typeof person.id).toBe('number');
         expect(typeof person.name).toBe('string');
@@ -138,7 +145,7 @@ describe('Persons API Endpoints', () => {
         // Required fields should always be present
         expect(person.id).toBeDefined();
         expect(person.name).toBeDefined();
-        
+
         // Optional fields should be handled gracefully
         if (person.birthYear !== null) {
           expect(typeof person.birthYear).toBe('number');
@@ -152,8 +159,10 @@ describe('Persons API Endpoints', () => {
 
   describe('Error Handling', () => {
     it('should handle invalid page parameters gracefully', async () => {
-      const response = await fetch(`${baseUrl}/api/persons?page=invalid&pageSize=10`);
-      
+      const response = await fetch(
+        `${baseUrl}/api/persons?page=invalid&pageSize=10`
+      );
+
       // Note: The API currently returns 500 for invalid page parameters
       // This test documents the current behavior
       if (response.status === 500) {

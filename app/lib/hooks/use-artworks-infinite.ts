@@ -23,28 +23,35 @@ export function useArtworksInfinite(params: ArtworksInfiniteParams) {
     categories: params.categories?.length ? params.categories : undefined,
     keywords: params.keywords?.length ? params.keywords : undefined,
   };
-  
+
   const queryKey = ['artworks-infinite', normalizedParams];
-  
+
   // Use React Query for infinite loading
-  const { 
-    data, 
-    isLoading, 
-    error, 
-    hasNextPage, 
-    isFetchingNextPage, 
-    fetchNextPage 
+  const {
+    data,
+    isLoading,
+    error,
+    hasNextPage,
+    isFetchingNextPage,
+    fetchNextPage,
   } = useInfiniteQuery({
     queryKey,
     queryFn: async ({ pageParam = 1 }) => {
       const searchParams = new URLSearchParams();
-      
+
       // Add all parameters to the query string
       Object.entries(normalizedParams).forEach(([key, value]) => {
         if (value !== undefined && value !== null && value !== '') {
           // Map fromYear and toYear to from and to for the API, and search to q
-          const apiKey = key === 'fromYear' ? 'from' : key === 'toYear' ? 'to' : key === 'search' ? 'q' : key;
-          
+          const apiKey =
+            key === 'fromYear'
+              ? 'from'
+              : key === 'toYear'
+                ? 'to'
+                : key === 'search'
+                  ? 'q'
+                  : key;
+
           if (Array.isArray(value)) {
             if (value.length > 0) {
               searchParams.set(apiKey, value.join(','));
@@ -54,19 +61,19 @@ export function useArtworksInfinite(params: ArtworksInfiniteParams) {
           }
         }
       });
-      
+
       // Add page parameter
       searchParams.set('page', String(pageParam));
       searchParams.set('pageSize', String(params.pageSize));
-      
+
       // Always request artworks with images
       searchParams.set('withImages', 'true');
-      
+
       // Use 514px thumbnails by default for better performance in grid view
       if (!params.imgSize) {
         searchParams.set('imgSize', '514');
       }
-      
+
       const response = await fetch(`/api/artworks?${searchParams.toString()}`);
       if (!response.ok) {
         throw new Error('Failed to fetch artworks');

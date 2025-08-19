@@ -6,7 +6,10 @@ interface KeywordInputFilterProps {
   onChange: (value: string[]) => void;
 }
 
-export function KeywordInputFilter({ value, onChange }: KeywordInputFilterProps) {
+export function KeywordInputFilter({
+  value,
+  onChange,
+}: KeywordInputFilterProps) {
   const handleChange = (inputValue: string) => {
     const keywords = inputValue
       .split(',')
@@ -19,10 +22,12 @@ export function KeywordInputFilter({ value, onChange }: KeywordInputFilterProps)
 
   return (
     <TextInput
-      leftSection={<IconTag style={{ width: rem(18), height: rem(18) }} stroke={1.5} />}
+      leftSection={
+        <IconTag style={{ width: rem(18), height: rem(18) }} stroke={1.5} />
+      }
       placeholder="Schlagwörter (durch Kommas getrennt)"
       value={displayValue}
-      onChange={(event) => handleChange(event.currentTarget.value)}
+      onChange={event => handleChange(event.currentTarget.value)}
       description="Mehrere Schlagwörter können durch Kommas getrennt werden"
     />
   );

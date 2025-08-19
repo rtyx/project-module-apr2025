@@ -16,7 +16,9 @@ export function KeywordFilter({ value, onChange }: KeywordFilterProps) {
       tooltipLabel="Schlagwörter"
       icon={<IconTag />}
       apiEndpoint="/api/keywords"
-      dataExtractor={(data) => data?.map((item: any) => item?.name).filter(Boolean) || []}
+      dataExtractor={data =>
+        data?.map((item: any) => item?.name).filter(Boolean) || []
+      }
     />
   );
-} 
+}

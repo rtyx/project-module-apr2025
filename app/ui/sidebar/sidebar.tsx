@@ -1,29 +1,29 @@
 import Link from 'next/link';
-import { 
-  Box, 
-  Button, 
-  Image, 
-  Stack, 
-  Title, 
+import {
+  Box,
+  Button,
+  Image,
+  Stack,
+  Title,
   Text,
   Group,
-  useMantineColorScheme, 
-  useMantineTheme 
+  useMantineColorScheme,
+  useMantineTheme,
 } from '@mantine/core';
 import React, { useState, useEffect } from 'react';
 import styles from './sidebar.module.css';
 import { ThemeSwitcher } from '@/app/ui/theme-switcher';
 import { SIDEBAR_WIDTH } from '@/app/const';
 import { SearchModal } from '@/app/ui/search-modal';
-import { 
-  IconSearch, 
-  IconPalette, 
-  IconUsers, 
-  IconTags, 
-  IconRefresh, 
-  IconKey, 
-  IconHeart, 
-  IconBookmark 
+import {
+  IconSearch,
+  IconPalette,
+  IconUsers,
+  IconTags,
+  IconRefresh,
+  IconKey,
+  IconHeart,
+  IconBookmark,
 } from '@tabler/icons-react';
 
 export function Sidebar() {
@@ -47,14 +47,26 @@ export function Sidebar() {
 
   const navigationLinks = [
     { label: 'Sammlung', href: '/artworks', icon: <IconPalette size={18} /> },
-            { label: 'Personen', href: '/persons', icon: <IconUsers size={18} /> },
+    { label: 'Personen', href: '/persons', icon: <IconUsers size={18} /> },
     { label: 'Kategorien', href: '/categories', icon: <IconTags size={18} /> },
-    { label: 'Bewegungen', href: '/movements', icon: <IconRefresh size={18} /> },
-    { label: 'Schlüsselwörter', href: '/keywords', icon: <IconKey size={18} /> },
+    {
+      label: 'Bewegungen',
+      href: '/movements',
+      icon: <IconRefresh size={18} />,
+    },
+    {
+      label: 'Schlüsselwörter',
+      href: '/keywords',
+      icon: <IconKey size={18} />,
+    },
   ];
 
   const libraryLinks = [
-    { label: 'Favoriten', href: '/artworks/favorites', icon: <IconHeart size={18} /> },
+    {
+      label: 'Favoriten',
+      href: '/artworks/favorites',
+      icon: <IconHeart size={18} />,
+    },
   ];
 
   return (
@@ -63,11 +75,11 @@ export function Sidebar() {
         {/* Logo section */}
         <Box className={styles.logoSection}>
           <Link href={'/'}>
-            <img 
-              src="/k.png" 
-              alt="K" 
-              width={36} 
-              height={36} 
+            <img
+              src="/k.png"
+              alt="K"
+              width={36}
+              height={36}
               className={light ? styles.inverted : undefined}
               style={{ display: 'block' }}
             />
@@ -83,8 +95,12 @@ export function Sidebar() {
             leftSection={<IconSearch size={18} />}
             rightSection={
               <Group gap={2} className={styles.shortcut}>
-                <Text size="xs" c="dimmed">⌘</Text>
-                <Text size="xs" c="dimmed">K</Text>
+                <Text size="xs" c="dimmed">
+                  ⌘
+                </Text>
+                <Text size="xs" c="dimmed">
+                  K
+                </Text>
               </Group>
             }
             className={styles.searchButton}
@@ -98,11 +114,17 @@ export function Sidebar() {
         {/* Main navigation */}
         <Box className={styles.navSection}>
           <Stack gap="xs">
-            {navigationLinks.map((link) => (
-              <Link key={link.label} href={link.href} className={styles.navLink}>
+            {navigationLinks.map(link => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className={styles.navLink}
+              >
                 <Group gap="xs" className={styles.navItem}>
                   <Box className={styles.navIcon}>{link.icon}</Box>
-                  <Text size="sm" className={styles.navLabel}>{link.label}</Text>
+                  <Text size="sm" className={styles.navLabel}>
+                    {link.label}
+                  </Text>
                 </Group>
               </Link>
             ))}
@@ -111,15 +133,28 @@ export function Sidebar() {
 
         {/* Library section */}
         <Box className={styles.navSection}>
-          <Text size="xs" fw={700} c="dimmed" tt="uppercase" lts={0.5} className={styles.sectionTitle}>
+          <Text
+            size="xs"
+            fw={700}
+            c="dimmed"
+            tt="uppercase"
+            lts={0.5}
+            className={styles.sectionTitle}
+          >
             Bibliothek
           </Text>
           <Stack gap="xs">
-            {libraryLinks.map((link) => (
-              <Link key={link.label} href={link.href} className={styles.navLink}>
+            {libraryLinks.map(link => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className={styles.navLink}
+              >
                 <Group gap="xs" className={styles.navItem}>
                   <Box className={styles.navIcon}>{link.icon}</Box>
-                  <Text size="sm" className={styles.navLabel}>{link.label}</Text>
+                  <Text size="sm" className={styles.navLabel}>
+                    {link.label}
+                  </Text>
                 </Group>
               </Link>
             ))}
@@ -133,9 +168,9 @@ export function Sidebar() {
       </Stack>
 
       {/* Search Modal */}
-      <SearchModal 
-        opened={searchModalOpened} 
-        onClose={() => setSearchModalOpened(false)} 
+      <SearchModal
+        opened={searchModalOpened}
+        onClose={() => setSearchModalOpened(false)}
       />
     </Box>
   );

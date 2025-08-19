@@ -1,4 +1,10 @@
-import { Group, Text, ActionIcon, Box, useMantineColorScheme } from '@mantine/core';
+import {
+  Group,
+  Text,
+  ActionIcon,
+  Box,
+  useMantineColorScheme,
+} from '@mantine/core';
 import { IconSearch, IconX } from '@tabler/icons-react';
 
 interface SearchChipProps {
@@ -7,13 +13,18 @@ interface SearchChipProps {
   onClear: () => void;
 }
 
-export function SearchChip({ searchTerm, resultCount, onClear }: SearchChipProps) {
+export function SearchChip({
+  searchTerm,
+  resultCount,
+  onClear,
+}: SearchChipProps) {
   const { colorScheme } = useMantineColorScheme();
-  
+
   return (
     <Box
       style={{
-        backgroundColor: colorScheme === 'dark' ? 'var(--mantine-color-dark-6)' : 'white',
+        backgroundColor:
+          colorScheme === 'dark' ? 'var(--mantine-color-dark-6)' : 'white',
         borderRadius: '9999px',
         padding: '8px 16px',
         display: 'inline-flex',
@@ -22,17 +33,18 @@ export function SearchChip({ searchTerm, resultCount, onClear }: SearchChipProps
       }}
     >
       <Group gap="xs" wrap="nowrap">
-        <IconSearch 
-          size={18} 
-          style={{ 
-            color: 'var(--mantine-color-gray-6)' 
-          }} 
+        <IconSearch
+          size={18}
+          style={{
+            color: 'var(--mantine-color-gray-6)',
+          }}
         />
         <Text
           size="md"
           fw={500}
           style={{
-            color: colorScheme === 'dark' ? 'white' : 'var(--mantine-color-gray-9)',
+            color:
+              colorScheme === 'dark' ? 'white' : 'var(--mantine-color-gray-9)',
           }}
         >
           {searchTerm} ({resultCount})
@@ -43,7 +55,7 @@ export function SearchChip({ searchTerm, resultCount, onClear }: SearchChipProps
           radius="xl"
           color="gray"
           onClick={onClear}
-          style={{ 
+          style={{
             marginLeft: '4px',
           }}
         >

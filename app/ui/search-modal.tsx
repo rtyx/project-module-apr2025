@@ -27,7 +27,7 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
       // Navigate to artworks page with search query
       const params = new URLSearchParams(searchParams);
       params.set('search', searchValue.trim());
-      
+
       // If we're already on the artworks page, just update the URL
       if (window.location.pathname === '/artworks') {
         router.replace(`/artworks?${params.toString()}`);
@@ -46,8 +46,6 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
       onClose();
     }
   };
-
-
 
   return (
     <Modal
@@ -73,31 +71,41 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
           <TextInput
             placeholder="In der Sammlung suchen"
             value={searchValue}
-            onChange={(e) => setSearchValue(e.target.value)}
+            onChange={e => setSearchValue(e.target.value)}
             onKeyDown={handleKeyDown}
             leftSection={<IconSearch size={20} />}
             size="lg"
             radius="xl"
-            styles={(theme) => ({
+            styles={theme => ({
               input: {
-                backgroundColor: colorScheme === 'dark' ? theme.colors.dark[6] : 'white',
+                backgroundColor:
+                  colorScheme === 'dark' ? theme.colors.dark[6] : 'white',
                 border: 'none',
                 fontSize: '18px',
                 height: '56px',
-                color: colorScheme === 'dark' ? theme.white : theme.colors.gray[9],
+                color:
+                  colorScheme === 'dark' ? theme.white : theme.colors.gray[9],
                 '&::placeholder': {
-                  color: colorScheme === 'dark' ? theme.colors.gray[5] : theme.colors.gray[6],
+                  color:
+                    colorScheme === 'dark'
+                      ? theme.colors.gray[5]
+                      : theme.colors.gray[6],
                 },
               },
               leftSection: {
-                color: colorScheme === 'dark' ? theme.colors.gray[5] : theme.colors.gray[6],
+                color:
+                  colorScheme === 'dark'
+                    ? theme.colors.gray[5]
+                    : theme.colors.gray[6],
               },
               wrapper: {
-                backgroundColor: colorScheme === 'dark' ? theme.colors.dark[6] : 'white',
+                backgroundColor:
+                  colorScheme === 'dark' ? theme.colors.dark[6] : 'white',
                 borderRadius: '12px',
-                boxShadow: colorScheme === 'dark' 
-                  ? '0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2)'
-                  : '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+                boxShadow:
+                  colorScheme === 'dark'
+                    ? '0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2)'
+                    : '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
               },
             })}
             maxLength={128}

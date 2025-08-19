@@ -9,9 +9,15 @@ interface PersonFilterProps {
   onArtistSelect?: (artistId: number | null) => void;
 }
 
-export function PersonFilter({ value, onChange, onArtistSelect }: PersonFilterProps) {
-  const icon = <IconUser style={{ width: rem(18), height: rem(18) }} stroke={1.5} />;
-  
+export function PersonFilter({
+  value,
+  onChange,
+  onArtistSelect,
+}: PersonFilterProps) {
+  const icon = (
+    <IconUser style={{ width: rem(18), height: rem(18) }} stroke={1.5} />
+  );
+
   // Local state for the input value to enable debouncing
   const [localValue, setLocalValue] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState('');
@@ -58,36 +64,45 @@ export function PersonFilter({ value, onChange, onArtistSelect }: PersonFilterPr
   const { data, isLoading } = usePersons(searchQuery);
 
   // Process person data
-  const artistOptions = useMemo((): { value: string; label: string; artistId: number }[] => {
+  const artistOptions = useMemo((): {
+    value: string;
+    label: string;
+    artistId: number;
+  }[] => {
     if (!data?.data || !Array.isArray(data.data)) {
       return []; // Always return an array
     }
-    
+
     try {
       const persons = data.data;
-      const processed = persons.map((person: any) => {
-        let displayName = '';
-        
-        if (person?.first && person?.name) {
-          displayName = `${person.first} ${person.name}`.trim();
-        } else {
-          displayName = (person?.name || '').trim();
-        }
-        
-        // Add birth date in parentheses to differentiate persons with the same name
-        if (person?.birthDate) {
-          displayName += ` (${person.birthDate})`;
-        }
-        
-        return {
-          value: person.id.toString(), // Use person ID as value
-          label: displayName, // Use display name as label
-          artistId: person.id
-        };
-      }).filter((item: any): item is { value: string; label: string; artistId: number } => 
-        Boolean(item.value) && typeof item.artistId === 'number'
-      );
-      
+      const processed = persons
+        .map((person: any) => {
+          let displayName = '';
+
+          if (person?.first && person?.name) {
+            displayName = `${person.first} ${person.name}`.trim();
+          } else {
+            displayName = (person?.name || '').trim();
+          }
+
+          // Add birth date in parentheses to differentiate persons with the same name
+          if (person?.birthDate) {
+            displayName += ` (${person.birthDate})`;
+          }
+
+          return {
+            value: person.id.toString(), // Use person ID as value
+            label: displayName, // Use display name as label
+            artistId: person.id,
+          };
+        })
+        .filter(
+          (
+            item: any
+          ): item is { value: string; label: string; artistId: number } =>
+            Boolean(item.value) && typeof item.artistId === 'number'
+        );
+
       // Remove duplicates based on artistId
       const uniquePersons = new Map();
       processed.forEach((person: any) => {
@@ -95,7 +110,7 @@ export function PersonFilter({ value, onChange, onArtistSelect }: PersonFilterPr
           uniquePersons.set(person.artistId, person);
         }
       });
-      
+
       return Array.from(uniquePersons.values());
     } catch (error) {
       console.warn('Error processing person data:', error);
@@ -123,15 +138,17 @@ export function PersonFilter({ value, onChange, onArtistSelect }: PersonFilterPr
 
   const handleArtistSelect = (selectedValue: string | null) => {
     if (selectedValue) {
-      const selectedArtist = artistOptions.find(person => person.value === selectedValue);
+      const selectedArtist = artistOptions.find(
+        person => person.value === selectedValue
+      );
       if (selectedArtist) {
         // Update the local value with the display name for user-friendly display
         const displayName = selectedArtist.label;
         setLocalValue(displayName);
-        
+
         // Call onChange with the person ID (the actual value) - this should be used for the URL
         onChange(selectedArtist.artistId);
-        
+
         // If onArtistSelect is provided, call it with the person ID and display name
         if (onArtistSelect) {
           onArtistSelect(selectedArtist.artistId);
@@ -142,7 +159,7 @@ export function PersonFilter({ value, onChange, onArtistSelect }: PersonFilterPr
 
   const handleInputChange = (inputValue: string) => {
     setLocalValue(inputValue);
-    
+
     // If user is typing and it doesn't match the current selection, clear it
     const currentArtist = artistOptions.find(opt => opt.artistId === value);
     if (currentArtist && inputValue !== currentArtist.label) {
@@ -161,12 +178,12 @@ export function PersonFilter({ value, onChange, onArtistSelect }: PersonFilterPr
       rightSection={
         <CloseButton
           tabIndex={-1}
-                          aria-label="Personen löschen"
+          aria-label="Personen löschen"
           onClick={handleClear}
           style={{ display: localValue ? undefined : 'none' }}
         />
       }
-                      placeholder="Personen"
+      placeholder="Personen"
       value={localValue}
       onChange={handleInputChange}
       onOptionSubmit={handleArtistSelect}
@@ -175,4 +192,4 @@ export function PersonFilter({ value, onChange, onArtistSelect }: PersonFilterPr
       comboboxProps={{ withinPortal: false }}
     />
   );
-} 
+}

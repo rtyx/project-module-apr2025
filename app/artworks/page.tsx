@@ -1,15 +1,15 @@
 'use client';
 
-import { 
-  Box, 
-  Group, 
-  Title, 
-  Text, 
-  Space, 
-  Divider, 
-  Center, 
-  Stack, 
-  Button 
+import {
+  Box,
+  Group,
+  Title,
+  Text,
+  Space,
+  Divider,
+  Center,
+  Stack,
+  Button,
 } from '@mantine/core';
 import { ArtworkInfiniteList } from '@/app/ui/artworks/artwork-infinite-list';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
@@ -51,10 +51,12 @@ export default function Page() {
     setCategories,
     setKeywords,
     setArtisticMovements,
-
   } = useArtworksInfiniteSearch();
 
-  const handleYearRangeChange = (fromYear: number | null, toYear: number | null) => {
+  const handleYearRangeChange = (
+    fromYear: number | null,
+    toYear: number | null
+  ) => {
     setFromYear(fromYear);
     setToYear(toYear);
   };
@@ -62,14 +64,14 @@ export default function Page() {
   return (
     <Box>
       {/* Sticky Header with Search Chip, Filters, and View Selector */}
-              <Box 
-          style={{ 
-            position: 'sticky', 
-            top: 0, 
-            zIndex: 100,
-            padding: '8px 8px',
-          }}
-        >
+      <Box
+        style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 100,
+          padding: '8px 8px',
+        }}
+      >
         <Group justify="space-between">
           <Box>
             {search && (
@@ -94,7 +96,10 @@ export default function Page() {
               artisticMovements={artisticMovements}
               onArtisticMovementsChange={setArtisticMovements}
             />
-            <ViewSelector value={viewType} onChange={(value) => setViewType(value)} />
+            <ViewSelector
+              value={viewType}
+              onChange={value => setViewType(value)}
+            />
           </Group>
         </Group>
       </Box>
@@ -103,25 +108,26 @@ export default function Page() {
         <Center h={300}>
           <Stack>
             Keine Resultate gefunden
-            <Button onClick={handleFilterReset}>
-              Filter zurücksetzen
-            </Button>
+            <Button onClick={handleFilterReset}>Filter zurücksetzen</Button>
           </Stack>
         </Center>
       )}
-      {(!artworks || artworks.length === 0) && loading && (
-        viewType === 'table' ? <ArtworkTableSkeleton></ArtworkTableSkeleton> :
+      {(!artworks || artworks.length === 0) &&
+        loading &&
+        (viewType === 'table' ? (
+          <ArtworkTableSkeleton></ArtworkTableSkeleton>
+        ) : (
           <ArtworkMasonrySkeleton></ArtworkMasonrySkeleton>
-      )}
+        ))}
       {artworks && artworks.length > 0 && (
-        <ArtworkInfiniteList 
-          artworks={artworks} 
-          viewType={viewType || 'grid'} 
+        <ArtworkInfiniteList
+          artworks={artworks}
+          viewType={viewType || 'grid'}
           hasNextPage={hasNextPage}
           isFetchingNextPage={isFetchingNextPage}
           onLoadMore={fetchNextPage}
-          />
+        />
       )}
     </Box>
   );
-} 
+}

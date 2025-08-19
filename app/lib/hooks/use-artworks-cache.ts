@@ -24,20 +24,21 @@ export function useArtworksSearch(params: ArtworksSearchParams) {
     categories: params.categories?.length ? params.categories : undefined,
     keywords: params.keywords?.length ? params.keywords : undefined,
   };
-  
+
   const queryKey = ['artworks', normalizedParams];
-  
+
   return useQuery({
     queryKey,
     queryFn: async () => {
       const searchParams = new URLSearchParams();
-      
+
       // Add all parameters to the query string
       Object.entries(normalizedParams).forEach(([key, value]) => {
         if (value !== undefined && value !== null && value !== '') {
           // Map fromYear and toYear to from and to for the API
-          const apiKey = key === 'fromYear' ? 'from' : key === 'toYear' ? 'to' : key;
-          
+          const apiKey =
+            key === 'fromYear' ? 'from' : key === 'toYear' ? 'to' : key;
+
           if (Array.isArray(value)) {
             if (value.length > 0) {
               searchParams.set(apiKey, value.join(','));
@@ -47,12 +48,12 @@ export function useArtworksSearch(params: ArtworksSearchParams) {
           }
         }
       });
-      
+
       // Set default imgSize if not provided
       if (!params.imgSize) {
         searchParams.set('imgSize', '514');
       }
-      
+
       const response = await fetch(`/api/artworks?${searchParams.toString()}`);
       if (!response.ok) {
         throw new Error('Failed to fetch artworks');
@@ -65,6 +66,6 @@ export function useArtworksSearch(params: ArtworksSearchParams) {
     // Only fetch if we have valid parameters
     enabled: params.page > 0 && params.pageSize > 0,
     // Keep previous data while fetching new data to prevent loading states
-    placeholderData: (previousData) => previousData,
+    placeholderData: previousData => previousData,
   });
-} 
+}

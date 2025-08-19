@@ -6,7 +6,10 @@ interface CategoryInputFilterProps {
   onChange: (value: string[]) => void;
 }
 
-export function CategoryInputFilter({ value, onChange }: CategoryInputFilterProps) {
+export function CategoryInputFilter({
+  value,
+  onChange,
+}: CategoryInputFilterProps) {
   const handleChange = (inputValue: string) => {
     const categories = inputValue
       .split(',')
@@ -19,10 +22,12 @@ export function CategoryInputFilter({ value, onChange }: CategoryInputFilterProp
 
   return (
     <TextInput
-      leftSection={<IconPalette style={{ width: rem(18), height: rem(18) }} stroke={1.5} />}
+      leftSection={
+        <IconPalette style={{ width: rem(18), height: rem(18) }} stroke={1.5} />
+      }
       placeholder="Gattung (durch Kommas getrennt)"
       value={displayValue}
-      onChange={(event) => handleChange(event.currentTarget.value)}
+      onChange={event => handleChange(event.currentTarget.value)}
       description="Mehrere Gattungen können durch Kommas getrennt werden"
     />
   );

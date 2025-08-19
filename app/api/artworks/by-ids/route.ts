@@ -1,24 +1,22 @@
-
-
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const idsParam = searchParams.get('ids');
   const imgSize = searchParams.get('imgSize');
 
   if (!idsParam) {
-    return Response.json(
-      { error: 'No artwork IDs provided' },
-      { status: 400 }
-    );
+    return Response.json({ error: 'No artwork IDs provided' }, { status: 400 });
   }
 
   try {
-    const ids = idsParam.split(',').map(id => parseInt(id.trim())).filter(id => !isNaN(id));
-    
+    const ids = idsParam
+      .split(',')
+      .map(id => parseInt(id.trim()))
+      .filter(id => !isNaN(id));
+
     if (ids.length === 0) {
       return Response.json({
         artworks: [],
-        total: 0
+        total: 0,
       });
     }
 
@@ -47,8 +45,9 @@ export async function GET(request: Request) {
           movements: artwork.contentDescriptions
             .filter((cd: any) => cd.artisticMovement)
             .map((cd: any) => cd.artisticMovement!.name),
-          place: artwork.contentDescriptions
-            .find((cd: any) => cd.place)?.place?.name || null
+          place:
+            artwork.contentDescriptions.find((cd: any) => cd.place)?.place
+              ?.name || null,
         };
 
         // TODO: Add image URL handling for Zetcom API integration
@@ -61,7 +60,7 @@ export async function GET(request: Request) {
 
     return Response.json({
       artworks: processedArtworks,
-      total: processedArtworks.length
+      total: processedArtworks.length,
     });
   } catch (error) {
     console.error('Error fetching artworks by IDs:', error);

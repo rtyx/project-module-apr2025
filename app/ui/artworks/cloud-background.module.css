@@ -58,7 +58,7 @@
   .backgroundImage {
     transform: scale(1.05);
   }
-  
+
   .blurred {
     filter: blur(1.5rem);
   }

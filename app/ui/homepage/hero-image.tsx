@@ -47,23 +47,23 @@ export function HeroImage({ artworkId }: HeroImageProps) {
   // Generate attribution text from artwork data
   const generateAttribution = (artwork: Artwork) => {
     const parts = [];
-    
+
     if (artwork.personsDisplay) {
       parts.push(artwork.personsDisplay);
     }
-    
+
     if (artwork.title) {
       parts.push(artwork.title);
     }
-    
+
     if (artwork.date) {
       parts.push(artwork.date);
     }
-    
+
     if (artwork.credit) {
       parts.push(artwork.credit);
     }
-    
+
     return parts.join(' / ');
   };
 
@@ -72,7 +72,11 @@ export function HeroImage({ artworkId }: HeroImageProps) {
       <Box className={classes.heroContainer}>
         <Image
           src={artwork?.imageUrl}
-          alt={artwork ? `${artwork.personsDisplay}, ${artwork.title}, ${artwork.date}` : 'Kunsthaus Zürich'}
+          alt={
+            artwork
+              ? `${artwork.personsDisplay}, ${artwork.title}, ${artwork.date}`
+              : 'Kunsthaus Zürich'
+          }
           className={classes.heroImage}
           fallbackSrc="https://placehold.co/1200x400/f8f9fa/6c757d?text=Kunsthaus+Zürich"
         />
@@ -80,7 +84,12 @@ export function HeroImage({ artworkId }: HeroImageProps) {
       {artwork && (
         <Box className={classes.attributionContainer}>
           <Container size="lg">
-            <Text size="xs" c="dimmed" className={classes.attribution} ta="right">
+            <Text
+              size="xs"
+              c="dimmed"
+              className={classes.attribution}
+              ta="right"
+            >
               {generateAttribution(artwork)}
             </Text>
           </Container>

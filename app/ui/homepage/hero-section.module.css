@@ -5,13 +5,13 @@
 }
 
 .title {
-  color: light-dark(#212529, #C1C2C5);
+  color: light-dark(#212529, #c1c2c5);
   line-height: 1.2;
   margin-bottom: 0;
 }
 
 .lede {
-  color: light-dark(#495057, #C1C2C5);
+  color: light-dark(#495057, #c1c2c5);
   line-height: 1.6;
   max-width: 800px;
 }
@@ -25,11 +25,11 @@
   .hero {
     padding: 0 1rem;
   }
-  
+
   .title {
     font-size: 2rem;
   }
-  
+
   .lede {
     font-size: 1rem;
   }

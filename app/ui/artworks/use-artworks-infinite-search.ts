@@ -1,5 +1,11 @@
 import { useEffect } from 'react';
-import { useQueryState, parseAsInteger, parseAsBoolean, parseAsString, parseAsArrayOf } from 'next-usequerystate';
+import {
+  useQueryState,
+  parseAsInteger,
+  parseAsBoolean,
+  parseAsString,
+  parseAsArrayOf,
+} from 'next-usequerystate';
 import { useArtworksInfinite } from '@/app/lib/hooks/use-artworks-infinite';
 
 interface ArtworksInfiniteSearchState {
@@ -35,59 +41,69 @@ interface ArtworksInfiniteSearchActions {
   setArtisticMovements: (artisticMovements: string[]) => void;
 }
 
-export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & ArtworksInfiniteSearchActions {
+export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
+  ArtworksInfiniteSearchActions {
   // URL state management with next-usequerystate
-  const [pageSize, setPageSize] = useQueryState('pageSize', 
+  const [pageSize, setPageSize] = useQueryState(
+    'pageSize',
     parseAsInteger.withDefault(24) // Increased page size for better infinite scroll experience
   );
-  const [search, setSearch] = useQueryState('search', 
-    parseAsString.withDefault('').withOptions({ 
-      throttleMs: 800
+  const [search, setSearch] = useQueryState(
+    'search',
+    parseAsString.withDefault('').withOptions({
+      throttleMs: 800,
     })
   );
-  const [fromYear, setFromYear] = useQueryState('from', 
-    parseAsInteger.withOptions({ 
-      throttleMs: 1000
+  const [fromYear, setFromYear] = useQueryState(
+    'from',
+    parseAsInteger.withOptions({
+      throttleMs: 1000,
     })
   );
-  const [toYear, setToYear] = useQueryState('to', 
-    parseAsInteger.withOptions({ 
-      throttleMs: 1000
+  const [toYear, setToYear] = useQueryState(
+    'to',
+    parseAsInteger.withOptions({
+      throttleMs: 1000,
     })
   );
 
-  const [viewType, setViewType] = useQueryState('view', 
+  const [viewType, setViewType] = useQueryState(
+    'view',
     parseAsString.withDefault('grid') // Default to grid view for masonry layout
   );
-  const [person, setArtist] = useQueryState('person', 
-    parseAsInteger.withOptions({ 
-      throttleMs: 500
+  const [person, setArtist] = useQueryState(
+    'person',
+    parseAsInteger.withOptions({
+      throttleMs: 500,
     })
   );
-  const [categories, setCategories] = useQueryState('categories', 
-    parseAsArrayOf(parseAsString).withDefault([]).withOptions({ 
-      throttleMs: 1000
+  const [categories, setCategories] = useQueryState(
+    'categories',
+    parseAsArrayOf(parseAsString).withDefault([]).withOptions({
+      throttleMs: 1000,
     })
   );
-  const [keywords, setKeywords] = useQueryState('keywords', 
-    parseAsArrayOf(parseAsString).withDefault([]).withOptions({ 
-      throttleMs: 1000
+  const [keywords, setKeywords] = useQueryState(
+    'keywords',
+    parseAsArrayOf(parseAsString).withDefault([]).withOptions({
+      throttleMs: 1000,
     })
   );
-  const [artisticMovements, setArtisticMovements] = useQueryState('artisticMovements', 
-    parseAsArrayOf(parseAsString).withDefault([]).withOptions({ 
-      throttleMs: 1000
+  const [artisticMovements, setArtisticMovements] = useQueryState(
+    'artisticMovements',
+    parseAsArrayOf(parseAsString).withDefault([]).withOptions({
+      throttleMs: 1000,
     })
   );
 
   // Use React Query for infinite loading
-  const { 
-    data, 
-    isLoading, 
-    error, 
-    hasNextPage, 
-    isFetchingNextPage, 
-    fetchNextPage 
+  const {
+    data,
+    isLoading,
+    error,
+    hasNextPage,
+    isFetchingNextPage,
+    fetchNextPage,
   } = useArtworksInfinite({
     pageSize: pageSize || 24,
     search: search || undefined,
@@ -116,8 +132,6 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
   const enhancedSetPageSize = (value: number) => {
     setPageSize(value === 24 ? null : value);
   };
-
-
 
   const enhancedSetViewType = (value: 'grid' | 'table') => {
     setViewType(value === 'grid' ? null : value);
@@ -173,6 +187,5 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     setCategories: enhancedSetCategories,
     setKeywords: enhancedSetKeywords,
     setArtisticMovements: setArtisticMovements,
-
   };
 }

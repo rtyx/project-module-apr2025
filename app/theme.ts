@@ -1,7 +1,7 @@
 'use client';
 
-import {createTheme, virtualColor} from '@mantine/core';
-import {kunsthausDin} from "@/app/ui/fonts";
+import { createTheme, virtualColor } from '@mantine/core';
+import { kunsthausDin } from '@/app/ui/fonts';
 
 export const theme = createTheme({
   colors: {
@@ -13,6 +13,6 @@ export const theme = createTheme({
   },
   primaryColor: 'primary',
   headings: {
-    fontFamily: kunsthausDin.style.fontFamily
-  }
+    fontFamily: kunsthausDin.style.fontFamily,
+  },
 });

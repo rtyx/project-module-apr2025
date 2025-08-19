@@ -4,7 +4,7 @@ import { solrClient } from '@/app/lib/solr';
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    
+
     const page = parseInt(searchParams.get('page') || '1');
     const pageSize = parseInt(searchParams.get('pageSize') || '20');
     const q = searchParams.get('q') || '';
@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
       date: solrArtist.date || null,
       birthYear: solrArtist.birthYear || null,
       sortName: solrArtist.name || '',
-      objectReferences: solrArtist.objects || []
+      objectReferences: solrArtist.objects || [],
     }));
 
     return NextResponse.json({
@@ -36,10 +36,9 @@ export async function GET(request: NextRequest) {
         page,
         limit: limit || pageSize,
         total: result.total,
-        totalPages: Math.ceil(result.total / (limit || pageSize))
-      }
+        totalPages: Math.ceil(result.total / (limit || pageSize)),
+      },
     });
-    
   } catch (error) {
     console.error('Error fetching persons from Solr:', error);
     return NextResponse.json(
@@ -47,4 +46,4 @@ export async function GET(request: NextRequest) {
       { status: 500 }
     );
   }
-} 
+}

@@ -44,7 +44,9 @@ export function FiltersModal({
   const [localToYear, setLocalToYear] = useState(toYear);
   const [localCategories, setLocalCategories] = useState(categories || []);
   const [localKeywords, setLocalKeywords] = useState(keywords || []);
-  const [localArtisticMovements, setLocalArtisticMovements] = useState(artisticMovements || []);
+  const [localArtisticMovements, setLocalArtisticMovements] = useState(
+    artisticMovements || []
+  );
   const backdropStyles = useModalBackdrop();
 
   useEffect(() => {
@@ -86,10 +88,12 @@ export function FiltersModal({
   const handleApply = () => {
     if (onArtistChange) onArtistChange(localArtist);
     // We no longer need onArtistIdChange since person field now contains the ID
-    if (onYearRangeChange) onYearRangeChange(localFromYear || null, localToYear || null);
+    if (onYearRangeChange)
+      onYearRangeChange(localFromYear || null, localToYear || null);
     if (onCategoriesChange) onCategoriesChange(localCategories);
     if (onKeywordsChange) onKeywordsChange(localKeywords);
-    if (onArtisticMovementsChange) onArtisticMovementsChange(localArtisticMovements);
+    if (onArtisticMovementsChange)
+      onArtisticMovementsChange(localArtisticMovements);
     setOpened(false);
   };
 
@@ -106,56 +110,75 @@ export function FiltersModal({
   return (
     <>
       <FilterButton onClick={() => setOpened(true)} />
-      
-      <Modal 
-        opened={opened} 
-        onClose={handleCancel} 
-        size="lg" 
-        centered 
+
+      <Modal
+        opened={opened}
+        onClose={handleCancel}
+        size="lg"
+        centered
         styles={backdropStyles}
-        classNames={{ 
-          content: styles.modalContent, 
-          header: styles.modalHeader, 
-          body: styles.modalBody 
-        }} 
+        classNames={{
+          content: styles.modalContent,
+          header: styles.modalHeader,
+          body: styles.modalBody,
+        }}
         title="Filter anpassen"
       >
         <Stack gap="lg">
           <div>
-            <Title order={4} mb="xs">Personen</Title>
-            <PersonFilter 
-              value={localArtist} 
-              onChange={handleArtistChange} 
+            <Title order={4} mb="xs">
+              Personen
+            </Title>
+            <PersonFilter
+              value={localArtist}
+              onChange={handleArtistChange}
               onArtistSelect={handleArtistSelect}
             />
           </div>
-          
+
           <div>
-            <Title order={4} mb="xs">Jahresbereich</Title>
-            <YearRangeFilter 
+            <Title order={4} mb="xs">
+              Jahresbereich
+            </Title>
+            <YearRangeFilter
               value={[
-                localFromYear ? new Date(localFromYear, 0, 1) : null, 
-                localToYear ? new Date(localToYear, 11, 31) : null
-              ]} 
-              onChange={handleYearRangeChange} 
+                localFromYear ? new Date(localFromYear, 0, 1) : null,
+                localToYear ? new Date(localToYear, 11, 31) : null,
+              ]}
+              onChange={handleYearRangeChange}
             />
           </div>
-          
+
           <div>
-            <Title order={4} mb="xs">Kategorien</Title>
-            <CategoryInputFilter value={localCategories} onChange={handleCategoriesChange} />
+            <Title order={4} mb="xs">
+              Kategorien
+            </Title>
+            <CategoryInputFilter
+              value={localCategories}
+              onChange={handleCategoriesChange}
+            />
           </div>
-          
+
           <div>
-            <Title order={4} mb="xs">Schlüsselwörter</Title>
-            <KeywordInputFilter value={localKeywords} onChange={handleKeywordsChange} />
+            <Title order={4} mb="xs">
+              Schlüsselwörter
+            </Title>
+            <KeywordInputFilter
+              value={localKeywords}
+              onChange={handleKeywordsChange}
+            />
           </div>
-          
+
           <div>
-            <Title order={4} mb="xs">Kunstrichtungen</Title>
-            <ArtisticMovementFilter value={localArtisticMovements} onChange={handleArtisticMovementsChange} />
+            <Title order={4} mb="xs">
+              Kunstrichtungen
+            </Title>
+            <ArtisticMovementFilter
+              value={localArtisticMovements}
+              onChange={handleArtisticMovementsChange}
+            />
           </div>
-          
+
           <Group justify="flex-end" mt="xl">
             <Button variant="default" onClick={handleCancel}>
               Abbrechen

@@ -5,10 +5,10 @@ import { ArtworkCard } from './artwork-card';
 import styles from './artwork-masonry.module.css';
 import type { Artwork } from '@/app/lib/types';
 
-export function ArtworkMasonry({ 
-  artworks, 
-  showArtistName = true 
-}: { 
+export function ArtworkMasonry({
+  artworks,
+  showArtistName = true,
+}: {
   artworks: Artwork[];
   showArtistName?: boolean;
 }) {
@@ -30,21 +30,21 @@ export function ArtworkMasonry({
   return (
     <Box className={styles.masonry}>
       <Box className={styles.column}>
-        {column1.map((artwork) => (
+        {column1.map(artwork => (
           <Box key={artwork.id} className={styles.item}>
             <ArtworkCard artwork={artwork} showArtistName={showArtistName} />
           </Box>
         ))}
       </Box>
       <Box className={styles.column}>
-        {column2.map((artwork) => (
+        {column2.map(artwork => (
           <Box key={artwork.id} className={styles.item}>
             <ArtworkCard artwork={artwork} showArtistName={showArtistName} />
           </Box>
         ))}
       </Box>
       <Box className={styles.column}>
-        {column3.map((artwork) => (
+        {column3.map(artwork => (
           <Box key={artwork.id} className={styles.item}>
             <ArtworkCard artwork={artwork} showArtistName={showArtistName} />
           </Box>

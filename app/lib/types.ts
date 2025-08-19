@@ -21,7 +21,7 @@ export interface Artwork {
   categoryId: number | null;
   systematicId: number | null;
   lastModified: Date | null;
-  
+
   // Relations
   category?: Category | null;
   systematic?: Systematic | null;
@@ -30,7 +30,7 @@ export interface Artwork {
   multimediaObjectReferences?: MultimediaObjectReference[];
   multimediaItems?: MultimediaItem[];
   ownershipEntries?: OwnershipEntry[];
-  
+
   // Additional fields from API response
   provenanceLiterature?: string | null;
   aboutProvenance?: string | null;
@@ -45,7 +45,7 @@ export interface Artwork {
   keywords?: string[];
   movements?: string[];
   place?: string | null;
-  
+
   // Legacy computed fields for backward compatibility
   technique?: string | null;
   credit?: string | null;
@@ -198,4 +198,4 @@ export interface PaginationInfo {
 export interface ArtworksResponse {
   data: Artwork[];
   pagination: PaginationInfo;
-} 
+}

@@ -10,7 +10,7 @@ interface PersonsSearchParams {
 export function usePersonsInfiniteSearch() {
   const [viewType, setViewType] = useState<'table' | 'grid'>('table');
   const [pageSize, setPageSize] = useState(20);
-  
+
   // Filter states
   const [search, setSearch] = useState('');
 
@@ -23,7 +23,7 @@ export function usePersonsInfiniteSearch() {
     hasNextPage,
     isFetchingNextPage,
     isLoading,
-    error
+    error,
   } = usePersonsInfinite({
     pageSize,
     search: searchParams.search,
@@ -45,16 +45,16 @@ export function usePersonsInfiniteSearch() {
     isFetchingNextPage,
     pageSize,
     viewType,
-    
+
     // Filter states
     search,
-    
+
     // Actions
     setPageSize,
     setViewType,
     handleFilterReset,
     fetchNextPage,
-    
+
     // Filter actions
     setSearch,
   };

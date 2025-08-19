@@ -1,7 +1,16 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Modal, Box, Group, ActionIcon, Text, Stack, LoadingOverlay, Alert } from '@mantine/core';
+import {
+  Modal,
+  Box,
+  Group,
+  ActionIcon,
+  Text,
+  Stack,
+  LoadingOverlay,
+  Alert,
+} from '@mantine/core';
 import { IconX } from '@tabler/icons-react';
 import { IIIFViewer } from './iiif-viewer';
 import styles from './iiif-viewer-modal.module.css';
@@ -15,7 +24,11 @@ interface IIIFViewerModalProps {
   artworkId: string | number;
 }
 
-export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalProps) {
+export function IIIFViewerModal({
+  opened,
+  onClose,
+  artworkId,
+}: IIIFViewerModalProps) {
   const [artwork, setArtwork] = useState<Artwork | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -93,15 +106,18 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
         withCloseButton={false}
         overlayProps={{
           backgroundOpacity: 0,
-          blur: 0
+          blur: 0,
         }}
         classNames={{
           content: styles.modalContent,
-          body: styles.modalBody
+          body: styles.modalBody,
         }}
       >
         <Box className={styles.loadingContainer}>
-          <LoadingOverlay visible={true} overlayProps={{ backgroundOpacity: 0.8 }} />
+          <LoadingOverlay
+            visible={true}
+            overlayProps={{ backgroundOpacity: 0.8 }}
+          />
         </Box>
       </Modal>
     );
@@ -120,25 +136,33 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
         withCloseButton={false}
         overlayProps={{
           backgroundOpacity: 0,
-          blur: 0
+          blur: 0,
         }}
         classNames={{
           content: styles.modalContent,
-          body: styles.modalBodyError
+          body: styles.modalBodyError,
         }}
       >
         <Box className={styles.errorContainer}>
           <Group mb="md">
-            <ActionIcon variant="transparent" size="lg" className={styles.closeButtonIcon} onClick={handleClose}>
+            <ActionIcon
+              variant="transparent"
+              size="lg"
+              className={styles.closeButtonIcon}
+              onClick={handleClose}
+            >
               <IconX size={24} />
             </ActionIcon>
-            <Text size="sm" c="dimmed">Close</Text>
+            <Text size="sm" c="dimmed">
+              Close
+            </Text>
           </Group>
           <Alert color="red" title="Error Loading IIIF Viewer">
             <Stack gap="sm">
               <Text>{error || 'Artwork not found'}</Text>
               <Text size="sm" c="dimmed">
-                Please check the browser console for more details and try refreshing the page.
+                Please check the browser console for more details and try
+                refreshing the page.
               </Text>
             </Stack>
           </Alert>
@@ -148,8 +172,9 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
   }
 
   // Check if we have multimedia items with high-resolution images
-  const hasHighResImage = artwork.multimediaItems && artwork.multimediaItems.length > 0;
-  
+  const hasHighResImage =
+    artwork.multimediaItems && artwork.multimediaItems.length > 0;
+
   if (!hasHighResImage) {
     return (
       <Modal
@@ -163,22 +188,33 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
         withCloseButton={false}
         overlayProps={{
           backgroundOpacity: 0,
-          blur: 0
+          blur: 0,
         }}
         classNames={{
           content: styles.modalContent,
-          body: styles.modalBodyError
+          body: styles.modalBodyError,
         }}
       >
         <Box className={styles.noImageContainer}>
           <Group mb="md">
-            <ActionIcon variant="transparent" size="lg" className={styles.closeButtonIcon} onClick={handleClose}>
+            <ActionIcon
+              variant="transparent"
+              size="lg"
+              className={styles.closeButtonIcon}
+              onClick={handleClose}
+            >
               <IconX size={24} />
             </ActionIcon>
-            <Text size="sm" c="dimmed">Schließen</Text>
+            <Text size="sm" c="dimmed">
+              Schließen
+            </Text>
           </Group>
-          <Alert color="yellow" title="Keine hochauflösende Abbildung verfügbar">
-            Für dieses Kunstwerk ist keine hochauflösende Abbildung für die IIIF-Ansicht verfügbar.
+          <Alert
+            color="yellow"
+            title="Keine hochauflösende Abbildung verfügbar"
+          >
+            Für dieses Kunstwerk ist keine hochauflösende Abbildung für die
+            IIIF-Ansicht verfügbar.
           </Alert>
         </Box>
       </Modal>
@@ -197,18 +233,23 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
       withCloseButton={false}
       overlayProps={{
         backgroundOpacity: 0,
-        blur: 0
+        blur: 0,
       }}
       classNames={{
         content: styles.modalContent,
-        body: styles.modalBody
+        body: styles.modalBody,
       }}
     >
       <Box className={styles.fullscreenContainer}>
         {/* Combined Close Button and Title */}
         <Box className={styles.topLeftOverlay}>
           <Group gap="md" align="flex-start">
-            <ActionIcon variant="transparent" size="lg" className={styles.closeButtonIcon} onClick={handleClose}>
+            <ActionIcon
+              variant="transparent"
+              size="lg"
+              className={styles.closeButtonIcon}
+              onClick={handleClose}
+            >
               <IconX size={24} />
             </ActionIcon>
             <Stack gap={4}>
@@ -225,13 +266,17 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
         </Box>
 
         {/* Full Screen IIIF Viewer */}
-        <IIIFViewer 
+        <IIIFViewer
           artworkId={artworkId.toString()}
           title={artwork.title || 'Untitled'}
           height={viewerHeight}
           showControls={true}
           showFullscreenButton={false} // Already fullscreen
-          fallbackImageUrl={artwork.multimediaItems && artwork.multimediaItems.length > 0 ? `/api/zetcom-images/ria-ws/application/module/Multimedia/${artwork.multimediaItems.find(item => item.isMainImage)?.id || artwork.multimediaItems[0].id}/thumbnail?size=EXTRA_LARGE` : undefined}
+          fallbackImageUrl={
+            artwork.multimediaItems && artwork.multimediaItems.length > 0
+              ? `/api/zetcom-images/ria-ws/application/module/Multimedia/${artwork.multimediaItems.find(item => item.isMainImage)?.id || artwork.multimediaItems[0].id}/thumbnail?size=EXTRA_LARGE`
+              : undefined
+          }
           forceFullscreenStyle={true}
         />
       </Box>

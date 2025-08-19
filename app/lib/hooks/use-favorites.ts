@@ -40,14 +40,14 @@ export function useFavorites() {
   const toggleFavorite = useCallback((artworkId: string) => {
     setFavorites(prev => ({
       ...prev,
-      [artworkId]: !prev[artworkId]
+      [artworkId]: !prev[artworkId],
     }));
   }, []);
 
   const addFavorite = useCallback((artworkId: string) => {
     setFavorites(prev => ({
       ...prev,
-      [artworkId]: true
+      [artworkId]: true,
     }));
   }, []);
 
@@ -59,9 +59,12 @@ export function useFavorites() {
     });
   }, []);
 
-  const isFavorited = useCallback((artworkId: string): boolean => {
-    return favorites[artworkId] === true;
-  }, [favorites]);
+  const isFavorited = useCallback(
+    (artworkId: string): boolean => {
+      return favorites[artworkId] === true;
+    },
+    [favorites]
+  );
 
   const getFavoriteIds = useCallback((): string[] => {
     return Object.keys(favorites).filter(id => favorites[id] === true);

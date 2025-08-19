@@ -12,14 +12,14 @@ export function usePersonsInfinite(params: PersonsInfiniteParams) {
     // Normalize empty strings to undefined for better caching
     search: params.search || undefined,
   };
-  
+
   const queryKey = ['persons-infinite', normalizedParams];
-  
+
   return useInfiniteQuery({
     queryKey,
     queryFn: async ({ pageParam = 1 }) => {
       const searchParams = new URLSearchParams();
-      
+
       // Add all parameters to the query string
       Object.entries(normalizedParams).forEach(([key, value]) => {
         if (value !== undefined && value !== null && value !== '') {
@@ -28,11 +28,11 @@ export function usePersonsInfinite(params: PersonsInfiniteParams) {
           searchParams.set(apiKey, String(value));
         }
       });
-      
+
       // Add page parameter
       searchParams.set('page', String(pageParam));
       searchParams.set('limit', String(params.pageSize));
-      
+
       const response = await fetch(`/api/persons?${searchParams.toString()}`);
       if (!response.ok) {
         throw new Error('Failed to fetch persons');
@@ -48,6 +48,6 @@ export function usePersonsInfinite(params: PersonsInfiniteParams) {
     staleTime: 8 * 60 * 1000, // 8 minutes
     gcTime: 15 * 60 * 1000, // Keep in cache for 15 minutes
     // Keep previous data while fetching new data to prevent loading states
-    placeholderData: (previousData) => previousData,
+    placeholderData: previousData => previousData,
   });
 }

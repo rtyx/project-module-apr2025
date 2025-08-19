@@ -1,15 +1,15 @@
 'use client';
 
-import { 
-  Box, 
-  Group, 
-  Title, 
-  Text, 
-  Space, 
-  Divider, 
-  Center, 
-  Stack, 
-  Button 
+import {
+  Box,
+  Group,
+  Title,
+  Text,
+  Space,
+  Divider,
+  Center,
+  Stack,
+  Button,
 } from '@mantine/core';
 import { PersonsTable } from '@/app/ui/persons/table';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
@@ -39,24 +39,22 @@ export default function Page() {
     fetchNextPage,
     // Filter actions
     setSearch,
-
   } = usePersonsInfiniteSearch();
 
   return (
     <Box>
       <Box>
         <Group justify="space-between" mb="xl">
-          <Box>
-            {!search ? null : (
-              <Title>{total} Resultate</Title>
-            )}
-          </Box>
+          <Box>{!search ? null : <Title>{total} Resultate</Title>}</Box>
           <Group>
             <PersonsFiltersModal />
-            <ViewSelector value={viewType} onChange={(value) => setViewType(value)} />
+            <ViewSelector
+              value={viewType}
+              onChange={value => setViewType(value)}
+            />
           </Group>
         </Group>
-        <PersonsFilters 
+        <PersonsFilters
           search={search}
           onSearchChange={setSearch}
           isExploratoryMode={!search}
@@ -67,24 +65,25 @@ export default function Page() {
         <Center h={300}>
           <Stack>
             Keine Resultate gefunden
-            <Button onClick={handleFilterReset}>
-              Filter zurücksetzen
-            </Button>
+            <Button onClick={handleFilterReset}>Filter zurücksetzen</Button>
           </Stack>
         </Center>
       )}
-      {(!persons || persons.length === 0) && loading && (
-        viewType === 'table' ? <PersonsTableSkeleton></PersonsTableSkeleton> :
+      {(!persons || persons.length === 0) &&
+        loading &&
+        (viewType === 'table' ? (
+          <PersonsTableSkeleton></PersonsTableSkeleton>
+        ) : (
           <PersonsMasonrySkeleton></PersonsMasonrySkeleton>
-      )}
+        ))}
       {persons && persons.length > 0 && (
-        <PersonsInfiniteList 
-          persons={persons} 
-          viewType={viewType || 'table'} 
+        <PersonsInfiniteList
+          persons={persons}
+          viewType={viewType || 'table'}
           hasNextPage={hasNextPage}
           isFetchingNextPage={isFetchingNextPage}
           onLoadMore={fetchNextPage}
-          />
+        />
       )}
     </Box>
   );

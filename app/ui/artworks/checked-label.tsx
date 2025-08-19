@@ -29,14 +29,18 @@ export function CheckedLabel({ checked }: CheckedLabelProps) {
         className={`${styles.label} ${checked ? styles.checked : styles.unchecked}`}
         style={{
           backgroundColor,
-          color
+          color,
         }}
       >
         <span className={styles.icon}>
-          {checked ? <IconCheck size="1em" /> : <IconAlertCircleFilled size="1em" />}
+          {checked ? (
+            <IconCheck size="1em" />
+          ) : (
+            <IconAlertCircleFilled size="1em" />
+          )}
         </span>
         <span>{checked ? 'Angaben überprüft' : 'Angaben nicht überprüft'}</span>
       </label>
     </div>
   );
-} 
+}

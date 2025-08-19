@@ -7,52 +7,71 @@ import { ArtworkDetailAttributeValue } from '@/app/ui/artworks/artwork-detail-at
 // Helper function to extract display name from object values
 function getDisplayNameFromObject(obj: any): string {
   if (!obj || typeof obj !== 'object') return '';
-  
+
   // Try to get the most appropriate display name
   if (obj.name) return obj.name;
   if (obj.namePl) return obj.namePl;
-  return "Unbekannt";
+  return 'Unbekannt';
 }
 
-export function ArtworkDetailAttribute({ label, value, queryParam, persons }: {
-  label?: string,
-  value: string | null | string[] | ReactNode | any, // Allow any type to handle Category, Systematic, etc.
-  queryParam?: string,
-  persons?: number[]
+export function ArtworkDetailAttribute({
+  label,
+  value,
+  queryParam,
+  persons,
+}: {
+  label?: string;
+  value: string | null | string[] | ReactNode | any; // Allow any type to handle Category, Systematic, etc.
+  queryParam?: string;
+  persons?: number[];
 }) {
   const { colorScheme } = useMantineColorScheme();
-  
-  if (!value || (typeof value === 'string' && value.length === 0) || (Array.isArray(value) && value.length === 0)) {
+
+  if (
+    !value ||
+    (typeof value === 'string' && value.length === 0) ||
+    (Array.isArray(value) && value.length === 0)
+  ) {
     return <></>;
   }
 
   // Special handling for person names - make them clickable links
   const renderPersonNames = (displayText: string, personIds: number[]) => {
     if (!personIds || personIds.length === 0) {
-      return <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"}>{displayText}</Text>;
+      return (
+        <Text size="sm" c={colorScheme === 'dark' ? 'gray.3' : 'gray.7'}>
+          {displayText}
+        </Text>
+      );
     }
 
     // Split the display text by common separators and create clickable links
-    const parts = displayText.split(/[,;]/).map(part => part.trim()).filter(part => part);
-    
+    const parts = displayText
+      .split(/[,;]/)
+      .map(part => part.trim())
+      .filter(part => part);
+
     return (
-      <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"}>
+      <Text size="sm" c={colorScheme === 'dark' ? 'gray.3' : 'gray.7'}>
         {parts.map((part, index) => {
           // Find the corresponding person ID (this is a simplified approach)
           // In a real implementation, you might want to map names to IDs more precisely
           const personId = personIds[index] || personIds[0];
-          
+
           if (personId) {
             return (
               <span key={index}>
                 {index > 0 && ', '}
-                <Link href={`/persons/${personId}`} style={{ color: 'inherit', textDecoration: 'underline' }}>
+                <Link
+                  href={`/persons/${personId}`}
+                  style={{ color: 'inherit', textDecoration: 'underline' }}
+                >
                   {part}
                 </Link>
               </span>
             );
           }
-          
+
           return (
             <span key={index}>
               {index > 0 && ', '}
@@ -71,18 +90,29 @@ export function ArtworkDetailAttribute({ label, value, queryParam, persons }: {
           {label}
         </Text>
       )}
-      {typeof value === 'string' && persons && label && (label.toLowerCase().includes('künstler') || label.toLowerCase().includes('person')) ? (
+      {typeof value === 'string' &&
+      persons &&
+      label &&
+      (label.toLowerCase().includes('künstler') ||
+        label.toLowerCase().includes('person')) ? (
         renderPersonNames(value, persons)
       ) : typeof value === 'string' ? (
-        <ArtworkDetailAttributeValue value={value} queryParam={queryParam}></ArtworkDetailAttributeValue>
+        <ArtworkDetailAttributeValue
+          value={value}
+          queryParam={queryParam}
+        ></ArtworkDetailAttributeValue>
       ) : isArray(value) ? (
-        value.map((v, index) =>
-          <ArtworkDetailAttributeValue key={index} value={v as string} queryParam={queryParam}></ArtworkDetailAttributeValue>
-        )
+        value.map((v, index) => (
+          <ArtworkDetailAttributeValue
+            key={index}
+            value={v as string}
+            queryParam={queryParam}
+          ></ArtworkDetailAttributeValue>
+        ))
       ) : typeof value === 'object' && value !== null ? (
         // Handle object values (like category, systematic, etc.)
-        <ArtworkDetailAttributeValue 
-          value={getDisplayNameFromObject(value)} 
+        <ArtworkDetailAttributeValue
+          value={getDisplayNameFromObject(value)}
           queryParam={queryParam}
         />
       ) : isValidElement(value) ? (
@@ -93,4 +123,4 @@ export function ArtworkDetailAttribute({ label, value, queryParam, persons }: {
       )}
     </Box>
   );
-} 
+}

@@ -1,14 +1,14 @@
 'use client';
 
-import { 
-  Container, 
-  Title, 
-  SimpleGrid, 
-  Card, 
-  Image, 
-  Text, 
+import {
+  Container,
+  Title,
+  SimpleGrid,
+  Card,
+  Image,
+  Text,
   Anchor,
-  Stack
+  Stack,
 } from '@mantine/core';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
@@ -43,7 +43,10 @@ function ThemeCard({ theme }: ThemeCardProps) {
           setLoading(false);
         })
         .catch(error => {
-          console.error(`Failed to fetch image for theme ${theme.title}:`, error);
+          console.error(
+            `Failed to fetch image for theme ${theme.title}:`,
+            error
+          );
           setLoading(false);
         });
     }
@@ -79,7 +82,7 @@ function ThemeCard({ theme }: ThemeCardProps) {
         >
           {theme.title}
         </Anchor>
-        
+
         {theme.description && (
           <Text size="sm" className={classes.themeDescription} lineClamp={3}>
             {theme.description}
@@ -94,59 +97,60 @@ const themes: Theme[] = [
   {
     id: '1',
     title: 'Glacier Dreams',
-    description: 'Künstlerische Darstellungen von Gletscherlandschaften und Klimawandel',
+    description:
+      'Künstlerische Darstellungen von Gletscherlandschaften und Klimawandel',
     artworkId: 3882,
-    href: '/artworks'
+    href: '/artworks',
   },
   {
     id: '2',
     title: 'Albert Welti',
     description: 'Retrospektive des Schweizer Malers und Illustrators',
     artworkId: 3243,
-    href: '/artworks'
+    href: '/artworks',
   },
   {
     id: '3',
     title: 'Dada',
     description: 'Die revolutionäre Kunstbewegung des frühen 20. Jahrhunderts',
     artworkId: 2279,
-    href: '/artworks'
+    href: '/artworks',
   },
   {
     id: '4',
     title: '«Binge Watching»',
     description: 'Zeitgenössische Medienkunst und digitale Kultur',
     artworkId: 7650,
-    href: '/artworks'
+    href: '/artworks',
   },
   {
     id: '5',
     title: 'Provenienzforschung',
     description: 'Forschung zur Herkunft und Geschichte von Kunstwerken',
     artworkId: 2355,
-    href: '/artworks'
+    href: '/artworks',
   },
   {
     id: '6',
     title: 'Privatsammlung im Fokus',
     description: 'Einblicke in bedeutende private Kunstsammlungen',
     artworkId: 7819,
-    href: '/artworks'
+    href: '/artworks',
   },
   {
     id: '7',
     title: 'Künstlerinnen',
     description: 'Werke von Künstlerinnen aus verschiedenen Epochen',
     artworkId: 6731,
-    href: '/artworks'
+    href: '/artworks',
   },
   {
     id: '8',
     title: 'Meisterwerke',
     description: 'Höhepunkte der Sammlung des Kunsthaus Zürich',
     artworkId: 2433,
-    href: '/artworks'
-  }
+    href: '/artworks',
+  },
 ];
 
 export function ThemesGrid() {
@@ -157,12 +161,12 @@ export function ThemesGrid() {
           <Title order={2} size="h2" fw={600} ta="left">
             Aktuelle Themen
           </Title>
-          
-          <SimpleGrid 
+
+          <SimpleGrid
             cols={{ base: 1, xs: 1, sm: 2, md: 3, lg: 4 }}
-            spacing={{ base: "md", sm: "lg" }}
+            spacing={{ base: 'md', sm: 'lg' }}
           >
-            {themes.map((theme) => (
+            {themes.map(theme => (
               <ThemeCard key={theme.id} theme={theme} />
             ))}
           </SimpleGrid>

@@ -1,7 +1,13 @@
 'use client';
 
 import clsx from 'clsx';
-import { ActionIcon, ActionIconProps, Button as MantineButton, ButtonProps as MantineButtonProps, MantineSize } from '@mantine/core';
+import {
+  ActionIcon,
+  ActionIconProps,
+  Button as MantineButton,
+  ButtonProps as MantineButtonProps,
+  MantineSize,
+} from '@mantine/core';
 import { IconArrowLeft, IconFilter } from '@tabler/icons-react';
 import Link from 'next/link';
 import { useMantineColorScheme } from '@mantine/core';
@@ -17,7 +23,7 @@ export function Button({ children, className, ...rest }: ButtonProps) {
       {...rest}
       className={clsx(
         'flex h-10 items-center rounded-lg bg-blue-500 px-4 text-sm font-medium text-white transition-colors hover:bg-blue-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 active:bg-blue-600 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
-        className,
+        className
       )}
     >
       {children}
@@ -32,18 +38,18 @@ interface BackButtonProps {
   className?: string;
 }
 
-export function BackButton({ 
-  href, 
-  size = 'md', 
+export function BackButton({
+  href,
+  size = 'md',
   variant = 'default',
-  className 
+  className,
 }: BackButtonProps) {
   const { colorScheme } = useMantineColorScheme();
-  
+
   return (
     <Link href={href}>
-      <ActionIcon 
-        variant={variant} 
+      <ActionIcon
+        variant={variant}
         size={size}
         className={styles.glassButton}
         data-dark={colorScheme === 'dark' || undefined}
@@ -62,32 +68,35 @@ interface FilterButtonProps {
   hasActiveFilters?: boolean;
 }
 
-export function FilterButton({ 
-  onClick, 
-  size = 'md', 
+export function FilterButton({
+  onClick,
+  size = 'md',
   variant = 'subtle',
   className,
-  hasActiveFilters = false
+  hasActiveFilters = false,
 }: FilterButtonProps) {
   const { colorScheme } = useMantineColorScheme();
-  
+
   return (
-    <MantineButton 
-      variant="subtle" 
-      onClick={onClick} 
-      size={size} 
-      radius="xl" 
-      p={0} 
-      w={40} 
-      h={40} 
+    <MantineButton
+      variant="subtle"
+      onClick={onClick}
+      size={size}
+      radius="xl"
+      p={0}
+      w={40}
+      h={40}
       style={{ minWidth: 'unset' }}
       className={className}
-      styles={(theme) => ({
+      styles={theme => ({
         root: {
           backgroundColor: colorScheme === 'dark' ? theme.black : theme.white,
           color: colorScheme === 'dark' ? theme.white : theme.black,
           '&:hover': {
-            backgroundColor: colorScheme === 'dark' ? theme.colors.gray[8] : theme.colors.gray[1],
+            backgroundColor:
+              colorScheme === 'dark'
+                ? theme.colors.gray[8]
+                : theme.colors.gray[1],
           },
         },
       })}

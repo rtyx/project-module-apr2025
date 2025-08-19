@@ -22,14 +22,17 @@ interface RelatedMultimediaObjectsProps {
   multimediaObjectReferences: MultimediaObjectReference[];
 }
 
-export function RelatedMultimediaObjects({ 
-  multimediaObjectReferences 
+export function RelatedMultimediaObjects({
+  multimediaObjectReferences,
 }: RelatedMultimediaObjectsProps) {
   const [relatedArtworks, setRelatedArtworks] = useState<Artwork[]>([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!multimediaObjectReferences || multimediaObjectReferences.length === 0) {
+    if (
+      !multimediaObjectReferences ||
+      multimediaObjectReferences.length === 0
+    ) {
       return;
     }
 
@@ -37,10 +40,14 @@ export function RelatedMultimediaObjects({
       setLoading(true);
       try {
         // Extract the mulObjectIds - these are actually artwork IDs
-        const artworkIds = multimediaObjectReferences.map(ref => ref.mulObjectId);
-        
+        const artworkIds = multimediaObjectReferences.map(
+          ref => ref.mulObjectId
+        );
+
         // Fetch the specific artworks using the by-ids endpoint
-        const response = await fetch(`/api/artworks/by-ids?ids=${artworkIds.join(',')}&imgSize=400`);
+        const response = await fetch(
+          `/api/artworks/by-ids?ids=${artworkIds.join(',')}&imgSize=400`
+        );
         if (response.ok) {
           const data = await response.json();
           setRelatedArtworks(data.artworks);
@@ -98,17 +105,17 @@ export function RelatedMultimediaObjects({
       <Title order={3} size="h4" mb="md">
         Verwandte Objekte ({multimediaObjectReferences.length})
       </Title>
-      
+
       <Box className={styles.masonry}>
         <Box className={styles.column}>
-          {column1.map((artwork) => (
+          {column1.map(artwork => (
             <Box key={artwork.id} className={styles.item}>
               <ArtworkCard artwork={artwork} showArtistName={false} />
             </Box>
           ))}
         </Box>
         <Box className={styles.column}>
-          {column2.map((artwork) => (
+          {column2.map(artwork => (
             <Box key={artwork.id} className={styles.item}>
               <ArtworkCard artwork={artwork} showArtistName={false} />
             </Box>

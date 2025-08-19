@@ -17,15 +17,17 @@ interface CloudBackgroundProps {
   children?: React.ReactNode;
 }
 
-export function CloudBackground({ 
-  artworkId, 
-  className = '', 
-  opacity = 0.5, 
+export function CloudBackground({
+  artworkId,
+  className = '',
+  opacity = 0.5,
   blur = true,
-  children 
+  children,
 }: CloudBackgroundProps) {
   const { colorScheme } = useMantineColorScheme();
-  const [cloudBackgroundUrl, setCloudBackgroundUrl] = useState<string | null>(null);
+  const [cloudBackgroundUrl, setCloudBackgroundUrl] = useState<string | null>(
+    null
+  );
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -36,15 +38,17 @@ export function CloudBackground({
       try {
         setIsLoading(true);
         setError(null);
-        
+
         const response = await fetch(`/api/cloud-backgrounds/${artworkId}`);
-        
+
         if (!response.ok) {
-          throw new Error(`Failed to fetch cloud background: ${response.status}`);
+          throw new Error(
+            `Failed to fetch cloud background: ${response.status}`
+          );
         }
-        
+
         const data = await response.json();
-        
+
         if (!cancelled) {
           setCloudBackgroundUrl(data.cloudBackgroundUrl);
         }
@@ -70,7 +74,7 @@ export function CloudBackground({
   }, [artworkId]);
 
   const finalOpacity = colorScheme === 'dark' ? opacity * 0.6 : opacity;
-  
+
   return (
     <div className={`${styles.container} ${className}`}>
       <picture className={styles.backgroundPicture}>
@@ -79,9 +83,9 @@ export function CloudBackground({
             <source type="image/webp" srcSet={cloudBackgroundUrl} />
             <img
               className={`${styles.backgroundImage} ${blur ? styles.blurred : ''}`}
-              style={{ 
+              style={{
                 opacity: isLoading ? 0 : finalOpacity,
-                transition: 'opacity 0.3s ease-in-out'
+                transition: 'opacity 0.3s ease-in-out',
               }}
               alt=""
               aria-hidden="true"
@@ -90,23 +94,21 @@ export function CloudBackground({
               src={cloudBackgroundUrl}
               onLoad={() => setIsLoading(false)}
               onError={() => {
-                console.warn(`Failed to load cloud background for artwork ${artworkId}`);
+                console.warn(
+                  `Failed to load cloud background for artwork ${artworkId}`
+                );
                 setError('Failed to load background');
               }}
             />
           </>
         )}
-        <div 
+        <div
           className={`${styles.gradient} ${
             colorScheme === 'dark' ? styles.gradientDark : styles.gradientLight
           }`}
         />
       </picture>
-      {children && (
-        <div className={styles.content}>
-          {children}
-        </div>
-      )}
+      {children && <div className={styles.content}>{children}</div>}
     </div>
   );
 }

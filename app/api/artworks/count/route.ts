@@ -1,5 +1,3 @@
-
-
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
 
@@ -15,11 +13,11 @@ export async function GET(request: Request) {
     // TODO: Replace with Zetcom API calls
     // For now, return 0 until Zetcom integration is implemented
     const result = {
-      total: 0
+      total: 0,
     };
 
     return Response.json({
-      total: result.total
+      total: result.total,
     });
   } catch (error) {
     console.error('Error counting artworks:', error);

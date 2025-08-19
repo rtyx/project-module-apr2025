@@ -1,8 +1,22 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Box, Button, Group, ActionIcon, LoadingOverlay, useMantineColorScheme, useMantineTheme } from '@mantine/core';
-import { IconZoomIn, IconZoomOut, IconHome, IconMaximize, IconX } from '@tabler/icons-react';
+import {
+  Box,
+  Button,
+  Group,
+  ActionIcon,
+  LoadingOverlay,
+  useMantineColorScheme,
+  useMantineTheme,
+} from '@mantine/core';
+import {
+  IconZoomIn,
+  IconZoomOut,
+  IconHome,
+  IconMaximize,
+  IconX,
+} from '@tabler/icons-react';
 import styles from './iiif-viewer.module.css';
 
 // Dynamic import to avoid SSR issues
@@ -19,15 +33,15 @@ interface IIIFViewerProps {
   forceFullscreenStyle?: boolean;
 }
 
-export function IIIFViewer({ 
-  artworkId, 
-  title = 'Artwork', 
+export function IIIFViewer({
+  artworkId,
+  title = 'Artwork',
   className,
   height = 600,
   showControls = true,
   showFullscreenButton = true,
   fallbackImageUrl,
-  forceFullscreenStyle = false
+  forceFullscreenStyle = false,
 }: IIIFViewerProps) {
   const viewerRef = useRef<HTMLDivElement>(null);
   const osdViewerRef = useRef<any>(null);
@@ -43,7 +57,7 @@ export function IIIFViewer({
     setIsClient(true);
   }, []);
 
-    useEffect(() => {
+  useEffect(() => {
     if (!isClient || !viewerRef.current) return;
 
     const initializeViewer = async () => {
@@ -64,13 +78,13 @@ export function IIIFViewer({
           setIsLoading(false);
           return;
         }
-        
+
         const viewer = OpenSeadragon({
           element: viewerRef.current!,
           tileSources: {
             type: 'image',
             url: fallbackImageUrl,
-            crossOriginPolicy: 'Anonymous'
+            crossOriginPolicy: 'Anonymous',
           },
           showNavigationControl: false,
           showNavigator: false,
@@ -96,15 +110,15 @@ export function IIIFViewer({
             dblClickToZoom: true,
             pinchToZoom: true,
             flickEnabled: true,
-            flickMomentum: 0.25
+            flickMomentum: 0.25,
           },
           gestureSettingsTouch: {
             clickToZoom: false,
             dblClickToZoom: true,
             pinchToZoom: true,
             flickEnabled: true,
-            flickMomentum: 0.25
-          }
+            flickMomentum: 0.25,
+          },
         });
 
         viewer.addHandler('open', () => {
@@ -125,10 +139,11 @@ export function IIIFViewer({
         });
 
         osdViewerRef.current = viewer;
-
       } catch (err) {
         console.error('Error initializing viewer:', err);
-        setError(`Failed to load viewer: ${err instanceof Error ? err.message : 'Unknown error'}`);
+        setError(
+          `Failed to load viewer: ${err instanceof Error ? err.message : 'Unknown error'}`
+        );
         setIsLoading(false);
       }
     };
@@ -169,24 +184,30 @@ export function IIIFViewer({
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
-      viewerRef.current?.requestFullscreen().then(() => {
-        setIsFullscreen(true);
-      }).catch((err) => {
-        console.error('Error attempting to enable fullscreen:', err);
-      });
+      viewerRef.current
+        ?.requestFullscreen()
+        .then(() => {
+          setIsFullscreen(true);
+        })
+        .catch(err => {
+          console.error('Error attempting to enable fullscreen:', err);
+        });
     } else {
-      document.exitFullscreen().then(() => {
-        setIsFullscreen(false);
-      }).catch((err) => {
-        console.error('Error attempting to exit fullscreen:', err);
-      });
+      document
+        .exitFullscreen()
+        .then(() => {
+          setIsFullscreen(false);
+        })
+        .catch(err => {
+          console.error('Error attempting to exit fullscreen:', err);
+        });
     }
   };
 
   // Handle fullscreen change events
   useEffect(() => {
     if (!isClient) return;
-    
+
     const handleFullscreenChange = () => {
       setIsFullscreen(!!document.fullscreenElement);
     };
@@ -200,12 +221,12 @@ export function IIIFViewer({
   // Don't render anything on server side
   if (!isClient) {
     return (
-      <Box 
+      <Box
         className={`${styles.loadingContainer} ${className || ''}`}
         style={{ height: `${height}px` }}
       >
-        <LoadingOverlay 
-          visible={true} 
+        <LoadingOverlay
+          visible={true}
           overlayProps={{ backgroundOpacity: 0.8 }}
           loaderProps={{ type: 'dots' }}
         />
@@ -215,7 +236,7 @@ export function IIIFViewer({
 
   if (error) {
     return (
-      <Box 
+      <Box
         className={`${styles.errorContainer} ${className || ''}`}
         style={{ height: `${height}px` }}
       >
@@ -231,25 +252,26 @@ export function IIIFViewer({
   }
 
   const shouldUseFullscreenStyle = isFullscreen || forceFullscreenStyle;
-  
+
   // Get theme-aware background color
-  const backgroundColor = colorScheme === 'dark' ? theme.colors.dark[7] : theme.colors.gray[0];
-  
+  const backgroundColor =
+    colorScheme === 'dark' ? theme.colors.dark[7] : theme.colors.gray[0];
+
   return (
-    <Box 
+    <Box
       className={`${styles.viewerContainer} ${shouldUseFullscreenStyle ? styles.viewerContainerFullscreen : ''} ${className || ''}`}
-      style={{ 
+      style={{
         height: isFullscreen ? '100vh' : `${height}px`,
         width: isFullscreen ? '100vw' : '100%',
-        backgroundColor: backgroundColor
+        backgroundColor: backgroundColor,
       }}
     >
-      <LoadingOverlay 
-        visible={isLoading} 
+      <LoadingOverlay
+        visible={isLoading}
         overlayProps={{ backgroundOpacity: 0.8 }}
         loaderProps={{ type: 'dots' }}
       />
-      
+
       {/* Custom controls overlay */}
       {showControls && !isLoading && (
         <Box className={styles.controlsOverlay}>
@@ -282,10 +304,14 @@ export function IIIFViewer({
               <ActionIcon
                 variant="transparent"
                 onClick={toggleFullscreen}
-                title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
+                title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
                 className={styles.controlButton}
               >
-                {isFullscreen ? <IconX size={18} /> : <IconMaximize size={18} />}
+                {isFullscreen ? (
+                  <IconX size={18} />
+                ) : (
+                  <IconMaximize size={18} />
+                )}
               </ActionIcon>
             )}
           </Group>
@@ -293,7 +319,7 @@ export function IIIFViewer({
       )}
 
       {/* OpenSeadragon container */}
-      <div 
+      <div
         ref={viewerRef}
         className={`${styles.viewerElement} ${isLoading ? styles.viewerElementLoading : styles.viewerElementDefault}`}
         suppressHydrationWarning={true}
@@ -308,9 +334,7 @@ export function IIIFViewer({
 
       {/* Image attribution overlay */}
       {!isLoading && !error && (
-        <Box className={styles.attributionOverlay}>
-          Kunsthaus Zürich
-        </Box>
+        <Box className={styles.attributionOverlay}>Kunsthaus Zürich</Box>
       )}
     </Box>
   );

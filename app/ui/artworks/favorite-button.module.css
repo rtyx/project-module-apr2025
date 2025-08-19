@@ -14,11 +14,11 @@
   transform: scale(1.1);
 }
 
-.favoriteButton[data-theme="dark"] {
+.favoriteButton[data-theme='dark'] {
   background: rgba(0, 0, 0, 0.7);
 }
 
-.favoriteButton[data-theme="dark"]:hover {
+.favoriteButton[data-theme='dark']:hover {
   background: rgba(0, 0, 0, 0.9);
 }
 

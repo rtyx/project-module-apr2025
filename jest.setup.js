@@ -1,5 +1,5 @@
-import '@testing-library/jest-dom'
-import 'dotenv/config'
+import '@testing-library/jest-dom';
+import 'dotenv/config';
 
 // Mock Next.js router
 jest.mock('next/navigation', () => ({
@@ -11,14 +11,12 @@ jest.mock('next/navigation', () => ({
       back: jest.fn(),
       forward: jest.fn(),
       refresh: jest.fn(),
-    }
+    };
   },
   useSearchParams() {
-    return new URLSearchParams()
+    return new URLSearchParams();
   },
   usePathname() {
-    return '/'
+    return '/';
   },
-}))
-
- 
+}));

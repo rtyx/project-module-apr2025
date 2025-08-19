@@ -15,18 +15,22 @@ export function PersonsTable({ persons }: PersonsTableProps) {
         </Table.Tr>
       </Table.Thead>
       <Table.Tbody>
-        {persons.map((person) => (
+        {persons.map(person => (
           <Table.Tr key={person.id} style={{ cursor: 'pointer' }}>
             <Table.Td>
-              <Link 
+              <Link
                 href={`/persons/${person.id}`}
-                style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
+                style={{
+                  textDecoration: 'none',
+                  color: 'inherit',
+                  display: 'block',
+                }}
               >
                 <Stack gap="xs">
                   <Text size="lg" fw={600} lineClamp={2}>
                     {person.name}
                   </Text>
-                  
+
                   {person.date && (
                     <Text size="sm" c="dimmed">
                       {person.date}
@@ -40,4 +44,4 @@ export function PersonsTable({ persons }: PersonsTableProps) {
       </Table.Tbody>
     </Table>
   );
-} 
+}

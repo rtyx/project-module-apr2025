@@ -1,11 +1,11 @@
 'use client';
 
-import { 
+import {
   HeroImage,
-  HeroSection, 
+  HeroSection,
   FavoritesSection,
-  ThemesGrid, 
-  Footer 
+  ThemesGrid,
+  Footer,
 } from '@/app/ui/homepage';
 import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
 
@@ -20,26 +20,28 @@ export default function Homepage() {
 
   return (
     <CloudBackground artworkId="569" opacity={0.3} blur={true}>
-      <AppShell 
-        navbar={{ 
-          width: SIDEBAR_WIDTH, 
+      <AppShell
+        navbar={{
+          width: SIDEBAR_WIDTH,
           breakpoint: 'md',
-          collapsed: { mobile: true }
-        }} 
+          collapsed: { mobile: true },
+        }}
         padding={0}
-        style={{
-          '--sidebar-width': `${SIDEBAR_WIDTH}px`,
-          '--sidebar-gap': `${SIDEBAR_GAP}px`
-        } as React.CSSProperties}
+        style={
+          {
+            '--sidebar-width': `${SIDEBAR_WIDTH}px`,
+            '--sidebar-gap': `${SIDEBAR_GAP}px`,
+          } as React.CSSProperties
+        }
       >
-        <AppShell.Navbar 
+        <AppShell.Navbar
           style={{
             background: isLight
               ? 'rgba(255, 255, 255, 0.7)'
               : 'rgba(26, 27, 30, 0.7)',
             backdropFilter: 'blur(20px) saturate(150%)',
             WebkitBackdropFilter: 'blur(20px) saturate(150%)',
-            border: 'none'
+            border: 'none',
           }}
         >
           <Sidebar />

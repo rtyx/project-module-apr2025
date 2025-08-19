@@ -13,11 +13,11 @@ interface SimplifiedFiltersProps {
   isExploratoryMode?: boolean;
 }
 
-export function SimplifiedFilters({ 
+export function SimplifiedFilters({
   onSearch,
   search,
   onSearchChange,
-  isExploratoryMode = false
+  isExploratoryMode = false,
 }: SimplifiedFiltersProps) {
   const handleSearch = useCallback(() => {
     if (onSearch) {
@@ -26,18 +26,19 @@ export function SimplifiedFilters({
   }, [onSearch]);
 
   return (
-    <form action="" onSubmit={(event) => {
-      event.preventDefault();
-      handleSearch();
-    }}>
+    <form
+      action=""
+      onSubmit={event => {
+        event.preventDefault();
+        handleSearch();
+      }}
+    >
       <Group preventGrowOverflow={false} justify="space-between" grow>
-        <SearchInput 
-          value={search || ''} 
-          onChange={onSearchChange || (() => {})} 
+        <SearchInput
+          value={search || ''}
+          onChange={onSearchChange || (() => {})}
           isExploratoryMode={isExploratoryMode}
         />
-        
-
       </Group>
     </form>
   );

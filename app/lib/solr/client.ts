@@ -1,4 +1,8 @@
-import type { SolrSearchParams, SolrSearchResponse, SolrArtwork } from './types';
+import type {
+  SolrSearchParams,
+  SolrSearchResponse,
+  SolrArtwork,
+} from './types';
 
 /**
  * Solr Client for Kunsthaus Zürich Collection
@@ -41,7 +45,10 @@ export class SolrClient {
     if (params.filters) {
       Object.entries(params.filters).forEach(([key, value]) => {
         if (value && Array.isArray(value) && value.length > 0) {
-          searchParams.append('fq', `${key}:(${value.map(v => `"${v}"`).join(' OR ')})`);
+          searchParams.append(
+            'fq',
+            `${key}:(${value.map(v => `"${v}"`).join(' OR ')})`
+          );
         }
       });
     }
@@ -68,19 +75,25 @@ export class SolrClient {
 
     // Add category filter - map to category_en_s field
     if (params.categories && params.categories.length > 0) {
-      const categoryFilter = params.categories.map((cat: string) => `"${cat}"`).join(' OR ');
+      const categoryFilter = params.categories
+        .map((cat: string) => `"${cat}"`)
+        .join(' OR ');
       searchParams.append('fq', `category_en_s:(${categoryFilter})`);
     }
 
     // Add keyword filter - map to key_word_de_ss field
     if (params.keywords && params.keywords.length > 0) {
-      const keywordFilter = params.keywords.map((keyword: string) => `"${keyword}"`).join(' OR ');
+      const keywordFilter = params.keywords
+        .map((keyword: string) => `"${keyword}"`)
+        .join(' OR ');
       searchParams.append('fq', `key_word_de_ss:(${keywordFilter})`);
     }
 
     // Add artistic movements filter - map to art_currenc_de_ss field
     if (params.artisticMovements && params.artisticMovements.length > 0) {
-      const movementFilter = params.artisticMovements.map((movement: string) => `"${movement}"`).join(' OR ');
+      const movementFilter = params.artisticMovements
+        .map((movement: string) => `"${movement}"`)
+        .join(' OR ');
       searchParams.append('fq', `art_currenc_de_ss:(${movementFilter})`);
     }
 
@@ -93,16 +106,20 @@ export class SolrClient {
 
     try {
       const response = await fetch(url);
-      
+
       if (!response.ok) {
-        throw new Error(`Solr search failed: ${response.status} ${response.statusText}`);
+        throw new Error(
+          `Solr search failed: ${response.status} ${response.statusText}`
+        );
       }
 
       const data = await response.json();
       return this.parseSolrResponse(data);
     } catch (error) {
       console.error('Error searching Solr:', error);
-      throw new Error(`Failed to search Solr: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      throw new Error(
+        `Failed to search Solr: ${error instanceof Error ? error.message : 'Unknown error'}`
+      );
     }
   }
 
@@ -113,7 +130,7 @@ export class SolrClient {
     const params: SolrSearchParams = {
       query: `oid:"${id}"`,
       pageSize: 1,
-      start: 0
+      start: 0,
     };
 
     const response = await this.searchArtworks(params);
@@ -154,16 +171,20 @@ export class SolrClient {
 
     try {
       const response = await fetch(url);
-      
+
       if (!response.ok) {
-        throw new Error(`Solr person search failed: ${response.status} ${response.statusText}`);
+        throw new Error(
+          `Solr person search failed: ${response.status} ${response.statusText}`
+        );
       }
 
       const data = await response.json();
       return this.parseSolrArtistResponse(data);
     } catch (error) {
       console.error('Error searching persons in Solr:', error);
-      throw new Error(`Failed to search persons in Solr: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      throw new Error(
+        `Failed to search persons in Solr: ${error instanceof Error ? error.message : 'Unknown error'}`
+      );
     }
   }
 
@@ -174,7 +195,7 @@ export class SolrClient {
     const params: SolrSearchParams = {
       query: `oid:"${id}"`,
       pageSize: 1,
-      start: 0
+      start: 0,
     };
 
     const response = await this.searchPersons(params);
@@ -217,9 +238,15 @@ export class SolrClient {
       source: doc.source_ss || [],
       onView: doc.on_view_s_en_s,
       recentAcquisition: doc.recent_acquisition_s === 'true',
-      thumbnailUrl: doc.thumb_s ? `https://collection.kunsthaus.ch/${doc.thumb_s}` : null,
-      imageUrl: doc.img_s ? `https://collection.kunsthaus.ch/${doc.img_s}` : null,
-      extraLargeImageUrl: doc.img_s?.includes('extra-large') ? `https://collection.kunsthaus.ch/${doc.img_s}` : null,
+      thumbnailUrl: doc.thumb_s
+        ? `https://collection.kunsthaus.ch/${doc.thumb_s}`
+        : null,
+      imageUrl: doc.img_s
+        ? `https://collection.kunsthaus.ch/${doc.img_s}`
+        : null,
+      extraLargeImageUrl: doc.img_s?.includes('extra-large')
+        ? `https://collection.kunsthaus.ch/${doc.img_s}`
+        : null,
       lastModified: doc.modified ? new Date(doc.modified) : null,
       score: doc.score,
       persons: doc.person_ns || [],
@@ -227,7 +254,7 @@ export class SolrClient {
       personDates: doc.person_date_en_ss || [],
       encodedId: doc.encoded_id_s,
       groupRefs: doc.group_ref_ns || [],
-      onViewTest: doc.on_view_test_s
+      onViewTest: doc.on_view_test_s,
     }));
 
     return {
@@ -238,11 +265,13 @@ export class SolrClient {
       facets: {
         artisticMovements: this.parseFacetArray(facets.art_currenc_de_ss),
         categories: this.parseFacetArray(facets.category_en_s),
-        provenanceCategories: this.parseFacetArray(facets.category_provenance_de_s),
+        provenanceCategories: this.parseFacetArray(
+          facets.category_provenance_de_s
+        ),
         keywords: this.parseFacetArray(facets.key_word_de_ss),
         locations: this.parseFacetArray(facets.location_de_ss),
-        systematics: this.parseFacetArray(facets.systematics_de_s)
-      }
+        systematics: this.parseFacetArray(facets.systematics_de_s),
+      },
     };
   }
 
@@ -265,7 +294,7 @@ export class SolrClient {
       objects: doc.objects_ns || [],
       modified: doc.modified ? new Date(doc.modified) : null,
       score: doc.score,
-      lang: doc.lang || []
+      lang: doc.lang || [],
     }));
 
     return {
@@ -275,23 +304,25 @@ export class SolrClient {
       pageSize: response.docs.length,
       facets: {
         birthYears: this.parseFacetArray(facets.birth_year_n),
-        deathYears: this.parseFacetArray(facets.death_year_n)
-      }
+        deathYears: this.parseFacetArray(facets.death_year_n),
+      },
     };
   }
 
   /**
    * Parse Solr facet array format [value1, count1, value2, count2, ...]
    */
-  private parseFacetArray(facetArray: any[]): Array<{ value: string; count: number }> {
+  private parseFacetArray(
+    facetArray: any[]
+  ): Array<{ value: string; count: number }> {
     if (!Array.isArray(facetArray)) return [];
-    
+
     const result = [];
     for (let i = 0; i < facetArray.length; i += 2) {
       if (facetArray[i] && facetArray[i + 1] !== undefined) {
         result.push({
           value: facetArray[i],
-          count: facetArray[i + 1]
+          count: facetArray[i + 1],
         });
       }
     }

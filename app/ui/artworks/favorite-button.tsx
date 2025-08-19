@@ -7,20 +7,26 @@ import { useFavorites } from '@/app/lib/hooks/use-favorites';
 interface FavoriteButtonProps {
   artworkId: string;
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-  variant?: 'default' | 'filled' | 'light' | 'outline' | 'transparent' | 'subtle';
+  variant?:
+    | 'default'
+    | 'filled'
+    | 'light'
+    | 'outline'
+    | 'transparent'
+    | 'subtle';
   className?: string;
   'data-dark'?: boolean | undefined;
 }
 
-export function FavoriteButton({ 
-  artworkId, 
-  size = 'sm', 
+export function FavoriteButton({
+  artworkId,
+  size = 'sm',
   variant = 'default',
   className,
-  'data-dark': dataDark
+  'data-dark': dataDark,
 }: FavoriteButtonProps) {
   const { isFavorited, toggleFavorite, isLoaded } = useFavorites();
-  
+
   const favorited = isFavorited(artworkId);
 
   const handleClick = (e: React.MouseEvent) => {
@@ -32,9 +38,9 @@ export function FavoriteButton({
   // Don't render until favorites are loaded to prevent flickering
   if (!isLoaded) {
     return (
-      <ActionIcon 
-        variant={variant} 
-        size={size} 
+      <ActionIcon
+        variant={variant}
+        size={size}
         disabled
         className={className}
         data-dark={dataDark}
@@ -45,13 +51,18 @@ export function FavoriteButton({
   }
 
   return (
-    <Tooltip label={favorited ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'} position="top">
-      <ActionIcon 
-        variant={variant} 
+    <Tooltip
+      label={favorited ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}
+      position="top"
+    >
+      <ActionIcon
+        variant={variant}
         size={size}
         onClick={handleClick}
         color={favorited ? 'red' : undefined}
-        aria-label={favorited ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}
+        aria-label={
+          favorited ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'
+        }
         className={className}
         data-dark={dataDark}
       >

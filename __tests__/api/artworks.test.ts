@@ -24,8 +24,10 @@ describe('/api/artworks/[id]', () => {
       mockZetcomClient.getArtworkByIdAsJSON.mockResolvedValue(artworkFixture);
 
       // Create a mock request
-      const request = new NextRequest('http://localhost:3000/api/artworks/4161');
-      
+      const request = new NextRequest(
+        'http://localhost:3000/api/artworks/4161'
+      );
+
       // Mock params
       const params = Promise.resolve({ id: '4161' });
 
@@ -39,14 +41,16 @@ describe('/api/artworks/[id]', () => {
       expect(responseData.data).toEqual(artworkFixture);
 
       // Verify the Zetcom client was called correctly
-      expect(mockZetcomClient.getArtworkByIdAsJSON).toHaveBeenCalledWith('4161');
+      expect(mockZetcomClient.getArtworkByIdAsJSON).toHaveBeenCalledWith(
+        '4161'
+      );
       expect(mockZetcomClient.getArtworkByIdAsJSON).toHaveBeenCalledTimes(1);
     });
 
     it('should handle missing ID parameter', async () => {
       // Create a mock request
       const request = new NextRequest('http://localhost:3000/api/artworks/');
-      
+
       // Mock params with empty id
       const params = Promise.resolve({ id: '' });
 
@@ -65,8 +69,10 @@ describe('/api/artworks/[id]', () => {
       mockZetcomClient.getArtworkByIdAsJSON.mockRejectedValue(error);
 
       // Create a mock request
-      const request = new NextRequest('http://localhost:3000/api/artworks/999999');
-      
+      const request = new NextRequest(
+        'http://localhost:3000/api/artworks/999999'
+      );
+
       // Mock params
       const params = Promise.resolve({ id: '999999' });
 
@@ -78,7 +84,7 @@ describe('/api/artworks/[id]', () => {
       expect(response.status).toBe(404);
       expect(responseData).toEqual({
         ...error404Fixture,
-        message: `Artwork with ID 999999 does not exist in Zetcom`
+        message: `Artwork with ID 999999 does not exist in Zetcom`,
       });
     });
 
@@ -88,8 +94,10 @@ describe('/api/artworks/[id]', () => {
       mockZetcomClient.getArtworkByIdAsJSON.mockRejectedValue(error);
 
       // Create a mock request
-      const request = new NextRequest('http://localhost:3000/api/artworks/4161');
-      
+      const request = new NextRequest(
+        'http://localhost:3000/api/artworks/4161'
+      );
+
       // Mock params
       const params = Promise.resolve({ id: '4161' });
 
@@ -108,8 +116,10 @@ describe('/api/artworks/[id]', () => {
       mockZetcomClient.getArtworkByIdAsJSON.mockRejectedValue(error);
 
       // Create a mock request
-      const request = new NextRequest('http://localhost:3000/api/artworks/4161');
-      
+      const request = new NextRequest(
+        'http://localhost:3000/api/artworks/4161'
+      );
+
       // Mock params
       const params = Promise.resolve({ id: '4161' });
 
@@ -129,8 +139,10 @@ describe('/api/artworks/[id]', () => {
       mockZetcomClient.getArtworkByIdAsJSON.mockResolvedValue(artworkFixture);
 
       // Create a mock request with imgSize parameter
-      const request = new NextRequest('http://localhost:3000/api/artworks/4161?imgSize=large');
-      
+      const request = new NextRequest(
+        'http://localhost:3000/api/artworks/4161?imgSize=large'
+      );
+
       // Mock params
       const params = Promise.resolve({ id: '4161' });
 
@@ -144,7 +156,9 @@ describe('/api/artworks/[id]', () => {
       expect(responseData.data).toEqual(artworkFixture);
 
       // Verify the Zetcom client was called correctly
-      expect(mockZetcomClient.getArtworkByIdAsJSON).toHaveBeenCalledWith('4161');
+      expect(mockZetcomClient.getArtworkByIdAsJSON).toHaveBeenCalledWith(
+        '4161'
+      );
     });
   });
 });

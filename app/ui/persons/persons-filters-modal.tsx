@@ -1,13 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { 
-  Modal, 
-  Button, 
-  Group, 
-  Stack, 
-  Text
-} from '@mantine/core';
+import { Modal, Button, Group, Stack, Text } from '@mantine/core';
 import { FilterButton } from '@/app/ui/button';
 
 interface PersonsFiltersModalProps {
@@ -23,8 +17,8 @@ export function PersonsFiltersModal({}: PersonsFiltersModalProps) {
     <>
       <FilterButton onClick={() => setOpened(true)} />
 
-      <Modal 
-        opened={opened} 
+      <Modal
+        opened={opened}
         onClose={() => setOpened(false)}
         title="Filter"
         size="md"
@@ -33,11 +27,9 @@ export function PersonsFiltersModal({}: PersonsFiltersModalProps) {
           <Text size="sm" c="dimmed" ta="center">
             Keine Filter verfügbar
           </Text>
-          
+
           <Group justify="center" mt="xl">
-            <Button onClick={() => setOpened(false)}>
-              Schließen
-            </Button>
+            <Button onClick={() => setOpened(false)}>Schließen</Button>
           </Group>
         </Stack>
       </Modal>

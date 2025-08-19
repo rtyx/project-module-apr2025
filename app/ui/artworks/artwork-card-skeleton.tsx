@@ -8,4 +8,4 @@ export function ArtworkCardSkeleton() {
       <Skeleton h={15} mt={5} />
     </Box>
   );
-} 
+}

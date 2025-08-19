@@ -1,6 +1,19 @@
 import { ReactNode } from 'react';
-import { ActionIcon, MultiSelect, Popover, Tooltip, Autocomplete, CloseButton, rem } from '@mantine/core';
-import { useCategories, useKeywords, useMovements, usePersons } from '@/app/lib/hooks/use-cached-data';
+import {
+  ActionIcon,
+  MultiSelect,
+  Popover,
+  Tooltip,
+  Autocomplete,
+  CloseButton,
+  rem,
+} from '@mantine/core';
+import {
+  useCategories,
+  useKeywords,
+  useMovements,
+  usePersons,
+} from '@/app/lib/hooks/use-cached-data';
 
 interface BaseFilterProps {
   placeholder: string;
@@ -36,7 +49,9 @@ export function ReusableFilter(props: ReusableFilterProps) {
     if (props.dataExtractor && queryResult.data) {
       options = props.dataExtractor(queryResult.data) || [];
     } else {
-      options = Array.isArray(queryResult.data) ? queryResult.data.map((item: any) => item?.name).filter(Boolean) : [];
+      options = Array.isArray(queryResult.data)
+        ? queryResult.data.map((item: any) => item?.name).filter(Boolean)
+        : [];
     }
     loading = queryResult.isLoading;
   } else if (props.apiEndpoint.includes('/api/keywords')) {
@@ -44,7 +59,9 @@ export function ReusableFilter(props: ReusableFilterProps) {
     if (props.dataExtractor && queryResult.data) {
       options = props.dataExtractor(queryResult.data) || [];
     } else {
-      options = Array.isArray(queryResult.data) ? queryResult.data.map((item: any) => item?.name).filter(Boolean) : [];
+      options = Array.isArray(queryResult.data)
+        ? queryResult.data.map((item: any) => item?.name).filter(Boolean)
+        : [];
     }
     loading = queryResult.isLoading;
   } else if (props.apiEndpoint.includes('/api/movements')) {
@@ -52,33 +69,38 @@ export function ReusableFilter(props: ReusableFilterProps) {
     if (props.dataExtractor && queryResult.data) {
       options = props.dataExtractor(queryResult.data) || [];
     } else {
-      options = Array.isArray(queryResult.data) ? queryResult.data.map((item: any) => item?.name).filter(Boolean) : [];
+      options = Array.isArray(queryResult.data)
+        ? queryResult.data.map((item: any) => item?.name).filter(Boolean)
+        : [];
     }
     loading = queryResult.isLoading;
   } else if (props.apiEndpoint.includes('/api/persons')) {
     queryResult = usePersons();
-    
+
     // Use dataExtractor if provided, otherwise use default mapping
     if (props.dataExtractor && queryResult.data) {
       options = props.dataExtractor(queryResult.data) || [];
     } else {
-      options = queryResult.data?.data?.map((item: any) => {
-        let displayName = '';
-        if (item?.first && item?.name) {
-          displayName = `${item.first} ${item.name}`.trim();
-        } else {
-          displayName = (item?.name || item || '').trim();
-        }
-        
-        // Add birth date in parentheses to differentiate persons with the same name
-        if (item?.birthDate) {
-          displayName += ` (${item.birthDate})`;
-        }
-        
-        // For persons, we need to return an object with value (ID) and label (display name)
-        // This is handled by the dataExtractor prop when needed
-        return displayName;
-      }).filter(Boolean) || [];
+      options =
+        queryResult.data?.data
+          ?.map((item: any) => {
+            let displayName = '';
+            if (item?.first && item?.name) {
+              displayName = `${item.first} ${item.name}`.trim();
+            } else {
+              displayName = (item?.name || item || '').trim();
+            }
+
+            // Add birth date in parentheses to differentiate persons with the same name
+            if (item?.birthDate) {
+              displayName += ` (${item.birthDate})`;
+            }
+
+            // For persons, we need to return an object with value (ID) and label (display name)
+            // This is handled by the dataExtractor prop when needed
+            return displayName;
+          })
+          .filter(Boolean) || [];
     }
     loading = queryResult.isLoading;
   } else {
@@ -100,14 +122,14 @@ export function ReusableFilter(props: ReusableFilterProps) {
 
   if (props.type === 'popover') {
     const isActive = Array.isArray(props.value) && props.value.length > 0;
-    
+
     return (
       <Popover width={300} position="bottom" withArrow shadow="md">
         <Popover.Target>
           <Tooltip label={props.tooltipLabel || props.placeholder}>
-            <ActionIcon 
-              variant={isActive ? 'filled' : 'default'} 
-              size="lg" 
+            <ActionIcon
+              variant={isActive ? 'filled' : 'default'}
+              size="lg"
               aria-label={props.placeholder}
             >
               {props.icon}
@@ -152,4 +174,4 @@ export function ReusableFilter(props: ReusableFilterProps) {
       comboboxProps={{ withinPortal: false }}
     />
   );
-} 
+}

@@ -1,16 +1,16 @@
 'use client';
 
-import { 
-  Box, 
-  Title, 
-  Text, 
-  Group, 
-  Badge, 
-  Card, 
+import {
+  Box,
+  Title,
+  Text,
+  Group,
+  Badge,
+  Card,
   Stack,
   Center,
   Button,
-  useMantineColorScheme
+  useMantineColorScheme,
 } from '@mantine/core';
 import { useCategories } from '@/app/lib/hooks/use-cached-data';
 import { IconPalette } from '@tabler/icons-react';
@@ -24,7 +24,9 @@ export default function CategoriesPage() {
   if (isLoading) {
     return (
       <Box>
-        <Title order={1} mb="xl">Kategorien</Title>
+        <Title order={1} mb="xl">
+          Kategorien
+        </Title>
         <Text c="dimmed">Lade Kategorien...</Text>
       </Box>
     );
@@ -33,15 +35,15 @@ export default function CategoriesPage() {
   if (error) {
     return (
       <Box>
-        <Title order={1} mb="xl">Kategorien</Title>
+        <Title order={1} mb="xl">
+          Kategorien
+        </Title>
         <Center h={300}>
           <Stack align="center" gap="md">
             <Text c="red" ta="center">
               Fehler beim Laden der Kategorien
             </Text>
-            <Button onClick={() => refetch()}>
-              Erneut versuchen
-            </Button>
+            <Button onClick={() => refetch()}>Erneut versuchen</Button>
           </Stack>
         </Center>
       </Box>
@@ -53,15 +55,15 @@ export default function CategoriesPage() {
   if (categories.length === 0) {
     return (
       <Box>
-        <Title order={1} mb="xl">Kategorien</Title>
+        <Title order={1} mb="xl">
+          Kategorien
+        </Title>
         <Center h={300}>
           <Stack align="center" gap="md">
             <Text c="dimmed" ta="center">
               Keine Kategorien gefunden
             </Text>
-            <Button onClick={() => refetch()}>
-              Erneut versuchen
-            </Button>
+            <Button onClick={() => refetch()}>Erneut versuchen</Button>
           </Stack>
         </Center>
       </Box>
@@ -70,26 +72,28 @@ export default function CategoriesPage() {
 
   return (
     <Box>
-      <Title order={1} mb="xl">Kategorien</Title>
+      <Title order={1} mb="xl">
+        Kategorien
+      </Title>
       <Text c="dimmed" mb="xl">
         {categories.length} Kategorien in der Sammlung
       </Text>
-      
+
       <Stack gap="md">
         {categories.map((category: any) => (
-          <Card 
-            key={category.id} 
-            padding="lg" 
+          <Card
+            key={category.id}
+            padding="lg"
             radius="md"
             style={{
-              background: isLight 
-                ? 'rgba(255, 255, 255, 0.6)' 
+              background: isLight
+                ? 'rgba(255, 255, 255, 0.6)'
                 : 'rgba(26, 27, 30, 0.6)',
               backdropFilter: 'blur(8px) saturate(120%)',
               WebkitBackdropFilter: 'blur(8px) saturate(120%)',
               border: '1px solid',
-              borderColor: isLight 
-                ? 'rgba(0, 0, 0, 0.1)' 
+              borderColor: isLight
+                ? 'rgba(0, 0, 0, 0.1)'
                 : 'rgba(255, 255, 255, 0.1)',
             }}
           >
@@ -105,20 +109,20 @@ export default function CategoriesPage() {
                   </Text>
                 </Box>
               </Group>
-              
+
               <Group gap="xs">
-                <Badge 
-                  variant="light" 
+                <Badge
+                  variant="light"
                   size="lg"
                   style={{
-                    background: isLight 
-                      ? 'rgba(0, 0, 0, 0.05)' 
+                    background: isLight
+                      ? 'rgba(0, 0, 0, 0.05)'
                       : 'rgba(255, 255, 255, 0.05)',
                   }}
                 >
                   {category.count} Werke
                 </Badge>
-                
+
                 <Button
                   component={Link}
                   href={`/artworks?categories=${encodeURIComponent(category.name)}`}

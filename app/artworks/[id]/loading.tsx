@@ -1,4 +1,11 @@
-import { Container, Grid, GridCol, Skeleton, Stack, Title } from '@mantine/core';
+import {
+  Container,
+  Grid,
+  GridCol,
+  Skeleton,
+  Stack,
+  Title,
+} from '@mantine/core';
 
 export default function Loading() {
   return (
@@ -6,13 +13,13 @@ export default function Loading() {
       <Stack gap="xl">
         {/* Title skeleton */}
         <Skeleton height={40} width={300} />
-        
+
         <Grid>
           {/* Image skeleton */}
           <GridCol span={6}>
             <Skeleton height={400} radius="md" />
           </GridCol>
-          
+
           {/* Details skeleton */}
           <GridCol span={6}>
             <Stack gap="md">
@@ -27,7 +34,7 @@ export default function Loading() {
             </Stack>
           </GridCol>
         </Grid>
-        
+
         {/* Additional details skeleton */}
         <Stack gap="md">
           <Skeleton height={24} width={200} />
@@ -38,4 +45,4 @@ export default function Loading() {
       </Stack>
     </Container>
   );
-} 
+}

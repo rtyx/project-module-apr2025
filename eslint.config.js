@@ -12,10 +12,10 @@ export default [
     files: ['**/*.{js,jsx,ts,tsx}'],
     plugins: {
       '@next/next': nextPlugin,
-      'react': reactPlugin,
+      react: reactPlugin,
       'react-hooks': reactHooksPlugin,
       'react-refresh': reactRefreshPlugin,
-      'prettier': prettierPlugin,
+      prettier: prettierPlugin,
     },
     rules: {
       // Next.js specific rules
@@ -23,7 +23,7 @@ export default [
       '@next/next/no-img-element': 'error',
       '@next/next/no-sync-scripts': 'error',
       '@next/next/no-unwanted-polyfillio': 'error',
-      
+
       // React rules
       'react/jsx-uses-react': 'off',
       'react/react-in-jsx-scope': 'off',
@@ -33,10 +33,10 @@ export default [
         'warn',
         { allowConstantExport: true },
       ],
-      
+
       // Prettier integration
       'prettier/prettier': 'error',
-      
+
       // General rules
       'no-unused-vars': 'warn',
       'no-console': 'warn',

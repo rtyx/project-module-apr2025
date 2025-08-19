@@ -8,7 +8,11 @@ interface SearchInputProps {
   isExploratoryMode?: boolean;
 }
 
-export function SearchInput({ value, onChange, isExploratoryMode = false }: SearchInputProps) {
+export function SearchInput({
+  value,
+  onChange,
+  isExploratoryMode = false,
+}: SearchInputProps) {
   const [localValue, setLocalValue] = useState(value);
 
   // Update local value when external value changes
@@ -34,7 +38,7 @@ export function SearchInput({ value, onChange, isExploratoryMode = false }: Sear
 
   return (
     <TextInput
-              placeholder="Suchen..."
+      placeholder="Suchen..."
       leftSection={<IconSearch size={16} />}
       rightSection={
         <CloseButton
@@ -45,7 +49,7 @@ export function SearchInput({ value, onChange, isExploratoryMode = false }: Sear
         />
       }
       value={localValue}
-      onChange={(e) => setLocalValue(e.target.value)}
+      onChange={e => setLocalValue(e.target.value)}
     />
   );
-} 
+}

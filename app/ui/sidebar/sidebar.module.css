@@ -45,7 +45,7 @@
 }
 
 /* Dark mode hover styles */
-[data-mantine-color-scheme="dark"] .subtitle:hover {
+[data-mantine-color-scheme='dark'] .subtitle:hover {
   background: rgba(255, 255, 255, 1) !important;
   border: 1px solid rgba(0, 0, 0, 0.4) !important;
 }
@@ -69,7 +69,7 @@
   padding: 6px 12px;
 }
 
-[data-mantine-color-scheme="dark"] .searchButton {
+[data-mantine-color-scheme='dark'] .searchButton {
   border-color: var(--mantine-color-dark-4);
 }
 
@@ -79,7 +79,7 @@
   color: var(--mantine-color-text);
 }
 
-[data-mantine-color-scheme="dark"] .searchButton:hover {
+[data-mantine-color-scheme='dark'] .searchButton:hover {
   background: var(--mantine-color-dark-4);
   border-color: var(--mantine-color-dark-3);
   color: var(--mantine-color-text);
@@ -143,7 +143,7 @@
   background: var(--mantine-color-gray-1);
 }
 
-[data-mantine-color-scheme="dark"] .navItem:hover {
+[data-mantine-color-scheme='dark'] .navItem:hover {
   background: var(--mantine-color-dark-4);
 }
 
@@ -169,19 +169,19 @@
   padding-top: 16px;
 }
 
-[data-mantine-color-scheme="dark"] .themeSection {
+[data-mantine-color-scheme='dark'] .themeSection {
   /* No border needed */
 }
 
 /* Active state for navigation items */
-.navLink[aria-current="page"] .navItem,
+.navLink[aria-current='page'] .navItem,
 .navLink:active .navItem {
   background: var(--mantine-color-primary-1);
   color: var(--mantine-color-primary);
 }
 
-[data-mantine-color-scheme="dark"] .navLink[aria-current="page"] .navItem,
-[data-mantine-color-scheme="dark"] .navLink:active .navItem {
+[data-mantine-color-scheme='dark'] .navLink[aria-current='page'] .navItem,
+[data-mantine-color-scheme='dark'] .navLink:active .navItem {
   background: var(--mantine-color-primary-8);
   color: var(--mantine-color-primary-0);
 }

@@ -6,7 +6,10 @@ interface ArtisticMovementFilterProps {
   onChange: (value: string[]) => void;
 }
 
-export function ArtisticMovementFilter({ value, onChange }: ArtisticMovementFilterProps) {
+export function ArtisticMovementFilter({
+  value,
+  onChange,
+}: ArtisticMovementFilterProps) {
   return (
     <ReusableFilter
       type="popover"
@@ -16,7 +19,9 @@ export function ArtisticMovementFilter({ value, onChange }: ArtisticMovementFilt
       tooltipLabel="Kunstrichtung"
       icon={<IconBrush />}
       apiEndpoint="/api/artistic-movements"
-      dataExtractor={(data) => data?.map((movement: any) => movement?.name).filter(Boolean) || []}
+      dataExtractor={data =>
+        data?.map((movement: any) => movement?.name).filter(Boolean) || []
+      }
     />
   );
 }

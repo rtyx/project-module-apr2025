@@ -14,12 +14,12 @@ interface PersonsInfiniteListProps {
   onLoadMore: () => void;
 }
 
-export function PersonsInfiniteList({ 
-  persons, 
-  viewType, 
-  hasNextPage, 
-  isFetchingNextPage, 
-  onLoadMore 
+export function PersonsInfiniteList({
+  persons,
+  viewType,
+  hasNextPage,
+  isFetchingNextPage,
+  onLoadMore,
 }: PersonsInfiniteListProps) {
   const sentinelRef = useRef<HTMLDivElement>(null);
 
@@ -27,7 +27,7 @@ export function PersonsInfiniteList({
     if (!hasNextPage || isFetchingNextPage) return;
 
     const observer = new IntersectionObserver(
-      (entries) => {
+      entries => {
         if (entries[0].isIntersecting) {
           onLoadMore();
         }
@@ -51,11 +51,7 @@ export function PersonsInfiniteList({
         <Box>
           <PersonsTable persons={persons} />
           {hasNextPage && (
-            <Box 
-              ref={sentinelRef} 
-              h={20} 
-              style={{ visibility: 'hidden' }}
-            />
+            <Box ref={sentinelRef} h={20} style={{ visibility: 'hidden' }} />
           )}
           {isFetchingNextPage && (
             <Center mt="xl" mb="xl">
@@ -72,11 +68,7 @@ export function PersonsInfiniteList({
         <Box>
           <PersonsGrid persons={persons} />
           {hasNextPage && (
-            <Box 
-              ref={sentinelRef} 
-              h={20} 
-              style={{ visibility: 'hidden' }}
-            />
+            <Box ref={sentinelRef} h={20} style={{ visibility: 'hidden' }} />
           )}
           {isFetchingNextPage && (
             <Center mt="xl" mb="xl">

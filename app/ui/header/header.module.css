@@ -22,7 +22,7 @@
 }
 
 /* Dark mode hover styles */
-[data-mantine-color-scheme="dark"] .subtitle:hover {
+[data-mantine-color-scheme='dark'] .subtitle:hover {
   background: rgba(255, 255, 255, 1) !important;
   border: 1px solid rgba(0, 0, 0, 0.4) !important;
 }
@@ -30,5 +30,5 @@
 .navLink {
   text-decoration: none;
   transition: color 0.2s ease;
-  color: light-dark(#212529, #F8F9FA) !important;
-} 
+  color: light-dark(#212529, #f8f9fa) !important;
+}

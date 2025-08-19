@@ -101,40 +101,40 @@
     height: auto;
     overflow: visible;
   }
-  
+
   .imageColumn {
     position: static;
     height: auto;
     overflow: visible;
     max-height: none;
   }
-  
+
   .imageColumn > * {
     max-height: none;
     overflow: visible;
   }
-  
+
   .imageColumn > div {
     margin: 0 auto 40px auto;
     max-height: none;
     overflow: visible;
     display: block;
   }
-  
+
   .imageColumn > div > * {
     max-height: none;
     overflow: visible;
   }
-  
+
   .imageColumn > div > div:last-child {
     flex: none;
     display: block;
   }
-  
+
   .imageColumn > div img {
     max-height: none;
   }
-  
+
   .detailsColumn {
     height: auto;
     overflow: visible;
@@ -170,7 +170,7 @@
   .glassButton {
     transition: none;
   }
-  
+
   .glassButton:hover {
     transform: none;
   }

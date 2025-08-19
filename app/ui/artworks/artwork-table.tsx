@@ -9,7 +9,9 @@ import { usePathname, useSearchParams } from 'next/navigation';
 export function ArtworkTable({ artworks }: { artworks: Artwork[] }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const currentUrl = encodeURIComponent(pathname + '?' + searchParams.toString());
+  const currentUrl = encodeURIComponent(
+    pathname + '?' + searchParams.toString()
+  );
 
   function injectNewlineBeforeParenthesis(input: string | null): string {
     if (!input) {
@@ -18,31 +20,48 @@ export function ArtworkTable({ artworks }: { artworks: Artwork[] }) {
     return input.replace(/ \(/g, '\n(');
   }
 
-  const rows = artworks.map((artwork) => (
+  const rows = artworks.map(artwork => (
     <Table.Tr key={artwork.id}>
       <Table.Td>
-        <Link href={`/artworks/${artwork.id}?backUrl=${currentUrl}`} className={styles.link}>
-          <Image radius="md" src={artwork.imageUrl || 'https://placehold.co/600x400?text=Placeholder'} h={100} w={100}
-                 fallbackSrc="https://placehold.co/600x400?text=Placeholder" alt={artwork.title || 'Kein Titel'} />
+        <Link
+          href={`/artworks/${artwork.id}?backUrl=${currentUrl}`}
+          className={styles.link}
+        >
+          <Image
+            radius="md"
+            src={
+              artwork.imageUrl ||
+              'https://placehold.co/600x400?text=Placeholder'
+            }
+            h={100}
+            w={100}
+            fallbackSrc="https://placehold.co/600x400?text=Placeholder"
+            alt={artwork.title || 'Kein Titel'}
+          />
         </Link>
       </Table.Td>
       <Table.Td>
-        <Link href={`/artworks/${artwork.id}?backUrl=${currentUrl}`} className={styles.link}>
+        <Link
+          href={`/artworks/${artwork.id}?backUrl=${currentUrl}`}
+          className={styles.link}
+        >
           <Text lineClamp={2} title={artwork.title || 'Kein Titel'} fw={700}>
             {artwork.title || 'Kein Titel'}
           </Text>
         </Link>
       </Table.Td>
       <Table.Td>
-        <Text lineClamp={2} className={styles.list} title={artwork.personsDisplay || ''}>
+        <Text
+          lineClamp={2}
+          className={styles.list}
+          title={artwork.personsDisplay || ''}
+        >
           {injectNewlineBeforeParenthesis(artwork.personsDisplay || '')}
         </Text>
       </Table.Td>
       <Table.Td>{artwork.date}</Table.Td>
       <Table.Td>
-        <Text lineClamp={2}>
-          {artwork.technique}
-        </Text>
+        <Text lineClamp={2}>{artwork.technique}</Text>
       </Table.Td>
       <Table.Td ta="right">
         {artwork.inventoryKey && <Code>{artwork.inventoryKey}</Code>}
@@ -56,15 +75,13 @@ export function ArtworkTable({ artworks }: { artworks: Artwork[] }) {
         <Table.Tr>
           <Table.Th></Table.Th>
           <Table.Th>Titel</Table.Th>
-                        <Table.Th>Personen</Table.Th>
+          <Table.Th>Personen</Table.Th>
           <Table.Th>Datierung</Table.Th>
           <Table.Th>Medium</Table.Th>
           <Table.Th>Inventarnummer</Table.Th>
         </Table.Tr>
       </Table.Thead>
-      <Table.Tbody>
-        {rows}
-      </Table.Tbody>
+      <Table.Tbody>{rows}</Table.Tbody>
     </Table>
   );
-} 
+}

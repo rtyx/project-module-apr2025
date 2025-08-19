@@ -35,7 +35,7 @@ interface FiltersGroupProps {
   isExploratoryMode?: boolean;
 }
 
-export function FiltersGroup({ 
+export function FiltersGroup({
   onSearch,
   fromYear,
   toYear,
@@ -51,18 +51,20 @@ export function FiltersGroup({
   onKeywordsChange,
   artisticMovements,
   onArtisticMovementsChange,
-  isExploratoryMode = false
+  isExploratoryMode = false,
 }: FiltersGroupProps) {
-  
-  const handleYearRangeChange = useCallback((value: [Date | null, Date | null]) => {
-    const [fromDate, toDate] = value;
-    if (onYearRangeChange) {
-      onYearRangeChange(
-        fromDate ? fromDate.getFullYear() : null,
-        toDate ? toDate.getFullYear() : null
-      );
-    }
-  }, [onYearRangeChange]);
+  const handleYearRangeChange = useCallback(
+    (value: [Date | null, Date | null]) => {
+      const [fromDate, toDate] = value;
+      if (onYearRangeChange) {
+        onYearRangeChange(
+          fromDate ? fromDate.getFullYear() : null,
+          toDate ? toDate.getFullYear() : null
+        );
+      }
+    },
+    [onYearRangeChange]
+  );
 
   const handleSearch = useCallback(() => {
     if (onSearch) {
@@ -71,39 +73,46 @@ export function FiltersGroup({
   }, [onSearch]);
 
   return (
-    <form action="" onSubmit={(event) => {
-      event.preventDefault();
-      handleSearch();
-    }}>
+    <form
+      action=""
+      onSubmit={event => {
+        event.preventDefault();
+        handleSearch();
+      }}
+    >
       <Group preventGrowOverflow={false} justify="space-between" grow>
-        <SearchInput 
-          value={search || ''} 
-          onChange={onSearchChange || (() => {})} 
+        <SearchInput
+          value={search || ''}
+          onChange={onSearchChange || (() => {})}
           isExploratoryMode={isExploratoryMode}
         />
-        <PersonFilter 
-          value={person || null} 
-          onChange={onArtistChange || (() => {})} 
-          onArtistSelect={onArtistSelect ? (artistId: number | null) => onArtistSelect(artistId, '') : undefined}
+        <PersonFilter
+          value={person || null}
+          onChange={onArtistChange || (() => {})}
+          onArtistSelect={
+            onArtistSelect
+              ? (artistId: number | null) => onArtistSelect(artistId, '')
+              : undefined
+          }
         />
         <YearRangeFilter
           value={[
             fromYear ? new Date(fromYear, 0, 1) : null,
-            toYear ? new Date(toYear, 11, 31) : null
+            toYear ? new Date(toYear, 11, 31) : null,
           ]}
           onChange={handleYearRangeChange}
         />
-        <CategoryFilter 
-          value={categories || []} 
-          onChange={onCategoriesChange || (() => {})} 
+        <CategoryFilter
+          value={categories || []}
+          onChange={onCategoriesChange || (() => {})}
         />
-        <KeywordFilter 
-          value={keywords || []} 
-          onChange={onKeywordsChange || (() => {})} 
+        <KeywordFilter
+          value={keywords || []}
+          onChange={onKeywordsChange || (() => {})}
         />
-        <ArtisticMovementFilter 
-          value={artisticMovements || []} 
-          onChange={onArtisticMovementsChange || (() => {})} 
+        <ArtisticMovementFilter
+          value={artisticMovements || []}
+          onChange={onArtisticMovementsChange || (() => {})}
         />
 
         <Button variant="filled" type="submit">
@@ -112,4 +121,4 @@ export function FiltersGroup({
       </Group>
     </form>
   );
-} 
+}

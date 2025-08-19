@@ -11,7 +11,10 @@
 
 .modalBodyError {
   padding: 0;
-  background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-9));
+  background-color: light-dark(
+    var(--mantine-color-white),
+    var(--mantine-color-dark-9)
+  );
 }
 
 .loadingContainer {
@@ -87,7 +90,11 @@
 /* Add black backdrop for error states to match the viewer */
 .errorContainer,
 .noImageContainer {
-  background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-9));
-  border: 1px solid light-dark(var(--mantine-color-gray-3), var(--mantine-color-gray-6));
+  background-color: light-dark(
+    var(--mantine-color-white),
+    var(--mantine-color-dark-9)
+  );
+  border: 1px solid
+    light-dark(var(--mantine-color-gray-3), var(--mantine-color-gray-6));
   color: light-dark(var(--mantine-color-dark-9), var(--mantine-color-white));
 }

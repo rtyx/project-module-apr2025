@@ -59,6 +59,6 @@ export function usePersons(search: string = '', page: number = 1) {
     // Enable the query
     enabled: true,
     // Keep previous data while fetching new search results
-    placeholderData: (previousData) => previousData,
+    placeholderData: previousData => previousData,
   });
-} 
+}

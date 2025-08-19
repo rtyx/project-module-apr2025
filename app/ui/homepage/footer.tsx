@@ -1,15 +1,15 @@
 'use client';
 
-import { 
-  Container, 
-  Group, 
-  Stack, 
-  Text, 
+import {
+  Container,
+  Group,
+  Stack,
+  Text,
   Anchor,
   Divider,
   SimpleGrid,
   Box,
-  Image
+  Image,
 } from '@mantine/core';
 import Link from 'next/link';
 import classes from './footer.module.css';
@@ -27,7 +27,8 @@ export function Footer() {
                 Kunsthaus Zürich
               </Text>
               <Text size="sm" c="dimmed">
-                Heimplatz<br />
+                Heimplatz
+                <br />
                 8001 Zürich
               </Text>
             </Stack>
@@ -38,9 +39,9 @@ export function Footer() {
                 Links
               </Text>
               <Stack gap="xs">
-                <Anchor 
-                  href="https://kunsthaus.ch" 
-                  c="dimmed" 
+                <Anchor
+                  href="https://kunsthaus.ch"
+                  c="dimmed"
                   size="sm"
                   className={classes.footerLink}
                   target="_blank"
@@ -48,19 +49,19 @@ export function Footer() {
                 >
                   kunsthaus.ch
                 </Anchor>
-                <Anchor 
+                <Anchor
                   component={Link}
-                  href="/impressum" 
-                  c="dimmed" 
+                  href="/impressum"
+                  c="dimmed"
                   size="sm"
                   className={classes.footerLink}
                 >
                   Impressum
                 </Anchor>
-                <Anchor 
+                <Anchor
                   component={Link}
-                  href="/datenschutz" 
-                  c="dimmed" 
+                  href="/datenschutz"
+                  c="dimmed"
                   size="sm"
                   className={classes.footerLink}
                 >

@@ -11,22 +11,24 @@ interface GlassContainerProps {
   opacity?: number;
 }
 
-export function GlassContainer({ 
-  children, 
+export function GlassContainer({
+  children,
   className = '',
   variant = 'default',
   blur = 'md',
-  opacity = 0.25
+  opacity = 0.25,
 }: GlassContainerProps) {
   const containerClass = [
     styles.glass,
     styles[variant],
     styles[`blur-${blur}`],
-    className
-  ].filter(Boolean).join(' ');
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <article 
+    <article
       className={containerClass}
       style={{ '--glass-opacity': opacity } as React.CSSProperties}
     >

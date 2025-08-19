@@ -7,4 +7,4 @@ export function ReactQueryDevtoolsProvider() {
     return <ReactQueryDevtools initialIsOpen={false} />;
   }
   return null;
-} 
+}

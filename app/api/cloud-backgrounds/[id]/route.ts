@@ -8,7 +8,7 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
-    
+
     if (!id) {
       return NextResponse.json(
         { error: 'Artwork ID is required' },
@@ -17,12 +17,17 @@ export async function GET(
     }
 
     // Check if cloud background image exists in public directory
-    const cloudBackgroundPath = join(process.cwd(), 'public', 'cloud-overlays', `${id}.webp`);
-    
+    const cloudBackgroundPath = join(
+      process.cwd(),
+      'public',
+      'cloud-overlays',
+      `${id}.webp`
+    );
+
     if (existsSync(cloudBackgroundPath)) {
       // Return the cloud background URL
       return NextResponse.json({
-        cloudBackgroundUrl: `/cloud-overlays/${id}.webp`
+        cloudBackgroundUrl: `/cloud-overlays/${id}.webp`,
       });
     }
 

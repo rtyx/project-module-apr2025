@@ -11,24 +11,30 @@ interface PersonsGridProps {
 export function PersonsGrid({ persons }: PersonsGridProps) {
   return (
     <SimpleGrid cols={{ base: 1, sm: 2, md: 3, lg: 4 }} spacing="md">
-      {persons.map((person) => (
-        <Link 
-          key={person.id} 
+      {persons.map(person => (
+        <Link
+          key={person.id}
           href={`/persons/${person.id}`}
           style={{ textDecoration: 'none', display: 'block' }}
         >
-          <Card shadow="sm" padding="lg" radius="md" withBorder style={{ cursor: 'pointer' }}>
+          <Card
+            shadow="sm"
+            padding="lg"
+            radius="md"
+            withBorder
+            style={{ cursor: 'pointer' }}
+          >
             <Stack gap="xs">
               <Text size="lg" fw={600} lineClamp={2}>
                 {person.name}
               </Text>
-              
+
               {person.date && (
                 <Text size="sm" c="dimmed">
                   {person.date}
                 </Text>
               )}
-              
+
               {person.birthYear && (
                 <Text size="sm" c="dimmed">
                   Born: {person.birthYear}

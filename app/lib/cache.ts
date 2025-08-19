@@ -52,7 +52,10 @@ export const cache = new SimpleCache();
 
 // Clean up expired entries every 5 minutes
 if (typeof window === 'undefined') {
-  setInterval(() => {
-    cache.cleanup();
-  }, 5 * 60 * 1000);
-} 
+  setInterval(
+    () => {
+      cache.cleanup();
+    },
+    5 * 60 * 1000
+  );
+}

@@ -1,4 +1,14 @@
-import { Box, Container, Skeleton, Stack, Divider, Grid, GridCol, Space, Group } from '@mantine/core';
+import {
+  Box,
+  Container,
+  Skeleton,
+  Stack,
+  Divider,
+  Grid,
+  GridCol,
+  Space,
+  Group,
+} from '@mantine/core';
 import { BackButton } from '@/app/ui/button';
 
 export default function Loading() {
@@ -7,7 +17,7 @@ export default function Loading() {
       {/* Back Button Skeleton */}
       <BackButton href="/persons" />
       <Space h={12} />
-      
+
       {/* Person Header Skeleton */}
       <Group justify="space-between">
         <Skeleton height={24} width={60} />
@@ -15,11 +25,11 @@ export default function Loading() {
       <Group>
         <Skeleton height={40} width={300} />
       </Group>
-      
+
       <Space h={12} />
       <Divider />
       <Space h={12} />
-      
+
       {/* Person Details Skeleton */}
       {Array.from({ length: 10 }).map((_, index) => (
         <Box key={index} mb={12}>
@@ -27,15 +37,15 @@ export default function Loading() {
           <Skeleton height={20} width={200} />
         </Box>
       ))}
-      
+
       <Space h={24} />
       <Divider />
       <Space h={24} />
-      
+
       {/* Artworks Section Skeleton */}
       <Box>
         <Skeleton height={32} width={150} mb="lg" />
-        
+
         <Grid gutter="md">
           {Array.from({ length: 8 }).map((_, index) => (
             <GridCol key={index} span={{ base: 12, sm: 6, md: 4, lg: 3 }}>

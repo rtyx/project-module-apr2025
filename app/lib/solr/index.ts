@@ -1,10 +1,10 @@
 export { solrClient } from './client';
-export type { 
-  SolrSearchParams, 
-  SolrSearchResponse, 
-  SolrArtwork, 
+export type {
+  SolrSearchParams,
+  SolrSearchResponse,
+  SolrArtwork,
   SolrFacets,
   SolrFacet,
   RawSolrResponse,
-  RawSolrDocument
+  RawSolrDocument,
 } from './types';

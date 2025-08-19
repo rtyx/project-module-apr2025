@@ -16,7 +16,9 @@ export function CategoryFilter({ value, onChange }: CategoryFilterProps) {
       tooltipLabel="Gattung"
       icon={<IconPalette />}
       apiEndpoint="/api/categories"
-      dataExtractor={(data) => data?.map((category: any) => category?.name).filter(Boolean) || []}
+      dataExtractor={data =>
+        data?.map((category: any) => category?.name).filter(Boolean) || []
+      }
     />
   );
-} 
+}

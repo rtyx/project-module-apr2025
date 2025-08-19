@@ -4,13 +4,15 @@ interface ArtworkArtisticMovementProps {
   movements: string;
 }
 
-export function ArtworkArtisticMovement({ movements }: ArtworkArtisticMovementProps) {
+export function ArtworkArtisticMovement({
+  movements,
+}: ArtworkArtisticMovementProps) {
   return (
     <Group gap={4}>
       {movements.split(';').map((movement: string) => (
-        <Badge 
-          key={movement} 
-          variant="filled" 
+        <Badge
+          key={movement}
+          variant="filled"
           color="blue"
           size="sm"
           style={{
@@ -18,7 +20,7 @@ export function ArtworkArtisticMovement({ movements }: ArtworkArtisticMovementPr
             color: 'rgba(0, 0, 0, 0.8)',
             border: '1px solid rgba(255, 255, 255, 0.3)',
             backdropFilter: 'blur(4px)',
-            fontWeight: 500
+            fontWeight: 500,
           }}
         >
           {movement}
@@ -26,4 +28,4 @@ export function ArtworkArtisticMovement({ movements }: ArtworkArtisticMovementPr
       ))}
     </Group>
   );
-} 
+}

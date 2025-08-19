@@ -10,13 +10,14 @@ export async function GET(request: Request) {
   const to = searchParams.get('to');
   const withImages = searchParams.get('withImages');
   const person = searchParams.get('person');
-  
+
   // Parse person parameter as integer - it should always be an ID
   const artistId = person ? parseInt(person) : undefined;
   const imgSize = searchParams.get('imgSize');
   const categories: string[] = searchParams.get('categories')?.split(',') || [];
   const keywords: string[] = searchParams.get('keywords')?.split(',') || [];
-  const artisticMovements: string[] = searchParams.get('artisticMovements')?.split(',') || [];
+  const artisticMovements: string[] =
+    searchParams.get('artisticMovements')?.split(',') || [];
 
   try {
     // Build Solr search parameters
@@ -30,7 +31,8 @@ export async function GET(request: Request) {
       artistId,
       categories: categories.length > 0 ? categories : undefined,
       keywords: keywords.length > 0 ? keywords : undefined,
-      artisticMovements: artisticMovements.length > 0 ? artisticMovements : undefined,
+      artisticMovements:
+        artisticMovements.length > 0 ? artisticMovements : undefined,
     };
 
     // Search artworks using Solr
@@ -88,7 +90,7 @@ export async function GET(request: Request) {
       personDates: solrArtwork.personDates,
       oid: solrArtwork.oid,
       systematic: solrArtwork.systematic,
-      category: solrArtwork.category
+      category: solrArtwork.category,
     }));
 
     return Response.json({
@@ -99,8 +101,8 @@ export async function GET(request: Request) {
         page,
         limit: pageSize,
         total: result.total,
-        totalPages: Math.ceil(result.total / pageSize)
-      }
+        totalPages: Math.ceil(result.total / pageSize),
+      },
     });
   } catch (error) {
     console.error('Error searching artworks:', error);
@@ -109,4 +111,4 @@ export async function GET(request: Request) {
       { status: 500 }
     );
   }
-} 
+}
