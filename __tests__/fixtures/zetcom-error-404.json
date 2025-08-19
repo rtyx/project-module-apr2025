@@ -1,0 +1,5 @@
+{
+  "success": false,
+  "error": "Artwork not found",
+  "message": "Artwork with ID 999999 does not exist in Zetcom"
+}
