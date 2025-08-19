@@ -27,16 +27,15 @@ export class SolrClient {
 
     // Faceting - only request essential facets
     searchParams.set('facet', 'true');
-    searchParams.set('facet.field', 'category_de_s');
-    searchParams.set('facet.field', 'key_word_de_ss');
-    searchParams.set('facet.field', 'art_currenc_de_ss');
+    searchParams.append('facet.field', 'category_en_s');
+    searchParams.append('facet.field', 'key_word_de_ss');
+    searchParams.append('facet.field', 'art_currenc_de_ss');
     searchParams.set('facet.sort', 'index');
     searchParams.set('facet.mincount', '0');
     searchParams.set('facet.limit', '50');
 
     // Output format
     searchParams.set('fl', '*,score');
-    searchParams.set('json.nl', 'arrarr');
 
     // Add custom filters
     if (params.filters) {
@@ -67,10 +66,10 @@ export class SolrClient {
       searchParams.append('fq', `person_ns:${params.artistId}`);
     }
 
-    // Add category filter - map to category_de_s field
+    // Add category filter - map to category_en_s field
     if (params.categories && params.categories.length > 0) {
       const categoryFilter = params.categories.map((cat: string) => `"${cat}"`).join(' OR ');
-      searchParams.append('fq', `category_de_s:(${categoryFilter})`);
+      searchParams.append('fq', `category_en_s:(${categoryFilter})`);
     }
 
     // Add keyword filter - map to key_word_de_ss field
@@ -238,7 +237,7 @@ export class SolrClient {
       pageSize: response.docs.length,
       facets: {
         artisticMovements: this.parseFacetArray(facets.art_currenc_de_ss),
-        categories: this.parseFacetArray(facets.category_de_s),
+        categories: this.parseFacetArray(facets.category_en_s),
         provenanceCategories: this.parseFacetArray(facets.category_provenance_de_s),
         keywords: this.parseFacetArray(facets.key_word_de_ss),
         locations: this.parseFacetArray(facets.location_de_ss),
