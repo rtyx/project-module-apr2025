@@ -1,30 +1,50 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { solrClient } from '@/app/lib/solr';
 
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
+  
   try {
-    const { id } = await params;
-    const artistId = parseInt(id);
-    
-    if (isNaN(artistId)) {
+    // Validate the ID parameter
+    if (!id) {
       return NextResponse.json(
-        { error: 'Invalid artist ID' },
+        { error: 'Artist ID is required' },
         { status: 400 }
       );
     }
 
-    // TODO: Replace with Zetcom API calls
-    // For now, return error until Zetcom integration is implemented
-    return NextResponse.json(
-      { error: 'Zetcom API integration not yet implemented' },
-      { status: 501 }
-    );
+    // Fetch artist data from Solr
+    const artistData = await solrClient.getArtistById(id);
+    
+    if (!artistData) {
+      return NextResponse.json(
+        { 
+          success: false, 
+          error: 'Artist not found',
+          message: `Artist with ID ${id} does not exist in the collection`
+        },
+        { status: 404 }
+      );
+    }
+    
+    return NextResponse.json({
+      success: true,
+      data: artistData,
+    });
+    
   } catch (error) {
-    console.error('Error fetching artist:', error);
+    console.error('Error fetching artist from Solr:', error);
+    
+    // Generic error response
     return NextResponse.json(
-      { error: 'Failed to fetch artist' },
+      { 
+        success: false, 
+        error: 'Internal server error',
+        message: 'Failed to fetch artist data'
+      },
       { status: 500 }
     );
   }

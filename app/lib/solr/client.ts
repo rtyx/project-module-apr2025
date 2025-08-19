@@ -25,17 +25,14 @@ export class SolrClient {
     searchParams.set('start', params.start?.toString() || '0');
     searchParams.set('sort', params.sort || 'last_modified_sml desc');
 
-    // Faceting
+    // Faceting - only request essential facets
     searchParams.set('facet', 'true');
-    searchParams.set('facet.field', 'art_currenc_de_ss');
     searchParams.set('facet.field', 'category_de_s');
-    searchParams.set('facet.field', 'category_provenance_de_s');
     searchParams.set('facet.field', 'key_word_de_ss');
-    searchParams.set('facet.field', 'location_de_ss');
-    searchParams.set('facet.field', 'systematics_de_s');
+    searchParams.set('facet.field', 'art_currenc_de_ss');
     searchParams.set('facet.sort', 'index');
     searchParams.set('facet.mincount', '0');
-    searchParams.set('facet.limit', '-1');
+    searchParams.set('facet.limit', '50');
 
     // Output format
     searchParams.set('fl', '*,score');
@@ -125,14 +122,72 @@ export class SolrClient {
   }
 
   /**
+   * Search artists using Solr
+   */
+  async searchArtists(params: SolrSearchParams): Promise<SolrSearchResponse> {
+    const searchParams = new URLSearchParams();
+
+    // Base search parameters for artists
+    searchParams.set('q', params.query || '*:*');
+    searchParams.set('fq', 'type:Person'); // Search for Person type instead of Object
+    searchParams.set('rows', params.pageSize?.toString() || '18');
+    searchParams.set('start', params.start?.toString() || '0');
+    searchParams.set('sort', params.sort || 'last_modified_sml desc');
+
+    // Faceting for artists
+    searchParams.set('facet', 'true');
+    searchParams.set('facet.field', 'birth_year_n');
+    searchParams.set('facet.field', 'death_year_n');
+    searchParams.set('facet.sort', 'index');
+    searchParams.set('facet.mincount', '0');
+    searchParams.set('facet.limit', '-1');
+
+    // Output format
+    searchParams.set('fl', '*,score');
+    searchParams.set('json.nl', 'arrarr');
+
+    // Add search query if provided
+    if (params.query && params.query !== '*:*') {
+      searchParams.set('df', 'search_de_fts'); // Use German full-text search
+    }
+
+    const url = `${this.baseUrl}?${searchParams.toString()}`;
+
+    try {
+      const response = await fetch(url);
+      
+      if (!response.ok) {
+        throw new Error(`Solr artist search failed: ${response.status} ${response.statusText}`);
+      }
+
+      const data = await response.json();
+      return this.parseSolrArtistResponse(data);
+    } catch (error) {
+      console.error('Error searching artists in Solr:', error);
+      throw new Error(`Failed to search artists in Solr: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    }
+  }
+
+  /**
+   * Get artist by ID
+   */
+  async getArtistById(id: string): Promise<any | null> {
+    const params: SolrSearchParams = {
+      query: `oid:"${id}"`,
+      pageSize: 1,
+      start: 0
+    };
+
+    const response = await this.searchArtists(params);
+    return response.artworks[0] || null;
+  }
+
+  /**
    * Parse Solr response into our standard format
    */
   private parseSolrResponse(solrData: any): SolrSearchResponse {
     const response = solrData.response;
     const facets = solrData.facet_counts?.facet_fields || {};
-
-    // Debug logging to see what facets are actually returned
-    console.log('Raw Solr facets:', JSON.stringify(facets, null, 2));
 
     const artworks: SolrArtwork[] = response.docs.map((doc: any) => ({
       id: doc.id,
@@ -188,6 +243,40 @@ export class SolrClient {
         keywords: this.parseFacetArray(facets.key_word_de_ss),
         locations: this.parseFacetArray(facets.location_de_ss),
         systematics: this.parseFacetArray(facets.systematics_de_s)
+      }
+    };
+  }
+
+  /**
+   * Parse Solr artist response into our standard format
+   */
+  private parseSolrArtistResponse(solrData: any): SolrSearchResponse {
+    const response = solrData.response;
+    const facets = solrData.facet_counts?.facet_fields || {};
+
+    const artworks: SolrArtwork[] = response.docs.map((doc: any) => ({
+      id: doc.id,
+      oid: doc.oid,
+      name: doc.name_en_s || doc.name_de_s,
+      nameDe: doc.name_de_s,
+      nameEn: doc.name_en_s,
+      date: doc.date_en_s || doc.date_de_s,
+      birthYear: doc.birth_year_n,
+      deathYear: doc.death_year_n,
+      objects: doc.objects_ns || [],
+      modified: doc.modified ? new Date(doc.modified) : null,
+      score: doc.score,
+      lang: doc.lang || []
+    }));
+
+    return {
+      artworks,
+      total: response.numFound,
+      start: response.start,
+      pageSize: response.docs.length,
+      facets: {
+        birthYears: this.parseFacetArray(facets.birth_year_n),
+        deathYears: this.parseFacetArray(facets.death_year_n)
       }
     };
   }
