@@ -95,3 +95,6 @@ public
 
 # Windows system files
 Thumbs.db
+
+# Idea
+.idea/
