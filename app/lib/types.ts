@@ -2,30 +2,21 @@
 
 export interface Artwork {
   id: number;
-  titleTxt: string | null;
-  titleDateEn: string | null;
-  titleDateDe: string | null;
-  titleFurtherEn: string | null;
-  titleFurtherDe: string | null;
-  dateEn: string | null;
-  dateDe: string | null;
+  title: string | null;
+  titleDate: string | null;
+  titleFurther: string | null;
+  date: string | null;
   dateSort: string | null;
-  briefDescriptionEn: string | null;
-  briefDescriptionDe: string | null;
-  materialTechniqueEn: string | null;
-  materialTechniqueDe: string | null;
-  dimensionsEn: string | null;
-  dimensionsDe: string | null;
-  durationEn: string | null;
-  durationDe: string | null;
-  creditlineEn: string | null;
-  creditlineDe: string | null;
+  briefDescription: string | null;
+  materialTechnique: string | null;
+  dimensions: string | null;
+  duration: string | null;
+  creditline: string | null;
   inventoryKey: string | null;
   objectNumber: string | null;
   acquisitionYear: string | null;
   personSort: string | null;
-  personListEn: string | null;
-  personListDe: string | null;
+  personList: string | null;
   multiplePersons: boolean | null;
   categoryId: number | null;
   systematicId: number | null;
@@ -40,42 +31,32 @@ export interface Artwork {
   multimediaItems?: MultimediaItem[];
   ownershipEntries?: OwnershipEntry[];
   
-  // Computed fields for backward compatibility
-  title?: string | null;
-  technique?: string | null;
-  dimensions?: string | null;
-  credit?: string | null;
-  date?: string | null;
-  duration?: string | null;
-  hasImageInS3?: boolean;
-  imageUrl?: string | null;
-  
   // Additional fields from API response
   provenanceLiterature?: string | null;
-  aboutProvenanceDe?: string | null;
-  aboutProvenanceEn?: string | null;
+  aboutProvenance?: string | null;
   multimediaReference?: string | null;
-  briefDescriptionSourceDe?: string | null;
-  briefDescriptionSourceEn?: string | null;
-  provenanceWithoutDateDe?: string | null;
-  provenanceWithoutDateEn?: string | null;
+  briefDescriptionSource?: string | null;
+  provenanceWithoutDate?: string | null;
   provenanceText?: string | null;
-  inscriptionDe?: string | null;
-  inscriptionEn?: string | null;
+  inscription?: string | null;
   currentLocation?: string | null;
   persons?: number[];
   personsDisplay?: string | null;
   keywords?: string[];
   movements?: string[];
   place?: string | null;
+  
+  // Legacy computed fields for backward compatibility
+  technique?: string | null;
+  credit?: string | null;
+  hasImageInS3?: boolean;
+  imageUrl?: string | null;
 }
 
 export interface Artist {
   id: number;
-  nameEn: string;
-  nameDe: string;
-  dateEn: string | null;
-  dateDe: string | null;
+  name: string;
+  date: string | null;
   birthYear: number | null;
   gndLink: string | null;
   sortName: string | null;
@@ -85,10 +66,8 @@ export interface Artist {
 
 export interface Person {
   id: number;
-  nameEn: string;
-  nameDe: string;
-  dateEn: string | null;
-  dateDe: string | null;
+  name: string;
+  date: string | null;
   birthYear: number | null;
   gndLink: string | null;
   sortName: string | null;
@@ -101,8 +80,7 @@ export interface PersonReference {
   objectId: number;
   personId: number;
   referencedId: number;
-  roleEn: string | null;
-  roleDe: string | null;
+  role: string | null;
   sortOrder: number | null;
   originalData: any;
   person: Person;
@@ -110,34 +88,28 @@ export interface PersonReference {
 
 export interface Category {
   id: number;
-  nameEn: string | null;
-  nameDe: string;
-  nameEnPl: string | null;
-  nameDePl: string | null;
+  name: string | null;
+  namePl: string | null;
 }
 
 export interface Systematic {
   id: number;
-  nameEn: string;
-  nameDe: string;
+  name: string;
 }
 
 export interface Keyword {
   id: number;
-  nameEn: string | null;
-  nameDe: string;
+  name: string;
 }
 
 export interface ArtisticMovement {
   id: number;
-  nameEn: string;
-  nameDe: string;
+  name: string;
 }
 
 export interface Place {
   id: number;
-  nameEn: string | null;
-  nameDe: string;
+  name: string;
 }
 
 export interface ContentType {
