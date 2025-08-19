@@ -309,10 +309,10 @@ export default function ArtworkDetail({ params }: PageProps) {
                 {artwork.contentDescriptions.map((cd: any, index: number) => (
                   <Box key={index} mb={8}>
                     <Text size="xs" c="gray.5" fw={400}>
-                      {cd.contentType?.nameDe || cd.contentType?.nameEn || "Unbekannt"}
+                      {cd.contentType?.name || "Unbekannt"}
                     </Text>
                     <Text size="sm" c={colorScheme === "dark" ? "gray.3" : "gray.7"}>
-                      {cd.keyword?.nameDe || cd.keyword?.nameEn || cd.artisticMovement?.nameDe || cd.artisticMovement?.nameEn || "Keine Angabe"}
+                      {cd.keyword?.name || cd.artisticMovement?.name || "Keine Angabe"}
                     </Text>
                   </Box>
                 ))}
