@@ -35,8 +35,10 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
         }
 
         const data = await response.json();
-        if (data.artwork) {
-          setArtwork(data.artwork);
+
+        if (data.data) {
+          // API returns data in data.data structure
+          setArtwork(data.data);
         } else {
           setError('Artwork not found');
         }
@@ -145,7 +147,10 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
     );
   }
 
-  if (!artwork.imageUrl) {
+  // Check if we have multimedia items with high-resolution images
+  const hasHighResImage = artwork.multimediaItems && artwork.multimediaItems.length > 0;
+  
+  if (!hasHighResImage) {
     return (
       <Modal
         opened={opened}
@@ -226,7 +231,7 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
           height={viewerHeight}
           showControls={true}
           showFullscreenButton={false} // Already fullscreen
-          fallbackImageUrl={artwork.imageUrl || undefined}
+          fallbackImageUrl={artwork.multimediaItems && artwork.multimediaItems.length > 0 ? `/api/zetcom-images/ria-ws/application/module/Multimedia/${artwork.multimediaItems.find(item => item.isMainImage)?.id || artwork.multimediaItems[0].id}/thumbnail?size=EXTRA_LARGE` : undefined}
           forceFullscreenStyle={true}
         />
       </Box>

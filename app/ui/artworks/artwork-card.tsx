@@ -30,7 +30,7 @@ export function ArtworkCard({ artwork, showArtistName = true }: { artwork: Artwo
           />
           <Box className={styles.overlay}>
             <Group gap="xs" className={styles.buttonsGroup}>
-              {artwork.multimediaReference && (
+              {artwork.multimediaItems && artwork.multimediaItems.length > 0 && (
                 <IIIFViewerButton
                   artworkId={artwork.id.toString()}
                   size="sm"

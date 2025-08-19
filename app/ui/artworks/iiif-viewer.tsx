@@ -65,13 +65,12 @@ export function IIIFViewer({
           return;
         }
         
-        console.log('Using fallback image URL:', fallbackImageUrl);
-        
         const viewer = OpenSeadragon({
           element: viewerRef.current!,
           tileSources: {
             type: 'image',
-            url: fallbackImageUrl
+            url: fallbackImageUrl,
+            crossOriginPolicy: 'Anonymous'
           },
           showNavigationControl: false,
           showNavigator: false,

@@ -134,7 +134,6 @@ export default function ArtworkDetail({ params }: PageProps) {
                 <Image
                   src={`/api/zetcom-images/ria-ws/application/module/Multimedia/${artwork.multimediaItems.find(item => item.isMainImage)?.id || artwork.multimediaItems[0].id}/thumbnail?size=EXTRA_LARGE`}
                   alt={artwork.title || 'Artwork'}
-                  radius="md"
                   style={{ 
                     width: '100%', 
                     maxHeight: '80vh', 
