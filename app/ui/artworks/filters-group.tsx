@@ -8,7 +8,7 @@ import { ArtistFilter } from './artist-filter';
 import { YearRangeFilter } from './year-range-filter';
 import { CategoryFilter } from './category-filter';
 import { KeywordFilter } from './keyword-filter';
-
+import { ArtisticMovementFilter } from './artistic-movement-filter';
 
 interface FiltersGroupProps {
   onSearch?: () => void;
@@ -21,13 +21,15 @@ interface FiltersGroupProps {
   onSearchChange?: (search: string) => void;
   // Artist state
   artist?: number | null;
-  onArtistChange?: (artist: number | null) => void;
+  onArtistChange?: (value: number | null) => void;
   onArtistSelect?: (artistId: number | null, artistName: string) => void;
   // Other filter states
   categories?: string[];
   onCategoriesChange?: (categories: string[]) => void;
   keywords?: string[];
   onKeywordsChange?: (keywords: string[]) => void;
+  artisticMovements?: string[];
+  onArtisticMovementsChange?: (artisticMovements: string[]) => void;
 
   // Exploratory mode state
   isExploratoryMode?: boolean;
@@ -47,9 +49,11 @@ export function FiltersGroup({
   onCategoriesChange,
   keywords,
   onKeywordsChange,
-
+  artisticMovements,
+  onArtisticMovementsChange,
   isExploratoryMode = false
 }: FiltersGroupProps) {
+  
   const handleYearRangeChange = useCallback((value: [Date | null, Date | null]) => {
     const [fromDate, toDate] = value;
     if (onYearRangeChange) {
@@ -96,6 +100,10 @@ export function FiltersGroup({
         <KeywordFilter 
           value={keywords || []} 
           onChange={onKeywordsChange || (() => {})} 
+        />
+        <ArtisticMovementFilter 
+          value={artisticMovements || []} 
+          onChange={onArtisticMovementsChange || (() => {})} 
         />
 
         <Button variant="filled" type="submit">
