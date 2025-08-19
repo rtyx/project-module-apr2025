@@ -36,6 +36,7 @@ export default function Page() {
     artist,
     categories,
     keywords,
+    artisticMovements,
 
     // Actions
     setPageSize,
@@ -49,6 +50,7 @@ export default function Page() {
     setArtist,
     setCategories,
     setKeywords,
+    setArtisticMovements,
 
   } = useArtworksInfiniteSearch();
 
@@ -89,6 +91,8 @@ export default function Page() {
               onCategoriesChange={setCategories}
               keywords={keywords}
               onKeywordsChange={setKeywords}
+              artisticMovements={artisticMovements}
+              onArtisticMovementsChange={setArtisticMovements}
             />
             <ViewSelector value={viewType} onChange={(value) => setViewType(value)} />
           </Group>
