@@ -47,7 +47,7 @@ export function Sidebar() {
 
   const navigationLinks = [
     { label: 'Sammlung', href: '/artworks', icon: <IconPalette size={18} /> },
-    { label: 'Kunstschaffende', href: '/artists', icon: <IconUsers size={18} /> },
+    { label: 'Kunstschaffende', href: '/persons', icon: <IconUsers size={18} /> },
     { label: 'Kategorien', href: '/categories', icon: <IconTags size={18} /> },
     { label: 'Bewegungen', href: '/movements', icon: <IconRefresh size={18} /> },
     { label: 'Schlüsselwörter', href: '/keywords', icon: <IconKey size={18} /> },

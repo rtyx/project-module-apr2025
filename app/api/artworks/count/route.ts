@@ -7,7 +7,7 @@ export async function GET(request: Request) {
   const from = searchParams.get('from');
   const to = searchParams.get('to');
   const withImages = searchParams.get('withImages');
-  const artist = searchParams.get('artist');
+  const person = searchParams.get('person');
   const categories: string[] = searchParams.get('categories')?.split(',') || [];
   const keywords: string[] = searchParams.get('keywords')?.split(',') || [];
 

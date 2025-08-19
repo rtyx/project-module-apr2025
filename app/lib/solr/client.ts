@@ -61,7 +61,7 @@ export class SolrClient {
       }
     }
 
-    // Add artist filter - map to person_ns field
+    // Add person filter - map to person_ns field
     if (params.artistId) {
       searchParams.append('fq', `person_ns:${params.artistId}`);
     }
@@ -121,19 +121,19 @@ export class SolrClient {
   }
 
   /**
-   * Search artists using Solr
+   * Search persons using Solr
    */
-  async searchArtists(params: SolrSearchParams): Promise<SolrSearchResponse> {
+  async searchPersons(params: SolrSearchParams): Promise<SolrSearchResponse> {
     const searchParams = new URLSearchParams();
 
-    // Base search parameters for artists
+    // Base search parameters for persons
     searchParams.set('q', params.query || '*:*');
     searchParams.set('fq', 'type:Person'); // Search for Person type instead of Object
     searchParams.set('rows', params.pageSize?.toString() || '18');
     searchParams.set('start', params.start?.toString() || '0');
     searchParams.set('sort', params.sort || 'last_modified_sml desc');
 
-    // Faceting for artists
+    // Faceting for persons
     searchParams.set('facet', 'true');
     searchParams.set('facet.field', 'birth_year_n');
     searchParams.set('facet.field', 'death_year_n');
@@ -156,19 +156,19 @@ export class SolrClient {
       const response = await fetch(url);
       
       if (!response.ok) {
-        throw new Error(`Solr artist search failed: ${response.status} ${response.statusText}`);
+        throw new Error(`Solr person search failed: ${response.status} ${response.statusText}`);
       }
 
       const data = await response.json();
       return this.parseSolrArtistResponse(data);
     } catch (error) {
-      console.error('Error searching artists in Solr:', error);
-      throw new Error(`Failed to search artists in Solr: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      console.error('Error searching persons in Solr:', error);
+      throw new Error(`Failed to search persons in Solr: ${error instanceof Error ? error.message : 'Unknown error'}`);
     }
   }
 
   /**
-   * Get artist by ID
+   * Get person by ID
    */
   async getArtistById(id: string): Promise<any | null> {
     const params: SolrSearchParams = {
@@ -177,7 +177,7 @@ export class SolrClient {
       start: 0
     };
 
-    const response = await this.searchArtists(params);
+    const response = await this.searchPersons(params);
     return response.artworks[0] || null;
   }
 
@@ -247,7 +247,7 @@ export class SolrClient {
   }
 
   /**
-   * Parse Solr artist response into our standard format
+   * Parse Solr person response into our standard format
    */
   private parseSolrArtistResponse(solrData: any): SolrSearchResponse {
     const response = solrData.response;

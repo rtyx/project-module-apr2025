@@ -167,8 +167,8 @@ export function parseZetcomXML(xmlString: string, language: string = 'en'): Artw
                getRepeatableGroupData('ObjObjectTitleGrp')[0]?.dataField?.find((f: any) => f?.['@_name'] === 'TitleTxt')?.value ||
                '';
 
-  // Get artist from person association
-  const artist = getLanguageFieldValue('ObjPerAssociation', language) || 
+  // Get person from person association
+  const person = getLanguageFieldValue('ObjPerAssociation', language) || 
                 getFieldValue('ObjPerAssociationVrt') ||
                 '';
 
@@ -212,8 +212,8 @@ export function parseZetcomXML(xmlString: string, language: string = 'en'): Artw
     inventoryKey: null,
     objectNumber: getFieldValue('ObjObjectNumberTxt') || getFieldValue('ObjObjectNumberVrt') || null,
     acquisitionYear: getFieldValue('ObjDateYearFromVrt') || null,
-    personSort: artist,
-    personList: artist,
+    personSort: person,
+    personList: person,
     multiplePersons: false,
     categoryId: null,
     systematicId: null,
@@ -238,7 +238,7 @@ export function parseZetcomXML(xmlString: string, language: string = 'en'): Artw
     inscription: inscriptions,
     currentLocation: getFieldValue('ObjCurrentLocationVrt') || null,
     persons: [],
-    personsDisplay: artist,
+    personsDisplay: person,
     keywords: [],
     movements: [],
     place: null,

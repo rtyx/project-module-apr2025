@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { Modal, Button, Group, Stack, Title } from '@mantine/core';
 import { IconFilter } from '@tabler/icons-react';
 import { FilterButton } from '@/app/ui/button';
-import { ArtistFilter } from './artist-filter';
+import { PersonFilter } from './person-filter';
 import { YearRangeFilter } from './year-range-filter';
 import { CategoryInputFilter } from './category-input-filter';
 import { KeywordInputFilter } from './keyword-input-filter';
@@ -15,8 +15,8 @@ interface FiltersModalProps {
   fromYear?: number | null;
   toYear?: number | null;
   onYearRangeChange?: (fromYear: number | null, toYear: number | null) => void;
-  artist?: number | null;
-  onArtistChange?: (artist: number | null) => void;
+  person?: number | null;
+  onArtistChange?: (person: number | null) => void;
   categories?: string[];
   onCategoriesChange?: (categories: string[]) => void;
   keywords?: string[];
@@ -29,7 +29,7 @@ export function FiltersModal({
   fromYear,
   toYear,
   onYearRangeChange,
-  artist,
+  person,
   onArtistChange,
   categories,
   onCategoriesChange,
@@ -39,7 +39,7 @@ export function FiltersModal({
   onArtisticMovementsChange,
 }: FiltersModalProps) {
   const [opened, setOpened] = useState(false);
-  const [localArtist, setLocalArtist] = useState(artist || null);
+  const [localArtist, setLocalArtist] = useState(person || null);
   const [localFromYear, setLocalFromYear] = useState(fromYear);
   const [localToYear, setLocalToYear] = useState(toYear);
   const [localCategories, setLocalCategories] = useState(categories || []);
@@ -48,13 +48,13 @@ export function FiltersModal({
   const backdropStyles = useModalBackdrop();
 
   useEffect(() => {
-    setLocalArtist(artist || null);
+    setLocalArtist(person || null);
     setLocalFromYear(fromYear);
     setLocalToYear(toYear);
     setLocalCategories(categories || []);
     setLocalKeywords(keywords || []);
     setLocalArtisticMovements(artisticMovements || []);
-  }, [artist, fromYear, toYear, categories, keywords, artisticMovements]);
+  }, [person, fromYear, toYear, categories, keywords, artisticMovements]);
 
   const handleYearRangeChange = (value: [Date | null, Date | null]) => {
     const [fromDate, toDate] = value;
@@ -67,7 +67,7 @@ export function FiltersModal({
   };
 
   const handleArtistSelect = (artistId: number | null) => {
-    // Store the artist ID in localArtist (this will be used for the URL)
+    // Store the person ID in localArtist (this will be used for the URL)
     setLocalArtist(artistId);
   };
 
@@ -85,7 +85,7 @@ export function FiltersModal({
 
   const handleApply = () => {
     if (onArtistChange) onArtistChange(localArtist);
-    // We no longer need onArtistIdChange since artist field now contains the ID
+    // We no longer need onArtistIdChange since person field now contains the ID
     if (onYearRangeChange) onYearRangeChange(localFromYear || null, localToYear || null);
     if (onCategoriesChange) onCategoriesChange(localCategories);
     if (onKeywordsChange) onKeywordsChange(localKeywords);
@@ -94,7 +94,7 @@ export function FiltersModal({
   };
 
   const handleCancel = () => {
-    setLocalArtist(artist || null);
+    setLocalArtist(person || null);
     setLocalFromYear(fromYear);
     setLocalToYear(toYear);
     setLocalCategories(categories || []);
@@ -123,7 +123,7 @@ export function FiltersModal({
         <Stack gap="lg">
           <div>
             <Title order={4} mb="xs">Kunstschaffende</Title>
-            <ArtistFilter 
+            <PersonFilter 
               value={localArtist} 
               onChange={handleArtistChange} 
               onArtistSelect={handleArtistSelect}

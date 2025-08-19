@@ -1,6 +1,6 @@
 import { Skeleton, SimpleGrid } from '@mantine/core';
 
-export function ArtistsMasonrySkeleton() {
+export function PersonsMasonrySkeleton() {
   return (
     <SimpleGrid cols={{ base: 1, sm: 2, md: 3, lg: 4 }} spacing="md">
       {Array.from({ length: 12 }).map((_, index) => (

@@ -96,9 +96,9 @@ describe('Solr Client', () => {
     }, 10000);
   });
 
-  describe('Artists', () => {
-    it('should search artists successfully', async () => {
-      const result = await solrClient.searchArtists({
+  describe('Persons', () => {
+    it('should search persons successfully', async () => {
+      const result = await solrClient.searchPersons({
         pageSize: 5,
         start: 0
       });
@@ -111,8 +111,8 @@ describe('Solr Client', () => {
       expect(Array.isArray(result.facets.deathYears)).toBe(true);
     }, 10000);
 
-    it('should search artists by name', async () => {
-      const result = await solrClient.searchArtists({
+    it('should search persons by name', async () => {
+      const result = await solrClient.searchPersons({
         query: 'picasso',
         pageSize: 3,
         start: 0
@@ -121,16 +121,16 @@ describe('Solr Client', () => {
       expect(result).toBeDefined();
       expect(result.artworks.length).toBeGreaterThan(0);
       
-      // Check that returned artists contain Picasso
-      const hasPicasso = result.artworks.some((artist: any) => 
-        artist.name && artist.name.toLowerCase().includes('picasso')
+      // Check that returned persons contain Picasso
+      const hasPicasso = result.artworks.some((person: any) => 
+        person.name && person.name.toLowerCase().includes('picasso')
       );
       expect(hasPicasso).toBe(true);
     }, 10000);
 
-    it('should get artist by ID', async () => {
-      // First search for an artist to get an ID
-      const searchResult = await solrClient.searchArtists({
+    it('should get person by ID', async () => {
+      // First search for an person to get an ID
+      const searchResult = await solrClient.searchPersons({
         query: 'picasso',
         pageSize: 1,
         start: 0
@@ -138,53 +138,53 @@ describe('Solr Client', () => {
 
       if (searchResult.artworks.length > 0) {
         const artistId = searchResult.artworks[0].oid;
-        const artist = await solrClient.getArtistById(artistId);
+        const person = await solrClient.getArtistById(artistId);
         
-        expect(artist).toBeDefined();
-        expect(artist?.oid).toBe(artistId);
-        expect(artist?.name).toBeDefined();
-        expect(artist?.birthYear).toBeDefined();
+        expect(person).toBeDefined();
+        expect(person?.oid).toBe(artistId);
+        expect(person?.name).toBeDefined();
+        expect(person?.birthYear).toBeDefined();
       }
     }, 10000);
 
-    it('should return artist with proper data structure', async () => {
-      const result = await solrClient.searchArtists({
+    it('should return person with proper data structure', async () => {
+      const result = await solrClient.searchPersons({
         pageSize: 1,
         start: 0
       });
 
       if (result.artworks.length > 0) {
-        const artist = result.artworks[0];
+        const person = result.artworks[0];
         
-        expect(artist).toHaveProperty('id');
-        expect(artist).toHaveProperty('oid');
-        expect(artist).toHaveProperty('name');
-        expect(artist).toHaveProperty('nameDe');
-        expect(artist).toHaveProperty('nameEn');
-        expect(artist).toHaveProperty('date');
-        expect(artist).toHaveProperty('birthYear');
-        expect(artist).toHaveProperty('objects');
-        expect(artist).toHaveProperty('modified');
-        expect(artist).toHaveProperty('score');
-        expect(artist).toHaveProperty('lang');
+        expect(person).toHaveProperty('id');
+        expect(person).toHaveProperty('oid');
+        expect(person).toHaveProperty('name');
+        expect(person).toHaveProperty('nameDe');
+        expect(person).toHaveProperty('nameEn');
+        expect(person).toHaveProperty('date');
+        expect(person).toHaveProperty('birthYear');
+        expect(person).toHaveProperty('objects');
+        expect(person).toHaveProperty('modified');
+        expect(person).toHaveProperty('score');
+        expect(person).toHaveProperty('lang');
         
         // Check data types
-        expect(typeof artist.id).toBe('string');
-        expect(typeof artist.oid).toBe('string');
-        expect(typeof artist.name).toBe('string');
-        expect(Array.isArray(artist.objects)).toBe(true);
-        expect(Array.isArray(artist.lang)).toBe(true);
+        expect(typeof person.id).toBe('string');
+        expect(typeof person.oid).toBe('string');
+        expect(typeof person.name).toBe('string');
+        expect(Array.isArray(person.objects)).toBe(true);
+        expect(Array.isArray(person.lang)).toBe(true);
       }
     }, 10000);
 
     it('should handle pagination correctly', async () => {
       const pageSize = 3;
-      const firstPage = await solrClient.searchArtists({
+      const firstPage = await solrClient.searchPersons({
         pageSize,
         start: 0
       });
 
-      const secondPage = await solrClient.searchArtists({
+      const secondPage = await solrClient.searchPersons({
         pageSize,
         start: pageSize
       });
@@ -194,7 +194,7 @@ describe('Solr Client', () => {
       expect(firstPage.start).toBe(0);
       expect(secondPage.start).toBe(pageSize);
       
-      // Check that pages don't have overlapping artists
+      // Check that pages don't have overlapping persons
       const firstPageIds = firstPage.artworks.map((a: any) => a.oid);
       const secondPageIds = secondPage.artworks.map((a: any) => a.oid);
       
@@ -203,7 +203,7 @@ describe('Solr Client', () => {
     }, 15000);
 
     it('should return birth and death year facets', async () => {
-      const result = await solrClient.searchArtists({
+      const result = await solrClient.searchPersons({
         pageSize: 1,
         start: 0
       });
@@ -222,9 +222,9 @@ describe('Solr Client', () => {
   });
 
   describe('Error Handling', () => {
-    it('should handle invalid artist ID gracefully', async () => {
-      const artist = await solrClient.getArtistById('invalid-id');
-      expect(artist).toBeNull();
+    it('should handle invalid person ID gracefully', async () => {
+      const person = await solrClient.getArtistById('invalid-id');
+      expect(person).toBeNull();
     }, 10000);
 
     it('should handle invalid artwork ID gracefully', async () => {

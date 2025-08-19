@@ -53,7 +53,7 @@ export interface Artwork {
   imageUrl?: string | null;
 }
 
-export interface Artist {
+export interface Person {
   id: number;
   name: string;
   date: string | null;

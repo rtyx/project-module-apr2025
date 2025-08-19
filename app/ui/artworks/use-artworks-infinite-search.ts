@@ -14,7 +14,7 @@ interface ArtworksInfiniteSearchState {
   search: string;
   fromYear: number | null;
   toYear: number | null;
-  artist: number | null;
+  person: number | null;
   categories: string[];
   keywords: string[];
   artisticMovements: string[];
@@ -29,7 +29,7 @@ interface ArtworksInfiniteSearchActions {
   setSearch: (search: string) => void;
   setFromYear: (fromYear: number | null) => void;
   setToYear: (toYear: number | null) => void;
-  setArtist: (artist: number | null) => void;
+  setArtist: (person: number | null) => void;
   setCategories: (categories: string[]) => void;
   setKeywords: (keywords: string[]) => void;
   setArtisticMovements: (artisticMovements: string[]) => void;
@@ -59,7 +59,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
   const [viewType, setViewType] = useQueryState('view', 
     parseAsString.withDefault('grid') // Default to grid view for masonry layout
   );
-  const [artist, setArtist] = useQueryState('artist', 
+  const [person, setArtist] = useQueryState('person', 
     parseAsInteger.withOptions({ 
       throttleMs: 500
     })
@@ -94,7 +94,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     fromYear: fromYear || undefined,
     toYear: toYear || undefined,
     viewType: viewType as 'grid' | 'table' | undefined,
-    artist: artist || undefined,
+    person: person || undefined,
     categories: categories || undefined,
     keywords: keywords || undefined,
     artisticMovements: artisticMovements || undefined,
@@ -155,7 +155,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState & Artwo
     search: search || '',
     fromYear,
     toYear,
-    artist: artist,
+    person: person,
     categories: categories || [],
     keywords: keywords || [],
     artisticMovements: artisticMovements || [],

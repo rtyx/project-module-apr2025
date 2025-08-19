@@ -8,7 +8,7 @@ export interface ArtworksSearchParams {
   toYear?: number;
   withImages?: boolean;
   viewType?: 'grid' | 'table';
-  artist?: string;
+  person?: string;
   categories?: string[];
   keywords?: string[];
   imgSize?: string;
@@ -20,7 +20,7 @@ export function useArtworksSearch(params: ArtworksSearchParams) {
     ...params,
     // Normalize empty strings and empty arrays to undefined for better caching
     search: params.search || undefined,
-    artist: params.artist || undefined,
+    person: params.person || undefined,
     categories: params.categories?.length ? params.categories : undefined,
     keywords: params.keywords?.length ? params.keywords : undefined,
   };

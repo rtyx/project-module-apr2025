@@ -1,15 +1,15 @@
 import { IconUser } from '@tabler/icons-react';
 import { rem, Autocomplete, CloseButton } from '@mantine/core';
 import { useState, useEffect, useMemo } from 'react';
-import { useArtists } from '@/app/lib/hooks/use-cached-data';
+import { usePersons } from '@/app/lib/hooks/use-cached-data';
 
-interface ArtistFilterProps {
+interface PersonFilterProps {
   value: number | null;
   onChange: (value: number) => void;
   onArtistSelect?: (artistId: number | null) => void;
 }
 
-export function ArtistFilter({ value, onChange, onArtistSelect }: ArtistFilterProps) {
+export function PersonFilter({ value, onChange, onArtistSelect }: PersonFilterProps) {
   const icon = <IconUser style={{ width: rem(18), height: rem(18) }} stroke={1.5} />;
   
   // Local state for the input value to enable debouncing
@@ -18,7 +18,7 @@ export function ArtistFilter({ value, onChange, onArtistSelect }: ArtistFilterPr
 
   // Sync with external value changes
   useEffect(() => {
-    // If value is an artist ID, find the corresponding display name
+    // If value is an person ID, find the corresponding display name
     if (value && !isNaN(Number(value))) {
       // We need to wait for artistOptions to be available
       // This will be handled in the artistOptions effect below
@@ -54,61 +54,61 @@ export function ArtistFilter({ value, onChange, onArtistSelect }: ArtistFilterPr
     return () => clearTimeout(timer);
   }, [localValue, onChange]);
 
-  // Fetch artists with search
-  const { data, isLoading } = useArtists(searchQuery);
+  // Fetch persons with search
+  const { data, isLoading } = usePersons(searchQuery);
 
-  // Process artist data
+  // Process person data
   const artistOptions = useMemo((): { value: string; label: string; artistId: number }[] => {
     if (!data?.data || !Array.isArray(data.data)) {
       return []; // Always return an array
     }
     
     try {
-      const artists = data.data;
-      const processed = artists.map((artist: any) => {
+      const persons = data.data;
+      const processed = persons.map((person: any) => {
         let displayName = '';
         
-        if (artist?.first && artist?.name) {
-          displayName = `${artist.first} ${artist.name}`.trim();
+        if (person?.first && person?.name) {
+          displayName = `${person.first} ${person.name}`.trim();
         } else {
-          displayName = (artist?.name || '').trim();
+          displayName = (person?.name || '').trim();
         }
         
-        // Add birth date in parentheses to differentiate artists with the same name
-        if (artist?.birthDate) {
-          displayName += ` (${artist.birthDate})`;
+        // Add birth date in parentheses to differentiate persons with the same name
+        if (person?.birthDate) {
+          displayName += ` (${person.birthDate})`;
         }
         
         return {
-          value: artist.id.toString(), // Use artist ID as value
+          value: person.id.toString(), // Use person ID as value
           label: displayName, // Use display name as label
-          artistId: artist.id
+          artistId: person.id
         };
       }).filter((item: any): item is { value: string; label: string; artistId: number } => 
         Boolean(item.value) && typeof item.artistId === 'number'
       );
       
       // Remove duplicates based on artistId
-      const uniqueArtists = new Map();
-      processed.forEach((artist: any) => {
-        if (!uniqueArtists.has(artist.artistId)) {
-          uniqueArtists.set(artist.artistId, artist);
+      const uniquePersons = new Map();
+      processed.forEach((person: any) => {
+        if (!uniquePersons.has(person.artistId)) {
+          uniquePersons.set(person.artistId, person);
         }
       });
       
-      return Array.from(uniqueArtists.values());
+      return Array.from(uniquePersons.values());
     } catch (error) {
-      console.warn('Error processing artist data:', error);
+      console.warn('Error processing person data:', error);
       return [];
     }
   }, [data]);
 
-  // Update localValue when artistOptions change and we have an artist ID value
+  // Update localValue when artistOptions change and we have an person ID value
   useEffect(() => {
     if (value && !isNaN(Number(value)) && artistOptions.length > 0) {
-      const artist = artistOptions.find(opt => opt.artistId === value);
-      if (artist) {
-        setLocalValue(artist.label);
+      const person = artistOptions.find(opt => opt.artistId === value);
+      if (person) {
+        setLocalValue(person.label);
       }
     }
   }, [value, artistOptions]);
@@ -123,16 +123,16 @@ export function ArtistFilter({ value, onChange, onArtistSelect }: ArtistFilterPr
 
   const handleArtistSelect = (selectedValue: string | null) => {
     if (selectedValue) {
-      const selectedArtist = artistOptions.find(artist => artist.value === selectedValue);
+      const selectedArtist = artistOptions.find(person => person.value === selectedValue);
       if (selectedArtist) {
         // Update the local value with the display name for user-friendly display
         const displayName = selectedArtist.label;
         setLocalValue(displayName);
         
-        // Call onChange with the artist ID (the actual value) - this should be used for the URL
+        // Call onChange with the person ID (the actual value) - this should be used for the URL
         onChange(selectedArtist.artistId);
         
-        // If onArtistSelect is provided, call it with the artist ID and display name
+        // If onArtistSelect is provided, call it with the person ID and display name
         if (onArtistSelect) {
           onArtistSelect(selectedArtist.artistId);
         }

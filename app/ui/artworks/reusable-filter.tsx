@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { ActionIcon, MultiSelect, Popover, Tooltip, Autocomplete, CloseButton, rem } from '@mantine/core';
-import { useCategories, useKeywords, useMovements, useArtists } from '@/app/lib/hooks/use-cached-data';
+import { useCategories, useKeywords, useMovements, usePersons } from '@/app/lib/hooks/use-cached-data';
 
 interface BaseFilterProps {
   placeholder: string;
@@ -55,8 +55,8 @@ export function ReusableFilter(props: ReusableFilterProps) {
       options = Array.isArray(queryResult.data) ? queryResult.data.map((item: any) => item?.name).filter(Boolean) : [];
     }
     loading = queryResult.isLoading;
-  } else if (props.apiEndpoint.includes('/api/artists')) {
-    queryResult = useArtists();
+  } else if (props.apiEndpoint.includes('/api/persons')) {
+    queryResult = usePersons();
     
     // Use dataExtractor if provided, otherwise use default mapping
     if (props.dataExtractor && queryResult.data) {
@@ -70,12 +70,12 @@ export function ReusableFilter(props: ReusableFilterProps) {
           displayName = (item?.name || item || '').trim();
         }
         
-        // Add birth date in parentheses to differentiate artists with the same name
+        // Add birth date in parentheses to differentiate persons with the same name
         if (item?.birthDate) {
           displayName += ` (${item.birthDate})`;
         }
         
-        // For artists, we need to return an object with value (ID) and label (display name)
+        // For persons, we need to return an object with value (ID) and label (display name)
         // This is handled by the dataExtractor prop when needed
         return displayName;
       }).filter(Boolean) || [];

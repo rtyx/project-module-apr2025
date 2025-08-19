@@ -1,20 +1,20 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import { useArtistsInfinite } from '@/app/lib/hooks/use-artists-infinite';
+import { usePersonsInfinite } from '@/app/lib/hooks/use-persons-infinite';
 
-interface ArtistsSearchParams {
+interface PersonsSearchParams {
   search?: string;
 }
 
-export function useArtistsInfiniteSearch() {
+export function usePersonsInfiniteSearch() {
   const [viewType, setViewType] = useState<'table' | 'grid'>('table');
   const [pageSize, setPageSize] = useState(20);
   
   // Filter states
   const [search, setSearch] = useState('');
 
-  const searchParams: ArtistsSearchParams = {};
+  const searchParams: PersonsSearchParams = {};
   if (search) searchParams.search = search;
 
   const {
@@ -24,12 +24,12 @@ export function useArtistsInfiniteSearch() {
     isFetchingNextPage,
     isLoading,
     error
-  } = useArtistsInfinite({
+  } = usePersonsInfinite({
     pageSize,
     search: searchParams.search,
   });
 
-  const artists = data?.pages.flatMap(page => page.data) || [];
+  const persons = data?.pages.flatMap(page => page.data) || [];
   const total = data?.pages[0]?.pagination?.total || 0;
 
   const handleFilterReset = useCallback(() => {
@@ -39,7 +39,7 @@ export function useArtistsInfiniteSearch() {
   return {
     // Data
     loading: isLoading,
-    artists,
+    persons,
     total,
     hasNextPage,
     isFetchingNextPage,

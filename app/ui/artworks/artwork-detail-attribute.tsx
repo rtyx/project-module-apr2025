@@ -46,7 +46,7 @@ export function ArtworkDetailAttribute({ label, value, queryParam, persons }: {
             return (
               <span key={index}>
                 {index > 0 && ', '}
-                <Link href={`/artists/${personId}`} style={{ color: 'inherit', textDecoration: 'underline' }}>
+                <Link href={`/persons/${personId}`} style={{ color: 'inherit', textDecoration: 'underline' }}>
                   {part}
                 </Link>
               </span>
@@ -71,7 +71,7 @@ export function ArtworkDetailAttribute({ label, value, queryParam, persons }: {
           {label}
         </Text>
       )}
-      {typeof value === 'string' && persons && label && (label.toLowerCase().includes('künstler') || label.toLowerCase().includes('artist')) ? (
+      {typeof value === 'string' && persons && label && (label.toLowerCase().includes('künstler') || label.toLowerCase().includes('person')) ? (
         renderPersonNames(value, persons)
       ) : typeof value === 'string' ? (
         <ArtworkDetailAttributeValue value={value} queryParam={queryParam}></ArtworkDetailAttributeValue>

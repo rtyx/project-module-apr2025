@@ -45,10 +45,10 @@ export function useMovements() {
   });
 }
 
-// Hook for artists with search
-export function useArtists(search: string = '', page: number = 1) {
+// Hook for persons with search
+export function usePersons(search: string = '', page: number = 1) {
   return useQuery({
-    queryKey: ['artists', search, page],
+    queryKey: ['persons', search, page],
     queryFn: async () => {
       // TODO: Replace with Zetcom API call
       return { data: [], pagination: { total: 0, totalPages: 0 } };

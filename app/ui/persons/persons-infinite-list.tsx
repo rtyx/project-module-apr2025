@@ -2,25 +2,25 @@
 
 import { Box, Center, Loader, Text } from '@mantine/core';
 import { useEffect, useRef } from 'react';
-import { ArtistsTable } from './table';
-import { ArtistsGrid } from './artists-grid';
-import type { Artist } from '@/app/lib/types';
+import { PersonsTable } from './table';
+import { PersonsGrid } from './persons-grid';
+import type { Person } from '@/app/lib/types';
 
-interface ArtistsInfiniteListProps {
-  artists: Artist[];
+interface PersonsInfiniteListProps {
+  persons: Person[];
   viewType: 'table' | 'grid';
   hasNextPage: boolean;
   isFetchingNextPage: boolean;
   onLoadMore: () => void;
 }
 
-export function ArtistsInfiniteList({ 
-  artists, 
+export function PersonsInfiniteList({ 
+  persons, 
   viewType, 
   hasNextPage, 
   isFetchingNextPage, 
   onLoadMore 
-}: ArtistsInfiniteListProps) {
+}: PersonsInfiniteListProps) {
   const sentinelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -49,7 +49,7 @@ export function ArtistsInfiniteList({
     <div>
       {viewType === 'table' ? (
         <Box>
-          <ArtistsTable artists={artists} />
+          <PersonsTable persons={persons} />
           {hasNextPage && (
             <Box 
               ref={sentinelRef} 
@@ -70,7 +70,7 @@ export function ArtistsInfiniteList({
         </Box>
       ) : (
         <Box>
-          <ArtistsGrid artists={artists} />
+          <PersonsGrid persons={persons} />
           {hasNextPage && (
             <Box 
               ref={sentinelRef} 

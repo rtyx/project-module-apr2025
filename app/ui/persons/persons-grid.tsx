@@ -2,36 +2,36 @@
 
 import { SimpleGrid, Card, Text, Stack } from '@mantine/core';
 import Link from 'next/link';
-import type { Artist } from '@/app/lib/types';
+import type { Person } from '@/app/lib/types';
 
-interface ArtistsGridProps {
-  artists: Artist[];
+interface PersonsGridProps {
+  persons: Person[];
 }
 
-export function ArtistsGrid({ artists }: ArtistsGridProps) {
+export function PersonsGrid({ persons }: PersonsGridProps) {
   return (
     <SimpleGrid cols={{ base: 1, sm: 2, md: 3, lg: 4 }} spacing="md">
-      {artists.map((artist) => (
+      {persons.map((person) => (
         <Link 
-          key={artist.id} 
-          href={`/artists/${artist.id}`}
+          key={person.id} 
+          href={`/persons/${person.id}`}
           style={{ textDecoration: 'none', display: 'block' }}
         >
           <Card shadow="sm" padding="lg" radius="md" withBorder style={{ cursor: 'pointer' }}>
             <Stack gap="xs">
               <Text size="lg" fw={600} lineClamp={2}>
-                {artist.name}
+                {person.name}
               </Text>
               
-              {artist.date && (
+              {person.date && (
                 <Text size="sm" c="dimmed">
-                  {artist.date}
+                  {person.date}
                 </Text>
               )}
               
-              {artist.birthYear && (
+              {person.birthYear && (
                 <Text size="sm" c="dimmed">
-                  Born: {artist.birthYear}
+                  Born: {person.birthYear}
                 </Text>
               )}
             </Stack>

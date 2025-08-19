@@ -10,18 +10,18 @@ export async function GET(request: NextRequest) {
     const q = searchParams.get('q') || '';
     const limit = parseInt(searchParams.get('limit') || '20');
 
-    // Build Solr search parameters for artists
+    // Build Solr search parameters for persons
     const solrParams = {
       query: q || undefined,
       pageSize: limit || pageSize,
       start: (page - 1) * (limit || pageSize),
     };
 
-    // Search artists using Solr
-    const result = await solrClient.searchArtists(solrParams);
+    // Search persons using Solr
+    const result = await solrClient.searchPersons(solrParams);
 
-    // Transform Solr artists to match our existing Artist interface
-    const artists = result.artworks.map((solrArtist: any) => ({
+    // Transform Solr persons to match our existing Person interface
+    const persons = result.artworks.map((solrArtist: any) => ({
       id: parseInt(solrArtist.oid) || 0,
       name: solrArtist.name || '',
       date: solrArtist.date || null,
@@ -31,7 +31,7 @@ export async function GET(request: NextRequest) {
     }));
 
     return NextResponse.json({
-      data: artists,
+      data: persons,
       pagination: {
         page,
         limit: limit || pageSize,
@@ -41,9 +41,9 @@ export async function GET(request: NextRequest) {
     });
     
   } catch (error) {
-    console.error('Error fetching artists from Solr:', error);
+    console.error('Error fetching persons from Solr:', error);
     return NextResponse.json(
-      { error: 'Failed to fetch artists' },
+      { error: 'Failed to fetch persons' },
       { status: 500 }
     );
   }

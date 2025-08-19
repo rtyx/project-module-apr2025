@@ -10,11 +10,11 @@ import {
 } from '@mantine/core';
 import { FilterButton } from '@/app/ui/button';
 
-interface ArtistsFiltersModalProps {
+interface PersonsFiltersModalProps {
   // Removed nationality and gender props as they're no longer needed
 }
 
-export function ArtistsFiltersModal({}: ArtistsFiltersModalProps) {
+export function PersonsFiltersModal({}: PersonsFiltersModalProps) {
   const [opened, setOpened] = useState(false);
 
   const hasActiveFilters = false; // No filters to show

@@ -3,13 +3,13 @@
 import { Box, TextInput, Group, Button, Text } from '@mantine/core';
 import { IconSearch, IconX } from '@tabler/icons-react';
 
-interface ArtistsFiltersProps {
+interface PersonsFiltersProps {
   search: string;
   onSearchChange: (value: string) => void;
   isExploratoryMode: boolean;
 }
 
-export function ArtistsFilters({ search, onSearchChange, isExploratoryMode }: ArtistsFiltersProps) {
+export function PersonsFilters({ search, onSearchChange, isExploratoryMode }: PersonsFiltersProps) {
   return (
     <Box>
       <Group justify="space-between" mb="md">

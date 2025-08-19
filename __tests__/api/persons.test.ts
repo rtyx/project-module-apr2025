@@ -1,11 +1,11 @@
 
 
-describe('Artists API Endpoints', () => {
+describe('Persons API Endpoints', () => {
   const baseUrl = 'http://localhost:3000';
 
-  describe('GET /api/artists', () => {
-    it('should return artists with pagination', async () => {
-      const response = await fetch(`${baseUrl}/api/artists?pageSize=5&page=1`);
+  describe('GET /api/persons', () => {
+    it('should return persons with pagination', async () => {
+      const response = await fetch(`${baseUrl}/api/persons?pageSize=5&page=1`);
       const data = await response.json();
 
       expect(response.status).toBe(200);
@@ -19,22 +19,22 @@ describe('Artists API Endpoints', () => {
       expect(data.pagination.total).toBeGreaterThan(0);
     }, 10000);
 
-    it('should search artists by name', async () => {
-      const response = await fetch(`${baseUrl}/api/artists?q=picasso&pageSize=3`);
+    it('should search persons by name', async () => {
+      const response = await fetch(`${baseUrl}/api/persons?q=picasso&pageSize=3`);
       const data = await response.json();
 
       expect(response.status).toBe(200);
       expect(data.data.length).toBeGreaterThan(0);
       
-      // Check that returned artists contain Picasso
-      const hasPicasso = data.data.some((artist: any) => 
-        artist.name && artist.name.toLowerCase().includes('picasso')
+      // Check that returned persons contain Picasso
+      const hasPicasso = data.data.some((person: any) => 
+        person.name && person.name.toLowerCase().includes('picasso')
       );
       expect(hasPicasso).toBe(true);
     }, 10000);
 
     it('should handle different page sizes', async () => {
-      const response = await fetch(`${baseUrl}/api/artists?pageSize=10&page=1`);
+      const response = await fetch(`${baseUrl}/api/persons?pageSize=10&page=1`);
       const data = await response.json();
 
       expect(response.status).toBe(200);
@@ -45,8 +45,8 @@ describe('Artists API Endpoints', () => {
 
     it('should handle pagination correctly', async () => {
       const pageSize = 3;
-      const firstPage = await fetch(`${baseUrl}/api/artists?pageSize=${pageSize}&page=1`);
-      const secondPage = await fetch(`${baseUrl}/api/artists?pageSize=${pageSize}&page=2`);
+      const firstPage = await fetch(`${baseUrl}/api/persons?pageSize=${pageSize}&page=1`);
+      const secondPage = await fetch(`${baseUrl}/api/persons?pageSize=${pageSize}&page=2`);
 
       const firstPageData = await firstPage.json();
       const secondPageData = await secondPage.json();
@@ -57,7 +57,7 @@ describe('Artists API Endpoints', () => {
       expect(firstPageData.pagination.page).toBe(1);
       expect(secondPageData.pagination.page).toBe(2);
       
-      // Check that pages don't have overlapping artists
+      // Check that pages don't have overlapping persons
       const firstPageIds = firstPageData.data.map((a: any) => a.id);
       const secondPageIds = secondPageData.data.map((a: any) => a.id);
       
@@ -66,15 +66,15 @@ describe('Artists API Endpoints', () => {
     }, 15000);
   });
 
-  describe('GET /api/artists/[id]', () => {
-    it('should return artist by ID', async () => {
-      // First get an artist ID from the list
-      const listResponse = await fetch(`${baseUrl}/api/artists?pageSize=1`);
+  describe('GET /api/persons/[id]', () => {
+    it('should return person by ID', async () => {
+      // First get an person ID from the list
+      const listResponse = await fetch(`${baseUrl}/api/persons?pageSize=1`);
       const listData = await listResponse.json();
       
       if (listData.data.length > 0) {
         const artistId = listData.data[0].id;
-        const response = await fetch(`${baseUrl}/api/artists/${artistId}`);
+        const response = await fetch(`${baseUrl}/api/persons/${artistId}`);
         const data = await response.json();
 
         expect(response.status).toBe(200);
@@ -86,17 +86,17 @@ describe('Artists API Endpoints', () => {
       }
     }, 15000);
 
-    it('should return 404 for non-existent artist', async () => {
-      const response = await fetch(`${baseUrl}/api/artists/999999999`);
+    it('should return 404 for non-existent person', async () => {
+      const response = await fetch(`${baseUrl}/api/persons/999999999`);
       const data = await response.json();
 
       expect(response.status).toBe(404);
       expect(data.success).toBe(false);
-      expect(data.error).toBe('Artist not found');
+      expect(data.error).toBe('Person not found');
     }, 10000);
 
     it('should return Picasso data correctly', async () => {
-      const response = await fetch(`${baseUrl}/api/artists/1492`);
+      const response = await fetch(`${baseUrl}/api/persons/1492`);
       const data = await response.json();
 
       expect(response.status).toBe(200);
@@ -109,42 +109,42 @@ describe('Artists API Endpoints', () => {
   });
 
   describe('Data Structure Validation', () => {
-    it('should return artists with correct data structure', async () => {
-      const response = await fetch(`${baseUrl}/api/artists?pageSize=1`);
+    it('should return persons with correct data structure', async () => {
+      const response = await fetch(`${baseUrl}/api/persons?pageSize=1`);
       const data = await response.json();
 
       if (data.data.length > 0) {
-        const artist = data.data[0];
+        const person = data.data[0];
         
-        expect(artist).toHaveProperty('id');
-        expect(artist).toHaveProperty('name');
-        expect(artist).toHaveProperty('date');
-        expect(artist).toHaveProperty('birthYear');
-        expect(artist).toHaveProperty('sortName');
-        expect(artist).toHaveProperty('objectReferences');
+        expect(person).toHaveProperty('id');
+        expect(person).toHaveProperty('name');
+        expect(person).toHaveProperty('date');
+        expect(person).toHaveProperty('birthYear');
+        expect(person).toHaveProperty('sortName');
+        expect(person).toHaveProperty('objectReferences');
         
         // Check data types
-        expect(typeof artist.id).toBe('number');
-        expect(typeof artist.name).toBe('string');
-        expect(Array.isArray(artist.objectReferences)).toBe(true);
+        expect(typeof person.id).toBe('number');
+        expect(typeof person.name).toBe('string');
+        expect(Array.isArray(person.objectReferences)).toBe(true);
       }
     }, 10000);
 
     it('should handle missing optional fields gracefully', async () => {
-      const response = await fetch(`${baseUrl}/api/artists?pageSize=5`);
+      const response = await fetch(`${baseUrl}/api/persons?pageSize=5`);
       const data = await response.json();
 
-      data.data.forEach((artist: any) => {
+      data.data.forEach((person: any) => {
         // Required fields should always be present
-        expect(artist.id).toBeDefined();
-        expect(artist.name).toBeDefined();
+        expect(person.id).toBeDefined();
+        expect(person.name).toBeDefined();
         
         // Optional fields should be handled gracefully
-        if (artist.birthYear !== null) {
-          expect(typeof artist.birthYear).toBe('number');
+        if (person.birthYear !== null) {
+          expect(typeof person.birthYear).toBe('number');
         }
-        if (artist.date !== null) {
-          expect(typeof artist.date).toBe('string');
+        if (person.date !== null) {
+          expect(typeof person.date).toBe('string');
         }
       });
     }, 10000);
@@ -152,7 +152,7 @@ describe('Artists API Endpoints', () => {
 
   describe('Error Handling', () => {
     it('should handle invalid page parameters gracefully', async () => {
-      const response = await fetch(`${baseUrl}/api/artists?page=invalid&pageSize=10`);
+      const response = await fetch(`${baseUrl}/api/persons?page=invalid&pageSize=10`);
       
       // Note: The API currently returns 500 for invalid page parameters
       // This test documents the current behavior
@@ -168,7 +168,7 @@ describe('Artists API Endpoints', () => {
     }, 10000);
 
     it('should handle invalid pageSize parameters gracefully', async () => {
-      const response = await fetch(`${baseUrl}/api/artists?pageSize=invalid`);
+      const response = await fetch(`${baseUrl}/api/persons?pageSize=invalid`);
       const data = await response.json();
 
       expect(response.status).toBe(200);

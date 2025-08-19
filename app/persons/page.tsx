@@ -11,19 +11,19 @@ import {
   Stack, 
   Button 
 } from '@mantine/core';
-import { ArtistsTable } from '@/app/ui/artists/table';
+import { PersonsTable } from '@/app/ui/persons/table';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
-import { ArtistsTableSkeleton } from '@/app/ui/artists/artists-table-skeleton';
-import { ArtistsMasonrySkeleton } from '@/app/ui/artists/artists-masonry-skeleton';
-import { ArtistsFilters } from '@/app/ui/artists/artists-filters';
-import { ArtistsFiltersModal } from '@/app/ui/artists/artists-filters-modal';
-import { ArtistsInfiniteList } from '@/app/ui/artists/artists-infinite-list';
-import { useArtistsInfiniteSearch } from '@/app/ui/artists/use-artists-infinite-search';
+import { PersonsTableSkeleton } from '@/app/ui/persons/persons-table-skeleton';
+import { PersonsMasonrySkeleton } from '@/app/ui/persons/persons-masonry-skeleton';
+import { PersonsFilters } from '@/app/ui/persons/persons-filters';
+import { PersonsFiltersModal } from '@/app/ui/persons/persons-filters-modal';
+import { PersonsInfiniteList } from '@/app/ui/persons/persons-infinite-list';
+import { usePersonsInfiniteSearch } from '@/app/ui/persons/use-persons-infinite-search';
 
 export default function Page() {
   const {
     loading,
-    artists,
+    persons,
     total,
     hasNextPage,
     isFetchingNextPage,
@@ -40,7 +40,7 @@ export default function Page() {
     // Filter actions
     setSearch,
 
-  } = useArtistsInfiniteSearch();
+  } = usePersonsInfiniteSearch();
 
   return (
     <Box>
@@ -52,18 +52,18 @@ export default function Page() {
             )}
           </Box>
           <Group>
-            <ArtistsFiltersModal />
+            <PersonsFiltersModal />
             <ViewSelector value={viewType} onChange={(value) => setViewType(value)} />
           </Group>
         </Group>
-        <ArtistsFilters 
+        <PersonsFilters 
           search={search}
           onSearchChange={setSearch}
           isExploratoryMode={!search}
         />
       </Box>
       <Space h={12} />
-      {(!artists || artists.length === 0) && !loading && (
+      {(!persons || persons.length === 0) && !loading && (
         <Center h={300}>
           <Stack>
             Keine Resultate gefunden
@@ -73,13 +73,13 @@ export default function Page() {
           </Stack>
         </Center>
       )}
-      {(!artists || artists.length === 0) && loading && (
-        viewType === 'table' ? <ArtistsTableSkeleton></ArtistsTableSkeleton> :
-          <ArtistsMasonrySkeleton></ArtistsMasonrySkeleton>
+      {(!persons || persons.length === 0) && loading && (
+        viewType === 'table' ? <PersonsTableSkeleton></PersonsTableSkeleton> :
+          <PersonsMasonrySkeleton></PersonsMasonrySkeleton>
       )}
-      {artists && artists.length > 0 && (
-        <ArtistsInfiniteList 
-          artists={artists} 
+      {persons && persons.length > 0 && (
+        <PersonsInfiniteList 
+          persons={persons} 
           viewType={viewType || 'table'} 
           hasNextPage={hasNextPage}
           isFetchingNextPage={isFetchingNextPage}

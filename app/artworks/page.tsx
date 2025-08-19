@@ -33,7 +33,7 @@ export default function Page() {
     search,
     fromYear,
     toYear,
-    artist,
+    person,
     categories,
     keywords,
     artisticMovements,
@@ -85,7 +85,7 @@ export default function Page() {
               fromYear={fromYear}
               toYear={toYear}
               onYearRangeChange={handleYearRangeChange}
-              artist={artist}
+              person={person}
               onArtistChange={setArtist}
               categories={categories}
               onCategoriesChange={setCategories}

@@ -4,7 +4,7 @@ import { useCallback } from 'react';
 import { Group, Button } from '@mantine/core';
 import { useQueryState } from 'next-usequerystate';
 import { SearchInput } from './search-input';
-import { ArtistFilter } from './artist-filter';
+import { PersonFilter } from './person-filter';
 import { YearRangeFilter } from './year-range-filter';
 import { CategoryFilter } from './category-filter';
 import { KeywordFilter } from './keyword-filter';
@@ -19,8 +19,8 @@ interface FiltersGroupProps {
   // Search state
   search?: string;
   onSearchChange?: (search: string) => void;
-  // Artist state
-  artist?: number | null;
+  // Person state
+  person?: number | null;
   onArtistChange?: (value: number | null) => void;
   onArtistSelect?: (artistId: number | null, artistName: string) => void;
   // Other filter states
@@ -42,7 +42,7 @@ export function FiltersGroup({
   onYearRangeChange,
   search,
   onSearchChange,
-  artist,
+  person,
   onArtistChange,
   onArtistSelect,
   categories,
@@ -81,8 +81,8 @@ export function FiltersGroup({
           onChange={onSearchChange || (() => {})} 
           isExploratoryMode={isExploratoryMode}
         />
-        <ArtistFilter 
-          value={artist || null} 
+        <PersonFilter 
+          value={person || null} 
           onChange={onArtistChange || (() => {})} 
           onArtistSelect={onArtistSelect ? (artistId: number | null) => onArtistSelect(artistId, '') : undefined}
         />

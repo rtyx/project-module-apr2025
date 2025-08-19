@@ -6,47 +6,47 @@ import { BackButton } from '@/app/ui/button';
 import Link from 'next/link';
 import { Metadata } from 'next';
 
-interface ArtistPageProps {
+interface PersonPageProps {
   params: Promise<{
     id: string;
   }>;
 }
 
-export async function generateMetadata({ params }: ArtistPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PersonPageProps): Promise<Metadata> {
   try {
     const { id } = await params;
     const artistId = parseInt(id);
     
     if (isNaN(artistId)) {
-      return { title: 'Artist Not Found' };
+      return { title: 'Person Not Found' };
     }
 
-    // Fetch artist data for metadata
-    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/artists/${artistId}`, {
+    // Fetch person data for metadata
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/persons/${artistId}`, {
       cache: 'no-store'
     });
 
     if (!response.ok) {
-      return { title: 'Artist Not Found' };
+      return { title: 'Person Not Found' };
     }
 
     const data = await response.json();
-    const artist = data.artist;
+    const person = data.person;
 
-    if (!artist) {
-      return { title: 'Artist Not Found' };
+    if (!person) {
+      return { title: 'Person Not Found' };
     }
 
     return {
-      title: `${artist.name} - KUNSTHAUS`,
-      description: `View artworks by ${artist.name} at KUNSTHAUS`,
+      title: `${person.name} - KUNSTHAUS`,
+      description: `View artworks by ${person.name} at KUNSTHAUS`,
     };
   } catch (error) {
-    return { title: 'Artist - KUNSTHAUS' };
+    return { title: 'Person - KUNSTHAUS' };
   }
 }
 
-export default async function ArtistPage({ params }: ArtistPageProps) {
+export default async function PersonPage({ params }: PersonPageProps) {
   try {
     const { id } = await params;
     const artistId = parseInt(id);
@@ -56,7 +56,7 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
     }
 
     // Fetch data from the API endpoint
-    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/artists/${artistId}`, {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/persons/${artistId}`, {
       cache: 'no-store'
     });
 
@@ -64,13 +64,13 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
       if (response.status === 404) {
         notFound();
       }
-      throw new Error('Failed to fetch artist');
+      throw new Error('Failed to fetch person');
     }
 
     const data = await response.json();
-    const artist = data.artist;
+    const person = data.person;
 
-    if (!artist) {
+    if (!person) {
       notFound();
     }
 
@@ -78,22 +78,22 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
       <Container size="xl">
         <Stack gap="lg">
           {/* Back button */}
-          <BackButton href="/artists" />
+          <BackButton href="/persons" />
           
-          {/* Artist header */}
+          {/* Person header */}
           <Group justify="space-between" align="flex-start">
             <Stack gap="xs">
-              <Title order={1}>{artist.first} {artist.name}</Title>
-              <Text size="sm" c="dimmed">{artist.lifeDataCombined}</Text>
+              <Title order={1}>{person.first} {person.name}</Title>
+              <Text size="sm" c="dimmed">{person.lifeDataCombined}</Text>
             </Stack>
           </Group>
 
           <Space h="md" />
 
-          {/* Artist details */}
+          {/* Person details */}
           <Stack gap="md">
             <Box>
-              <Text>{artist.lifeData}</Text>
+              <Text>{person.lifeData}</Text>
             </Box>
           </Stack>
 
@@ -101,23 +101,23 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
 
           {/* Artworks section */}
           <Stack gap="lg">
-            <Title order={2}>Werke ({artist.artworks?.length || 0})</Title>
+            <Title order={2}>Werke ({person.artworks?.length || 0})</Title>
             
-            {artist.artworks && artist.artworks.length > 0 ? (
+            {person.artworks && person.artworks.length > 0 ? (
               <>
                 {/* Artworks with images using masonry layout */}
-                {artist.artworks.filter((artwork: any) => artwork.multimediaItems && artwork.multimediaItems.length > 0).length > 0 && (
+                {person.artworks.filter((artwork: any) => artwork.multimediaItems && artwork.multimediaItems.length > 0).length > 0 && (
                   <ArtworkMasonry 
-                    artworks={artist.artworks.filter((artwork: any) => artwork.multimediaItems && artwork.multimediaItems.length > 0)}
+                    artworks={person.artworks.filter((artwork: any) => artwork.multimediaItems && artwork.multimediaItems.length > 0)}
                     showArtistName={false}
                   />
                 )}
 
                 {/* Artworks without images as list of links */}
-                {artist.artworks.filter((artwork: any) => !artwork.multimediaItems || artwork.multimediaItems.length === 0).length > 0 && (
+                {person.artworks.filter((artwork: any) => !artwork.multimediaItems || artwork.multimediaItems.length === 0).length > 0 && (
                   <Stack gap="xs">
                     <Title order={3}>Weitere Werke</Title>
-                    {artist.artworks
+                    {person.artworks
                       .filter((artwork: any) => !artwork.multimediaItems || artwork.multimediaItems.length === 0)
                       .map((artwork: any) => (
                         <Link 
@@ -141,7 +141,7 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
                 )}
               </>
             ) : (
-              <Text c="dimmed">No artworks found for this artist.</Text>
+              <Text c="dimmed">No artworks found for this person.</Text>
             )}
           </Stack>
         </Stack>

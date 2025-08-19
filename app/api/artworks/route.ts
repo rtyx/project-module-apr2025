@@ -9,10 +9,10 @@ export async function GET(request: Request) {
   const from = searchParams.get('from');
   const to = searchParams.get('to');
   const withImages = searchParams.get('withImages');
-  const artist = searchParams.get('artist');
+  const person = searchParams.get('person');
   
-  // Parse artist parameter as integer - it should always be an ID
-  const artistId = artist ? parseInt(artist) : undefined;
+  // Parse person parameter as integer - it should always be an ID
+  const artistId = person ? parseInt(person) : undefined;
   const imgSize = searchParams.get('imgSize');
   const categories: string[] = searchParams.get('categories')?.split(',') || [];
   const keywords: string[] = searchParams.get('keywords')?.split(',') || [];

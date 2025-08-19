@@ -1,10 +1,10 @@
 describe('API Endpoints - Simple Tests', () => {
-  describe('Artists API', () => {
+  describe('Persons API', () => {
     it('should have correct endpoint structure', () => {
       // Test that our API endpoints exist and have the right structure
       const endpoints = [
-        '/api/artists',
-        '/api/artists/[id]',
+        '/api/persons',
+        '/api/persons/[id]',
         '/api/artworks',
         '/api/artworks/[id]',
         '/api/categories',
@@ -93,15 +93,15 @@ describe('API Endpoints - Simple Tests', () => {
         }
       }
 
-      const error1 = formatError('Failed to fetch artists', 500)
+      const error1 = formatError('Failed to fetch persons', 500)
       expect(error1).toEqual({
-        error: 'Failed to fetch artists',
+        error: 'Failed to fetch persons',
         status: 500,
       })
 
-      const error2 = formatError('Artist not found', 404)
+      const error2 = formatError('Person not found', 404)
       expect(error2).toEqual({
-        error: 'Artist not found',
+        error: 'Person not found',
         status: 404,
       })
     })

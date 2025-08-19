@@ -1,35 +1,35 @@
 import { Table, Text, Stack } from '@mantine/core';
 import Link from 'next/link';
-import type { Artist } from '@/app/lib/types';
+import type { Person } from '@/app/lib/types';
 
-interface ArtistsTableProps {
-  artists: Artist[];
+interface PersonsTableProps {
+  persons: Person[];
 }
 
-export function ArtistsTable({ artists }: ArtistsTableProps) {
+export function PersonsTable({ persons }: PersonsTableProps) {
   return (
     <Table>
       <Table.Thead>
         <Table.Tr>
-          <Table.Th>Artist</Table.Th>
+          <Table.Th>Person</Table.Th>
         </Table.Tr>
       </Table.Thead>
       <Table.Tbody>
-        {artists.map((artist) => (
-          <Table.Tr key={artist.id} style={{ cursor: 'pointer' }}>
+        {persons.map((person) => (
+          <Table.Tr key={person.id} style={{ cursor: 'pointer' }}>
             <Table.Td>
               <Link 
-                href={`/artists/${artist.id}`}
+                href={`/persons/${person.id}`}
                 style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
               >
                 <Stack gap="xs">
                   <Text size="lg" fw={600} lineClamp={2}>
-                    {artist.name}
+                    {person.name}
                   </Text>
                   
-                  {artist.date && (
+                  {person.date && (
                     <Text size="sm" c="dimmed">
-                      {artist.date}
+                      {person.date}
                     </Text>
                   )}
                 </Stack>

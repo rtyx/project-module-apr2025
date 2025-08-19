@@ -12,7 +12,7 @@ export function Header() {
 
   const navigationLinks = [
     { label: 'Sammlung', href: '/artworks' },
-    { label: 'Kunstschaffende', href: '/artists' },
+    { label: 'Kunstschaffende', href: '/persons' },
   ];
 
   return <Group justify="space-between" align="center" pl={12} pr={12} h={HEADER_HEIGHT} className={styles.header}>

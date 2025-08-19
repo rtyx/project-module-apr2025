@@ -6,7 +6,7 @@ export interface ArtworksInfiniteParams {
   fromYear?: number;
   toYear?: number;
   viewType?: 'grid' | 'table';
-  artist?: number;
+  person?: number;
   categories?: string[];
   keywords?: string[];
   artisticMovements?: string[];
@@ -19,7 +19,7 @@ export function useArtworksInfinite(params: ArtworksInfiniteParams) {
     ...params,
     // Normalize empty strings and empty arrays to undefined for better caching
     search: params.search || undefined,
-    artist: params.artist || undefined,
+    person: params.person || undefined,
     categories: params.categories?.length ? params.categories : undefined,
     keywords: params.keywords?.length ? params.keywords : undefined,
   };

@@ -180,7 +180,7 @@ export default function ArtworkDetail({ params }: PageProps) {
                       <span key={index}>
                         {index > 0 && ', '}
                         <Link 
-                          href={`/artists/${personId}`} 
+                          href={`/persons/${personId}`} 
                           style={{ 
                             color: 'inherit', 
                             textDecoration: 'none',

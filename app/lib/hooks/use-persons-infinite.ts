@@ -1,11 +1,11 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 
-export interface ArtistsInfiniteParams {
+export interface PersonsInfiniteParams {
   pageSize: number;
   search?: string;
 }
 
-export function useArtistsInfinite(params: ArtistsInfiniteParams) {
+export function usePersonsInfinite(params: PersonsInfiniteParams) {
   // Create a more stable query key by normalizing parameters
   const normalizedParams = {
     ...params,
@@ -13,7 +13,7 @@ export function useArtistsInfinite(params: ArtistsInfiniteParams) {
     search: params.search || undefined,
   };
   
-  const queryKey = ['artists-infinite', normalizedParams];
+  const queryKey = ['persons-infinite', normalizedParams];
   
   return useInfiniteQuery({
     queryKey,
@@ -33,9 +33,9 @@ export function useArtistsInfinite(params: ArtistsInfiniteParams) {
       searchParams.set('page', String(pageParam));
       searchParams.set('limit', String(params.pageSize));
       
-      const response = await fetch(`/api/artists?${searchParams.toString()}`);
+      const response = await fetch(`/api/persons?${searchParams.toString()}`);
       if (!response.ok) {
-        throw new Error('Failed to fetch artists');
+        throw new Error('Failed to fetch persons');
       }
       return response.json();
     },

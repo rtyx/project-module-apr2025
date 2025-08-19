@@ -5,10 +5,10 @@ export default function Loading() {
   return (
     <Container>
       {/* Back Button Skeleton */}
-      <BackButton href="/artists" />
+      <BackButton href="/persons" />
       <Space h={12} />
       
-      {/* Artist Header Skeleton */}
+      {/* Person Header Skeleton */}
       <Group justify="space-between">
         <Skeleton height={24} width={60} />
       </Group>
@@ -20,7 +20,7 @@ export default function Loading() {
       <Divider />
       <Space h={12} />
       
-      {/* Artist Details Skeleton */}
+      {/* Person Details Skeleton */}
       {Array.from({ length: 10 }).map((_, index) => (
         <Box key={index} mb={12}>
           <Skeleton height={16} width={120} mb={4} />
