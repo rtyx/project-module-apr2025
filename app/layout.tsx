@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: any }) {
     <html lang="en" className={kunsthausDin.className} suppressHydrationWarning>
     <head>
       <ColorSchemeScript />
-      <link rel="shortcut icon" href="/favicon.ico" />
+      <link rel="icon" type="image/png" href="/favicon.png" />
       <meta name="viewport" content="minimum-scale=1, initial-scale=1, width=device-width, user-scalable=no" />
       <title>KUNSTHAUS - Sammlung Online</title>
     </head>
