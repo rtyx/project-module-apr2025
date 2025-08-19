@@ -122,7 +122,7 @@ export function FiltersModal({
       >
         <Stack gap="lg">
           <div>
-            <Title order={4} mb="xs">Kunstschaffende</Title>
+            <Title order={4} mb="xs">Personen</Title>
             <PersonFilter 
               value={localArtist} 
               onChange={handleArtistChange} 

@@ -161,12 +161,12 @@ export function PersonFilter({ value, onChange, onArtistSelect }: PersonFilterPr
       rightSection={
         <CloseButton
           tabIndex={-1}
-          aria-label="Kunstschaffende löschen"
+                          aria-label="Personen löschen"
           onClick={handleClear}
           style={{ display: localValue ? undefined : 'none' }}
         />
       }
-      placeholder="Kunstschaffende"
+                      placeholder="Personen"
       value={localValue}
       onChange={handleInputChange}
       onOptionSubmit={handleArtistSelect}

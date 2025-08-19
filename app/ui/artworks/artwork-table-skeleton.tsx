@@ -32,7 +32,7 @@ export function ArtworkTableSkeleton() {
         <Table.Tr>
           <Table.Th></Table.Th>
           <Table.Th>Titel</Table.Th>
-          <Table.Th>Kunstschaffende</Table.Th>
+                        <Table.Th>Personen</Table.Th>
           <Table.Th>Datierung</Table.Th>
           <Table.Th>Medium</Table.Th>
           <Table.Th>Inventarnummer</Table.Th>
