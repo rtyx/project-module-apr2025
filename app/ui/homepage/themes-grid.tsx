@@ -37,8 +37,8 @@ function ThemeCard({ theme }: ThemeCardProps) {
       fetch(`/api/artworks/${theme.artworkId}?imgSize=514`)
         .then(response => response.json())
         .then(data => {
-          if (data.artwork?.imageUrl) {
-            setImageUrl(data.artwork.imageUrl);
+          if (data.success && data.data?.imageUrl) {
+            setImageUrl(data.data.imageUrl);
           }
           setLoading(false);
         })
