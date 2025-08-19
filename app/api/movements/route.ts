@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getMovements } from '@/app/lib/movements';
 
 export async function GET(request: NextRequest) {
   try {
-    const movements = await getMovements();
+    // TODO: Replace with Zetcom API call
+    // For now, return empty array until Zetcom integration is implemented
+    const movements = { data: [] };
     
     const response = NextResponse.json(movements);
     

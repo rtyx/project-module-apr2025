@@ -53,7 +53,7 @@ export function ArtworkCard({ artwork, showArtistName = true }: { artwork: Artwo
           </Box>
         </Box>
       </Link>
-      {artwork.movements.length > 0 && (
+      {artwork.movements && artwork.movements.length > 0 && (
         <Box className={styles.movements}>
           <ArtworkArtisticMovement movements={artwork.movements.join(';')} />
         </Box>

@@ -6,8 +6,8 @@ import { IconX } from '@tabler/icons-react';
 import { IIIFViewer } from './iiif-viewer';
 import styles from './iiif-viewer-modal.module.css';
 
-// Use the inferred type from Prisma operations
-type Artwork = Awaited<ReturnType<typeof import('@/app/lib/artworks').getArtwork>>;
+// TODO: Update type for Zetcom API integration
+import type { Artwork } from '@/app/lib/types';
 
 interface IIIFViewerModalProps {
   opened: boolean;

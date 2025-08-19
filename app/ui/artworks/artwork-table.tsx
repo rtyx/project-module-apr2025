@@ -1,7 +1,7 @@
 'use client';
 
 import { Code, Image, Table, Text } from '@mantine/core';
-import { Artwork } from '@prisma/client';
+import { Artwork } from '@/app/lib/types';
 import Link from 'next/link';
 import styles from './artwork-table.module.css';
 import { usePathname, useSearchParams } from 'next/navigation';
@@ -35,7 +35,7 @@ export function ArtworkTable({ artworks }: { artworks: Artwork[] }) {
       </Table.Td>
       <Table.Td>
         <Text lineClamp={2} className={styles.list} title={artwork.personsDisplay || ''}>
-          {injectNewlineBeforeParenthesis(artwork.personsDisplay)}
+          {injectNewlineBeforeParenthesis(artwork.personsDisplay || '')}
         </Text>
       </Table.Td>
       <Table.Td>{artwork.date}</Table.Td>

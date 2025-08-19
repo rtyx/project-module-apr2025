@@ -36,7 +36,7 @@ export function ReusableFilter(props: ReusableFilterProps) {
     if (props.dataExtractor && queryResult.data) {
       options = props.dataExtractor(queryResult.data) || [];
     } else {
-      options = queryResult.data?.map((item: any) => item?.name).filter(Boolean) || [];
+      options = Array.isArray(queryResult.data) ? queryResult.data.map((item: any) => item?.name).filter(Boolean) : [];
     }
     loading = queryResult.isLoading;
   } else if (props.apiEndpoint.includes('/api/keywords')) {
@@ -44,7 +44,7 @@ export function ReusableFilter(props: ReusableFilterProps) {
     if (props.dataExtractor && queryResult.data) {
       options = props.dataExtractor(queryResult.data) || [];
     } else {
-      options = queryResult.data?.map((item: any) => item?.name).filter(Boolean) || [];
+      options = Array.isArray(queryResult.data) ? queryResult.data.map((item: any) => item?.name).filter(Boolean) : [];
     }
     loading = queryResult.isLoading;
   } else if (props.apiEndpoint.includes('/api/movements')) {
@@ -52,7 +52,7 @@ export function ReusableFilter(props: ReusableFilterProps) {
     if (props.dataExtractor && queryResult.data) {
       options = props.dataExtractor(queryResult.data) || [];
     } else {
-      options = queryResult.data?.map((item: any) => item?.name).filter(Boolean) || [];
+      options = Array.isArray(queryResult.data) ? queryResult.data.map((item: any) => item?.name).filter(Boolean) : [];
     }
     loading = queryResult.isLoading;
   } else if (props.apiEndpoint.includes('/api/artists')) {

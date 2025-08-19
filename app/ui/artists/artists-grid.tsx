@@ -20,18 +20,18 @@ export function ArtistsGrid({ artists }: ArtistsGridProps) {
           <Card shadow="sm" padding="lg" radius="md" withBorder style={{ cursor: 'pointer' }}>
             <Stack gap="xs">
               <Text size="lg" fw={600} lineClamp={2}>
-                {artist.name}
+                {artist.nameEn || artist.nameDe}
               </Text>
               
-              {artist.first && (
+              {artist.dateEn && (
                 <Text size="sm" c="dimmed">
-                  {artist.first}
+                  {artist.dateEn}
                 </Text>
               )}
               
-              {artist.lifeDataCombined && (
+              {artist.birthYear && (
                 <Text size="sm" c="dimmed">
-                  {artist.lifeDataCombined}
+                  Born: {artist.birthYear}
                 </Text>
               )}
             </Stack>

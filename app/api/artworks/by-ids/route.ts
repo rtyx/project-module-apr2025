@@ -1,5 +1,4 @@
-import { getSignedImageUrl } from '@/app/util/s3';
-import { prisma } from '@/app/lib/db';
+
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -23,42 +22,9 @@ export async function GET(request: Request) {
       });
     }
 
-    // Fetch artworks by IDs
-    const artworks = await (prisma as any).object.findMany({
-      where: {
-        id: {
-          in: ids
-        }
-      },
-      include: {
-        category: true,
-        systematic: true,
-        personReferences: {
-          include: {
-            person: true
-          },
-          orderBy: {
-            sortOrder: 'asc'
-          }
-        },
-        contentDescriptions: {
-          include: {
-            artisticMovement: true,
-            keyword: true,
-            place: true,
-            contentType: true
-          }
-        },
-        multimediaItems: {
-          where: {
-            isMainImage: true
-          }
-        }
-      },
-      orderBy: {
-        titleTxt: 'asc'
-      }
-    });
+    // TODO: Replace with Zetcom API calls
+    // For now, return empty array until Zetcom integration is implemented
+    const artworks: any[] = [];
 
     // Transform the data to match the Artwork interface and process image URLs
     const processedArtworks = await Promise.all(
@@ -88,20 +54,9 @@ export async function GET(request: Request) {
               .find((cd: any) => cd.place)?.place?.nameDe || null
         };
 
-        // Add image URL if the artwork has images
-        if (transformedArtwork.hasImageInS3) {
-          let url = `img/${artwork.id}.jpg`;
-
-          if (imgSize === '200') {
-            url = `thumbnails_200/${artwork.id}.jpg`;
-          } else if (imgSize === '400') {
-            url = `thumbnails_400/${artwork.id}.jpg`;
-          } else if (imgSize === '514') {
-            url = `thumbnails_514/${artwork.id}.jpg`;
-          }
-
-          transformedArtwork.imageUrl = await getSignedImageUrl(url);
-        }
+        // TODO: Add image URL handling for Zetcom API integration
+        // For now, set imageUrl to null
+        transformedArtwork.imageUrl = null;
 
         return transformedArtwork;
       })

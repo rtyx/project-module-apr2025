@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getSignedCloudBackgroundUrl } from '@/app/util/s3';
 
 export async function GET(
   request: NextRequest,
@@ -15,13 +14,12 @@ export async function GET(
       );
     }
 
-    // Get signed URL for cloud background
-    const cloudBackgroundUrl = await getSignedCloudBackgroundUrl(id);
-    
-    return NextResponse.json({ 
-      cloudBackgroundUrl,
-      artworkId: id 
-    });
+    // TODO: Replace with Zetcom API call
+    // For now, return error until Zetcom integration is implemented
+    return NextResponse.json(
+      { error: 'Zetcom API integration not yet implemented' },
+      { status: 501 }
+    );
   } catch (error) {
     console.error('Error fetching cloud background:', error);
     return NextResponse.json(

@@ -1,4 +1,4 @@
-import { searchArtworks } from '@/app/lib/elasticsearch/search';
+
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -12,18 +12,11 @@ export async function GET(request: Request) {
   const keywords: string[] = searchParams.get('keywords')?.split(',') || [];
 
   try {
-    // Get just the count with a minimal page size
-    const result = await searchArtworks({
-      search: search || undefined,
-      page: 1,
-      pageSize: 1, // Just get 1 result to get the total count
-      from: from || undefined,
-      to: to || undefined,
-      withImages: withImages === 'true',
-      artist: artist ? parseInt(artist) : undefined,
-      categories: categories.length > 0 ? categories : undefined,
-      keywords: keywords.length > 0 ? keywords : undefined,
-    });
+    // TODO: Replace with Zetcom API calls
+    // For now, return 0 until Zetcom integration is implemented
+    const result = {
+      total: 0
+    };
 
     return Response.json({
       total: result.total

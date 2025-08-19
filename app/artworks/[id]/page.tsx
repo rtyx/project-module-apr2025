@@ -30,8 +30,8 @@ import { CloudBackground } from '@/app/ui/artworks/cloud-background';
 import { RelatedMultimediaObjects } from '@/app/ui/artworks/related-multimedia-objects';
 import styles from './artwork-detail.module.css';
 
-// Use the inferred type from Prisma operations
-type Artwork = Awaited<ReturnType<typeof import('@/app/lib/artworks').getArtwork>>;
+// TODO: Update type for Zetcom API integration
+import type { Artwork } from '@/app/lib/types';
 
 interface PageProps {
   params: Promise<{ id: string }>;

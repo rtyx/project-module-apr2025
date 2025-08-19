@@ -1,4 +1,4 @@
-import { searchArtistsWithFallback } from '@/app/lib/elasticsearch/fallback';
+
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -8,11 +8,12 @@ export async function GET(request: Request) {
   const search = searchParams.get('search');
 
   try {
-    const result = await searchArtistsWithFallback({
-      search: search || undefined,
-      page,
-      pageSize: limit,
-    });
+    // TODO: Replace with Zetcom API calls
+    // For now, return empty result until Zetcom integration is implemented
+    const result = {
+      artists: [],
+      total: 0
+    };
 
     return Response.json({
       data: result.artists,

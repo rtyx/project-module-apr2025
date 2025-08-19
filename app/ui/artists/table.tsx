@@ -24,11 +24,11 @@ export function ArtistsTable({ artists }: ArtistsTableProps) {
               >
                 <Stack gap={4}>
                   <Text fw={600} size="md">
-                    {artist.first && `${artist.first} `}{artist.name}
+                    {artist.nameEn || artist.nameDe}
                   </Text>
-                  {artist.lifeDataCombined && (
+                  {artist.dateEn && (
                     <Text size="sm" c="dimmed">
-                      {artist.lifeDataCombined}
+                      {artist.dateEn}
                     </Text>
                   )}
                 </Stack>

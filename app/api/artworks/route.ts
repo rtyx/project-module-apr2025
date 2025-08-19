@@ -1,5 +1,4 @@
-import { getSignedImageUrl } from '@/app/util/s3';
-import { searchArtworks as elasticsearchSearchArtworks } from '@/app/lib/elasticsearch/search';
+
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -19,49 +18,19 @@ export async function GET(request: Request) {
   const keywords: string[] = searchParams.get('keywords')?.split(',') || [];
 
   try {
-    // Use Elasticsearch for search operations
-    const result = await elasticsearchSearchArtworks({
-      search: search || undefined,
-      page,
-      pageSize,
-      from: from ? parseInt(from) : undefined,
-      to: to ? parseInt(to) : undefined,
-      withImages: withImages === 'true',
-      artist: artistId, // Always pass as integer ID
-      categories: categories.length > 0 ? categories : undefined,
-      keywords: keywords.length > 0 ? keywords : undefined,
-    });
+    // TODO: Replace with Zetcom API calls
+    // For now, return empty result until Zetcom integration is implemented
+    const result = {
+      artworks: [],
+      total: 0
+    };
 
-    // Process image URLs for artworks that have images
-    const artworks = await Promise.all(
-      result.artworks.map(async (artwork: any) => {
-        // Since we're filtering by hasImageInS3 in the search, all returned artworks should have images
-        // Use the artwork ID directly instead of the unreliable multimediaReference
-        if (!artwork.hasImageInS3) {
-          return artwork;
-        }
-
-        // Use the artwork ID directly instead of the unreliable multimediaReference
-        let url = `img/${artwork.id}.jpg`;
-
-        if (imgSize === '200') {
-          url = `thumbnails_200/${artwork.id}.jpg`;
-        }
-
-        if (imgSize === '400') {
-          url = `thumbnails_400/${artwork.id}.jpg`;
-        }
-
-        if (imgSize === '514') {
-          url = `thumbnails_514/${artwork.id}.jpg`;
-        }
-
-        return ({
-          ...artwork,
-          imageUrl: await getSignedImageUrl(url)
-        });
-      })
-    );
+    // TODO: Process image URLs for Zetcom API integration
+    // For now, return artworks without image processing
+    const artworks = result.artworks.map((artwork: any) => ({
+      ...artwork,
+      imageUrl: null
+    }));
 
     return Response.json({
       artworks,

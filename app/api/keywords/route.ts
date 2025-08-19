@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getKeywords } from '@/app/lib/keywords';
 import type { Keyword } from '@/app/lib/types';
 
 export async function GET(request: NextRequest) {
   try {
-    const keywords = await getKeywords();
+    // TODO: Replace with Zetcom API call
+    // For now, return empty array until Zetcom integration is implemented
+    const keywords = { data: [] };
     
     const response = NextResponse.json(keywords);
     

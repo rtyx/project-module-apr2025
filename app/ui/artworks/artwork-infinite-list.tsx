@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import { ArtworkMasonry } from './artwork-masonry';
 import { ArtworkTable } from './artwork-table';
 import { IIIFViewerProvider } from './iiif-viewer-provider';
-import { Artwork } from '@prisma/client';
+import { Artwork } from '@/app/lib/types';
 
 interface ArtworkInfiniteListProps {
   artworks: Artwork[];

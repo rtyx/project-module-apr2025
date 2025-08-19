@@ -1,4 +1,4 @@
-// TypeScript interfaces based on Prisma schema models
+// TypeScript interfaces for the application data models
 
 export interface Artwork {
   id: number;
@@ -68,6 +68,19 @@ export interface Artwork {
   keywords?: string[];
   movements?: string[];
   place?: string | null;
+}
+
+export interface Artist {
+  id: number;
+  nameEn: string;
+  nameDe: string;
+  dateEn: string | null;
+  dateDe: string | null;
+  birthYear: number | null;
+  gndLink: string | null;
+  sortName: string | null;
+  urls: any | null;
+  objectReferences: any | null;
 }
 
 export interface Person {
@@ -200,60 +213,7 @@ export interface MultimediaItem {
   originalData: any;
 }
 
-// Prisma where clause types for filtering (used by Elasticsearch)
-export interface ArtworkWhereInput {
-  OR?: ArtworkWhereInput[];
-  AND?: ArtworkWhereInput[];
-  titleTxt?: { contains: string; mode?: 'insensitive' };
-  titleDateEn?: { contains: string; mode?: 'insensitive' };
-  titleDateDe?: { contains: string; mode?: 'insensitive' };
-  materialTechniqueEn?: { contains: string; mode?: 'insensitive' } | string;
-  materialTechniqueDe?: { contains: string; mode?: 'insensitive' };
-  creditlineEn?: { contains: string; mode?: 'insensitive' };
-  creditlineDe?: { contains: string; mode?: 'insensitive' };
-  briefDescriptionEn?: { contains: string; mode?: 'insensitive' };
-  briefDescriptionDe?: { contains: string; mode?: 'insensitive' };
-  categoryId?: number | { in: number[] };
-  systematicId?: number | { in: number[] };
-  dateSort?: { gte?: string; lte?: string };
-  dateEn?: { gte?: string; lte?: string };
-  dateDe?: { gte?: string; lte?: string };
-  personReferences?: {
-    some?: {
-      personId?: number;
-      person?: {
-        OR?: Array<{
-          nameEn?: { contains: string; mode?: 'insensitive' };
-          nameDe?: { contains: string; mode?: 'insensitive' };
-        }>;
-        nameEn?: { contains: string; mode?: 'insensitive' };
-        nameDe?: { contains: string; mode?: 'insensitive' };
-      };
-    };
-  };
-  contentDescriptions?: {
-    some?: {
-      keywordId?: number;
-      artisticMovementId?: number;
-      placeId?: number;
-    };
-  };
-  multimediaItems?: {
-    some?: {
-      isMainImage?: boolean;
-    };
-  };
-}
-
-export interface ArtistWhereInput {
-  OR?: ArtistWhereInput[];
-  nameEn?: { contains: string; mode?: 'insensitive' };
-  nameDe?: { contains: string; mode?: 'insensitive' };
-  dateEn?: { contains: string; mode?: 'insensitive' };
-  dateDe?: { contains: string; mode?: 'insensitive' };
-  birthYear?: { gte?: number; lte?: number };
-  sortName?: { contains: string; mode?: 'insensitive' };
-}
+// TODO: These types may need to be updated for Zetcom API integration
 
 // Pagination types
 export interface PaginationInfo {

@@ -5,11 +5,8 @@ export function useCategories() {
   return useQuery({
     queryKey: ['categories'],
     queryFn: async () => {
-      const response = await fetch('/api/categories');
-      if (!response.ok) {
-        throw new Error('Failed to fetch categories');
-      }
-      return response.json();
+      // TODO: Replace with Zetcom API call
+      return { data: [] };
     },
     // Cache categories for 60 minutes since they rarely change
     staleTime: 60 * 60 * 1000,
@@ -22,11 +19,8 @@ export function useKeywords() {
   return useQuery({
     queryKey: ['keywords'],
     queryFn: async () => {
-      const response = await fetch('/api/keywords');
-      if (!response.ok) {
-        throw new Error('Failed to fetch keywords');
-      }
-      return response.json();
+      // TODO: Replace with Zetcom API call
+      return { data: [] };
     },
     // Cache keywords for 60 minutes since they rarely change
     staleTime: 60 * 60 * 1000,
@@ -39,11 +33,8 @@ export function useMovements() {
   return useQuery({
     queryKey: ['movements'],
     queryFn: async () => {
-      const response = await fetch('/api/movements');
-      if (!response.ok) {
-        throw new Error('Failed to fetch movements');
-      }
-      return response.json();
+      // TODO: Replace with Zetcom API call
+      return { data: [] };
     },
     // Cache movements for 60 minutes since they rarely change
     staleTime: 60 * 60 * 1000,
@@ -56,16 +47,8 @@ export function useArtists(search: string = '', page: number = 1) {
   return useQuery({
     queryKey: ['artists', search, page],
     queryFn: async () => {
-      const params = new URLSearchParams();
-      if (search) params.set('search', search);
-      if (page) params.set('page', page.toString());
-      params.set('limit', search ? '50' : '1000'); // Limit search results, get more for full list
-      
-      const response = await fetch(`/api/artists?${params}`);
-      if (!response.ok) {
-        throw new Error('Failed to fetch artists');
-      }
-      return response.json();
+      // TODO: Replace with Zetcom API call
+      return { data: [], pagination: { total: 0, totalPages: 0 } };
     },
     // Cache configuration
     staleTime: search ? 2 * 60 * 1000 : 10 * 60 * 1000, // Shorter cache for search results

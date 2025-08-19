@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getCategories } from '@/app/lib/categories';
 
 export async function GET(request: NextRequest) {
   try {
-    const categories = await getCategories();
+    // TODO: Replace with Zetcom API call
+    // For now, return empty array until Zetcom integration is implemented
+    const categories = { data: [] };
     
     const response = NextResponse.json(categories);
     
