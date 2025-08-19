@@ -9,15 +9,9 @@ function getDisplayNameFromObject(obj: any): string {
   if (!obj || typeof obj !== 'object') return '';
   
   // Try to get the most appropriate display name
-  if (obj.nameEn) return obj.nameEn;
-  if (obj.nameDe) return obj.nameDe;
-  if (obj.nameEnPl) return obj.nameEnPl;
-  if (obj.nameDePl) return obj.nameDePl;
-  if (obj.title) return obj.title;
-  if (obj.label) return obj.label;
-  
-  // Fallback to string representation
-  return String(obj);
+  if (obj.name) return obj.name;
+  if (obj.namePl) return obj.namePl;
+  return "Unbekannt";
 }
 
 export function ArtworkDetailAttribute({ label, value, queryParam, persons }: {
