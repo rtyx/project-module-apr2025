@@ -8,6 +8,10 @@ import type { ZetcomConfig, } from './types';
  */
 
 export class ZetcomClient {
+  // Default export IDs provided by Kunsthaus Zürich
+  private static readonly DEFAULT_OBJECT_EXPORT_ID = '100344066';
+  private static readonly DEFAULT_PERSON_EXPORT_ID = '100344067';
+
   private config: ZetcomConfig;
   private baseUrl: string;
 
@@ -91,9 +95,8 @@ export class ZetcomClient {
   private async exportModuleItem(
     moduleName: string,
     id: string,
-    exportId: string,
-    acceptHeader: string
-  ): Promise<any> {
+    exportId: string
+  ): Promise<ArrayBuffer> {
     const authHeader = `Basic ${Buffer.from(`${this.config.username}:${this.config.password}`).toString('base64')}`;
     const url = `${this.baseUrl}/module/${moduleName}/${id}/export/${exportId}`;
 
@@ -101,7 +104,7 @@ export class ZetcomClient {
       method: 'GET',
       headers: {
         Authorization: authHeader,
-        Accept: acceptHeader,
+        Accept: 'application/octet-stream',
       },
     });
 
@@ -111,43 +114,89 @@ export class ZetcomClient {
       );
     }
 
-    // Return based on the accept header
-    if (acceptHeader.includes('application/json')) {
-      return response.json();
-    } else if (acceptHeader.includes('application/xml')) {
-      return response.text();
-    } else if (acceptHeader.includes('application/octet-stream')) {
-      // For binary data, return as array buffer
-      return response.arrayBuffer();
-    } else {
-      return response.text();
-    }
+    // Export methods only return binary data as application/octet-stream
+    return response.arrayBuffer();
   }
 
   /**
    * Get an Object using the export endpoint
    * This bypasses XML parsing and gets the data in the requested format
-   * Default exportId '100344066' is provided by Kunsthaus Zürich
+   * Default exportId is provided by Kunsthaus Zürich
    */
   async getObjectExport(
     id: string,
-    exportId: string = '100344066',
-    acceptHeader: string = 'application/octet-stream'
-  ): Promise<any> {
-    return this.exportModuleItem('Object', id, exportId, acceptHeader);
+    exportId: string = ZetcomClient.DEFAULT_OBJECT_EXPORT_ID
+  ): Promise<ArrayBuffer> {
+    return this.exportModuleItem('Object', id, exportId);
   }
 
   /**
    * Get a Person using the export endpoint
    * This bypasses XML parsing and gets the data in the requested format
-   * Default exportId '100344067' is provided by Kunsthaus Zürich
+   * Default exportId is provided by Kunsthaus Zürich
    */
   async getPersonExport(
     id: string,
-    exportId: string = '100344067',
-    acceptHeader: string = 'application/octet-stream'
-  ): Promise<any> {
-    return this.exportModuleItem('Person', id, exportId, acceptHeader);
+    exportId: string = ZetcomClient.DEFAULT_PERSON_EXPORT_ID
+  ): Promise<ArrayBuffer> {
+    return this.exportModuleItem('Person', id, exportId);
+  }
+
+  /**
+   * Export multiple module items using the bulk export endpoint
+   * This is the proper way to get large volumes of data according to Zetcom docs
+   * Uses POST http://.../ria-ws/application/module/{module}/export/{exportId}
+   */
+  async exportMultipleModuleItems(
+    moduleName: string,
+    exportId: string,
+    searchQuery: string
+  ): Promise<ArrayBuffer> {
+    const authHeader = `Basic ${Buffer.from(`${this.config.username}:${this.config.password}`).toString('base64')}`;
+    const url = `${this.baseUrl}/module/${moduleName}/export/${exportId}`;
+
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        Authorization: authHeader,
+        'Content-Type': 'application/xml',
+        Accept: 'application/octet-stream',
+      },
+      body: searchQuery,
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        `Failed to export ${moduleName} items: ${response.status} ${response.statusText}`
+      );
+    }
+
+    // Export methods only return binary data as application/octet-stream
+    return response.arrayBuffer();
+  }
+
+  /**
+   * Export multiple objects using the bulk export endpoint
+   * Convenience method for Object module exports
+   * Default exportId is provided by Kunsthaus Zürich
+   */
+  async exportMultipleObjects(
+    exportId: string = ZetcomClient.DEFAULT_OBJECT_EXPORT_ID,
+    searchQuery: string
+  ): Promise<ArrayBuffer> {
+    return this.exportMultipleModuleItems('Object', exportId, searchQuery);
+  }
+
+  /**
+   * Export multiple persons using the bulk export endpoint
+   * Convenience method for Person module exports
+   * Default exportId is provided by Kunsthaus Zürich
+   */
+  async exportMultiplePersons(
+    exportId: string = ZetcomClient.DEFAULT_PERSON_EXPORT_ID,
+    searchQuery: string
+  ): Promise<ArrayBuffer> {
+    return this.exportMultipleModuleItems('Person', exportId, searchQuery);
   }
 
   /**
