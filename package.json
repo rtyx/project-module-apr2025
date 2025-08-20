@@ -24,7 +24,13 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
-    "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix"
+    "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
+    "mongodb:start": "./scripts/mongodb.sh start",
+    "mongodb:stop": "./scripts/mongodb.sh stop",
+    "mongodb:restart": "./scripts/mongodb.sh restart",
+    "mongodb:status": "./scripts/mongodb.sh status",
+    "mongodb:reset": "./scripts/mongodb.sh reset",
+    "mongodb:shell": "./scripts/mongodb.sh shell"
   },
   "dependencies": {
     "@mantine/core": "^8.2.3",
@@ -39,6 +45,7 @@
     "dotenv": "^17.2.1",
     "fast-xml-parser": "^5.2.5",
     "is-what": "^5.2.1",
+    "mongodb": "^6.8.1",
     "next": "^15.4.1",
     "next-usequerystate": "^1.20.0",
     "openseadragon": "^5.0.1",
