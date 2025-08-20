@@ -6,6 +6,7 @@ import {
   Container,
   Divider,
   Group,
+  Image,
   Space,
   Text,
   Title,
@@ -21,7 +22,6 @@ import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribu
 import { FavoriteButton } from '@/app/ui/artworks/favorite-button';
 import { IIIFViewerButton } from '@/app/ui/artworks/iiif-viewer-button';
 import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
-import { Image } from '@mantine/core';
 
 import { CloudBackground } from '@/app/ui/artworks/cloud-background';
 import { RelatedMultimediaObjects } from '@/app/ui/artworks/related-multimedia-objects';

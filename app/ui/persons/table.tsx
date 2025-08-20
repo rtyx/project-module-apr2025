@@ -1,4 +1,4 @@
-import { Table, Text, Stack } from '@mantine/core';
+import { Stack, Table, Text } from '@mantine/core';
 import Link from 'next/link';
 import type { Person } from '@/app/lib/types';
 

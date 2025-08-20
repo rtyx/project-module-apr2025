@@ -1,16 +1,6 @@
 'use client';
 
-import {
-  Box,
-  Group,
-  Title,
-  Text,
-  Space,
-  Divider,
-  Center,
-  Stack,
-  Button,
-} from '@mantine/core';
+import { Box, Button, Center, Group, Stack, } from '@mantine/core';
 import { ArtworkInfiniteList } from '@/app/ui/artworks/artwork-infinite-list';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
 import { ArtworkTableSkeleton } from '@/app/ui/artworks/artwork-table-skeleton';

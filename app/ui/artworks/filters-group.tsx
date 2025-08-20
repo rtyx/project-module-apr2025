@@ -1,8 +1,7 @@
 'use client';
 
 import { useCallback } from 'react';
-import { Group, Button } from '@mantine/core';
-import { useQueryState } from 'next-usequerystate';
+import { Button, Group } from '@mantine/core';
 import { SearchInput } from './search-input';
 import { PersonFilter } from './person-filter';
 import { YearRangeFilter } from './year-range-filter';

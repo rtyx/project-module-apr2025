@@ -1,7 +1,6 @@
 'use client';
-import { useState, useEffect } from 'react';
-import { Modal, Button, Group, Stack, Title } from '@mantine/core';
-import { IconFilter } from '@tabler/icons-react';
+import { useEffect, useState } from 'react';
+import { Button, Group, Modal, Stack, Title } from '@mantine/core';
 import { FilterButton } from '@/app/ui/button';
 import { PersonFilter } from './person-filter';
 import { YearRangeFilter } from './year-range-filter';

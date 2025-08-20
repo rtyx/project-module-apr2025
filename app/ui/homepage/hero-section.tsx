@@ -1,6 +1,6 @@
 'use client';
 
-import { Container, Title, Text, Stack } from '@mantine/core';
+import { Container, Stack, Text, Title } from '@mantine/core';
 import classes from './hero-section.module.css';
 
 export function HeroSection() {

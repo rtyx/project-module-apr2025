@@ -1,7 +1,7 @@
 'use client';
 
-import { Box, Image, Text, Container } from '@mantine/core';
-import { useState, useEffect } from 'react';
+import { Box, Container, Image, Text } from '@mantine/core';
+import { useEffect, useState } from 'react';
 import classes from './hero-image.module.css';
 
 interface HeroImageProps {

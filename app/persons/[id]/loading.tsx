@@ -1,14 +1,4 @@
-import {
-  Box,
-  Container,
-  Skeleton,
-  Stack,
-  Divider,
-  Grid,
-  GridCol,
-  Space,
-  Group,
-} from '@mantine/core';
+import { Box, Container, Divider, Grid, GridCol, Group, Skeleton, Space, } from '@mantine/core';
 import { BackButton } from '@/app/ui/button';
 
 export default function Loading() {

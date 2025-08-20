@@ -1,6 +1,5 @@
-import { Button, MantineSize, Tooltip } from '@mantine/core';
+import { Button, MantineSize, Tooltip, useMantineColorScheme } from '@mantine/core';
 import { IconLayoutGrid, IconListDetails } from '@tabler/icons-react';
-import { useMantineColorScheme } from '@mantine/core';
 
 interface ViewSelectorProps {
   value: 'grid' | 'table';

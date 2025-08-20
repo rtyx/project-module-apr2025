@@ -1,30 +1,10 @@
 import Link from 'next/link';
-import {
-  Box,
-  Button,
-  Image,
-  Stack,
-  Title,
-  Text,
-  Group,
-  useMantineColorScheme,
-  useMantineTheme,
-} from '@mantine/core';
-import React, { useState, useEffect } from 'react';
+import { Box, Button, Group, Stack, Text, useMantineColorScheme, useMantineTheme, } from '@mantine/core';
+import React, { useEffect, useState } from 'react';
 import styles from './sidebar.module.css';
 import { ThemeSwitcher } from '@/app/ui/theme-switcher';
-import { SIDEBAR_WIDTH } from '@/app/const';
 import { SearchModal } from '@/app/ui/search-modal';
-import {
-  IconSearch,
-  IconPalette,
-  IconUsers,
-  IconTags,
-  IconRefresh,
-  IconKey,
-  IconHeart,
-  IconBookmark,
-} from '@tabler/icons-react';
+import { IconHeart, IconKey, IconPalette, IconRefresh, IconSearch, IconTags, IconUsers, } from '@tabler/icons-react';
 
 export function Sidebar() {
   const { colorScheme } = useMantineColorScheme();

@@ -1,17 +1,6 @@
 'use client';
 
-import {
-  Box,
-  Group,
-  Title,
-  Text,
-  Space,
-  Divider,
-  Center,
-  Stack,
-  Button,
-} from '@mantine/core';
-import { PersonsTable } from '@/app/ui/persons/table';
+import { Box, Button, Center, Group, Space, Stack, Title, } from '@mantine/core';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
 import { PersonsTableSkeleton } from '@/app/ui/persons/persons-table-skeleton';
 import { PersonsMasonrySkeleton } from '@/app/ui/persons/persons-masonry-skeleton';

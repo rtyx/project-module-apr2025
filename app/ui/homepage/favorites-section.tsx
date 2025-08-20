@@ -1,7 +1,7 @@
 'use client';
 
-import { Container, Title, SimpleGrid, Stack, Text } from '@mantine/core';
-import { useState, useEffect } from 'react';
+import { Container, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { useEffect, useState } from 'react';
 import { useFavorites } from '@/app/lib/hooks/use-favorites';
 import { ArtworkCard } from '@/app/ui/artworks/artwork-card';
 import type { Artwork } from '@/app/lib/types';

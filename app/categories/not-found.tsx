@@ -1,4 +1,4 @@
-import { Box, Title, Text, Button, Center, Stack } from '@mantine/core';
+import { Box, Button, Center, Stack, Text, Title } from '@mantine/core';
 import Link from 'next/link';
 
 export default function NotFound() {

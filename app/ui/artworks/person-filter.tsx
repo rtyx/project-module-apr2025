@@ -1,6 +1,6 @@
 import { IconUser } from '@tabler/icons-react';
-import { rem, Autocomplete, CloseButton } from '@mantine/core';
-import { useState, useEffect, useMemo } from 'react';
+import { Autocomplete, CloseButton, rem } from '@mantine/core';
+import { useEffect, useMemo, useState } from 'react';
 import { usePersons } from '@/app/lib/hooks/use-cached-data';
 
 interface PersonFilterProps {

@@ -1,19 +1,5 @@
-import {
-  Container,
-  Title,
-  Text,
-  Stack,
-  Group,
-  Code,
-  Space,
-  Divider,
-  Grid,
-  GridCol,
-  Box,
-  Button,
-} from '@mantine/core';
+import { Box, Container, Divider, Group, Space, Stack, Text, Title, } from '@mantine/core';
 import { notFound } from 'next/navigation';
-import { ArtworkCard } from '@/app/ui/artworks/artwork-card';
 import { ArtworkMasonry } from '@/app/ui/artworks/artwork-masonry';
 import { BackButton } from '@/app/ui/button';
 import Link from 'next/link';

@@ -1,5 +1,5 @@
 import { Box, Text, useMantineColorScheme } from '@mantine/core';
-import { ReactNode, isValidElement } from 'react';
+import { isValidElement, ReactNode } from 'react';
 import { isArray } from 'is-what';
 import Link from 'next/link';
 import { ArtworkDetailAttributeValue } from '@/app/ui/artworks/artwork-detail-attribute-value';

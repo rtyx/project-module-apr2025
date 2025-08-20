@@ -1,6 +1,6 @@
 'use client';
 
-import { Card, Image, Text, Stack, Box, Space, Group } from '@mantine/core';
+import { Box, Group, Image, Text } from '@mantine/core';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { ArtworkArtisticMovement } from './artwork-artistic-movement';

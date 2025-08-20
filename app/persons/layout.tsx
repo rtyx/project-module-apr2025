@@ -3,7 +3,7 @@
 import React from 'react';
 import { AppShell, useMantineColorScheme } from '@mantine/core';
 import { Sidebar } from '@/app/ui/sidebar';
-import { SIDEBAR_WIDTH, SIDEBAR_GAP } from '@/app/const';
+import { SIDEBAR_GAP, SIDEBAR_WIDTH } from '@/app/const';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const { colorScheme } = useMantineColorScheme();

@@ -1,6 +1,6 @@
 'use client';
 
-import { Container, Title, Text, Button, Stack, Center } from '@mantine/core';
+import { Button, Center, Container, Stack, Text, Title } from '@mantine/core';
 import { useEffect } from 'react';
 
 export default function Error({

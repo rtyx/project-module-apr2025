@@ -1,4 +1,4 @@
-import { Skeleton, SimpleGrid } from '@mantine/core';
+import { SimpleGrid, Skeleton } from '@mantine/core';
 
 export function PersonsMasonrySkeleton() {
   return (

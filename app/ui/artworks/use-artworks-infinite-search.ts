@@ -1,11 +1,4 @@
-import { useEffect } from 'react';
-import {
-  useQueryState,
-  parseAsInteger,
-  parseAsBoolean,
-  parseAsString,
-  parseAsArrayOf,
-} from 'next-usequerystate';
+import { parseAsArrayOf, parseAsInteger, parseAsString, useQueryState, } from 'next-usequerystate';
 import { useArtworksInfinite } from '@/app/lib/hooks/use-artworks-infinite';
 
 interface ArtworksInfiniteSearchState {

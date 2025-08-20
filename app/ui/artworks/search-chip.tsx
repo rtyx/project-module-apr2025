@@ -1,10 +1,4 @@
-import {
-  Group,
-  Text,
-  ActionIcon,
-  Box,
-  useMantineColorScheme,
-} from '@mantine/core';
+import { ActionIcon, Box, Group, Text, useMantineColorScheme, } from '@mantine/core';
 import { IconSearch, IconX } from '@tabler/icons-react';
 
 interface SearchChipProps {

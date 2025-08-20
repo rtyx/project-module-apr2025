@@ -1,6 +1,6 @@
-import { TextInput, CloseButton } from '@mantine/core';
+import { CloseButton, TextInput } from '@mantine/core';
 import { IconSearch } from '@tabler/icons-react';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 interface SearchInputProps {
   value: string;

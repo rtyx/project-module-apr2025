@@ -1,17 +1,11 @@
 'use client';
 
-import {
-  HeroImage,
-  HeroSection,
-  FavoritesSection,
-  ThemesGrid,
-  Footer,
-} from '@/app/ui/homepage';
+import { FavoritesSection, Footer, HeroImage, HeroSection, ThemesGrid, } from '@/app/ui/homepage';
 import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
 
 import { Sidebar } from '@/app/ui/sidebar';
 import { AppShell, useMantineColorScheme } from '@mantine/core';
-import { SIDEBAR_WIDTH, SIDEBAR_GAP } from '@/app/const';
+import { SIDEBAR_GAP, SIDEBAR_WIDTH } from '@/app/const';
 import { CloudBackground } from '@/app/ui/artworks/cloud-background';
 
 export default function Homepage() {

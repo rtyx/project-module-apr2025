@@ -1,6 +1,6 @@
 'use client';
 
-import { SimpleGrid, Card, Text, Stack } from '@mantine/core';
+import { Card, SimpleGrid, Stack, Text } from '@mantine/core';
 import Link from 'next/link';
 import type { Person } from '@/app/lib/types';
 

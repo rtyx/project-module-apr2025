@@ -1,4 +1,4 @@
-import { Box, Skeleton, Stack } from '@mantine/core';
+import { Box, Skeleton } from '@mantine/core';
 import styles from './artwork-masonry.module.css';
 
 export function ArtworkMasonrySkeleton() {

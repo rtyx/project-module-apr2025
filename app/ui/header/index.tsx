@@ -1,14 +1,5 @@
 import Link from 'next/link';
-import {
-  Anchor,
-  Box,
-  Group,
-  Image,
-  Stack,
-  Title,
-  useMantineColorScheme,
-  useMantineTheme,
-} from '@mantine/core';
+import { Anchor, Group, Image, Stack, Title, useMantineColorScheme, useMantineTheme, } from '@mantine/core';
 import React from 'react';
 import styles from './header.module.css';
 import { ThemeSwitcher } from '@/app/ui/theme-switcher';

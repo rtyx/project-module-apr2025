@@ -1,17 +1,6 @@
 'use client';
 
-import {
-  Box,
-  Title,
-  Text,
-  Group,
-  Badge,
-  Card,
-  Stack,
-  Center,
-  Button,
-  useMantineColorScheme,
-} from '@mantine/core';
+import { Badge, Box, Button, Card, Center, Group, Stack, Text, Title, useMantineColorScheme, } from '@mantine/core';
 import { useCategories } from '@/app/lib/hooks/use-cached-data';
 import { IconPalette } from '@tabler/icons-react';
 import Link from 'next/link';

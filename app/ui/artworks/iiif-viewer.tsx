@@ -1,22 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import {
-  Box,
-  Button,
-  Group,
-  ActionIcon,
-  LoadingOverlay,
-  useMantineColorScheme,
-  useMantineTheme,
-} from '@mantine/core';
-import {
-  IconZoomIn,
-  IconZoomOut,
-  IconHome,
-  IconMaximize,
-  IconX,
-} from '@tabler/icons-react';
+import { ActionIcon, Box, Group, LoadingOverlay, useMantineColorScheme, useMantineTheme, } from '@mantine/core';
+import { IconHome, IconMaximize, IconX, IconZoomIn, IconZoomOut, } from '@tabler/icons-react';
 import styles from './iiif-viewer.module.css';
 
 // Dynamic import to avoid SSR issues

@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, Title, Text, Center, Stack } from '@mantine/core';
+import { Box, Center, Stack, Text, Title } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { useFavorites } from '@/app/lib/hooks/use-favorites';
 import { ArtworkMasonry } from '@/app/ui/artworks/artwork-masonry';

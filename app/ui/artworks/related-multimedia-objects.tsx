@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, Text, Title, Space } from '@mantine/core';
+import { Box, Text, Title } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { ArtworkCard } from './artwork-card';
 import styles from './related-multimedia-objects.module.css';

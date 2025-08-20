@@ -5,12 +5,11 @@ import {
   ActionIcon,
   ActionIconProps,
   Button as MantineButton,
-  ButtonProps as MantineButtonProps,
   MantineSize,
+  useMantineColorScheme,
 } from '@mantine/core';
 import { IconArrowLeft, IconFilter } from '@tabler/icons-react';
 import Link from 'next/link';
-import { useMantineColorScheme } from '@mantine/core';
 import styles from '../artworks/[id]/artwork-detail.module.css';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

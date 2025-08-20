@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, TextInput, Group, Button, Text } from '@mantine/core';
+import { Box, Button, Group, Text, TextInput } from '@mantine/core';
 import { IconSearch, IconX } from '@tabler/icons-react';
 
 interface PersonsFiltersProps {

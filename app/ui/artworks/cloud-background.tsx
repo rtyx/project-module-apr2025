@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useMantineColorScheme } from '@mantine/core';
 import styles from './cloud-background.module.css';
 

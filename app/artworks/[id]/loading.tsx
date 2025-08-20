@@ -1,11 +1,4 @@
-import {
-  Container,
-  Grid,
-  GridCol,
-  Skeleton,
-  Stack,
-  Title,
-} from '@mantine/core';
+import { Container, Grid, GridCol, Skeleton, Stack, } from '@mantine/core';
 
 export default function Loading() {
   return (

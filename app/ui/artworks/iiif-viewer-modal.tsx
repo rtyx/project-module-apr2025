@@ -1,16 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import {
-  Modal,
-  Box,
-  Group,
-  ActionIcon,
-  Text,
-  Stack,
-  LoadingOverlay,
-  Alert,
-} from '@mantine/core';
+import { ActionIcon, Alert, Box, Group, LoadingOverlay, Modal, Stack, Text, } from '@mantine/core';
 import { IconX } from '@tabler/icons-react';
 import { IIIFViewer } from './iiif-viewer';
 import styles from './iiif-viewer-modal.module.css';

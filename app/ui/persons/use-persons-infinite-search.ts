@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { usePersonsInfinite } from '@/app/lib/hooks/use-persons-infinite';
 
 interface PersonsSearchParams {

@@ -1,8 +1,4 @@
-import type {
-  ZetcomConfig,
-  ZetcomSearchResponse,
-  ZetcomModuleDefinition,
-} from './types';
+import type { ZetcomConfig, } from './types';
 import type { Artwork } from '../types';
 import { parseZetcomXML } from './parser';
 
