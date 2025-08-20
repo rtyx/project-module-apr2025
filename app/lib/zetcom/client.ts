@@ -1,6 +1,6 @@
-import type { ZetcomConfig, } from './types';
 import type { Artwork } from '../types';
 import { parseZetcomXML } from './parser';
+import type { ZetcomConfig, } from './types';
 
 /**
  * Minimal Zetcom API Client
@@ -83,6 +83,71 @@ export class ZetcomClient {
   ): Promise<Artwork> {
     const xmlData = await this.getArtworkById(id);
     return parseZetcomXML(xmlData, language);
+  }
+
+  /**
+   * Private helper method to export any module item
+   */
+  private async exportModuleItem(
+    moduleName: string,
+    id: string,
+    exportId: string,
+    acceptHeader: string
+  ): Promise<any> {
+    const authHeader = `Basic ${Buffer.from(`${this.config.username}:${this.config.password}`).toString('base64')}`;
+    const url = `${this.baseUrl}/module/${moduleName}/${id}/export/${exportId}`;
+
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        Authorization: authHeader,
+        Accept: acceptHeader,
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        `Failed to export ${moduleName} ${id}: ${response.status} ${response.statusText}`
+      );
+    }
+
+    // Return based on the accept header
+    if (acceptHeader.includes('application/json')) {
+      return response.json();
+    } else if (acceptHeader.includes('application/xml')) {
+      return response.text();
+    } else if (acceptHeader.includes('application/octet-stream')) {
+      // For binary data, return as array buffer
+      return response.arrayBuffer();
+    } else {
+      return response.text();
+    }
+  }
+
+  /**
+   * Get an Object using the export endpoint
+   * This bypasses XML parsing and gets the data in the requested format
+   * Default exportId '100344066' is provided by Kunsthaus Zürich
+   */
+  async getObjectExport(
+    id: string,
+    exportId: string = '100344066',
+    acceptHeader: string = 'application/octet-stream'
+  ): Promise<any> {
+    return this.exportModuleItem('Object', id, exportId, acceptHeader);
+  }
+
+  /**
+   * Get a Person using the export endpoint
+   * This bypasses XML parsing and gets the data in the requested format
+   * Default exportId '100344067' is provided by Kunsthaus Zürich
+   */
+  async getPersonExport(
+    id: string,
+    exportId: string = '100344067',
+    acceptHeader: string = 'application/octet-stream'
+  ): Promise<any> {
+    return this.exportModuleItem('Person', id, exportId, acceptHeader);
   }
 
   /**
