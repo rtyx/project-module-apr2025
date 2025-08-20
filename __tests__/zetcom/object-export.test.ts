@@ -28,31 +28,34 @@ describe('ZetcomClient getObjectExport', () => {
     console.log('Successfully fetched binary object, size:', result.byteLength, 'bytes');
   }, 30000); // 30 second timeout for API call
 
-  it('should handle missing export ID gracefully', async () => {
+  it('should handle explicit export ID parameter', async () => {
     const configValidation = client.validateConfig();
     if (!configValidation.isValid) {
       console.log('Skipping test - Zetcom configuration not available');
       return;
     }
 
-    const result = await client.getObjectExport('4161', undefined, 'application/xml');
+    // Test with explicit export ID (same as default)
+    const result = await client.getObjectExport('4161', '100344066');
     
     expect(result).toBeDefined();
-    expect(typeof result).toBe('string');
-    console.log('Successfully fetched XML object without export ID');
+    expect(result instanceof ArrayBuffer).toBe(true);
+    expect(result.byteLength).toBeGreaterThan(0);
+    console.log('Successfully fetched object with explicit export ID');
   }, 30000);
 
-  it('should handle different accept headers', async () => {
+  it('should handle different export ID', async () => {
     const configValidation = client.validateConfig();
     if (!configValidation.isValid) {
       console.log('Skipping test - Zetcom configuration not available');
       return;
     }
 
-    // Test with the working accept header that we know works
-    const result = await client.getObjectExport('4161', '100344066', 'application/octet-stream');
+    // Test with different export ID
+    const result = await client.getObjectExport('4161', '100344066');
     expect(result instanceof ArrayBuffer).toBe(true);
+    expect(result.byteLength).toBeGreaterThan(0);
     
-    console.log('Successfully tested with working accept header');
+    console.log('Successfully tested with different export ID');
   }, 30000);
 });

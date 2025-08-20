@@ -51,10 +51,11 @@ describe('ZetcomClient getPersonExport', () => {
       return;
     }
 
-    // Test with default binary format but different export ID
+    // Test with different export ID
     const result = await client.getPersonExport('942', '100344067');
     expect(result instanceof ArrayBuffer).toBe(true);
+    expect(result.byteLength).toBeGreaterThan(0);
     
-    console.log('Successfully tested with explicit export ID');
+    console.log('Successfully tested with different export ID');
   }, 30000);
 });
