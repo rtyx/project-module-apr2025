@@ -1,10 +1,10 @@
-import Link from 'next/link';
-import { Box, Button, Group, Stack, Text, useMantineColorScheme, useMantineTheme, } from '@mantine/core';
-import React, { useEffect, useState } from 'react';
-import styles from './sidebar.module.css';
-import { ThemeSwitcher } from '@/app/ui/theme-switcher';
 import { SearchModal } from '@/app/ui/search-modal';
-import { IconHeart, IconKey, IconPalette, IconRefresh, IconSearch, IconTags, IconUsers, } from '@tabler/icons-react';
+import { ThemeSwitcher } from '@/app/ui/theme-switcher';
+import { Box, Button, Group, Stack, Text, useMantineColorScheme, useMantineTheme, } from '@mantine/core';
+import { IconHeart, IconPalette, IconSearch, IconUsers } from '@tabler/icons-react';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import styles from './sidebar.module.css';
 
 export function Sidebar() {
   const { colorScheme } = useMantineColorScheme();
@@ -28,17 +28,6 @@ export function Sidebar() {
   const navigationLinks = [
     { label: 'Sammlung', href: '/artworks', icon: <IconPalette size={18} /> },
     { label: 'Personen', href: '/persons', icon: <IconUsers size={18} /> },
-    { label: 'Kategorien', href: '/categories', icon: <IconTags size={18} /> },
-    {
-      label: 'Bewegungen',
-      href: '/movements',
-      icon: <IconRefresh size={18} />,
-    },
-    {
-      label: 'Schlüsselwörter',
-      href: '/keywords',
-      icon: <IconKey size={18} />,
-    },
   ];
 
   const libraryLinks = [
