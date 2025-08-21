@@ -11,7 +11,7 @@ services:
       MONGO_INITDB_DATABASE: gazing_head
     volumes:
       - mongodb_data:/data/db
-      - ./mongo-init:/docker-entrypoint-initdb.d
+      - ./mongodb/init:/docker-entrypoint-initdb.d
     networks:
       - gazing-head-network
 
