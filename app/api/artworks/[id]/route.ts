@@ -1,4 +1,4 @@
-import { toArtwork } from "@/app/lib/transformers";
+import { toArtwork } from "@/app/lib/object-transform";
 import type { Obj } from '@/app/lib/types';
 import { getCollection } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';

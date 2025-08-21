@@ -1,5 +1,5 @@
-import { toPerson } from '@/app/lib/transformers';
-import type { Per } from '@/app/lib/types';
+import { toPersonExpanded } from '@/app/lib/person-transform';
+import type { RawPersonDoc } from "@/app/lib/types";
 import { getCollection } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -22,7 +22,7 @@ export async function GET(
     const collection = await getCollection('persons');
     
     // Find the person by ID
-    const personData = await collection.findOne({ Id: parseInt(id) }) as Per | null;
+    const personData = await collection.findOne({ Id: parseInt(id) }) as RawPersonDoc | null;
 
     if (!personData) {
       return NextResponse.json(
@@ -36,7 +36,7 @@ export async function GET(
     }
 
     // Transform the data using the clean models system
-    const cleanPerson = toPerson(personData, 'de'); // Default to German
+    const cleanPerson = toPersonExpanded(personData);
 
     return NextResponse.json({
       success: true,
