@@ -1,7 +1,8 @@
-import { Modal, TextInput, useMantineColorScheme } from '@mantine/core';
+import { Modal, TextInput } from '@mantine/core';
 import { IconSearch } from '@tabler/icons-react';
-import { useCallback, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useCallback, useEffect, useState } from 'react';
+import styles from './search-modal.module.css';
 import { useModalBackdrop } from './shared/modal-backdrop';
 
 interface SearchModalProps {
@@ -13,7 +14,7 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
   const [searchValue, setSearchValue] = useState('');
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { colorScheme } = useMantineColorScheme();
+
   const backdropStyles = useModalBackdrop();
 
   // Initialize search value from URL params
@@ -66,48 +67,21 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
         },
       }}
     >
-      <div className="flex items-center justify-center w-full">
-        <div className="w-full max-w-xl">
+      <div className={styles.searchContainer}>
+        <div className={styles.searchWrapper}>
           <TextInput
-            placeholder="In der Sammlung suchen"
+            placeholder="Suchen..."
             value={searchValue}
             onChange={e => setSearchValue(e.target.value)}
             onKeyDown={handleKeyDown}
             leftSection={<IconSearch size={20} />}
             size="lg"
             radius="xl"
-            styles={theme => ({
-              input: {
-                backgroundColor:
-                  colorScheme === 'dark' ? theme.colors.dark[6] : 'white',
-                border: 'none',
-                fontSize: '18px',
-                height: '56px',
-                color:
-                  colorScheme === 'dark' ? theme.white : theme.colors.gray[9],
-                '&::placeholder': {
-                  color:
-                    colorScheme === 'dark'
-                      ? theme.colors.gray[5]
-                      : theme.colors.gray[6],
-                },
-              },
-              leftSection: {
-                color:
-                  colorScheme === 'dark'
-                    ? theme.colors.gray[5]
-                    : theme.colors.gray[6],
-              },
-              wrapper: {
-                backgroundColor:
-                  colorScheme === 'dark' ? theme.colors.dark[6] : 'white',
-                borderRadius: '12px',
-                boxShadow:
-                  colorScheme === 'dark'
-                    ? '0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2)'
-                    : '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
-              },
-            })}
+            classNames={{
+              input: styles.searchInput,
+              section: styles.searchLeftSection,
+              wrapper: styles.searchWrapper,
+            }}
             maxLength={128}
             autoFocus
           />
