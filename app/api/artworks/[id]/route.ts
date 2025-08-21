@@ -1,5 +1,7 @@
+import { toArtwork } from "@/app/lib/transformers";
+import type { Obj } from '@/app/lib/types';
+import { getCollection } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
-import { zetcomClient } from '@/app/lib/zetcom/client';
 
 export async function GET(
   request: NextRequest,
@@ -16,41 +18,43 @@ export async function GET(
       );
     }
 
-    // Check if imgSize parameter is provided (for future image handling)
-    const { searchParams } = new URL(request.url);
-    const imgSize = searchParams.get('imgSize');
+    // Fetch artwork data from MongoDB
+    const collection = await getCollection('artworks');
+    
+    // Find the artwork by ID
+    const objData = await collection.findOne({ Id: parseInt(id) }) as Obj | null;
 
-    // Fetch artwork data from Zetcom API
-    const artworkData = await zetcomClient.getArtworkByIdAsJSON(id);
+    if (!objData) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'Artwork not found',
+          message: `Artwork with ID ${id} does not exist in the database`,
+        },
+        { status: 404 }
+      );
+    }
+
+    // Transform the data using the clean models system
+    const cleanArtwork = toArtwork(objData, 'de'); // Default to German
 
     return NextResponse.json({
       success: true,
-      data: artworkData,
+      data: cleanArtwork,
     });
   } catch (error) {
-    console.error('Error fetching artwork from Zetcom:', error);
+    console.error('Error fetching artwork from MongoDB:', error);
 
     // Handle specific error cases
     if (error instanceof Error) {
-      if (error.message.includes('404')) {
+      if (error.message.includes('MongoDB')) {
         return NextResponse.json(
           {
             success: false,
-            error: 'Artwork not found',
-            message: `Artwork with ID ${id} does not exist in Zetcom`,
+            error: 'Database connection failed',
+            message: 'Unable to connect to the database',
           },
-          { status: 404 }
-        );
-      }
-
-      if (error.message.includes('403')) {
-        return NextResponse.json(
-          {
-            success: false,
-            error: 'Authentication failed',
-            message: 'Unable to authenticate with Zetcom API',
-          },
-          { status: 403 }
+          { status: 503 }
         );
       }
     }
