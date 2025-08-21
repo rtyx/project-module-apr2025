@@ -39,9 +39,9 @@ export function useMovements() {
   return useQuery({
     queryKey: ['movements'],
     queryFn: async () => {
-      const response = await fetch('/api/artistic-movements');
+      const response = await fetch('/api/movements');
       if (!response.ok) {
-        throw new Error('Failed to fetch artistic movements');
+        throw new Error('Failed to fetch movements');
       }
       return response.json();
     },
