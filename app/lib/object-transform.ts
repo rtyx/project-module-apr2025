@@ -15,7 +15,7 @@ export function toArtwork(src: any, lang: Lang = "en"): Artwork {
         dateSort: pickFirstString(src, "ObjDateSortTxt"),
         personSort: pickFirstString(src, "ObjPersonSortTxt"),
 
-        onView: pickLang(src, "ObjOnViewTxt", lang),
+        onView: !!src.ObjOnViewBoo,
         briefDescription: pickLang(src, "ObjBriefDescriptionTxt", lang),
         briefDescriptionSource: pickLang(src, "ObjBriefDescriptionSourceTxt", lang),
         materialTechnique: pickLang(src, "ObjMaterialTechniqueTxt", lang),
@@ -36,7 +36,7 @@ export function toArtwork(src: any, lang: Lang = "en"): Artwork {
         systematics: fromVoc(src.ObjSystematicsVoc, lang),
 
         currentLocation: (() => {
-            const isOnView = pickLang(src, "ObjOnViewTxt", lang);
+            const isOnView = !!src.ObjOnViewBoo;
             if (!isOnView) return undefined;
             
             // First try the direct text field
@@ -66,7 +66,7 @@ export function toArtwork(src: any, lang: Lang = "en"): Artwork {
             return undefined;
         })(),
         currentLocationDetail: (() => {
-            const isOnView = pickLang(src, "ObjOnViewTxt", lang);
+            const isOnView = !!src.ObjOnViewBoo;
             if (!isOnView) return undefined;
             
             if (!src.ObjCurrentLocationGrp || !Array.isArray(src.ObjCurrentLocationGrp)) return undefined;
@@ -105,7 +105,7 @@ export function toArtwork(src: any, lang: Lang = "en"): Artwork {
         })(),
 
         locationCount: (() => {
-            const isOnView = pickLang(src, "ObjOnViewTxt", lang);
+            const isOnView = !!src.ObjOnViewBoo;
             return isOnView ? (Number(src.ObjLocationCountTxt ?? 0) || undefined) : undefined;
         })(),
         recentAcquisition: !!src.ObjRecentAcquisitionBoo,

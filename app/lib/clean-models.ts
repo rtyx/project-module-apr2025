@@ -215,7 +215,7 @@ export interface Artwork {
   dateSort?: string;
   personSort?: string;
 
-  onView?: string;
+  onView?: boolean;
   briefDescription?: string;
   briefDescriptionSource?: string;
   materialTechnique?: string;
