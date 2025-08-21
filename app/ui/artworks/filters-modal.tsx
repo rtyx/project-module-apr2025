@@ -167,7 +167,7 @@ export function FiltersModal({
             />
           </div>
 
-          <Group justify="flex-end" mt="xl">
+          <Group justify="flex-end">
             <Button variant="default" onClick={handleCancel}>
               Abbrechen
             </Button>

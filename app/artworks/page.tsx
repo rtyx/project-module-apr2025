@@ -8,6 +8,11 @@ import { ArtworkMasonrySkeleton } from '@/app/ui/artworks/artwork-masonry-skelet
 
 import { FiltersModal } from '@/app/ui/artworks/filters-modal';
 import { SearchChip } from '@/app/ui/artworks/search-chip';
+import { YearChip } from '@/app/ui/artworks/year-chip';
+import { PersonChip } from '@/app/ui/artworks/person-chip';
+import { CategoriesChip } from '@/app/ui/artworks/categories-chip';
+import { KeywordsChip } from '@/app/ui/artworks/keywords-chip';
+import { ArtisticMovementsChip } from '@/app/ui/artworks/artistic-movements-chip';
 import { useArtworksInfiniteSearch } from '@/app/ui/artworks/use-artworks-infinite-search';
 
 export default function Page() {
@@ -64,13 +69,39 @@ export default function Page() {
       >
         <Group justify="space-between">
           <Box>
-            {search && (
-              <SearchChip
-                searchTerm={search}
-                resultCount={total}
-                onClear={() => setSearch('')}
+            <Group gap="xs">
+              {search && (
+                <SearchChip
+                  searchTerm={search}
+                  resultCount={total}
+                  onClear={() => setSearch('')}
+                />
+              )}
+              <YearChip
+                fromYear={fromYear}
+                toYear={toYear}
+                onClear={() => {
+                  setFromYear(null);
+                  setToYear(null);
+                }}
               />
-            )}
+              <PersonChip
+                personId={person}
+                onClear={() => setArtist(null)}
+              />
+              <CategoriesChip
+                categories={categories}
+                onClear={() => setCategories([])}
+              />
+              <KeywordsChip
+                keywords={keywords}
+                onClear={() => setKeywords([])}
+              />
+              <ArtisticMovementsChip
+                artisticMovements={artisticMovements}
+                onClear={() => setArtisticMovements([])}
+              />
+            </Group>
           </Box>
           <Group>
             <FiltersModal

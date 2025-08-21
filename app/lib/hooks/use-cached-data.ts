@@ -68,3 +68,24 @@ export function usePersons(search: string = '', page: number = 1) {
     placeholderData: previousData => previousData,
   });
 }
+
+// Hook for getting a specific person by ID
+export function usePerson(id: number | null) {
+  return useQuery({
+    queryKey: ['person', id],
+    queryFn: async () => {
+      if (!id) return null;
+      const response = await fetch(`/api/persons/${id}`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch person');
+      }
+      const result = await response.json();
+      return result.data;
+    },
+    // Only fetch when we have an ID
+    enabled: !!id,
+    // Cache person details for 10 minutes
+    staleTime: 10 * 60 * 1000,
+    gcTime: 20 * 60 * 1000,
+  });
+}
