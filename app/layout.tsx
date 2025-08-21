@@ -1,10 +1,9 @@
+import { kunsthausDin } from '@/app/ui/fonts';
+import { ColorSchemeScript } from '@mantine/core';
 import '@mantine/core/styles.css';
-import '@mantine/dates/styles.css';
 import '@mantine/core/styles/Chip.css';
 import '@mantine/core/styles/Chip.layer.css';
-import React from 'react';
-import { ColorSchemeScript } from '@mantine/core';
-import { kunsthausDin } from '@/app/ui/fonts';
+import '@mantine/dates/styles.css';
 import { Providers } from './providers';
 
 export const metadata = {
@@ -16,7 +15,7 @@ export default function RootLayout({ children }: { children: any }) {
   return (
     <html lang="en" className={kunsthausDin.className} suppressHydrationWarning>
       <head>
-        <ColorSchemeScript />
+        <ColorSchemeScript defaultColorScheme="auto" />
         <link rel="icon" type="image/png" href="/favicon.png" />
         <meta
           name="viewport"
