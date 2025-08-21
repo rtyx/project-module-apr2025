@@ -1,5 +1,6 @@
+import { useMovements } from '@/app/lib/hooks/use-cached-data';
+import { MultiSelect } from '@mantine/core';
 import { IconBrush } from '@tabler/icons-react';
-import { ReusableFilter } from './reusable-filter';
 
 interface ArtisticMovementFilterProps {
   value: string[];
@@ -10,18 +11,22 @@ export function ArtisticMovementFilter({
   value,
   onChange,
 }: ArtisticMovementFilterProps) {
+  const { data: movements, isLoading } = useMovements();
+  
+  const options = movements?.data?.map((movement: any) => movement?.name).filter(Boolean) || [];
+
   return (
-    <ReusableFilter
-      type="popover"
+    <MultiSelect
+      leftSection={<IconBrush />}
+      leftSectionPointerEvents="none"
+      clearable
+      searchable
+      hidePickedOptions
+      placeholder="Kunstrichtung"
       value={value}
       onChange={onChange}
-      placeholder="Kunstrichtung"
-      tooltipLabel="Kunstrichtung"
-      icon={<IconBrush />}
-      apiEndpoint="/api/artistic-movements"
-      dataExtractor={data =>
-        data?.map((movement: any) => movement?.name).filter(Boolean) || []
-      }
+      data={options}
+      comboboxProps={{ withinPortal: false }}
     />
   );
 }

@@ -36,8 +36,11 @@ export function useMovements() {
   return useQuery({
     queryKey: ['movements'],
     queryFn: async () => {
-      // TODO: Replace with Zetcom API call
-      return { data: [] };
+      const response = await fetch('/api/artistic-movements');
+      if (!response.ok) {
+        throw new Error('Failed to fetch artistic movements');
+      }
+      return response.json();
     },
     // Cache movements for 60 minutes since they rarely change
     staleTime: 60 * 60 * 1000,

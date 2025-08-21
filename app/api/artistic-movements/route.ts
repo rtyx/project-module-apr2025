@@ -1,22 +1,51 @@
+import { getDb } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
-import { solrClient } from '@/app/lib/solr';
+
+interface ArtisticMovementDocument {
+  _id?: any;
+  name_en: string;
+  name_de: string;
+  nodeId?: string;
+}
 
 export async function GET(request: NextRequest) {
   try {
-    // Get artistic movements from Solr facets
-    const result = await solrClient.searchArtworks({
-      pageSize: 1, // We only need facets, not actual artworks
-      start: 0,
+    // Get artistic movements from MongoDB
+    const db = await getDb();
+    const movementsCollection = db.collection<ArtisticMovementDocument>('artistic_movements');
+    const artworksCollection = db.collection('artworks');
+
+    // Get all artistic movements
+    const movements = await movementsCollection.find({}).toArray();
+
+    // Get count of artworks for each movement
+    const movementsWithCounts = await Promise.all(
+      movements.map(async (movement) => {
+        const count = await artworksCollection.countDocuments({
+          'ObjContentDescriptionGrp': {
+            $elemMatch: {
+              'ObjArtisticCurrencVoc.LabelTxt_de': movement.name_de
+            }
+          }
+        });
+
+        return {
+          id: movement.nodeId || movement.name_de,
+          name: movement.name_de,
+          count: count,
+        };
+      })
+    );
+
+    // Sort by count descending, then by name
+    const sortedMovements = movementsWithCounts.sort((a, b) => {
+      if (b.count !== a.count) {
+        return b.count - a.count;
+      }
+      return a.name.localeCompare(b.name);
     });
 
-    // Transform Solr facets to match the expected format
-    const artisticMovements = result.facets.artisticMovements.map(facet => ({
-      id: facet.value,
-      name: facet.value,
-      count: facet.count,
-    }));
-
-    const response = NextResponse.json({ data: artisticMovements });
+    const response = NextResponse.json({ data: sortedMovements });
 
     // Add caching headers since artistic movements rarely change
     response.headers.set(
@@ -27,7 +56,7 @@ export async function GET(request: NextRequest) {
 
     return response;
   } catch (error) {
-    console.error('Error fetching artistic movements from Solr:', error);
+    console.error('Error fetching artistic movements from MongoDB:', error);
     return NextResponse.json(
       { error: 'Failed to fetch artistic movements' },
       { status: 500 }
