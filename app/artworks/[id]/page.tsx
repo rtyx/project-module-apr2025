@@ -13,22 +13,22 @@ import {
   useMantineColorScheme,
   useMantineTheme,
 } from '@mantine/core';
-import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import Link from 'next/link';
+import { useEffect, useState } from 'react';
 
-import { BackButton } from '@/app/ui/button';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
+import { ArtworkPeopleList } from '@/app/ui/artworks/artwork-people-list';
+import { ArtworkProvenance } from '@/app/ui/artworks/artwork-provenance';
 import { FavoriteButton } from '@/app/ui/artworks/favorite-button';
 import { IIIFViewerButton } from '@/app/ui/artworks/iiif-viewer-button';
 import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
+import { BackButton } from '@/app/ui/button';
 
 import { CloudBackground } from '@/app/ui/artworks/cloud-background';
 import { RelatedMultimediaObjects } from '@/app/ui/artworks/related-multimedia-objects';
 import styles from './artwork-detail.module.css';
 
-// TODO: Update type for Zetcom API integration
-import type { Artwork } from '@/app/lib/types';
+import type { Artwork } from '@/app/lib/clean-models';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -67,6 +67,7 @@ export default function ArtworkDetail({ params }: PageProps) {
       })
       .then(data => {
         if (data.success && data.data) {
+          // API now returns clean, transformed data directly
           setArtwork(data.data);
         } else {
           setArtwork(null);
@@ -110,8 +111,7 @@ export default function ArtworkDetail({ params }: PageProps) {
                     className={styles.glassButton}
                     data-dark={colorScheme === 'dark' || undefined}
                   />
-                  {artwork.multimediaItems &&
-                    artwork.multimediaItems.length > 0 && (
+                  {artwork.mainImage?.totalSize && artwork.mainImage.totalSize > 0 && (
                       <IIIFViewerButton
                         artworkId={id}
                         size="md"
@@ -124,7 +124,7 @@ export default function ArtworkDetail({ params }: PageProps) {
                 </Group>
               </Group>
               <Space h={12}></Space>
-              {artwork.multimediaItems && artwork.multimediaItems.length > 0 ? (
+              {artwork.mainImage?.items && artwork.mainImage.items.length > 0 ? (
                 <Box
                   ta="center"
                   style={{
@@ -135,7 +135,7 @@ export default function ArtworkDetail({ params }: PageProps) {
                   }}
                 >
                   <Image
-                    src={`/api/zetcom-images/ria-ws/application/module/Multimedia/${artwork.multimediaItems.find(item => item.isMainImage)?.id || artwork.multimediaItems[0].id}/thumbnail?size=EXTRA_LARGE`}
+                    src={`/api/zetcom-images/${artwork.mainImage.items[0].thumbnails[0].sizes.extraLargeUri}`}
                     alt={artwork.title || 'Artwork'}
                     style={{
                       width: '100%',
@@ -179,60 +179,17 @@ export default function ArtworkDetail({ params }: PageProps) {
               {artwork.date}
               <Space h={8}></Space>
 
-              {artwork.personsDisplay && (
-                <Text
-                  style={{ whiteSpace: 'break-spaces' }}
-                  c={colorScheme === 'dark' ? 'gray.3' : 'gray.7'}
-                  fw={500}
-                >
-                  {artwork.personsDisplay.split(/[,;]/).map((part, index) => {
-                    const trimmedPart = part.trim();
-                    if (!trimmedPart) return null;
-
-                    const personId =
-                      artwork.persons?.[index] || artwork.persons?.[0];
-
-                    if (personId) {
-                      return (
-                        <span key={index}>
-                          {index > 0 && ', '}
-                          <Link
-                            href={`/persons/${personId}`}
-                            style={{
-                              color: 'inherit',
-                              textDecoration: 'none',
-                              transition: 'text-decoration 0.2s ease',
-                            }}
-                            onMouseEnter={e =>
-                              (e.currentTarget.style.textDecoration =
-                                'underline')
-                            }
-                            onMouseLeave={e =>
-                              (e.currentTarget.style.textDecoration = 'none')
-                            }
-                          >
-                            {trimmedPart}
-                          </Link>
-                        </span>
-                      );
-                    }
-
-                    return (
-                      <span key={index}>
-                        {index > 0 && ', '}
-                        {trimmedPart}
-                      </span>
-                    );
-                  })}
-                </Text>
+              {/* People */}
+              {artwork.people?.items && artwork.people.items.length > 0 && (
+                <ArtworkPeopleList people={artwork.people.items} />
               )}
-              <Space h={16}></Space>
+
+              <Divider my="md" />
 
               {/* Brief Description */}
               {artwork.briefDescription && (
                 <ArtworkDetailAttribute
                   value={artwork.briefDescription}
-                  persons={artwork.persons}
                 ></ArtworkDetailAttribute>
               )}
 
@@ -241,16 +198,14 @@ export default function ArtworkDetail({ params }: PageProps) {
                 <ArtworkDetailAttribute
                   label="Weitere Titel"
                   value={artwork.titleFurther}
-                  persons={artwork.persons}
                 ></ArtworkDetailAttribute>
               )}
 
-              {/* Material/Technique */}
+              {/* Medium */}
               {artwork.materialTechnique && (
                 <ArtworkDetailAttribute
                   label="Medium"
                   value={artwork.materialTechnique}
-                  persons={artwork.persons}
                 ></ArtworkDetailAttribute>
               )}
 
@@ -259,7 +214,6 @@ export default function ArtworkDetail({ params }: PageProps) {
                 <ArtworkDetailAttribute
                   label="Dimensionen"
                   value={artwork.dimensions}
-                  persons={artwork.persons}
                 ></ArtworkDetailAttribute>
               )}
 
@@ -268,23 +222,22 @@ export default function ArtworkDetail({ params }: PageProps) {
                 <ArtworkDetailAttribute
                   label="Dauer"
                   value={artwork.duration}
-                  persons={artwork.persons}
                 ></ArtworkDetailAttribute>
               )}
 
               {/* Inventory Number */}
-              <ArtworkDetailAttribute
-                label="Inventarnummer"
-                value={artwork.inventoryKey}
-                persons={artwork.persons}
-              ></ArtworkDetailAttribute>
+              {artwork.inventoryNumber && (
+                <ArtworkDetailAttribute
+                  label="Inventarnummer"
+                  value={artwork.inventoryNumber}
+                ></ArtworkDetailAttribute>
+              )}
 
               {/* Creditline */}
               {artwork.creditline && (
                 <ArtworkDetailAttribute
                   label="Creditline"
                   value={artwork.creditline}
-                  persons={artwork.persons}
                 ></ArtworkDetailAttribute>
               )}
 
@@ -296,7 +249,6 @@ export default function ArtworkDetail({ params }: PageProps) {
                 <ArtworkDetailAttribute
                   label="Signatur/Inschrift"
                   value={artwork.inscription}
-                  persons={artwork.persons}
                 ></ArtworkDetailAttribute>
               )}
 
@@ -305,59 +257,30 @@ export default function ArtworkDetail({ params }: PageProps) {
                 <ArtworkDetailAttribute
                   label="Zugangsjahr"
                   value={artwork.acquisitionYear}
-                  persons={artwork.persons}
                 ></ArtworkDetailAttribute>
               )}
 
               {/* Provenance */}
-              {artwork.ownershipEntries &&
-                artwork.ownershipEntries.length > 0 && (
-                  <>
-                    <Space h={16}></Space>
-                    <Text size="xs" c="gray.5" fw={500}>
-                      Provenienz
-                    </Text>
-                    <ul
-                      style={{
-                        listStyleType: 'decimal',
-                        paddingLeft: '1.5rem',
-                      }}
-                    >
-                      {artwork.ownershipEntries.map(
-                        (entry: any, index: number) => (
-                          <li
-                            key={index}
-                            style={{
-                              fontSize: '0.875rem',
-                              color:
-                                colorScheme === 'dark' ? '#d1d5db' : '#374151',
-                              marginBottom: '0.25rem',
-                            }}
-                          >
-                            {entry.provenanceText}
-                          </li>
-                        )
-                      )}
-                    </ul>
-                    <Space h={16}></Space>
-                  </>
-                )}
+              {artwork.ownership && artwork.ownership.length > 0 && (
+                <ArtworkProvenance ownership={artwork.ownership} />
+              )}
 
               {/* Provenance Literature */}
               {artwork.provenanceLiterature && (
                 <ArtworkDetailAttribute
                   label="Literatur (Provenienz)"
                   value={artwork.provenanceLiterature}
-                  persons={artwork.persons}
                 ></ArtworkDetailAttribute>
               )}
 
-              {/* About Provenance */}
-              {artwork.aboutProvenance && (
+              {/* Divider */}
+              <Divider my="md" />
+
+              {/* Literature */}
+              {artwork.literature && (
                 <ArtworkDetailAttribute
-                  label="Zur Provenienz"
-                  value={artwork.aboutProvenance}
-                  persons={artwork.persons}
+                  label="Literatur (allgemein)"
+                  value={artwork.literature}
                 ></ArtworkDetailAttribute>
               )}
 
@@ -365,113 +288,98 @@ export default function ArtworkDetail({ params }: PageProps) {
               <Divider my="md" />
 
               {/* Category/Object Type */}
-              {artwork.category && (
+              {artwork.category?.label && (
                 <ArtworkDetailAttribute
                   label="Objekttyp"
-                  value={artwork.category}
+                  value={artwork.category.label}
                   queryParam="categories"
-                  persons={artwork.persons}
                 ></ArtworkDetailAttribute>
               )}
 
               {/* Classification/Systematic */}
-              {artwork.systematic && (
+              {artwork.systematics?.label && (
                 <ArtworkDetailAttribute
                   label="Klassifizierung"
-                  value={artwork.systematic}
-                  persons={artwork.persons}
+                  value={artwork.systematics.label}
                 ></ArtworkDetailAttribute>
               )}
 
               {/* Keywords */}
-              {artwork.keywords && artwork.keywords.length > 0 && (
+              {artwork.contentDescription?.keywords && (
                 <ArtworkDetailAttribute
                   label="Stichworte"
-                  value={artwork.keywords}
+                  value={artwork.contentDescription.keywords}
                   queryParam="keywords"
-                  persons={artwork.persons}
                 ></ArtworkDetailAttribute>
               )}
 
               {/* Artistic Movements */}
-              {artwork.movements && artwork.movements.length > 0 && (
+              {artwork.contentDescription?.artisticCurrency && (
                 <ArtworkDetailAttribute
                   label="Kunstströmung"
-                  value={artwork.movements}
-                  persons={artwork.persons}
+                  value={artwork.contentDescription.artisticCurrency}
                 ></ArtworkDetailAttribute>
               )}
 
               {/* Place */}
-              {artwork.place && (
+              {artwork.contentDescription?.placeGND && (
                 <ArtworkDetailAttribute
                   label="Ort"
-                  value={artwork.place}
-                  persons={artwork.persons}
-                ></ArtworkDetailAttribute>
-              )}
-
-              {/* Object Number */}
-              {artwork.objectNumber && (
-                <ArtworkDetailAttribute
-                  label="Objektnummer"
-                  value={artwork.objectNumber}
-                  persons={artwork.persons}
-                ></ArtworkDetailAttribute>
-              )}
-
-              {/* Inventory Key */}
-              {artwork.inventoryKey && (
-                <ArtworkDetailAttribute
-                  label="Inventarschlüssel"
-                  value={artwork.inventoryKey}
-                  persons={artwork.persons}
+                  value={artwork.contentDescription.placeGND}
                 ></ArtworkDetailAttribute>
               )}
 
               {/* Content Descriptions */}
-              {artwork.contentDescriptions &&
-                artwork.contentDescriptions.length > 0 && (
-                  <>
-                    <Text size="sm" c="gray.6" fw={500}>
-                      Inhaltliche Beschreibungen
-                    </Text>
-                    {artwork.contentDescriptions.map(
-                      (cd: any, index: number) => (
-                        <Box key={index} mb={8}>
+              {artwork.contentDescription && (
+                (() => {
+                  const hasType = artwork.contentDescription.type && artwork.contentDescription.type !== 'Unbekannt';
+                  const hasKeywords = artwork.contentDescription.keywords;
+                  const hasArtisticCurrency = artwork.contentDescription.artisticCurrency;
+                  
+                  if (!hasType && !hasKeywords && !hasArtisticCurrency) {
+                    return null;
+                  }
+                  
+                  return (
+                    <>
+                      <Text size="xs" c="gray.6" fw={500}>
+                        Inhaltliche Beschreibungen
+                      </Text>
+                      <Box mb={8}>
+                        {hasType && (
                           <Text size="xs" c="gray.5" fw={400}>
-                            {cd.contentType?.name || 'Unbekannt'}
+                            {artwork.contentDescription.type}
                           </Text>
+                        )}
+                        {(hasKeywords || hasArtisticCurrency) && (
                           <Text
                             size="sm"
                             c={colorScheme === 'dark' ? 'gray.3' : 'gray.7'}
                           >
-                            {cd.keyword?.name ||
-                              cd.artisticMovement?.name ||
-                              'Keine Angabe'}
+                            {hasKeywords || hasArtisticCurrency}
                           </Text>
-                        </Box>
-                      )
-                    )}
-                    <Space h={16}></Space>
-                  </>
-                )}
+                        )}
+                      </Box>
+                      <Space h={16}></Space>
+                    </>
+                  );
+                })()
+              )}
 
               {/* Current Location */}
               {artwork.currentLocation && (
                 <ArtworkDetailAttribute
                   label="Aktueller Standort"
                   value={artwork.currentLocation}
-                  persons={artwork.persons}
                 ></ArtworkDetailAttribute>
               )}
 
               {/* Related Objects */}
-              {artwork.multimediaObjectReferences &&
-                artwork.multimediaObjectReferences.length > 0 && (
+              {artwork.multimedia?.items &&
+                artwork.multimedia.items.length > 0 && (
                   <RelatedMultimediaObjects
                     multimediaObjectReferences={
-                      artwork.multimediaObjectReferences
+                      artwork.multimedia.items as any[]
                     }
                   />
                 )}
