@@ -275,6 +275,11 @@ export interface Artwork {
   contentDescription?: ContentDescription;
 }
 
+export interface PersonUrl {
+  label: string;
+  url: string;
+}
+
 export interface Person {
   id: number;
   lastModified: string;
@@ -286,7 +291,7 @@ export interface Person {
   gndLink?: string;
   personSort?: string;
 
-  address?: string;
+  urls?: PersonUrl[];
 
   objects?: Ref<ReturnType<typeof mapPersonRefItem>>;
 }
