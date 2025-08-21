@@ -1,4 +1,4 @@
-import { Artwork, fromVoc, Lang, mapMultimediaItem, mapPersonRefItem, Person, pickFirstString, pickLang, toRef } from "./clean-models";
+import { Artwork, fromVoc, Lang, mapMultimediaItem, mapPersonRefItem, Person, PersonUrl, pickFirstString, pickLang, toRef } from "./clean-models";
 
 
 export function toArtwork(src: any, lang: Lang = "en"): Artwork {
@@ -252,14 +252,34 @@ export function toPerson(src: any, lang: Lang = "en"): Person {
         gndLink: pickFirstString(src, "PerGNDLinkTxt"),
         personSort: pickFirstString(src, "PerPersonSortTxt"),
 
-        // Some datasets tuck address under PerURLGrp / ObjAddressTxt_*
-        address: ((): string | undefined => {
+        // Transform PerURLGrp to create proper URL objects
+        urls: ((): PersonUrl[] => {
+            const urls: PersonUrl[] = [];
+            
+            // Add PerURLGrp links
             const grp = src.PerURLGrp;
-            if (!grp) return undefined;
-            return pickLang(grp, "ObjAddressTxt", lang);
+            if (grp && Array.isArray(grp)) {
+                grp.forEach(item => {
+                    const addressText = item[`ObjAddressTxt_${lang}`] || item.ObjAddressTxt_en || item.ObjAddressTxt_de;
+                    if (addressText) {
+                        const urlMatch = addressText.match(/href="([^"]+)"/);
+                        const textMatch = addressText.match(/>([^<]+)</);
+                        if (urlMatch && textMatch) {
+                            urls.push({
+                                label: textMatch[1].trim(),
+                                url: urlMatch[1]
+                            });
+                        }
+                    }
+                });
+            }
+            
+            return urls;
         })(),
 
-        objects: toRef(src.PerObjectRef, lang, (item) => mapPersonRefItem(item, lang)),
+        // Keep the original objects structure for now
+        objects: src.PerObjectRef,
     };
 }
+
 
