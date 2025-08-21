@@ -1,9 +1,8 @@
-import { Box, Container, Divider, Group, Space, Stack, Text, Title, } from '@mantine/core';
-import { notFound } from 'next/navigation';
-import { ArtworkMasonry } from '@/app/ui/artworks/artwork-masonry';
 import { BackButton } from '@/app/ui/button';
-import Link from 'next/link';
+import { Box, Container, Divider, Group, Space, Stack, Text, Title, } from '@mantine/core';
 import { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
 
 interface PersonPageProps {
   params: Promise<{
@@ -35,15 +34,15 @@ export async function generateMetadata({
     }
 
     const data = await response.json();
-    const person = data.person;
+    const person = data.data; // Note: API returns { success: true, data: person }
 
     if (!person) {
       return { title: 'Person Not Found' };
     }
 
     return {
-      title: `${person.name} - KUNSTHAUS`,
-      description: `View artworks by ${person.name} at KUNSTHAUS`,
+      title: `${person.name || 'Unknown Person'} - KUNSTHAUS`,
+      description: `View information about ${person.name || 'this person'} at KUNSTHAUS`,
     };
   } catch (error) {
     return { title: 'Person - KUNSTHAUS' };
@@ -75,7 +74,7 @@ export default async function PersonPage({ params }: PersonPageProps) {
     }
 
     const data = await response.json();
-    const person = data.person;
+    const person = data.data; // Note: API returns { success: true, data: person }
 
     if (!person) {
       notFound();
@@ -91,11 +90,13 @@ export default async function PersonPage({ params }: PersonPageProps) {
           <Group justify="space-between" align="flex-start">
             <Stack gap="xs">
               <Title order={1}>
-                {person.first} {person.name}
+                {person.name || 'Unknown Person'}
               </Title>
-              <Text size="sm" c="dimmed">
-                {person.lifeDataCombined}
-              </Text>
+              {person.date && (
+                <Text size="sm" c="dimmed">
+                  {person.date}
+                </Text>
+              )}
             </Stack>
           </Group>
 
@@ -103,53 +104,38 @@ export default async function PersonPage({ params }: PersonPageProps) {
 
           {/* Person details */}
           <Stack gap="md">
-            <Box>
-              <Text>{person.lifeData}</Text>
-            </Box>
+            <Text>Weiterführende Informationen</Text>
+            {person.gndLink && (
+              <Box>
+                <Text dangerouslySetInnerHTML={{ __html: person.gndLink }} />
+              </Box>
+            )}
+            {person.urls && person.urls.length > 0 && (
+              <Box>
+                {person.urls.map((urlObj: any, index: number) => (
+                  <Text key={index}>
+                    <a href={urlObj.url} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>
+                      {urlObj.label}
+                    </a>
+                  </Text>
+                ))}
+              </Box>
+            )}
           </Stack>
 
           <Divider />
 
           {/* Artworks section */}
           <Stack gap="lg">
-            <Title order={2}>Werke ({person.artworks?.length || 0})</Title>
-
-            {person.artworks && person.artworks.length > 0 ? (
-              <>
-                {/* Artworks with images using masonry layout */}
-                {person.artworks.filter(
-                  (artwork: any) =>
-                    artwork.multimediaItems &&
-                    artwork.multimediaItems.length > 0
-                ).length > 0 && (
-                  <ArtworkMasonry
-                    artworks={person.artworks.filter(
-                      (artwork: any) =>
-                        artwork.multimediaItems &&
-                        artwork.multimediaItems.length > 0
-                    )}
-                    showArtistName={false}
-                  />
-                )}
-
-                {/* Artworks without images as list of links */}
-                {person.artworks.filter(
-                  (artwork: any) =>
-                    !artwork.multimediaItems ||
-                    artwork.multimediaItems.length === 0
-                ).length > 0 && (
+            <Title order={2}>Verwandte Objekte ({person.objects?.TotalSizeLnu || 0})</Title>
+            {person.objects && person.objects.TotalSizeLnu > 0 ? (
+              <Stack gap="md">
+                {person.objects.Items && person.objects.Items.length > 0 && (
                   <Stack gap="xs">
-                    <Title order={3}>Weitere Werke</Title>
-                    {person.artworks
-                      .filter(
-                        (artwork: any) =>
-                          !artwork.multimediaItems ||
-                          artwork.multimediaItems.length === 0
-                      )
-                      .map((artwork: any) => (
+                    {person.objects.Items.map((artwork: any, index: number) => (
+                      <Box key={artwork.ReferencedId || index}>
                         <Link
-                          key={artwork.id}
-                          href={`/artworks/${artwork.id}`}
+                          href={`/artworks/${artwork.ReferencedId}`}
                           style={{ textDecoration: 'none' }}
                         >
                           <Text
@@ -159,23 +145,25 @@ export default async function PersonPage({ params }: PersonPageProps) {
                             td="underline"
                             size="sm"
                           >
-                            {artwork.title || 'Untitled'}
-                            {artwork.date && ` (${artwork.date})`}
+                            {artwork.LinkLabelTxt_de || artwork.LinkLabelTxt_en || 'Untitled'}
                           </Text>
                         </Link>
-                      ))}
+                      </Box>
+                    ))}
                   </Stack>
                 )}
-              </>
+              </Stack>
             ) : (
-              <Text c="dimmed">No artworks found for this person.</Text>
+              <Text c="dimmed">
+                No artworks found for this person in the collection.
+              </Text>
             )}
           </Stack>
         </Stack>
       </Container>
     );
   } catch (error) {
-    console.error('Error in ArtistPage:', error);
+    console.error('Error in PersonPage:', error);
     notFound();
   }
 }
