@@ -35,13 +35,13 @@ export function toArtwork(src: any, lang: Lang = "en"): Artwork {
         category: fromVoc(src.ObjCategoryVoc, lang),
         systematics: fromVoc(src.ObjSystematicsVoc, lang),
 
-        currentLocation: pickFirstString(src, "ObjCurrentLocationTxt"),
-        currentLocationDetail: normalizeCurrentLocationDetail(
+        currentLocation: src.ObjOnViewTxt ? pickFirstString(src, "ObjCurrentLocationTxt") : undefined,
+        currentLocationDetail: src.ObjOnViewTxt ? normalizeCurrentLocationDetail(
             src.ObjCurrentLocationGrp,
             lang
-        ),
+        ) : undefined,
 
-        locationCount: Number(src.ObjLocationCountTxt ?? 0) || undefined,
+        locationCount: src.ObjOnViewTxt ? (Number(src.ObjLocationCountTxt ?? 0) || undefined) : undefined,
         recentAcquisition: !!src.ObjRecentAcquisitionBoo,
         multiplePersons: !!src.ObjMultiplePersonsBoo,
 
