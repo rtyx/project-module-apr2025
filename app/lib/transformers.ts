@@ -73,14 +73,22 @@ export function toArtwork(src: any, lang: Lang = "en"): Artwork {
         objectARefs: src.ObjObjectAMulRef,
         objectBRefs: src.ObjObjectBMulRef,
 
-        ownership: src.ObjOwnershipGrp
-            ? {
+        ownership: Array.isArray(src.ObjOwnershipGrp)
+            ? src.ObjOwnershipGrp.map((entry: any) => ({
+                provenance: String(entry.ObjProvenanceTxt ?? ""),
+                source: entry.ObjSourceTxt != null
+                    ? String(entry.ObjSourceTxt)
+                    : null,
+                sort: Number(entry.ObjSortLnu ?? 0),
+            }))
+            : src.ObjOwnershipGrp
+            ? [{
                 provenance: String(src.ObjOwnershipGrp.ObjProvenanceTxt ?? ""),
                 source: src.ObjOwnershipGrp.ObjSourceTxt != null
                     ? String(src.ObjOwnershipGrp.ObjSourceTxt)
                     : null,
                 sort: Number(src.ObjOwnershipGrp.ObjSortLnu ?? 0),
-            }
+            }]
             : undefined,
 
         ownershipStatus: src.ObjOwnershipStatusGrp
