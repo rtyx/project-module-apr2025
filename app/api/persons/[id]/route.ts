@@ -1,5 +1,7 @@
+import { toPerson } from '@/app/lib/transformers';
+import type { Per } from '@/app/lib/types';
+import { getCollection } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
-import { solrClient } from '@/app/lib/solr';
 
 export async function GET(
   request: NextRequest,
@@ -16,26 +18,46 @@ export async function GET(
       );
     }
 
-    // Fetch person data from Solr
-    const artistData = await solrClient.getArtistById(id);
+    // Fetch person data from MongoDB
+    const collection = await getCollection('persons');
+    
+    // Find the person by ID
+    const personData = await collection.findOne({ Id: parseInt(id) }) as Per | null;
 
-    if (!artistData) {
+    if (!personData) {
       return NextResponse.json(
         {
           success: false,
           error: 'Person not found',
-          message: `Person with ID ${id} does not exist in the collection`,
+          message: `Person with ID ${id} does not exist in the database`,
         },
         { status: 404 }
       );
     }
 
+    // Transform the data using the clean models system
+    const cleanPerson = toPerson(personData, 'de'); // Default to German
+
     return NextResponse.json({
       success: true,
-      data: artistData,
+      data: cleanPerson,
     });
   } catch (error) {
-    console.error('Error fetching person from Solr:', error);
+    console.error('Error fetching person from MongoDB:', error);
+
+    // Handle specific error cases
+    if (error instanceof Error) {
+      if (error.message.includes('MongoDB')) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: 'Database connection failed',
+            message: 'Unable to connect to the database',
+          },
+          { status: 503 }
+        );
+      }
+    }
 
     // Generic error response
     return NextResponse.json(
