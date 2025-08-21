@@ -1,7 +1,8 @@
+import type { PersonExpanded } from '@/app/lib/person-transform';
 import { BackButton } from '@/app/ui/button';
+import { PersonArtworksSection } from '@/app/ui/persons';
 import { Box, Container, Divider, Group, Space, Stack, Text, Title, } from '@mantine/core';
 import { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 interface PersonPageProps {
@@ -74,7 +75,7 @@ export default async function PersonPage({ params }: PersonPageProps) {
     }
 
     const data = await response.json();
-    const person = data.data; // Note: API returns { success: true, data: person }
+    const person = data.data as PersonExpanded; // Note: API returns { success: true, data: person }
 
     if (!person) {
       notFound();
@@ -105,20 +106,44 @@ export default async function PersonPage({ params }: PersonPageProps) {
           {/* Person details */}
           <Stack gap="md">
             <Text>Weiterführende Informationen</Text>
-            {person.gndLink && (
+            {person.gnd && (
               <Box>
-                <Text dangerouslySetInnerHTML={{ __html: person.gndLink }} />
+                <Text>
+                  <a 
+                    href={person.gnd.href} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    style={{ color: 'inherit', textDecoration: 'underline' }}
+                  >
+                    {person.gnd.text || 'GND Link'}
+                  </a>
+                </Text>
               </Box>
             )}
-            {person.urls && person.urls.length > 0 && (
+            {person.addresses && person.addresses.length > 0 && (
               <Box>
-                {person.urls.map((urlObj: any, index: number) => (
-                  <Text key={index}>
-                    <a href={urlObj.url} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>
-                      {urlObj.label}
-                    </a>
-                  </Text>
-                ))}
+                {person.addresses.map((address, index) => {
+                  // Extract URL from HTML if present
+                  const urlMatch = address.html?.match(/href="([^"]+)"/);
+                  const url = urlMatch?.[1];
+                  
+                  return (
+                    <Text key={index}>
+                      {url ? (
+                        <a 
+                          href={url} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          style={{ color: 'inherit', textDecoration: 'underline' }}
+                        >
+                          {address.text || 'External Link'}
+                        </a>
+                      ) : (
+                        address.text || 'External Link'
+                      )}
+                    </Text>
+                  );
+                })}
               </Box>
             )}
           </Stack>
@@ -126,40 +151,9 @@ export default async function PersonPage({ params }: PersonPageProps) {
           <Divider />
 
           {/* Artworks section */}
-          <Stack gap="lg">
-            <Title order={2}>Verwandte Objekte ({person.objects?.TotalSizeLnu || 0})</Title>
-            {person.objects && person.objects.TotalSizeLnu > 0 ? (
-              <Stack gap="md">
-                {person.objects.Items && person.objects.Items.length > 0 && (
-                  <Stack gap="xs">
-                    {person.objects.Items.map((artwork: any, index: number) => (
-                      <Box key={artwork.ReferencedId || index}>
-                        <Link
-                          href={`/artworks/${artwork.ReferencedId}`}
-                          style={{ textDecoration: 'none' }}
-                        >
-                          <Text
-                            component="span"
-                            c="dimmed"
-                            style={{ cursor: 'pointer' }}
-                            td="underline"
-                            size="sm"
-                          >
-                            {artwork.LinkLabelTxt_de || artwork.LinkLabelTxt_en || 'Untitled'}
-                          </Text>
-                        </Link>
-                      </Box>
-                    ))}
-                  </Stack>
-                )}
-              </Stack>
-            ) : (
-              <Text c="dimmed">
-                No artworks found for this person in the collection.
-              </Text>
-            )}
-          </Stack>
+          <PersonArtworksSection objects={person.objects} />
         </Stack>
+        <Space h="xl" />
       </Container>
     );
   } catch (error) {

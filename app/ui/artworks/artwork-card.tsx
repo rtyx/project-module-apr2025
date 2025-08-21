@@ -4,16 +4,23 @@ import { Box, Group, Image, Text } from '@mantine/core';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { ArtworkArtisticMovement } from './artwork-artistic-movement';
+import styles from './artwork-card.module.css';
 import { FavoriteButton } from './favorite-button';
 import { IIIFViewerButton } from './iiif-viewer-button';
-import styles from './artwork-card.module.css';
-import type { Artwork } from '@/app/lib/types';
+
+export interface ArtworkCardArtwork {
+  title: string;
+  id: number;
+  imageUrl: string | null;
+  personsDisplay?: string;
+  movements?: string[];
+}
 
 export function ArtworkCard({
   artwork,
   showArtistName = true,
 }: {
-  artwork: Artwork;
+  artwork: ArtworkCardArtwork;
   showArtistName?: boolean;
 }) {
   const pathname = usePathname();
@@ -42,8 +49,7 @@ export function ArtworkCard({
           />
           <Box className={styles.overlay}>
             <Group gap="xs" className={styles.buttonsGroup}>
-              {artwork.multimediaItems &&
-                artwork.multimediaItems.length > 0 && (
+              {artwork.imageUrl && (
                   <IIIFViewerButton
                     artworkId={artwork.id.toString()}
                     size="sm"

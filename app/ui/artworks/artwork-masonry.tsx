@@ -1,21 +1,21 @@
 'use client';
 
 import { Box } from '@mantine/core';
+import type { ArtworkCardArtwork } from './artwork-card';
 import { ArtworkCard } from './artwork-card';
 import styles from './artwork-masonry.module.css';
-import type { Artwork } from '@/app/lib/types';
 
 export function ArtworkMasonry({
   artworks,
   showArtistName = true,
 }: {
-  artworks: Artwork[];
+  artworks: ArtworkCardArtwork[];
   showArtistName?: boolean;
 }) {
   // Split artworks into three columns for masonry layout
-  const column1: Artwork[] = [];
-  const column2: Artwork[] = [];
-  const column3: Artwork[] = [];
+  const column1: ArtworkCardArtwork[] = [];
+  const column2: ArtworkCardArtwork[] = [];
+  const column3: ArtworkCardArtwork[] = [];
 
   artworks.forEach((artwork, index) => {
     if (index % 3 === 0) {

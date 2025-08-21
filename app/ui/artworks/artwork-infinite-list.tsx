@@ -1,12 +1,12 @@
 import { Box } from '@mantine/core';
 import { useEffect, useRef } from 'react';
+import { ArtworkCardArtwork } from './artwork-card';
 import { ArtworkMasonry } from './artwork-masonry';
 import { ArtworkTable } from './artwork-table';
 import { IIIFViewerProvider } from './iiif-viewer-provider';
-import { Artwork } from '@/app/lib/types';
 
 interface ArtworkInfiniteListProps {
-  artworks: Artwork[];
+  artworks: ArtworkCardArtwork[];
   viewType: 'grid' | 'table';
   hasNextPage: boolean;
   isFetchingNextPage: boolean;
