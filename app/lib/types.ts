@@ -5,7 +5,7 @@ export interface MongoDocument {
   _id?: ObjectId;
 }
 
-export interface Artworks_ObjCategoryVoc {
+export interface ObjCategoryVoc {
   NodeId: number;
   LabelTxt_aa: string;
   LabelTxt_de: string;
@@ -13,31 +13,31 @@ export interface Artworks_ObjCategoryVoc {
   LabelTxt_en: string;
 }
 
-export interface Artworks_ObjSystematicsVoc {
+export interface ObjSystematicsVoc {
   NodeId: number;
   LabelTxt_en: string;
   LabelTxt_de: string;
 }
 
-export interface Artworks_ObjMultimediaRef {
+export interface ObjMultimediaRef {
   ModuleTxt: string;
   TotalSizeLnu: number;
   Items?: object[];
 }
 
-export interface Artworks_ObjPersonRef {
+export interface ObjPersonRef {
   ModuleTxt: string;
   TotalSizeLnu: number;
   Items?: object[];
 }
 
-export interface Artworks_ObjPersonMultipleRef {
+export interface ObjPersonMultipleRef {
   ModuleTxt: string;
   TotalSizeLnu: number;
   Items?: object[];
 }
 
-export interface Artworks_ObjContentDescriptionGrp {
+export interface ObjContentDescriptionGrp {
   ObjArtisticCurrencVoc?: object;
   ObjKeyWordVoc?: null;
   ObjPlaceGNDVoc?: null;
@@ -45,54 +45,54 @@ export interface Artworks_ObjContentDescriptionGrp {
   ObjTypeVoc?: object;
 }
 
-export interface Artworks_ObjMultimediaMainImageRef {
+export interface ObjMultimediaMainImageRef {
   ModuleTxt: string;
   TotalSizeLnu: number;
   Items?: object[];
 }
 
-export interface Artworks_ObjObjectARef {
+export interface ObjObjectARef {
   ModuleTxt: string;
   TotalSizeLnu: number;
   Items?: any[];
 }
 
-export interface Artworks_ObjObjectBRef {
+export interface ObjObjectBRef {
   ModuleTxt: string;
   TotalSizeLnu: number;
   Items?: any[];
 }
 
-export interface Artworks_ObjOwnershipGrp {
+export interface ObjOwnershipGrp {
   ObjProvenanceTxt: string;
   ObjSourceTxt?: null;
   ObjSortLnu: number;
 }
 
-export interface Artworks_ObjObjectGroupRef {
+export interface ObjObjectGroupRef {
   ModuleTxt: string;
   TotalSizeLnu: number;
   Items?: object[];
 }
 
-export interface Artworks_ObjCurrentLocationGrp {
+export interface ObjCurrentLocationGrp {
   LocationVoc: string;
   LocationRoomVoc?: object;
   LocationTxt_de: string;
   LocationTxt_en: string;
 }
 
-export interface Artworks_ObjOwnershipStatusGrp {
+export interface ObjOwnershipStatusGrp {
   CategoryVoc?: object;
 }
 
-export interface Artworks_ObjOnlineCollectionRef {
+export interface ObjOnlineCollectionRef {
   ModuleTxt: string;
   TotalSizeLnu: number;
   Items?: any[];
 }
 
-export interface Artworks extends MongoDocument {
+export interface Artwork extends MongoDocument {
   ObjOnViewTxt_de: string;
   ObjOnViewTxt_en: string;
   ObjBriefDescriptionTxt_en: string;
@@ -117,8 +117,8 @@ export interface Artworks extends MongoDocument {
   ObjObjectNumberTxt: string;
   ObjAcquisitionYearTxt: string;
   ObjLiteratureTxt: string;
-  ObjCategoryVoc?: Artworks_ObjCategoryVoc;
-  ObjSystematicsVoc?: Artworks_ObjSystematicsVoc;
+  ObjCategoryVoc?: ObjCategoryVoc;
+  ObjSystematicsVoc?: ObjSystematicsVoc;
   ObjDateSortTxt: string;
   ObjPersonSortTxt: string;
   ObjCurrentLocationTxt: string;
@@ -156,34 +156,34 @@ export interface Artworks extends MongoDocument {
   ObjBernerAmpelTxt_en: string;
   Id: number;
   __lastModified: string;
-  ObjMultimediaRef?: Artworks_ObjMultimediaRef;
-  ObjPersonRef?: Artworks_ObjPersonRef;
-  ObjPersonMultipleRef?: Artworks_ObjPersonMultipleRef;
-  ObjContentDescriptionGrp?: Artworks_ObjContentDescriptionGrp;
-  ObjMultimediaMainImageRef?: Artworks_ObjMultimediaMainImageRef;
-  ObjObjectARef?: Artworks_ObjObjectARef;
-  ObjObjectBRef?: Artworks_ObjObjectBRef;
-  ObjOwnershipGrp?: Artworks_ObjOwnershipGrp;
-  ObjObjectGroupRef?: Artworks_ObjObjectGroupRef;
-  ObjCurrentLocationGrp?: Artworks_ObjCurrentLocationGrp;
-  ObjOwnershipStatusGrp?: Artworks_ObjOwnershipStatusGrp;
-  ObjOnlineCollectionRef?: Artworks_ObjOnlineCollectionRef;
+  ObjMultimediaRef?: ObjMultimediaRef;
+  ObjPersonRef?: ObjPersonRef;
+  ObjPersonMultipleRef?: ObjPersonMultipleRef;
+  ObjContentDescriptionGrp?: ObjContentDescriptionGrp;
+  ObjMultimediaMainImageRef?: ObjMultimediaMainImageRef;
+  ObjObjectARef?: ObjObjectARef;
+  ObjObjectBRef?: ObjObjectBRef;
+  ObjOwnershipGrp?: ObjOwnershipGrp;
+  ObjObjectGroupRef?: ObjObjectGroupRef;
+  ObjCurrentLocationGrp?: ObjCurrentLocationGrp;
+  ObjOwnershipStatusGrp?: ObjOwnershipStatusGrp;
+  ObjOnlineCollectionRef?: ObjOnlineCollectionRef;
   ObjObjectAMulRef?: any[];
   ObjObjectBMulRef?: any[];
 }
 
-export interface Persons_PerURLGrp {
+export interface PerURLGrp {
   ObjAddressTxt_de: string;
   ObjAddressTxt_en: string;
 }
 
-export interface Persons_PerObjectRef {
+export interface PerObjectRef {
   ModuleTxt: string;
   TotalSizeLnu: number;
   Items?: object[];
 }
 
-export interface Persons extends MongoDocument {
+export interface Person extends MongoDocument {
   PerDateTxt_de: string;
   PerDateTxt_en: string;
   PerGNDLinkTxt: string;
@@ -193,7 +193,7 @@ export interface Persons extends MongoDocument {
   PerPersonTxt_de: string;
   Id: number;
   __lastModified: string;
-  PerURLGrp?: Persons_PerURLGrp;
-  PerObjectRef?: Persons_PerObjectRef;
+  PerURLGrp?: PerURLGrp;
+  PerObjectRef?: PerObjectRef;
 }
 
