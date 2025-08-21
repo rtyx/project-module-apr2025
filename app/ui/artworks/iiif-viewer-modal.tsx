@@ -1,13 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import type { Artwork } from '@/app/lib/clean-models';
 import { ActionIcon, Alert, Box, Group, LoadingOverlay, Modal, Stack, Text, } from '@mantine/core';
 import { IconX } from '@tabler/icons-react';
+import { useEffect, useState } from 'react';
 import { IIIFViewer } from './iiif-viewer';
 import styles from './iiif-viewer-modal.module.css';
-
-// TODO: Update type for Zetcom API integration
-import type { Artwork } from '@/app/lib/types';
 
 interface IIIFViewerModalProps {
   opened: boolean;
@@ -164,7 +162,7 @@ export function IIIFViewerModal({
 
   // Check if we have multimedia items with high-resolution images
   const hasHighResImage =
-    artwork.multimediaItems && artwork.multimediaItems.length > 0;
+    artwork.mainImage && artwork.mainImage.items && artwork.mainImage.items.length > 0;
 
   if (!hasHighResImage) {
     return (
@@ -247,9 +245,9 @@ export function IIIFViewerModal({
               <Text size="sm" fw={600} className={styles.titleText}>
                 {artwork.title || 'Untitled'}
               </Text>
-              {artwork.personsDisplay && (
+              {artwork.people && (
                 <Text size="xs" className={styles.artistText}>
-                  {artwork.personsDisplay}
+                  {artwork.people.items?.map(person => person.label).join(', ')}
                 </Text>
               )}
             </Stack>
@@ -264,8 +262,8 @@ export function IIIFViewerModal({
           showControls={true}
           showFullscreenButton={false} // Already fullscreen
           fallbackImageUrl={
-            artwork.multimediaItems && artwork.multimediaItems.length > 0
-              ? `/api/zetcom-images/ria-ws/application/module/Multimedia/${artwork.multimediaItems.find(item => item.isMainImage)?.id || artwork.multimediaItems[0].id}/thumbnail?size=EXTRA_LARGE`
+            artwork.mainImage && artwork.mainImage.items && artwork.mainImage.items.length > 0
+              ? `/api/zetcom-images/${artwork.mainImage.items[0].thumbnails[0].sizes.extraLargeUri}`
               : undefined
           }
           forceFullscreenStyle={true}
