@@ -98,34 +98,77 @@ export function toArtwork(src: any, lang: Lang = "en"): Artwork {
             }
             : undefined,
 
-        contentDescription: src.ObjContentDescriptionGrp
-            ? {
-                artisticCurrency: fromVoc(src.ObjContentDescriptionGrp?.ObjArtisticCurrencVoc, lang)
-                    ?.label,
-                // Some sources give *Voc, some give already-string. Prefer label if voc, else value.
-                keywords: ((): string | null => {
-                    const raw = src.ObjContentDescriptionGrp?.ObjKeyWordVoc;
-                    if (!raw) return null;
-                    if (typeof raw === "string") return raw;
-                    const lab = fromVoc(raw, lang)?.label;
-                    return lab ?? null;
-                })(),
-                placeGND: ((): string | null => {
-                    const raw = src.ObjContentDescriptionGrp?.ObjPlaceGNDVoc;
-                    if (!raw) return null;
-                    if (typeof raw === "string") return raw;
-                    const lab = fromVoc(raw, lang)?.label;
-                    return lab ?? null;
-                })(),
-                person: pickLang(
-                    src.ObjContentDescriptionGrp,
-                    "ObjPersonTxt",
-                    lang
-                ),
-                type: fromVoc(src.ObjContentDescriptionGrp?.ObjTypeVoc, lang)
-                    ?.label,
+        contentDescription: (() => {
+            if (!src.ObjContentDescriptionGrp) return undefined;
+            
+            // Handle both array and single object cases
+            const contentGroups = Array.isArray(src.ObjContentDescriptionGrp) 
+                ? src.ObjContentDescriptionGrp 
+                : [src.ObjContentDescriptionGrp];
+            
+            // Collect all available data from all content groups
+            let artisticCurrency: string | undefined;
+            let keywords: string[] | null = null;
+            let placeGND: string | null = null;
+            let person: string | undefined;
+            let type: string | undefined;
+            
+            for (const group of contentGroups) {
+                // Artistic Currency
+                if (!artisticCurrency) {
+                    artisticCurrency = fromVoc(group?.ObjArtisticCurrencVoc, lang)?.label;
+                }
+                
+                // Keywords - collect from all groups
+                if (group?.ObjKeyWordVoc) {
+                    const raw = group.ObjKeyWordVoc;
+                    if (typeof raw === "string") {
+                        if (!keywords) keywords = [raw];
+                        else if (Array.isArray(keywords)) keywords.push(raw);
+                        else keywords = [keywords, raw];
+                    } else if (raw && typeof raw === "object") {
+                        // Try to get the label in the current language
+                        const label = pickLang(raw as any, "LabelTxt", lang);
+                        if (label) {
+                            if (!keywords) keywords = [label];
+                            else if (Array.isArray(keywords)) keywords.push(label);
+                            else keywords = [keywords, label];
+                        } else {
+                            // Fallback to any available label
+                            const fallbackLabel = pickFirstString(raw as any, "LabelTxt_en", "LabelTxt_de", "LabelTxt");
+                            if (fallbackLabel) {
+                                if (!keywords) keywords = [fallbackLabel];
+                                else if (Array.isArray(keywords)) keywords.push(fallbackLabel);
+                                else keywords = [keywords, fallbackLabel];
+                            }
+                        }
+                    }
+                }
+                
+                // Place GND
+                if (!placeGND) {
+                    placeGND = fromVoc(group?.ObjPlaceGNDVoc, lang)?.label ?? null;
+                }
+                
+                // Person
+                if (!person) {
+                    person = pickLang(group, "ObjPersonTxt", lang);
+                }
+                
+                // Type
+                if (!type) {
+                    type = fromVoc(group?.ObjTypeVoc, lang)?.label;
+                }
             }
-            : undefined,
+            
+            return {
+                artisticCurrency,
+                keywords,
+                placeGND,
+                person,
+                type,
+            };
+        })(),
     };
 }/** Persons */
 

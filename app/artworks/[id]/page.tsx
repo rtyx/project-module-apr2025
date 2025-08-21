@@ -16,6 +16,7 @@ import {
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
+import { ArtworkContentDescriptions } from '@/app/ui/artworks/artwork-content-descriptions';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
 import { ArtworkPeopleList } from '@/app/ui/artworks/artwork-people-list';
 import { ArtworkProvenance } from '@/app/ui/artworks/artwork-provenance';
@@ -273,6 +274,14 @@ export default function ArtworkDetail({ params }: PageProps) {
                 ></ArtworkDetailAttribute>
               )}
 
+              {/* About Provenience */}
+              {artwork.aboutProvenance && (
+                <ArtworkDetailAttribute
+                  label="Zur Provenienz"
+                  value={artwork.aboutProvenance}
+                ></ArtworkDetailAttribute>
+              )}
+
               {/* Divider */}
               <Divider my="md" />
 
@@ -304,66 +313,11 @@ export default function ArtworkDetail({ params }: PageProps) {
                 ></ArtworkDetailAttribute>
               )}
 
-              {/* Keywords */}
-              {artwork.contentDescription?.keywords && (
-                <ArtworkDetailAttribute
-                  label="Stichworte"
-                  value={artwork.contentDescription.keywords}
-                  queryParam="keywords"
-                ></ArtworkDetailAttribute>
-              )}
-
-              {/* Artistic Movements */}
-              {artwork.contentDescription?.artisticCurrency && (
-                <ArtworkDetailAttribute
-                  label="Kunstströmung"
-                  value={artwork.contentDescription.artisticCurrency}
-                ></ArtworkDetailAttribute>
-              )}
-
-              {/* Place */}
-              {artwork.contentDescription?.placeGND && (
-                <ArtworkDetailAttribute
-                  label="Ort"
-                  value={artwork.contentDescription.placeGND}
-                ></ArtworkDetailAttribute>
-              )}
-
               {/* Content Descriptions */}
               {artwork.contentDescription && (
-                (() => {
-                  const hasType = artwork.contentDescription.type && artwork.contentDescription.type !== 'Unbekannt';
-                  const hasKeywords = artwork.contentDescription.keywords;
-                  const hasArtisticCurrency = artwork.contentDescription.artisticCurrency;
-                  
-                  if (!hasType && !hasKeywords && !hasArtisticCurrency) {
-                    return null;
-                  }
-                  
-                  return (
-                    <>
-                      <Text size="xs" c="gray.6" fw={500}>
-                        Inhaltliche Beschreibungen
-                      </Text>
-                      <Box mb={8}>
-                        {hasType && (
-                          <Text size="xs" c="gray.5" fw={400}>
-                            {artwork.contentDescription.type}
-                          </Text>
-                        )}
-                        {(hasKeywords || hasArtisticCurrency) && (
-                          <Text
-                            size="sm"
-                            c={colorScheme === 'dark' ? 'gray.3' : 'gray.7'}
-                          >
-                            {hasKeywords || hasArtisticCurrency}
-                          </Text>
-                        )}
-                      </Box>
-                      <Space h={16}></Space>
-                    </>
-                  );
-                })()
+                <ArtworkContentDescriptions
+                  contentDescription={artwork.contentDescription}
+                />
               )}
 
               {/* Current Location */}

@@ -196,7 +196,7 @@ export interface CurrentLocationDetail {
 
 export interface ContentDescription {
   artisticCurrency?: string;
-  keywords?: string | null;
+  keywords?: string[] | null;
   placeGND?: string | null;
   person?: string;
   type?: string;
