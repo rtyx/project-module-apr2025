@@ -1,4 +1,4 @@
-import { Artwork, fromVoc, Lang, mapMultimediaItem, mapPersonRefItem, normalizeCurrentLocationDetail, Person, pickFirstString, pickLang, toRef } from "./clean-models";
+import { Artwork, fromVoc, Lang, mapMultimediaItem, mapPersonRefItem, Person, pickFirstString, pickLang, toRef } from "./clean-models";
 
 
 export function toArtwork(src: any, lang: Lang = "en"): Artwork {
@@ -35,13 +35,79 @@ export function toArtwork(src: any, lang: Lang = "en"): Artwork {
         category: fromVoc(src.ObjCategoryVoc, lang),
         systematics: fromVoc(src.ObjSystematicsVoc, lang),
 
-        currentLocation: src.ObjOnViewTxt ? pickFirstString(src, "ObjCurrentLocationTxt") : undefined,
-        currentLocationDetail: src.ObjOnViewTxt ? normalizeCurrentLocationDetail(
-            src.ObjCurrentLocationGrp,
-            lang
-        ) : undefined,
+        currentLocation: (() => {
+            const isOnView = pickLang(src, "ObjOnViewTxt", lang);
+            if (!isOnView) return undefined;
+            
+            // First try the direct text field
+            const directLocation = pickFirstString(src, "ObjCurrentLocationTxt");
+            if (directLocation) return directLocation;
+            
+            // Then try the location group structure
+            if (src.ObjCurrentLocationGrp && Array.isArray(src.ObjCurrentLocationGrp)) {
+                for (const group of src.ObjCurrentLocationGrp) {
+                    // Try to get location from LocationTxt fields
+                    const locationText = pickLang(group, "LocationTxt", lang);
+                    if (locationText) return String(locationText);
+                    
+                    // Try LocationVoc if it's a string
+                    if (typeof group.LocationVoc === "string") {
+                        return group.LocationVoc;
+                    }
+                    
+                    // Try LocationVoc if it's an object with LabelTxt
+                    if (group.LocationVoc && typeof group.LocationVoc === "object") {
+                        const vocLabel = pickLang(group.LocationVoc as any, "LabelTxt", lang);
+                        if (vocLabel) return String(vocLabel);
+                    }
+                }
+            }
+            
+            return undefined;
+        })(),
+        currentLocationDetail: (() => {
+            const isOnView = pickLang(src, "ObjOnViewTxt", lang);
+            if (!isOnView) return undefined;
+            
+            if (!src.ObjCurrentLocationGrp || !Array.isArray(src.ObjCurrentLocationGrp)) return undefined;
+            
+            for (const group of src.ObjCurrentLocationGrp) {
+                // Get the main location
+                let location = pickLang(group, "LocationTxt", lang);
+                if (!location) {
+                    if (typeof group.LocationVoc === "string") {
+                        location = group.LocationVoc;
+                    } else if (group.LocationVoc && typeof group.LocationVoc === "object") {
+                        location = pickLang(group.LocationVoc as any, "LabelTxt", lang);
+                    }
+                }
+                
+                if (location) {
+                    // Get room information
+                    let room: string | undefined;
+                    if (group.LocationRoomVoc) {
+                        if (typeof group.LocationRoomVoc === "string") {
+                            room = group.LocationRoomVoc;
+                        } else if (typeof group.LocationRoomVoc === "object") {
+                            room = pickLang(group.LocationRoomVoc as any, "LabelTxt", lang);
+                        }
+                    }
+                    
+                    return {
+                        location: String(location),
+                        room: room ? String(room) : undefined,
+                        text: pickLang(group, "LocationTxt", lang) ? String(pickLang(group, "LocationTxt", lang)) : undefined,
+                    };
+                }
+            }
+            
+            return undefined;
+        })(),
 
-        locationCount: src.ObjOnViewTxt ? (Number(src.ObjLocationCountTxt ?? 0) || undefined) : undefined,
+        locationCount: (() => {
+            const isOnView = pickLang(src, "ObjOnViewTxt", lang);
+            return isOnView ? (Number(src.ObjLocationCountTxt ?? 0) || undefined) : undefined;
+        })(),
         recentAcquisition: !!src.ObjRecentAcquisitionBoo,
         multiplePersons: !!src.ObjMultiplePersonsBoo,
 

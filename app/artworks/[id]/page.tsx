@@ -26,10 +26,10 @@ import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
 import { BackButton } from '@/app/ui/button';
 
 import { CloudBackground } from '@/app/ui/artworks/cloud-background';
-import { RelatedMultimediaObjects } from '@/app/ui/artworks/related-multimedia-objects';
 import styles from './artwork-detail.module.css';
 
 import type { Artwork } from '@/app/lib/clean-models';
+import { IconEye, IconEyeOff } from '@tabler/icons-react';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -180,10 +180,49 @@ export default function ArtworkDetail({ params }: PageProps) {
               {artwork.date}
               <Space h={8}></Space>
 
-              {/* People */}
-              {artwork.people?.items && artwork.people.items.length > 0 && (
-                <ArtworkPeopleList people={artwork.people.items} />
-              )}
+              {/* People and Display Status */}
+              <Group gap="xl" align="flex-start">
+                {/* Left Column - People */}
+                <Box style={{ flex: 1 }}>
+                  {artwork.people?.items && artwork.people.items.length > 0 && (
+                    <ArtworkPeopleList people={artwork.people.items} />
+                  )}
+                </Box>
+                
+                {/* Right Column - Display Status and Location */}
+                <Box style={{ flex: 1 }} ta="right">
+                  {/* Display Status with Icon */}
+                  <Group gap="xs" mb={4} justify="flex-end">
+                    {artwork.onView ? (
+                      <>
+                        <IconEye size={16} color="var(--mantine-color-gray-5)" />
+                        <Text size="xs" c="gray.5" fw={500}>
+                          Ausgestellt
+                        </Text>
+                      </>
+                    ) : (
+                      <>
+                        <IconEyeOff size={16} color="var(--mantine-color-gray-5)" />
+                        <Text size="xs" c="gray.5" fw={500}>
+                          Nicht ausgestellt
+                        </Text>
+                      </>
+                    )}
+                  </Group>
+                  
+                  {/* Current Location (only if on display) */}
+                  {artwork.currentLocation && artwork.onView && (
+                    <Text
+                      size="sm"
+                      c={colorScheme === 'dark' ? 'gray.3' : 'gray.7'}
+                      style={{ marginBottom: '8px' }}
+                      ta="right"
+                    >
+                      {artwork.currentLocationDetail?.location}
+                    </Text>
+                  )}
+                </Box>
+              </Group>
 
               <Divider my="md" />
 
@@ -319,24 +358,6 @@ export default function ArtworkDetail({ params }: PageProps) {
                   contentDescription={artwork.contentDescription}
                 />
               )}
-
-              {/* Current Location */}
-              {artwork.currentLocation && (
-                <ArtworkDetailAttribute
-                  label="Aktueller Standort"
-                  value={artwork.currentLocation}
-                ></ArtworkDetailAttribute>
-              )}
-
-              {/* Related Objects */}
-              {artwork.multimedia?.items &&
-                artwork.multimedia.items.length > 0 && (
-                  <RelatedMultimediaObjects
-                    multimediaObjectReferences={
-                      artwork.multimedia.items as any[]
-                    }
-                  />
-                )}
             </Box>
           </div>
         </div>

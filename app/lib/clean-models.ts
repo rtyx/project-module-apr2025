@@ -190,7 +190,7 @@ export interface Ownership {
 
 export interface CurrentLocationDetail {
   location: string;
-  room?: unknown;
+  room?: string;
   text?: string;
 }
 
