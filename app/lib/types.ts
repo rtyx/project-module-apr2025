@@ -92,7 +92,7 @@ export interface ObjOnlineCollectionRef {
   Items?: any[];
 }
 
-export interface Artwork extends MongoDocument {
+export interface Obj extends MongoDocument {
   ObjOnViewTxt_de: string;
   ObjOnViewTxt_en: string;
   ObjBriefDescriptionTxt_en: string;
@@ -183,7 +183,7 @@ export interface PerObjectRef {
   Items?: object[];
 }
 
-export interface Person extends MongoDocument {
+export interface Per extends MongoDocument {
   PerDateTxt_de: string;
   PerDateTxt_en: string;
   PerGNDLinkTxt: string;
