@@ -1,6 +1,5 @@
-import { IconMoon, IconSun } from '@tabler/icons-react';
 import { ActionIcon, Tooltip, useMantineColorScheme } from '@mantine/core';
-import React from 'react';
+import { IconMoon, IconSun } from '@tabler/icons-react';
 
 export function ThemeSwitcher() {
   const { colorScheme, toggleColorScheme } = useMantineColorScheme();

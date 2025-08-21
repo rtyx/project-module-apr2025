@@ -22,8 +22,11 @@ export function useKeywords() {
   return useQuery({
     queryKey: ['keywords'],
     queryFn: async () => {
-      // TODO: Replace with Zetcom API call
-      return { data: [] };
+      const response = await fetch('/api/keywords');
+      if (!response.ok) {
+        throw new Error('Failed to fetch keywords');
+      }
+      return response.json();
     },
     // Cache keywords for 60 minutes since they rarely change
     staleTime: 60 * 60 * 1000,

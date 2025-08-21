@@ -1,22 +1,51 @@
+import { getDb } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
-import { solrClient } from '@/app/lib/solr';
+
+interface KeywordDocument {
+  _id?: any;
+  name_en: string;
+  name_de: string;
+  nodeId?: string;
+}
 
 export async function GET(request: NextRequest) {
   try {
-    // Get keywords from Solr facets
-    const result = await solrClient.searchArtworks({
-      pageSize: 1, // We only need facets, not actual artworks
-      start: 0,
+    // Get keywords from MongoDB
+    const db = await getDb();
+    const keywordsCollection = db.collection<KeywordDocument>('keywords');
+    const artworksCollection = db.collection('artworks');
+
+    // Get all keywords
+    const keywords = await keywordsCollection.find({}).toArray();
+
+    // Get count of artworks for each keyword
+    const keywordsWithCounts = await Promise.all(
+      keywords.map(async (keyword) => {
+        const count = await artworksCollection.countDocuments({
+          'ObjContentDescriptionGrp': {
+            $elemMatch: {
+              'ObjKeyWordVoc.LabelTxt_de': keyword.name_de
+            }
+          }
+        });
+
+        return {
+          id: keyword.nodeId || keyword.name_de,
+          name: keyword.name_de || keyword.name_en,
+          count: count,
+        };
+      })
+    );
+
+    // Sort by count descending, then by name
+    const sortedKeywords = keywordsWithCounts.sort((a, b) => {
+      if (b.count !== a.count) {
+        return b.count - a.count;
+      }
+      return a.name.localeCompare(b.name);
     });
 
-    // Transform Solr facets to match the expected format
-    const keywords = result.facets.keywords.map(facet => ({
-      id: facet.value,
-      name: facet.value,
-      count: facet.count,
-    }));
-
-    const response = NextResponse.json({ data: keywords });
+    const response = NextResponse.json({ data: sortedKeywords });
 
     // Add caching headers since keywords rarely change
     response.headers.set(
@@ -27,7 +56,7 @@ export async function GET(request: NextRequest) {
 
     return response;
   } catch (error) {
-    console.error('Error fetching keywords from Solr:', error);
+    console.error('Error fetching keywords from MongoDB:', error);
     return NextResponse.json(
       { error: 'Failed to fetch keywords' },
       { status: 500 }

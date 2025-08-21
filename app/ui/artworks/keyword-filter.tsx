@@ -1,5 +1,6 @@
+import { useKeywords } from '@/app/lib/hooks/use-cached-data';
+import { MultiSelect } from '@mantine/core';
 import { IconTag } from '@tabler/icons-react';
-import { ReusableFilter } from './reusable-filter';
 
 interface KeywordFilterProps {
   value: string[];
@@ -7,18 +8,22 @@ interface KeywordFilterProps {
 }
 
 export function KeywordFilter({ value, onChange }: KeywordFilterProps) {
+  const { data: keywords, isLoading } = useKeywords();
+  
+  const options = keywords?.data?.map((keyword: any) => keyword?.name).filter(Boolean) || [];
+
   return (
-    <ReusableFilter
-      type="popover"
+    <MultiSelect
+      leftSection={<IconTag />}
+      leftSectionPointerEvents="none"
+      clearable
+      searchable
+      hidePickedOptions
+      placeholder="Schlagwörter auswählen"
       value={value}
       onChange={onChange}
-      placeholder="Schlagwörter auswählen"
-      tooltipLabel="Schlagwörter"
-      icon={<IconTag />}
-      apiEndpoint="/api/keywords"
-      dataExtractor={data =>
-        data?.map((item: any) => item?.name).filter(Boolean) || []
-      }
+      data={options}
+      comboboxProps={{ withinPortal: false }}
     />
   );
 }

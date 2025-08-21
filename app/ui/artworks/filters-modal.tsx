@@ -1,14 +1,13 @@
 'use client';
-import { useEffect, useState } from 'react';
-import { Button, Group, Modal, Stack, Title } from '@mantine/core';
 import { FilterButton } from '@/app/ui/button';
+import { Button, Group, Modal, Stack, Title } from '@mantine/core';
+import { useEffect, useState } from 'react';
+import { useModalBackdrop } from '../shared/modal-backdrop';
+import { ArtisticMovementFilter } from './artistic-movement-filter';
+import styles from './filters-modal.module.css';
+import { KeywordFilter } from './keyword-filter';
 import { PersonFilter } from './person-filter';
 import { YearRangeFilter } from './year-range-filter';
-import { CategoryInputFilter } from './category-input-filter';
-import { KeywordInputFilter } from './keyword-input-filter';
-import { ArtisticMovementFilter } from './artistic-movement-filter';
-import { useModalBackdrop } from '../shared/modal-backdrop';
-import styles from './filters-modal.module.css';
 
 interface FiltersModalProps {
   fromYear?: number | null;
@@ -150,19 +149,9 @@ export function FiltersModal({
 
           <div>
             <Title order={4} mb="xs">
-              Kategorien
+              Schlagwörter
             </Title>
-            <CategoryInputFilter
-              value={localCategories}
-              onChange={handleCategoriesChange}
-            />
-          </div>
-
-          <div>
-            <Title order={4} mb="xs">
-              Schlüsselwörter
-            </Title>
-            <KeywordInputFilter
+            <KeywordFilter
               value={localKeywords}
               onChange={handleKeywordsChange}
             />
