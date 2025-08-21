@@ -1,19 +1,12 @@
 'use client';
 
+import { Artwork } from '@/app/lib/clean-models';
 import { Box, Container, Image, Text } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import classes from './hero-image.module.css';
 
 interface HeroImageProps {
   artworkId: number;
-}
-
-interface Artwork {
-  imageUrl: string;
-  title: string;
-  date: string;
-  credit: string;
-  personsDisplay: string;
 }
 
 export function HeroImage({ artworkId }: HeroImageProps) {
@@ -48,8 +41,8 @@ export function HeroImage({ artworkId }: HeroImageProps) {
   const generateAttribution = (artwork: Artwork) => {
     const parts = [];
 
-    if (artwork.personsDisplay) {
-      parts.push(artwork.personsDisplay);
+    if (artwork.people?.items && artwork.people.items.length > 0) {
+      parts.push(artwork.people.items[0].label);
     }
 
     if (artwork.title) {
@@ -60,8 +53,8 @@ export function HeroImage({ artworkId }: HeroImageProps) {
       parts.push(artwork.date);
     }
 
-    if (artwork.credit) {
-      parts.push(artwork.credit);
+    if (artwork.creditline) {
+      parts.push(artwork.creditline);
     }
 
     return parts.join(' / ');
@@ -71,10 +64,10 @@ export function HeroImage({ artworkId }: HeroImageProps) {
     <Box>
       <Box className={classes.heroContainer}>
         <Image
-          src={artwork?.imageUrl}
+          src={"/api/zetcom-images/" + artwork?.mainImage?.items?.[0]?.thumbnails?.[0]?.sizes?.extraLargeUri}
           alt={
             artwork
-              ? `${artwork.personsDisplay}, ${artwork.title}, ${artwork.date}`
+              ? `${artwork.people?.items?.[0]?.label}, ${artwork.title}, ${artwork.date}`
               : 'Kunsthaus Zürich'
           }
           className={classes.heroImage}
