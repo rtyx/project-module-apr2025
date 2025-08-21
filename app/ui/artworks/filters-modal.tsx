@@ -114,25 +114,25 @@ export function FiltersModal({
         onClose={handleCancel}
         size="lg"
         centered
+        withCloseButton={false}
         styles={backdropStyles}
         classNames={{
           content: styles.modalContent,
           header: styles.modalHeader,
           body: styles.modalBody,
         }}
-        title="Filter anpassen"
       >
         <Stack gap="lg">
-          <div>
-            <Title order={4} mb="xs">
-              Personen
-            </Title>
-            <PersonFilter
-              value={localArtist}
-              onChange={handleArtistChange}
-              onArtistSelect={handleArtistSelect}
-            />
-          </div>
+            <div>
+              <Title order={4} mb="xs">
+                Personen
+              </Title>
+              <PersonFilter
+                value={localArtist}
+                onChange={handleArtistChange}
+                onArtistSelect={handleArtistSelect}
+              />
+            </div>
 
           <div>
             <Title order={4} mb="xs">
