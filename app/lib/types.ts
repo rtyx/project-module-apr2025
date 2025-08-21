@@ -175,6 +175,7 @@ export interface Obj extends MongoDocument {
 export interface PerURLGrp {
   ObjAddressTxt_de: string;
   ObjAddressTxt_en: string;
+  ObjAddressTxt?: string;
 }
 
 export interface PerObjectRef {
@@ -183,17 +184,54 @@ export interface PerObjectRef {
   Items?: object[];
 }
 
-export interface Per extends MongoDocument {
-  PerDateTxt_de: string;
-  PerDateTxt_en: string;
-  PerGNDLinkTxt: string;
-  PerPersonSortTxt: string;
-  PerBirthYearTxt: number;
-  PerPersonTxt_en: string;
-  PerPersonTxt_de: string;
-  Id: number;
-  __lastModified: string;
-  PerURLGrp?: PerURLGrp;
-  PerObjectRef?: PerObjectRef;
+export interface ThumbSizes {
+  ExtraSmallUri?: string;
+  SmallUri?: string;
+  MediumUri?: string;
+  LargeUri?: string;
+  ExtraLargeUri?: string;
 }
 
+export interface Thumbnail {
+  DefaultBoo?: boolean;
+  __lastModified?: string;
+  Sizes?: ThumbSizes;
+}
+
+export interface RawObjectRefItem {
+  ReferencedId?: number;
+  ObjOnViewBoo?: boolean;
+  ObjDateYearFromTxt?: string;
+  Thumbnails?: Thumbnail[];
+  LinkLabelTxt_en?: string;
+  LinkLabelTxt_de?: string;
+  LinkLabelTxt?: string;
+}
+
+export interface RawRef<TItem> {
+  ModuleTxt: string;
+  TotalSizeLnu: number;
+  Items?: TItem[];
+}
+
+export interface Per extends MongoDocument {
+  _id?: { $oid: string; };
+  Id: number;
+  __lastModified: string;
+
+  PerPersonTxt_en?: string;
+  PerPersonTxt_de?: string;
+  PerPersonTxt?: string;
+
+  PerDateTxt_en?: string;
+  PerDateTxt_de?: string;
+  PerDateTxt?: string;
+
+  PerGNDLinkTxt?: string; // HTML with anchor
+  PerPersonSortTxt?: string;
+  PerBirthYearTxt?: number | string;
+
+  PerURLGrp?: PerURLGrp[];
+
+  PerObjectRef?: RawRef<RawObjectRefItem>;
+}
