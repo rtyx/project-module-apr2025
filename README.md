@@ -1,6 +1,6 @@
 # Gazing Head
 
-Internal cataloging platform for Kunsthaus Zürich's digitized collection. Gazing Head offers curators and staff a fast, searchable interface to explore, validate, and manage artwork metadata.
+Online collection platform for Kunsthaus Zürich's digitized collection. Gazing Head offers visitors a fast, searchable interface to explore and discover artworks from the museum's collection.
 
 ## Features
 
@@ -50,10 +50,20 @@ Internal cataloging platform for Kunsthaus Zürich's digitized collection. Gazin
 
 ### Running the App
 
-- Start the development server:
-  ```bash
-  pnpm dev
-  ```
+1. **Start MongoDB:**
+   ```bash
+   pnpm mongodb:start
+   ```
+
+2. **Start the development server:**
+   ```bash
+   pnpm dev
+   ```
+
+3. **Access your application:**
+   - **App**: http://localhost:3000
+   - **MongoDB**: http://localhost:27017
+   - **Mongo Express**: http://localhost:8081 (admin/password123)
 
 ## Project Structure
 
@@ -61,6 +71,30 @@ Internal cataloging platform for Kunsthaus Zürich's digitized collection. Gazin
 - `app/api/` — API routes (to be updated for Zetcom integration)
 - `app/ui/` — UI components
 - `app/lib/` — Utility functions and types
+- `mongodb/` — MongoDB configuration, scripts, and initialization
+  - `mongodb/config/` — MongoDB client and configuration
+  - `mongodb/scripts/` — Database management and seeding scripts
+  - `mongodb/init/` — Database initialization scripts
+
+## MongoDB Setup
+
+The project includes a complete MongoDB setup with Docker. See [mongodb/README.md](mongodb/README.md) for detailed documentation.
+
+### Quick MongoDB Commands
+
+```bash
+# Start MongoDB
+pnpm mongodb:start
+
+# Fetch data from Zetcom API
+pnpm fetch
+
+# Seed MongoDB from JSON files
+pnpm seed
+
+# Check MongoDB status
+pnpm mongodb:status
+```
 
 ## Contributing
 
