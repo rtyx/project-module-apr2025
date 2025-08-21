@@ -39,11 +39,21 @@
 }
 
 .gradientLight {
-  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.8));
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
 }
 
 .gradientDark {
-  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.8));
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
 }
 
 .content {

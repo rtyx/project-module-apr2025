@@ -1,0 +1,5 @@
+.icon { width: 1.15rem; height: 1.15rem; }
+.light { display: block; }
+.dark { display: none; }
+:global(html[data-mantine-color-scheme='dark']) .light { display: none; }
+:global(html[data-mantine-color-scheme='dark']) .dark { display: block; }

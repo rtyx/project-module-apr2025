@@ -97,7 +97,7 @@ export default function ArtworkDetail({ params }: PageProps) {
 
   return (
     <IIIFViewerProvider currentArtworkId={id}>
-      <CloudBackground artworkId={id} opacity={0.5} blur={true}>
+      <CloudBackground artworkId={id} opacity={0.5} blur={true} showGradient={false}>
         <div className={styles.artworkDetailLayout}>
           {/* Left Column - Image */}
           <div className={styles.imageColumn}>

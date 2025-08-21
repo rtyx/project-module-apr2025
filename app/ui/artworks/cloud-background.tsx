@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { useMantineColorScheme } from '@mantine/core';
+import { useEffect, useState } from 'react';
 import styles from './cloud-background.module.css';
 
 interface CloudBackgroundProps {
@@ -13,6 +13,8 @@ interface CloudBackgroundProps {
   opacity?: number;
   /** Whether to apply blur effect */
   blur?: boolean;
+  /** Whether to show the gradient overlay */
+  showGradient?: boolean;
   /** Children to render on top of the background */
   children?: React.ReactNode;
 }
@@ -22,6 +24,7 @@ export function CloudBackground({
   className = '',
   opacity = 0.5,
   blur = true,
+  showGradient = true,
   children,
 }: CloudBackgroundProps) {
   const { colorScheme } = useMantineColorScheme();
@@ -102,11 +105,13 @@ export function CloudBackground({
             />
           </>
         )}
-        <div
-          className={`${styles.gradient} ${
-            colorScheme === 'dark' ? styles.gradientDark : styles.gradientLight
-          }`}
-        />
+        {showGradient && (
+          <div
+            className={`${styles.gradient} ${
+              colorScheme === 'dark' ? styles.gradientDark : styles.gradientLight
+            }`}
+          />
+        )}
       </picture>
       {children && <div className={styles.content}>{children}</div>}
     </div>
