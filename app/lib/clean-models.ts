@@ -127,7 +127,7 @@ export function toRef<T extends { ModuleTxt: string; TotalSizeLnu: number; Items
 export function mapPersonRefItem(item: unknown, lang: Lang) {
   const typedItem = item as Record<string, unknown>;
   return {
-    ReferencedId: typedItem.ReferencedId,
+    referencedId: typedItem.ReferencedId,
     label: normalizeRefItemLabelish(typedItem, lang),
     date: pickLang(typedItem, "PerDateTxt", lang),
     sort: typedItem.SortLnu ?? undefined,
@@ -270,7 +270,7 @@ export interface Artwork {
   objectARefs?: unknown[];
   objectBRefs?: unknown[];
 
-  ownership?: Ownership;
+  ownership?: Ownership[];
   ownershipStatus?: { category?: string };
   contentDescription?: ContentDescription;
 }
