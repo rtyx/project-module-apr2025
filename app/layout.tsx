@@ -5,6 +5,7 @@ import '@mantine/core/styles/Chip.css';
 import '@mantine/core/styles/Chip.layer.css';
 import '@mantine/dates/styles.css';
 import { Providers } from './providers';
+import { AppShellWrapper } from './ui/app-shell-wrapper';
 
 export const metadata = {
   title: 'Mantine Next.js template',
@@ -24,7 +25,11 @@ export default function RootLayout({ children }: { children: any }) {
         <title>KUNSTHAUS - Sammlung Online</title>
       </head>
       <body>
-        <Providers>{children}</Providers>
+        <Providers>
+          <AppShellWrapper>
+            {children}
+          </AppShellWrapper>
+        </Providers>
       </body>
     </html>
   );
