@@ -1,9 +1,7 @@
 import type { ChunkDoc } from "./types";
 
-// Index name constant (shared)
 export const ES_INDEX = "khz-chunks";
 
-// Stubs that compile; real logic will be added in later steps.
 export async function ensureIndex(_dims: number): Promise<void> {
   // noop for now
 }
