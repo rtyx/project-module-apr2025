@@ -48,6 +48,18 @@ Online collection platform for Kunsthaus Zürich's digitized collection. Gazing 
    ZETCOM_APPLICATION=your_application_name
    ```
 
+### RAG env
+
+- `ES_URL` - Elasticsearch server URL (e.g., http://localhost:9200)
+- `ES_API_KEY` - Elasticsearch API key for authentication
+- `ES_USERNAME` - Elasticsearch username (alternative to API key)
+- `ES_PASSWORD` - Elasticsearch password (alternative to API key)
+- `OPENAI_API_KEY` - OpenAI API key for embeddings
+- `EMBED_MODEL` - OpenAI embedding model name (e.g., text-embedding-3-small)
+- `EMBED_DIMS` - Embedding dimensions (e.g., 1536)
+- `MONGO_URL` - MongoDB connection string (e.g., mongodb://localhost:27017)
+- `MONGO_DB` - MongoDB database name (e.g., khz)
+
 ### Running the App
 
 1. **Start MongoDB:**
