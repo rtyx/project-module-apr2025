@@ -1,4 +1,4 @@
-import { Anchor, Text, useMantineColorScheme } from '@mantine/core';
+import { Anchor, Text } from '@mantine/core';
 import Link from 'next/link';
 
 export function ArtworkDetailAttributeValue({
@@ -8,7 +8,6 @@ export function ArtworkDetailAttributeValue({
   value: string;
   queryParam?: string;
 }) {
-  const { colorScheme } = useMantineColorScheme();
   const href = queryParam
     ? `/artworks?${queryParam}=${encodeURIComponent(value)}`
     : null;
@@ -19,7 +18,17 @@ export function ArtworkDetailAttributeValue({
         <Text
           span
           size="sm"
-          c={colorScheme === 'dark' ? 'gray.3' : 'gray.7'}
+          c="gray.7"
+          darkHidden
+          style={{ whiteSpace: 'break-spaces' }}
+        >
+          {value}
+        </Text>
+        <Text
+          span
+          size="sm"
+          c="gray.3"
+          lightHidden
           style={{ whiteSpace: 'break-spaces' }}
         >
           {value}
@@ -28,14 +37,26 @@ export function ArtworkDetailAttributeValue({
     );
   } else {
     return (
-      <Text
-        span
-        size="sm"
-        c={colorScheme === 'dark' ? 'gray.3' : 'gray.7'}
-        style={{ whiteSpace: 'break-spaces' }}
-      >
-        {value}
-      </Text>
+      <>
+        <Text
+          span
+          size="sm"
+          c="gray.7"
+          darkHidden
+          style={{ whiteSpace: 'break-spaces' }}
+        >
+          {value}
+        </Text>
+        <Text
+          span
+          size="sm"
+          c="gray.3"
+          lightHidden
+          style={{ whiteSpace: 'break-spaces' }}
+        >
+          {value}
+        </Text>
+      </>
     );
   }
 }

@@ -1,20 +1,14 @@
-'use client';
-
 import {
   Box,
   Code,
-  Container,
   Divider,
   Group,
   Image,
   Space,
   Text,
-  Title,
-  useMantineColorScheme,
-  useMantineTheme,
+  Title
 } from '@mantine/core';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { notFound } from 'next/navigation';
 
 import { ArtworkContentDescriptions } from '@/app/ui/artworks/artwork-content-descriptions';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
@@ -27,72 +21,31 @@ import { BackButton } from '@/app/ui/button';
 
 import styles from './artwork-detail.module.css';
 
-import type { Artwork } from '@/app/lib/clean-models';
 import { IconEye, IconEyeOff } from '@tabler/icons-react';
 
 interface PageProps {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ backUrl?: string }>;
 }
 
-export default function ArtworkDetail({ params }: PageProps) {
-  const [artwork, setArtwork] = useState<Artwork | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [id, setId] = useState<string>('');
-  const searchParams = useSearchParams();
-  const router = useRouter();
-  const theme = useMantineTheme();
-  const { colorScheme } = useMantineColorScheme();
+export default async function ArtworkDetail({ params, searchParams }: PageProps) {
+  const { id } = await params;
+  const { backUrl = '/artworks' } = await searchParams;
 
-  const backUrl = searchParams.get('backUrl') || '/artworks';
-
-  useEffect(() => {
-    const getParams = async () => {
-      const { id: artworkId } = await params;
-      setId(artworkId);
-    };
-    getParams();
-  }, [params]);
-
-  useEffect(() => {
-    if (!id) return;
-
-    const fetchUrl = `/api/artworks/${id}`;
-
-    fetch(fetchUrl)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Failed to fetch artwork');
-        }
-        return response.json();
-      })
-      .then(data => {
-        if (data.success && data.data) {
-          // API now returns clean, transformed data directly
-          setArtwork(data.data);
-        } else {
-          setArtwork(null);
-        }
-        setLoading(false);
-      })
-      .catch(error => {
-        console.error('Failed to fetch artwork:', error);
-        setArtwork(null);
-        setLoading(false);
-      });
-  }, [id]);
-
-  if (loading) {
-    return (
-      <Container>
-        <Text>Loading...</Text>
-      </Container>
-    );
+  // Fetch artwork data server-side
+  const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/artworks/${id}`);
+  
+  if (!response.ok) {
+    notFound();
   }
 
-  if (!artwork) {
-    router.push('/404');
-    return null;
+  const data = await response.json();
+  
+  if (!data.success || !data.data) {
+    notFound();
   }
+
+  const artwork = data.data;
 
   return (
     <IIIFViewerProvider currentArtworkId={id}>
@@ -106,7 +59,7 @@ export default function ArtworkDetail({ params }: PageProps) {
                 alt={artwork.title || 'Artwork'}
                 style={{
                   width: '100%',
-                  maxHeight: '100vh',
+                  maxHeight: 'calc(100vh - var(--mantine-app-shell-padding) * 2)',
                   objectFit: 'contain',
                 }}
               />
@@ -135,7 +88,6 @@ export default function ArtworkDetail({ params }: PageProps) {
                     size="md"
                     variant="default"
                     className={styles.glassButton}
-                    data-dark={colorScheme === 'dark' || undefined}
                   />
                   {artwork.mainImage?.totalSize && artwork.mainImage.totalSize > 0 && (
                       <IIIFViewerButton
@@ -160,7 +112,10 @@ export default function ArtworkDetail({ params }: PageProps) {
                 </Code>
               </Group>
               <Space h={16}></Space>
-              <Title c={colorScheme === 'dark' ? 'gray.2' : 'gray.8'} fw={600}>
+              <Title c="gray.8" darkHidden fw={600}>
+                {artwork.title || 'Kein Titel'}
+              </Title>
+              <Title c="gray.2" lightHidden fw={600}>
                 {artwork.title || 'Kein Titel'}
               </Title>
               {/* Date */}
@@ -199,14 +154,26 @@ export default function ArtworkDetail({ params }: PageProps) {
                   
                   {/* Current Location (only if on display) */}
                   {artwork.currentLocation && artwork.onView && (
-                    <Text
-                      size="sm"
-                      c={colorScheme === 'dark' ? 'gray.3' : 'gray.7'}
-                      style={{ marginBottom: '8px' }}
-                      ta="right"
-                    >
-                      {artwork.currentLocationDetail?.location}
-                    </Text>
+                    <>
+                      <Text
+                        size="sm"
+                        c="gray.7"
+                        darkHidden
+                        style={{ marginBottom: '8px' }}
+                        ta="right"
+                      >
+                        {artwork.currentLocationDetail?.location}
+                      </Text>
+                      <Text
+                        size="sm"
+                        c="gray.3"
+                        lightHidden
+                        style={{ marginBottom: '8px' }}
+                        ta="right"
+                      >
+                        {artwork.currentLocationDetail?.location}
+                      </Text>
+                    </>
                   )}
                 </Box>
               </Group>

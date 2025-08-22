@@ -1,0 +1,7 @@
+.personLink {
+  transition: text-decoration 0.2s ease;
+}
+
+.personLink:hover {
+  text-decoration: underline;
+}

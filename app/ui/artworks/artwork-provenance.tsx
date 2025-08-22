@@ -1,12 +1,11 @@
 import type { Ownership } from '@/app/lib/clean-models';
-import { Text, useMantineColorScheme } from '@mantine/core';
+import { Text } from '@mantine/core';
 
 interface ArtworkProvenanceProps {
   ownership: Ownership[];
 }
 
 export function ArtworkProvenance({ ownership }: ArtworkProvenanceProps) {
-  const { colorScheme } = useMantineColorScheme();
 
   if (!ownership || ownership.length === 0) {
     return null;
@@ -28,8 +27,7 @@ export function ArtworkProvenance({ ownership }: ArtworkProvenanceProps) {
             key={index}
             style={{
               fontSize: '0.875rem',
-              color:
-                colorScheme === 'dark' ? '#d1d5db' : '#374151',
+              color: 'var(--mantine-color-gray-7)',
               marginBottom: '0.25rem',
             }}
           >

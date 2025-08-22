@@ -1,5 +1,5 @@
 import type { ContentDescription } from '@/app/lib/clean-models';
-import { Chip, Group, Space, Text, useMantineColorScheme } from '@mantine/core';
+import { Chip, Group, Space, Text } from '@mantine/core';
 import Link from 'next/link';
 
 interface ArtworkContentDescriptionsProps {
@@ -7,7 +7,6 @@ interface ArtworkContentDescriptionsProps {
 }
 
 export function ArtworkContentDescriptions({ contentDescription }: ArtworkContentDescriptionsProps) {
-  const { colorScheme } = useMantineColorScheme();
 
   // Collect all items into a flat array
   const allItems: Array<{ text: string; type: 'keyword' | 'artisticCurrency' | 'place' | 'type'; queryParam: string }> = [];
@@ -69,7 +68,17 @@ export function ArtworkContentDescriptions({ contentDescription }: ArtworkConten
             <Chip
               variant="light"
               size="sm"
-              color={colorScheme === 'dark' ? 'gray' : 'blue'}
+              color="blue"
+              darkHidden
+              style={{ cursor: 'pointer' }}
+            >
+              {item.text}
+            </Chip>
+            <Chip
+              variant="light"
+              size="sm"
+              color="gray"
+              lightHidden
               style={{ cursor: 'pointer' }}
             >
               {item.text}
