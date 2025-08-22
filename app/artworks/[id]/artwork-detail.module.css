@@ -6,8 +6,6 @@
   grid-template-columns: 1fr 1fr;
   gap: 24px;
   max-width: 100%;
-  margin: 0;
-  padding: 0;
   height: 100vh;
   overflow: hidden;
   box-sizing: border-box;
@@ -35,7 +33,6 @@
 /* Simplified image column styles */
 .imageColumn > div {
   margin: 0;
-  padding: 16px;
   max-height: 100vh;
   overflow: visible;
   box-sizing: border-box;
@@ -44,7 +41,7 @@
 }
 
 .imageColumn > div > * {
-  max-height: calc(100vh - 32px);
+  max-height: 100vh;
   overflow: visible;
 }
 
@@ -58,7 +55,7 @@
 }
 
 .imageColumn > div img {
-  max-height: calc(100vh - 120px);
+  max-height: 100vh;
   width: auto;
   object-fit: contain;
   border-radius: 0;

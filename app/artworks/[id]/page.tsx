@@ -25,7 +25,6 @@ import { IIIFViewerButton } from '@/app/ui/artworks/iiif-viewer-button';
 import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
 import { BackButton } from '@/app/ui/button';
 
-import { CloudBackground } from '@/app/ui/artworks/cloud-background';
 import styles from './artwork-detail.module.css';
 
 import type { Artwork } from '@/app/lib/clean-models';
@@ -97,12 +96,38 @@ export default function ArtworkDetail({ params }: PageProps) {
 
   return (
     <IIIFViewerProvider currentArtworkId={id}>
-      <CloudBackground artworkId={id} opacity={0.5} blur={true} showGradient={false}>
         <div className={styles.artworkDetailLayout}>
           {/* Left Column - Image */}
           <div className={styles.imageColumn}>
+            <Box>
+              {artwork.mainImage?.items && artwork.mainImage.items.length > 0 ? (
+                <Image
+                src={`/api/zetcom-images/${artwork.mainImage.items[0].thumbnails[0].sizes.extraLargeUri}`}
+                alt={artwork.title || 'Artwork'}
+                style={{
+                  width: '100%',
+                  maxHeight: '100vh',
+                  objectFit: 'contain',
+                }}
+              />
+              ) : (
+                <Box
+                  p="xl"
+                  ta="center"
+                  style={{
+                    borderRadius: 'var(--mantine-radius-md)',
+                  }}
+                >
+                  <Text c="dimmed">Kein Bild verfügbar</Text>
+                </Box>
+              )}
+            </Box>
+          </div>
+
+          {/* Right Column - Artwork Details */}
+          <div className={styles.detailsColumn}>
             <Box p="md">
-              <Group justify="space-between" align="center">
+            <Group justify="space-between" align="center">
                 <BackButton href={decodeURIComponent(backUrl)} />
                 <Group gap="xs">
                   <FavoriteButton
@@ -124,44 +149,6 @@ export default function ArtworkDetail({ params }: PageProps) {
                     )}
                 </Group>
               </Group>
-              <Space h={12}></Space>
-              {artwork.mainImage?.items && artwork.mainImage.items.length > 0 ? (
-                <Box
-                  ta="center"
-                  style={{
-                    minHeight: '400px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <Image
-                    src={`/api/zetcom-images/${artwork.mainImage.items[0].thumbnails[0].sizes.extraLargeUri}`}
-                    alt={artwork.title || 'Artwork'}
-                    style={{
-                      width: '100%',
-                      maxHeight: '80vh',
-                      objectFit: 'contain',
-                    }}
-                  />
-                </Box>
-              ) : (
-                <Box
-                  p="xl"
-                  ta="center"
-                  style={{
-                    borderRadius: 'var(--mantine-radius-md)',
-                  }}
-                >
-                  <Text c="dimmed">Kein Bild verfügbar</Text>
-                </Box>
-              )}
-            </Box>
-          </div>
-
-          {/* Right Column - Artwork Details */}
-          <div className={styles.detailsColumn}>
-            <Box p="md">
               <Group justify="space-between">
                 <Code
                   style={{
@@ -361,7 +348,6 @@ export default function ArtworkDetail({ params }: PageProps) {
             </Box>
           </div>
         </div>
-      </CloudBackground>
     </IIIFViewerProvider>
   );
 }
