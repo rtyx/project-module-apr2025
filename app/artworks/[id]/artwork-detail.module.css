@@ -6,7 +6,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 24px;
   max-width: 100%;
-  height: 100vh;
+  height: calc(100vh - 32px);
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -16,16 +16,16 @@
   flex-direction: column;
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: calc(100vh - 32px);
   overflow: visible;
   margin: 0;
   padding: 0;
-  max-height: 100vh;
+  max-height: calc(100vh - 32px);
   box-sizing: border-box;
 }
 
 .imageColumn > * {
-  max-height: 100vh;
+  max-height: calc(100vh - 32px);
   overflow: visible;
   box-sizing: border-box;
 }
@@ -33,7 +33,7 @@
 /* Simplified image column styles */
 .imageColumn > div {
   margin: 0;
-  max-height: 100vh;
+  max-height: calc(100vh - 32px);
   overflow: visible;
   box-sizing: border-box;
   display: flex;
@@ -41,7 +41,7 @@
 }
 
 .imageColumn > div > * {
-  max-height: 100vh;
+  max-height: calc(100vh - 32px);
   overflow: visible;
 }
 
@@ -55,16 +55,19 @@
 }
 
 .imageColumn > div img {
-  max-height: 100vh;
-  width: auto;
+  max-height: calc(100vh - 32px);
+  max-width: 100%;
+  width: 100%;
+  height: auto;
   object-fit: contain;
   border-radius: 0;
+  overflow: hidden;
 }
 
 .detailsColumn {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  height: calc(100vh - 32px);
   overflow-y: auto;
   padding-right: 8px;
   margin: 0;

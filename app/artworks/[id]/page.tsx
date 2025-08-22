@@ -52,17 +52,19 @@ export default async function ArtworkDetail({ params, searchParams }: PageProps)
         <div className={styles.artworkDetailLayout}>
           {/* Left Column - Image */}
           <div className={styles.imageColumn}>
-            <Box>
+            <Box style={{ width: '100%', overflow: 'hidden' }}>
               {artwork.mainImage?.items && artwork.mainImage.items.length > 0 ? (
                 <Image
-                src={`/api/zetcom-images/${artwork.mainImage.items[0].thumbnails[0].sizes.extraLargeUri}`}
-                alt={artwork.title || 'Artwork'}
-                style={{
-                  width: '100%',
-                  maxHeight: 'calc(100vh - var(--mantine-app-shell-padding) * 2)',
-                  objectFit: 'contain',
-                }}
-              />
+                  src={`/api/zetcom-images/${artwork.mainImage.items[0].thumbnails[0].sizes.extraLargeUri}`}
+                  alt={artwork.title || 'Artwork'}
+                  style={{
+                    width: '100%',
+                    height: 'auto',
+                    maxHeight: 'calc(100vh - 32px)',
+                    objectFit: 'contain',
+                    maxWidth: '100%',
+                  }}
+                />
               ) : (
                 <Box
                   p="xl"
