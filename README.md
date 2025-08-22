@@ -57,8 +57,6 @@ Online collection platform for Kunsthaus Zürich's digitized collection. Gazing 
 - `OPENAI_API_KEY` - OpenAI API key for embeddings
 - `EMBED_MODEL` - OpenAI embedding model name (e.g., text-embedding-3-small)
 - `EMBED_DIMS` - Embedding dimensions (e.g., 1536)
-- `MONGO_URL` - MongoDB connection string (e.g., mongodb://localhost:27017)
-- `MONGO_DB` - MongoDB database name (e.g., khz)
 
 ### Running the App
 
