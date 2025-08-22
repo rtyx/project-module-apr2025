@@ -1,0 +1,51 @@
+'use client';
+
+import { Textarea } from '@mantine/core';
+import { useState } from 'react';
+import styles from './artwork-composer.module.css';
+
+interface ArtworkComposerProps {
+  artworkId: string;
+  artworkTitle?: string;
+  onSendMessage: (content: string) => void;
+  isLoading: boolean;
+}
+
+export function ArtworkComposer({ artworkId, artworkTitle, onSendMessage, isLoading }: ArtworkComposerProps) {
+  const [inputValue, setInputValue] = useState('');
+
+  const handleSendMessage = () => {
+    if (!inputValue.trim() || isLoading) return;
+
+    onSendMessage(inputValue.trim());
+    setInputValue('');
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSendMessage();
+    }
+  };
+
+  return (
+    <div className={styles.composerContainer}>
+      {/* Chat Input - Sticky at bottom */}
+      <div className={styles.chatInputContainer}>
+        <div className={styles.chatInputWrapper}>
+          <Textarea
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            onKeyDown={handleKeyPress}
+            placeholder="Ask about this artwork..."
+            autosize
+            minRows={1}
+            maxRows={4}
+            className={styles.chatInput}
+            disabled={isLoading}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
