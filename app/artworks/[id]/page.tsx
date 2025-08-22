@@ -8,8 +8,10 @@ import {
   Text,
   Title
 } from '@mantine/core';
+import { IconEye, IconEyeOff } from '@tabler/icons-react';
 import { notFound } from 'next/navigation';
 
+import { ArtworkChatContainer } from '@/app/ui/artworks/artwork-chat-container';
 import { ArtworkContentDescriptions } from '@/app/ui/artworks/artwork-content-descriptions';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
 import { ArtworkPeopleList } from '@/app/ui/artworks/artwork-people-list';
@@ -20,8 +22,6 @@ import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
 import { BackButton } from '@/app/ui/button';
 
 import styles from './artwork-detail.module.css';
-
-import { IconEye, IconEyeOff } from '@tabler/icons-react';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -314,6 +314,12 @@ export default async function ArtworkDetail({ params, searchParams }: PageProps)
                   contentDescription={artwork.contentDescription}
                 />
               )}
+
+              {/* Chat Container */}
+              <ArtworkChatContainer 
+                artworkId={id}
+                artworkTitle={artwork.title}
+              />
             </Box>
           </div>
         </div>
