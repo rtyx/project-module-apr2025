@@ -6,8 +6,8 @@ import { buildArtworkChunks, buildPersonChunks } from "../app/lib/rag/build-doc"
 import { OpenAIEmbeddings } from "../app/lib/rag/embed";
 import { bulkUpsert, ensureIndex } from "../app/lib/rag/es";
 
-const MONGO_URL = process.env.MONGO_URL || "mongodb://localhost:27017";
-const DB_NAME = process.env.MONGO_DB || "khz";
+const MONGO_URL = process.env.MONGODB_URI || "mongodb://localhost:27017";
+const DB_NAME = process.env.MONGODB_DB_NAME || "khz";
 
 async function* batched<T>(arr: T[], size = 64) {
   for (let i = 0; i < arr.length; i += size) yield arr.slice(i, i + size);
