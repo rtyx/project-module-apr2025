@@ -21,30 +21,28 @@ export async function ensureIndex(dims: number): Promise<void> {
 
   await es.indices.create({
     index: ES_INDEX,
-    body: {
-      settings: {
-        analysis: {
-          analyzer: {
-            khz_text: { type: "standard", stopwords: "_none_" }
-          }
+    settings: {
+      analysis: {
+        analyzer: {
+          khz_text: { type: "standard", stopwords: "_none_" }
         }
-      },
-      mappings: {
-        properties: {
-          id:        { type: "keyword" },
-          type:      { type: "keyword" },
-          sourceId:  { type: "long" },
-          lang:      { type: "keyword" },
-          chunk:     { type: "text", analyzer: "khz_text" },
-          tokens:    { type: "integer" },
-          title:     { type: "text", fields: { kw: { type: "keyword" } } },
-          yearFrom:  { type: "keyword" },
-          onView:    { type: "boolean" },
-          personSort:{ type: "keyword" },
-          categories:{ type: "keyword" },
-          systematics:{ type: "keyword" },
-          embedding: { type: "dense_vector", dims, index: true, similarity: "cosine" }
-        }
+      }
+    },
+    mappings: {
+      properties: {
+        id:        { type: "keyword" },
+        type:      { type: "keyword" },
+        sourceId:  { type: "long" },
+        lang:      { type: "keyword" },
+        chunk:     { type: "text", analyzer: "khz_text" },
+        tokens:    { type: "integer" },
+        title:     { type: "text", fields: { kw: { type: "keyword" } } },
+        yearFrom:  { type: "keyword" },
+        onView:    { type: "boolean" },
+        personSort:{ type: "keyword" },
+        categories:{ type: "keyword" },
+        systematics:{ type: "keyword" },
+        embedding: { type: "dense_vector", dims, index: true, similarity: "cosine" }
       }
     }
   });
@@ -71,22 +69,21 @@ export async function lexicalSearch(q: string, k = 50, filters?: Record<string, 
   if (filters?.type) must.push({ term: { type: filters.type } });
   if (typeof filters?.onView === "boolean") must.push({ term: { onView: filters.onView } });
   if (filters?.category) must.push({ term: { categories: filters.category } });
+  if (filters?.lang) must.push({ term: { lang: filters.lang } });
 
   const res = await es.search({
     index: ES_INDEX,
-    body: {
-      size: k,
-      query: {
-        bool: {
-          must,
-          should: [
-            { multi_match: { query: q, fields: ["chunk^3", "title^2", "personSort"] } }
-          ],
-          minimum_should_match: 0
-        }
-      },
-      highlight: { fields: { chunk: {} } }
-    }
+    size: k,
+    query: {
+      bool: {
+        must,
+        should: [
+          { multi_match: { query: q, fields: ["chunk^3", "title^2", "personSort"] } }
+        ],
+        minimum_should_match: 0
+      }
+    },
+    highlight: { fields: { chunk: {} } }
   });
   return res.hits;
 }
@@ -97,18 +94,17 @@ export async function knnSearch(embedding: number[], k = 50, filters?: Record<st
   if (filters?.type) filter.push({ term: { type: filters.type } });
   if (typeof filters?.onView === "boolean") filter.push({ term: { onView: filters.onView } });
   if (filters?.category) filter.push({ term: { categories: filters.category } });
+  if (filters?.lang) filter.push({ term: { lang: filters.lang } });
 
   const res = await es.search({
     index: ES_INDEX,
-    body: {
-      size: k,
-      knn: {
-        field: "embedding",
-        query_vector: embedding,
-        k,
-        num_candidates: Math.max(100, k * 5),
-        filter: filter.length ? { bool: { must: filter } } : undefined
-      }
+    size: k,
+    knn: {
+      field: "embedding",
+      query_vector: embedding,
+      k,
+      num_candidates: Math.max(100, k * 5),
+      filter: filter.length ? { bool: { must: filter } } : undefined
     }
   });
   return res.hits;
