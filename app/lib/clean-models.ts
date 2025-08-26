@@ -129,6 +129,8 @@ export function mapPersonRefItem(item: unknown, lang: Lang) {
   return {
     referencedId: typedItem.ReferencedId,
     label: normalizeRefItemLabelish(typedItem, lang),
+    year: typeof typedItem.ObjDateYearFromTxt === "string" ? typedItem.ObjDateYearFromTxt : undefined,
+    onView: typeof typedItem.ObjOnViewBoo === "boolean" ? typedItem.ObjOnViewBoo : undefined,
     date: pickLang(typedItem, "PerDateTxt", lang),
     sort: typedItem.SortLnu ?? undefined,
   };
