@@ -16,9 +16,6 @@ export function MessageBubble({ message }: MessageBubbleProps) {
       }`}
     >
       <Text size="sm">{message.content}</Text>
-      <Text size="xs" c="dimmed" mt={4}>
-        {message.timestamp.toLocaleTimeString()}
-      </Text>
     </div>
   );
 }

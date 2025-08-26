@@ -1,20 +1,27 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ArtworkComposer } from './artwork-composer';
+import { CitationsFootnotes } from './citations-footnotes';
+import { MessageBubble } from './message-bubble';
 import { ThreadViewport } from './thread-viewport';
 import { TurnArticle } from './turn-article';
-import { MessageBubble } from './message-bubble';
-import { ChatMessage, Turn } from './types';
+import type { ChatMessage, Citation, Turn } from './types';
 
 interface ArtworkChatContainerProps {
   artworkId: string;
   artworkTitle?: string;
 }
 
+function detectLang(): "en" | "de" {
+  if (typeof navigator === "undefined") return "en";
+  return /^de\b/i.test(navigator.language || "") ? "de" : "en";
+}
+
 export function ArtworkChatContainer({ artworkId, artworkTitle }: ArtworkChatContainerProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isChatLoading, setIsChatLoading] = useState(false);
+  const lang = useMemo(detectLang, []);
 
   const turns: Turn[] = [
     ...messages.map(msg => ({
@@ -25,9 +32,56 @@ export function ArtworkChatContainer({ artworkId, artworkTitle }: ArtworkChatCon
     ...(isChatLoading ? [{
       id: 'loading',
       role: 'assistant' as const,
-      message: { id: 'loading', content: 'Thinking...', isUser: false, timestamp: new Date() }
+      message: { id: 'loading', content: 'Thinking…', isUser: false, timestamp: new Date() } as ChatMessage
     }] : [])
   ];
+
+  async function ask(content: string) {
+    const userMessage: ChatMessage = {
+      id: crypto.randomUUID(),
+      content,
+      isUser: true,
+      timestamp: new Date(),
+    };
+    setMessages(prev => [...prev, userMessage]);
+    setIsChatLoading(true);
+
+    try {
+      const res = await fetch('/api/rag/answer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          q: content,
+          lang,
+          scope: { artworkId },               // <-- pin retrieval to this artwork
+          filters: { lang, type: 'artwork', sourceId: Number(artworkId) },
+          k: 8,
+          maxContextTokens: 2500
+        })
+      });
+      if (!res.ok) throw new Error(await res.text());
+      const json = await res.json() as { answer: string; citations: Citation[] };
+
+      const aiMessage: ChatMessage = {
+        id: crypto.randomUUID(),
+        content: json.answer || '(No answer)',
+        isUser: false,
+        timestamp: new Date(),
+        citations: json.citations || []
+      };
+      setMessages(prev => [...prev, aiMessage]);
+    } catch (err: any) {
+      const aiError: ChatMessage = {
+        id: crypto.randomUUID(),
+        content: `Sorry, I ran into an error: ${err?.message || err}`,
+        isUser: false,
+        timestamp: new Date()
+      };
+      setMessages(prev => [...prev, aiError]);
+    } finally {
+      setIsChatLoading(false);
+    }
+  }
 
   return (
     <>
@@ -37,37 +91,19 @@ export function ArtworkChatContainer({ artworkId, artworkTitle }: ArtworkChatCon
           {turns.map(t => (
             <TurnArticle key={t.id} role={t.role} id={t.id}>
               <MessageBubble message={t.message} />
+              {!t.message.isUser && t.message.citations?.length ? (
+                <CitationsFootnotes citations={t.message.citations} />
+              ) : null}
             </TurnArticle>
           ))}
         </ThreadViewport>
       )}
 
       {/* Chat Composer */}
-      <ArtworkComposer 
+      <ArtworkComposer
         artworkId={artworkId}
         artworkTitle={artworkTitle}
-        onSendMessage={(content) => {
-          const userMessage: ChatMessage = {
-            id: Date.now().toString(),
-            content,
-            isUser: true,
-            timestamp: new Date(),
-          };
-          setMessages(prev => [...prev, userMessage]);
-          setIsChatLoading(true);
-
-          // Simulate AI response (replace with actual API call)
-          setTimeout(() => {
-            const aiMessage: ChatMessage = {
-              id: (Date.now() + 1).toString(),
-              content: `This is a response about the artwork "${artworkTitle || 'this piece'}". In a real implementation, this would be an AI-generated response based on the artwork's data and context.`,
-              isUser: false,
-              timestamp: new Date(),
-            };
-            setMessages(prev => [...prev, aiMessage]);
-            setIsChatLoading(false);
-          }, 1000);
-        }}
+        onSendMessage={(content) => { void ask(content); }}
         isLoading={isChatLoading}
       />
     </>
