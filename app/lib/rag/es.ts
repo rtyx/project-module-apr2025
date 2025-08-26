@@ -3,7 +3,28 @@ import type { ChunkDoc } from "./types";
 
 export const ES_INDEX = "khz-chunks";
 
-function esClient() {
+export function buildFilterClauses(filters?: any) {
+  const must: any[] = [];
+  if (!filters) return must;
+  const addTerms = (field: string, val: any) => {
+    if (val == null) return;
+    const arr = Array.isArray(val) ? val : [val];
+    if (arr.length) must.push({ terms: { [field]: arr } });
+  };
+  const addTerm = (field: string, val: any) => {
+    if (val == null) return;
+    must.push({ term: { [field]: val } });
+  };
+  // supported filters
+  addTerms("type", filters.type);
+  addTerms("sourceId", filters.sourceId);
+  addTerms("lang", filters.lang);
+  if (filters.section) addTerms("section", filters.section);
+  // add more as needed
+  return must;
+}
+
+export function esClient() {
   const node = process.env.ES_URL!;
   const apiKey = process.env.ES_API_KEY;
   const username = process.env.ES_USERNAME;
@@ -42,20 +63,24 @@ export async function ensureIndex(dims: number): Promise<void> {
         personSort:{ type: "keyword" },
         categories:{ type: "keyword" },
         systematics:{ type: "keyword" },
+        section:        { type: "keyword" },
+        entities:        { type: "keyword" },
+        currentLocation:{ type: "text" },
+        creditline:     { type: "text" },
         embedding: { type: "dense_vector", dims, index: true, similarity: "cosine" }
       }
     }
   });
 }
 
-export async function bulkUpsert(docs: ChunkDoc[]): Promise<{ items: number }> {
+export async function bulkUpsert(docs: ChunkDoc[], refresh = false): Promise<{ items: number }> {
   if (!docs.length) return { items: 0 };
   const es = esClient();
   const body = docs.flatMap(d => [
     { index: { _index: ES_INDEX, _id: d.id } },
     d
   ]);
-  const resp = await es.bulk({ body, refresh: "wait_for" });
+  const resp = await es.bulk({ body, refresh: refresh ? "wait_for" : false });
   if (resp.errors) {
     const firstErr = resp.items.find((it: any) => it.index?.error)?.index?.error;
     throw new Error(`Bulk upsert had errors: ${JSON.stringify(firstErr)}`);
@@ -65,49 +90,51 @@ export async function bulkUpsert(docs: ChunkDoc[]): Promise<{ items: number }> {
 
 export async function lexicalSearch(q: string, k = 50, filters?: Record<string, any>) {
   const es = esClient();
-  const must: any[] = [];
-  if (filters?.type) must.push({ term: { type: filters.type } });
-  if (typeof filters?.onView === "boolean") must.push({ term: { onView: filters.onView } });
-  if (filters?.category) must.push({ term: { categories: filters.category } });
-  if (filters?.lang) must.push({ term: { lang: filters.lang } });
-  if (filters?.sourceId != null) must.push({ term: { sourceId: Number(filters.sourceId) } });
-
-  const res = await es.search({
-    index: ES_INDEX,
+  const must = buildFilterClauses(filters);
+  const body: any = {
     size: k,
     query: {
       bool: {
-        must,
-        should: [
-          { multi_match: { query: q, fields: ["chunk^3", "title^2", "personSort"] } }
+        must: [
+          {
+            multi_match: {
+              query: q,
+              fields: ["chunk^4", "title^2", "categories", "systematics"],
+              type: "most_fields"
+            }
+          }
         ],
-        minimum_should_match: 0
+        filter: must
       }
     },
     highlight: { fields: { chunk: {} } }
+  };
+
+  const res = await es.search({
+    index: ES_INDEX,
+    ...body
   });
   return res.hits;
 }
 
 export async function knnSearch(embedding: number[], k = 50, filters?: Record<string, any>) {
   const es = esClient();
-  const filter: any[] = [];
-  if (filters?.type) filter.push({ term: { type: filters.type } });
-  if (typeof filters?.onView === "boolean") filter.push({ term: { onView: filters.onView } });
-  if (filters?.category) filter.push({ term: { categories: filters.category } });
-  if (filters?.lang) filter.push({ term: { lang: filters.lang } });
-  if (filters?.sourceId != null) filter.push({ term: { sourceId: Number(filters.sourceId) } });
-
-  const res = await es.search({
-    index: ES_INDEX,
-    size: k,
+  const filter = { bool: { must: buildFilterClauses(filters) } };
+  const body: any = {
     knn: {
       field: "embedding",
       query_vector: embedding,
       k,
-      num_candidates: Math.max(100, k * 5),
-      filter: filter.length ? { bool: { must: filter } } : undefined
-    }
+      num_candidates: Math.max(k * 8, 200),
+      filter
+    },
+    _source: true,
+    size: k
+  };
+
+  const res = await es.search({
+    index: ES_INDEX,
+    ...body
   });
   return res.hits;
 }
@@ -129,4 +156,9 @@ export function rrfMerge(knn: any, bm25: any, k = 10, c = 60) {
     .sort((a, b) => b[1].score - a[1].score)
     .slice(0, k)
     .map(([id, v]) => ({ id, ...v }));
+}
+
+export async function refreshIndex(): Promise<void> {
+  const es = esClient();
+  await es.indices.refresh({ index: ES_INDEX });
 }
