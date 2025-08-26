@@ -47,17 +47,10 @@ export function ArtworkChatContainer({ artworkId, artworkTitle }: ArtworkChatCon
     setIsChatLoading(true);
 
     try {
-      const res = await fetch('/api/rag/answer', {
+      const res = await fetch(`/api/rag/answer/artwork/${encodeURIComponent(artworkId)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          q: content,
-          lang,
-          scope: { artworkId },               // <-- pin retrieval to this artwork
-          filters: { lang, type: 'artwork', sourceId: Number(artworkId) },
-          k: 8,
-          maxContextTokens: 2500
-        })
+        body: JSON.stringify({ q: content, lang })
       });
       if (!res.ok) throw new Error(await res.text());
       const json = await res.json() as { answer: string; citations: Citation[] };
