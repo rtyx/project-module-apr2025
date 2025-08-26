@@ -18,8 +18,8 @@ export async function POST(req: NextRequest) {
     if (!q) return new Response(JSON.stringify({ error: "Empty query" }), { status: 400 });
 
     const lang = pickLang(req, body?.lang);
-    const k = Number.isFinite(body?.k) ? body.k : 8;
-    const maxContextTokens = Number.isFinite(body?.maxContextTokens) ? body.maxContextTokens : 3000;
+    const k = Number.isFinite(body?.k) ? body.k : undefined;
+    const maxContextTokens = Number.isFinite(body?.maxContextTokens) ? body.maxContextTokens : undefined;
 
     const filters = { ...(body?.filters || {}) };
     if (!filters.lang) filters.lang = lang;
