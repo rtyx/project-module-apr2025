@@ -42,6 +42,10 @@ export function ArtworkComposer({ artworkId, artworkTitle, onSendMessage, isLoad
             minRows={1}
             maxRows={4}
             className={styles.chatInput}
+            classNames={{
+              input: styles.chatInput,
+              wrapper: styles.mantineWrapper
+            }}
             disabled={isLoading}
           />
         </div>
