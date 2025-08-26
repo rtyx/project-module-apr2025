@@ -70,6 +70,7 @@ export async function lexicalSearch(q: string, k = 50, filters?: Record<string, 
   if (typeof filters?.onView === "boolean") must.push({ term: { onView: filters.onView } });
   if (filters?.category) must.push({ term: { categories: filters.category } });
   if (filters?.lang) must.push({ term: { lang: filters.lang } });
+  if (filters?.sourceId != null) must.push({ term: { sourceId: Number(filters.sourceId) } });
 
   const res = await es.search({
     index: ES_INDEX,
@@ -95,6 +96,7 @@ export async function knnSearch(embedding: number[], k = 50, filters?: Record<st
   if (typeof filters?.onView === "boolean") filter.push({ term: { onView: filters.onView } });
   if (filters?.category) filter.push({ term: { categories: filters.category } });
   if (filters?.lang) filter.push({ term: { lang: filters.lang } });
+  if (filters?.sourceId != null) filter.push({ term: { sourceId: Number(filters.sourceId) } });
 
   const res = await es.search({
     index: ES_INDEX,

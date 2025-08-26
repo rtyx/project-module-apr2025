@@ -29,3 +29,4 @@ export async function chatComplete(messages: Array<{ role: "system" | "user"; co
   const content = json?.choices?.[0]?.message?.content;
   return typeof content === "string" ? content : "";
 }
+

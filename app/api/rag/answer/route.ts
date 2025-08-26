@@ -31,6 +31,12 @@ export async function POST(req: NextRequest) {
 
     const filters: Record<string, any> = { ...(body?.filters || {}) };
     if (!filters.lang) filters.lang = lang;
+    
+    // Inject artwork scoping if provided
+    if (body?.scope?.artworkId) {
+      filters.type = "artwork";
+      filters.sourceId = Number(body.scope.artworkId);
+    }
 
     // Embed the question
     const emb = new OpenAIEmbeddings(
@@ -102,3 +108,4 @@ export async function POST(req: NextRequest) {
     return new Response(JSON.stringify({ error: msg }), { status: 500 });
   }
 }
+
