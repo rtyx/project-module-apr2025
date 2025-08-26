@@ -1,6 +1,6 @@
 export function chunkText(text: string, opts: { size?: number; overlap?: number } = {}): string[] {
-  const size = opts.size ?? 1200;
-  const overlap = opts.overlap ?? 150;
+  const size = opts.size ?? 1400;
+  const overlap = opts.overlap ?? 100;
   const clean = (text || "")
     .replace(/\r/g, "")
     .replace(/\s+\n/g, "\n")
