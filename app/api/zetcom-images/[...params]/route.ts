@@ -2,11 +2,12 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { params: string[] } }
+  { params }: { params: Promise<{ params: string[] }> }
 ) {
   try {
     // Reconstruct the Zetcom URL path
-    const zetcomPath = params.params.join('/');
+    const { params: pathParams } = await params;
+    const zetcomPath = pathParams.join('/');
 
     // Get Zetcom credentials from environment
     const zetcomUsername = process.env.ZETCOM_USERNAME;

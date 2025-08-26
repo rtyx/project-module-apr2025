@@ -11,9 +11,9 @@ function pickLang(req: NextRequest, bodyLang?: Lang): Lang {
   return /^de\b/i.test(accept) ? "de" : "en";
 }
 
-export async function POST(req: NextRequest, ctx: { params: { id: string } }) {
+export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
   try {
-    const { id } = ctx.params;
+    const { id } = await ctx.params;
     const body = await req.json().catch(() => ({} as any));
     const q = String(body?.q ?? "").trim();
     if (!q) return new Response(JSON.stringify({ error: "Empty query" }), { status: 400 });
