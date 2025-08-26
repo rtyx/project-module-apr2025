@@ -47,10 +47,16 @@ export function ArtworkChatContainer({ artworkId, artworkTitle }: ArtworkChatCon
     setIsChatLoading(true);
 
     try {
+      // Keep a rolling history of the last ~8 turns
+      const turns = messages.slice(-8).map(m => ({
+        role: m.isUser ? "user" : "assistant",
+        content: m.content
+      }));
+
       const res = await fetch(`/api/rag/answer/artwork/${encodeURIComponent(artworkId)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ q: content, lang })
+        body: JSON.stringify({ q: content, lang, history: turns })
       });
       if (!res.ok) throw new Error(await res.text());
       const json = await res.json() as { answer: string; citations: Citation[] };
