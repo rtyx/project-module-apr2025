@@ -14,6 +14,14 @@ export interface ChunkDoc {
   personSort?: string;
   categories?: string[];
   systematics?: string[];
+  section?: "facts" | "description" | "exhibition" | "provenance" | "literature" | "identifiers" | "people" | "bio" | "works" | "raw-lite" | "full" | "provenance-actors";
+  entities?: string[];
+  currentLocation?: string;
+  creditline?: string;
+  materialTechnique?: string;
+  dimensions?: string;
+  date?: string;
+  titleDate?: string;
   embedding?: number[];
 }
 
