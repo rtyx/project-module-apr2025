@@ -1,5 +1,5 @@
-export type Lang = "en" | "de";
-export type SourceType = "artwork" | "person";
+export type Lang = 'en' | 'de';
+export type SourceType = 'artwork' | 'person';
 
 export interface ChunkDoc {
   id: string;
@@ -14,7 +14,20 @@ export interface ChunkDoc {
   personSort?: string;
   categories?: string[];
   systematics?: string[];
-  section?: "facts" | "description" | "exhibition" | "provenance" | "literature" | "identifiers" | "people" | "bio" | "works" | "raw-lite" | "full" | "provenance-actors" | "overview";
+  section?:
+    | 'facts'
+    | 'description'
+    | 'exhibition'
+    | 'provenance'
+    | 'literature'
+    | 'identifiers'
+    | 'people'
+    | 'bio'
+    | 'works'
+    | 'raw-lite'
+    | 'full'
+    | 'provenance-actors'
+    | 'overview';
   entities?: string[];
   currentLocation?: string;
   creditline?: string;
