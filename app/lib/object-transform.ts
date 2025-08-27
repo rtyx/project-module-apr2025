@@ -172,68 +172,92 @@ export function toArtwork(src: any, lang: Lang = "en"): Artwork {
                 ? src.ObjContentDescriptionGrp 
                 : [src.ObjContentDescriptionGrp];
             
-            // Collect all available data from all content groups
-            let artisticCurrency: string | undefined;
-            let keywords: string[] | null = null;
-            let placeGND: string | null = null;
-            let person: string | undefined;
-            let type: string | undefined;
+            // Transform each content group into individual items
+            const items: Array<{
+                type: 'artisticCurrency' | 'keyword' | 'placeGND' | 'person';
+                label: string;
+                value: string;
+                filterKey: string;
+            }> = [];
             
             for (const group of contentGroups) {
                 // Artistic Currency
-                if (!artisticCurrency) {
-                    artisticCurrency = fromVoc(group?.ObjArtisticCurrencVoc, lang)?.label;
+                if (group?.ObjArtisticCurrencVoc) {
+                    const label = fromVoc(group.ObjArtisticCurrencVoc, lang)?.label;
+                    if (label) {
+                        items.push({
+                            type: 'artisticCurrency',
+                            label,
+                            value: label,
+                            filterKey: lang === 'de' ? 'art_currenc_de_ss' : 'art_currenc_en_ss'
+                        });
+                    }
                 }
                 
-                // Keywords - collect from all groups
+                // Keywords
                 if (group?.ObjKeyWordVoc) {
                     const raw = group.ObjKeyWordVoc;
                     if (typeof raw === "string") {
-                        if (!keywords) keywords = [raw];
-                        else if (Array.isArray(keywords)) keywords.push(raw);
-                        else keywords = [keywords, raw];
+                        items.push({
+                            type: 'keyword',
+                            label: raw,
+                            value: raw,
+                            filterKey: lang === 'de' ? 'key_word_de_ss' : 'key_word_en_ss'
+                        });
                     } else if (raw && typeof raw === "object") {
-                        // Try to get the label in the current language
                         const label = pickLang(raw as any, "LabelTxt", lang);
                         if (label) {
-                            if (!keywords) keywords = [label];
-                            else if (Array.isArray(keywords)) keywords.push(label);
-                            else keywords = [keywords, label];
+                            items.push({
+                                type: 'keyword',
+                                label,
+                                value: label,
+                                filterKey: lang === 'de' ? 'key_word_de_ss' : 'key_word_en_ss'
+                            });
                         } else {
                             // Fallback to any available label
                             const fallbackLabel = pickFirstString(raw as any, "LabelTxt_en", "LabelTxt_de", "LabelTxt");
                             if (fallbackLabel) {
-                                if (!keywords) keywords = [fallbackLabel];
-                                else if (Array.isArray(keywords)) keywords.push(fallbackLabel);
-                                else keywords = [keywords, fallbackLabel];
+                                items.push({
+                                    type: 'keyword',
+                                    label: fallbackLabel,
+                                    value: fallbackLabel,
+                                    filterKey: lang === 'de' ? 'key_word_de_ss' : 'key_word_en_ss'
+                                });
                             }
                         }
                     }
                 }
                 
                 // Place GND
-                if (!placeGND) {
-                    placeGND = fromVoc(group?.ObjPlaceGNDVoc, lang)?.label ?? null;
+                if (group?.ObjPlaceGNDVoc) {
+                    const label = fromVoc(group.ObjPlaceGNDVoc, lang)?.label;
+                    if (label) {
+                        items.push({
+                            type: 'placeGND',
+                            label,
+                            value: label,
+                            filterKey: lang === 'de' ? 'place_gnd_de_ss' : 'place_gnd_en_ss'
+                        });
+                    }
                 }
                 
                 // Person
-                if (!person) {
-                    person = pickLang(group, "ObjPersonTxt", lang);
+                if (group?.ObjPersonTxt) {
+                    const personText = pickLang(group, "ObjPersonTxt", lang);
+                    if (personText && personText.trim()) {
+                        items.push({
+                            type: 'person',
+                            label: personText,
+                            value: personText,
+                            filterKey: lang === 'de' ? 'key_word_de_ss' : 'key_word_en_ss'
+                        });
+                    }
                 }
                 
-                // Type
-                if (!type) {
-                    type = fromVoc(group?.ObjTypeVoc, lang)?.label;
-                }
+                // Note: ObjTypeVoc is excluded as it contains metadata descriptors, not actual content
             }
             
-            return {
-                artisticCurrency,
-                keywords,
-                placeGND,
-                person,
-                type,
-            };
+            return items;
         })(),
     };
 }/** Persons */

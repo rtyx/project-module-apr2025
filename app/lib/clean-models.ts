@@ -197,12 +197,11 @@ export interface CurrentLocationDetail {
 }
 
 export interface ContentDescription {
-  artisticCurrency?: string;
-  keywords?: string[] | null;
-  placeGND?: string | null;
-  person?: string;
-  type?: string;
-}
+  type: 'artisticCurrency' | 'keyword' | 'placeGND' | 'person';
+  label: string;
+  value: string;
+  filterKey: string;
+}[]
 
 export interface Artwork {
   id: number;

@@ -7,49 +7,7 @@ interface ArtworkContentDescriptionsProps {
 }
 
 export function ArtworkContentDescriptions({ contentDescription }: ArtworkContentDescriptionsProps) {
-
-  // Collect all items into a flat array
-  const allItems: Array<{ text: string; type: 'keyword' | 'artisticCurrency' | 'place' | 'type'; queryParam: string }> = [];
-
-  // Add keywords
-  if (contentDescription.keywords && contentDescription.keywords.length > 0) {
-    contentDescription.keywords.forEach(keyword => {
-      allItems.push({
-        text: keyword,
-        type: 'keyword',
-        queryParam: 'keywords'
-      });
-    });
-  }
-
-  // Add artistic currency
-  if (contentDescription.artisticCurrency) {
-    allItems.push({
-      text: contentDescription.artisticCurrency,
-      type: 'artisticCurrency',
-      queryParam: 'movements'
-    });
-  }
-
-  // Add place GND
-  if (contentDescription.placeGND) {
-    allItems.push({
-      text: contentDescription.placeGND,
-      type: 'place',
-      queryParam: 'places'
-    });
-  }
-
-  // Add type
-  if (contentDescription.type && contentDescription.type !== 'Unbekannt') {
-    allItems.push({
-      text: contentDescription.type,
-      type: 'type',
-      queryParam: 'types'
-    });
-  }
-
-  if (allItems.length === 0) {
+  if (!contentDescription || contentDescription.length === 0) {
     return null;
   }
 
@@ -59,10 +17,10 @@ export function ArtworkContentDescriptions({ contentDescription }: ArtworkConten
         Stichworte
       </Text>
       <Group gap="xs" mt={8}>
-        {allItems.map((item, index) => (
+        {contentDescription.map((item, index) => (
           <Link
             key={index}
-            href={`/artworks?${item.queryParam}=${encodeURIComponent(item.text)}`}
+            href={`/de/collection?ff=%7B%22${item.filterKey}%22%3A%5B%22${encodeURIComponent(item.value)}%22%5D%7D`}
             style={{ textDecoration: 'none' }}
           >
             <Chip
@@ -72,7 +30,7 @@ export function ArtworkContentDescriptions({ contentDescription }: ArtworkConten
               darkHidden
               style={{ cursor: 'pointer' }}
             >
-              {item.text}
+              {item.label}
             </Chip>
             <Chip
               variant="light"
@@ -81,7 +39,7 @@ export function ArtworkContentDescriptions({ contentDescription }: ArtworkConten
               lightHidden
               style={{ cursor: 'pointer' }}
             >
-              {item.text}
+              {item.label}
             </Chip>
           </Link>
         ))}
