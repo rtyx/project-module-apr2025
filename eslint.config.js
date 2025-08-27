@@ -17,6 +17,38 @@ export default [
       'react-refresh': reactRefreshPlugin,
       prettier: prettierPlugin,
     },
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: {
+        // Jest globals
+        describe: 'readonly',
+        it: 'readonly',
+        test: 'readonly',
+        expect: 'readonly',
+        beforeEach: 'readonly',
+        afterEach: 'readonly',
+        beforeAll: 'readonly',
+        afterAll: 'readonly',
+        jest: 'readonly',
+        // Node.js globals
+        process: 'readonly',
+        module: 'readonly',
+        require: 'readonly',
+        // Browser globals
+        self: 'readonly',
+        // MongoDB shell globals
+        db: 'readonly',
+        print: 'readonly',
+        // URLSearchParams for tests
+        URLSearchParams: 'readonly',
+      },
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true,
+        },
+      },
+    },
     rules: {
       // Next.js specific rules
       '@next/next/no-html-link-for-pages': 'error',
@@ -51,6 +83,35 @@ export default [
         ecmaFeatures: {
           jsx: true,
         },
+      },
+    },
+  },
+  {
+    files: ['**/*.js', '**/*.mjs'],
+    languageOptions: {
+      parserOptions: {
+        ecmaVersion: 'latest',
+        sourceType: 'module',
+      },
+    },
+  },
+  {
+    files: ['**/*.config.js', '**/*.config.mjs', '**/*.setup.js'],
+    languageOptions: {
+      globals: {
+        module: 'readonly',
+        require: 'readonly',
+        exports: 'readonly',
+        process: 'readonly',
+      },
+    },
+  },
+  {
+    files: ['mongodb/**/*.js'],
+    languageOptions: {
+      globals: {
+        db: 'readonly',
+        print: 'readonly',
       },
     },
   },
