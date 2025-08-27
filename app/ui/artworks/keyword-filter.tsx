@@ -9,8 +9,9 @@ interface KeywordFilterProps {
 
 export function KeywordFilter({ value, onChange }: KeywordFilterProps) {
   const { data: keywords, isLoading } = useKeywords();
-  
-  const options = keywords?.data?.map((keyword: any) => keyword?.name).filter(Boolean) || [];
+
+  const options =
+    keywords?.data?.map((keyword: any) => keyword?.name).filter(Boolean) || [];
 
   return (
     <MultiSelect

@@ -37,7 +37,9 @@ export async function getDb(): Promise<Db> {
   return client.db(process.env.MONGODB_DB_NAME || 'gazing_head');
 }
 
-export async function getCollection<T extends Document>(collectionName: string) {
+export async function getCollection<T extends Document>(
+  collectionName: string
+) {
   const db = await getDb();
   return db.collection<T>(collectionName);
 }

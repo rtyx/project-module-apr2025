@@ -25,7 +25,6 @@ export function ArtworkDetailAttribute({
   queryParam?: string;
   persons?: number[];
 }) {
-
   if (
     !value ||
     (typeof value === 'string' && value.length === 0) ||
@@ -37,16 +36,16 @@ export function ArtworkDetailAttribute({
   // Special handling for person names - make them clickable links
   const renderPersonNames = (displayText: string, personIds: number[]) => {
     if (!personIds || personIds.length === 0) {
-          return (
-      <>
-        <Text size="sm" c="gray.7" darkHidden>
-          {displayText}
-        </Text>
-        <Text size="sm" c="gray.3" lightHidden>
-          {displayText}
-        </Text>
-      </>
-    );
+      return (
+        <>
+          <Text size="sm" c="gray.7" darkHidden>
+            {displayText}
+          </Text>
+          <Text size="sm" c="gray.3" lightHidden>
+            {displayText}
+          </Text>
+        </>
+      );
     }
 
     // Split the display text by common separators and create clickable links
@@ -59,31 +58,31 @@ export function ArtworkDetailAttribute({
       <>
         <Text size="sm" c="gray.7" darkHidden>
           {parts.map((part, index) => {
-          // Find the corresponding person ID (this is a simplified approach)
-          // In a real implementation, you might want to map names to IDs more precisely
-          const personId = personIds[index] || personIds[0];
+            // Find the corresponding person ID (this is a simplified approach)
+            // In a real implementation, you might want to map names to IDs more precisely
+            const personId = personIds[index] || personIds[0];
 
-          if (personId) {
+            if (personId) {
+              return (
+                <span key={index}>
+                  {index > 0 && ', '}
+                  <Link
+                    href={`/persons/${personId}`}
+                    style={{ color: 'inherit', textDecoration: 'underline' }}
+                  >
+                    {part}
+                  </Link>
+                </span>
+              );
+            }
+
             return (
               <span key={index}>
                 {index > 0 && ', '}
-                <Link
-                  href={`/persons/${personId}`}
-                  style={{ color: 'inherit', textDecoration: 'underline' }}
-                >
-                  {part}
-                </Link>
+                {part}
               </span>
             );
-          }
-
-          return (
-            <span key={index}>
-              {index > 0 && ', '}
-              {part}
-            </span>
-          );
-        })}
+          })}
         </Text>
         <Text size="sm" c="gray.3" lightHidden>
           {parts.map((part, index) => {

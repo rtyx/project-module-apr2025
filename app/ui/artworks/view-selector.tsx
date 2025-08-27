@@ -1,4 +1,9 @@
-import { Button, MantineSize, Tooltip, useMantineColorScheme } from '@mantine/core';
+import {
+  Button,
+  MantineSize,
+  Tooltip,
+  useMantineColorScheme,
+} from '@mantine/core';
 import { IconLayoutGrid, IconListDetails } from '@tabler/icons-react';
 
 interface ViewSelectorProps {

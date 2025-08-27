@@ -1,4 +1,4 @@
-import type { ZetcomConfig, } from './types';
+import type { ZetcomConfig } from './types';
 
 /**
  * Minimal Zetcom API Client

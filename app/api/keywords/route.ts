@@ -20,13 +20,13 @@ export async function GET(request: NextRequest) {
 
     // Get count of artworks for each keyword
     const keywordsWithCounts = await Promise.all(
-      keywords.map(async (keyword) => {
+      keywords.map(async keyword => {
         const count = await artworksCollection.countDocuments({
-          'ObjContentDescriptionGrp': {
+          ObjContentDescriptionGrp: {
             $elemMatch: {
-              'ObjKeyWordVoc.LabelTxt_de': keyword.name_de
-            }
-          }
+              'ObjKeyWordVoc.LabelTxt_de': keyword.name_de,
+            },
+          },
         });
 
         return {

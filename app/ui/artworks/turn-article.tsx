@@ -10,11 +10,7 @@ interface TurnArticleProps {
 
 export function TurnArticle({ role, id, children }: TurnArticleProps) {
   return (
-    <article 
-      className={styles.turnArticle} 
-      data-role={role} 
-      data-turn-id={id}
-    >
+    <article className={styles.turnArticle} data-role={role} data-turn-id={id}>
       {children}
     </article>
   );

@@ -1,7 +1,20 @@
 import { SearchModal } from '@/app/ui/search-modal';
 import { ThemeSwitcher } from '@/app/ui/theme-switcher';
-import { Box, Button, Group, Stack, Text, useMantineColorScheme, useMantineTheme, } from '@mantine/core';
-import { IconHeart, IconPalette, IconSearch, IconUsers } from '@tabler/icons-react';
+import {
+  Box,
+  Button,
+  Group,
+  Stack,
+  Text,
+  useMantineColorScheme,
+  useMantineTheme,
+} from '@mantine/core';
+import {
+  IconHeart,
+  IconPalette,
+  IconSearch,
+  IconUsers,
+} from '@tabler/icons-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import styles from './sidebar.module.css';

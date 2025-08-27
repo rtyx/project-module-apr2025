@@ -12,8 +12,10 @@ export function ArtisticMovementFilter({
   onChange,
 }: ArtisticMovementFilterProps) {
   const { data: movements, isLoading } = useMovements();
-  
-  const options = movements?.data?.map((movement: any) => movement?.name).filter(Boolean) || [];
+
+  const options =
+    movements?.data?.map((movement: any) => movement?.name).filter(Boolean) ||
+    [];
 
   return (
     <MultiSelect

@@ -1,6 +1,15 @@
 'use client';
 
-import { Anchor, Card, Container, Image, SimpleGrid, Stack, Text, Title, } from '@mantine/core';
+import {
+  Anchor,
+  Card,
+  Container,
+  Image,
+  SimpleGrid,
+  Stack,
+  Text,
+  Title,
+} from '@mantine/core';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import classes from './themes-grid.module.css';

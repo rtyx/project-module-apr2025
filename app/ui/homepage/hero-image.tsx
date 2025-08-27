@@ -64,7 +64,11 @@ export function HeroImage({ artworkId }: HeroImageProps) {
     <Box>
       <Box className={classes.heroContainer}>
         <Image
-          src={"/api/zetcom-images/" + artwork?.mainImage?.items?.[0]?.thumbnails?.[0]?.sizes?.extraLargeUri}
+          src={
+            '/api/zetcom-images/' +
+            artwork?.mainImage?.items?.[0]?.thumbnails?.[0]?.sizes
+              ?.extraLargeUri
+          }
           alt={
             artwork
               ? `${artwork.people?.items?.[0]?.label}, ${artwork.title}, ${artwork.date}`

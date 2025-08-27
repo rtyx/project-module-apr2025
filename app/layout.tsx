@@ -26,9 +26,7 @@ export default function RootLayout({ children }: { children: any }) {
       </head>
       <body>
         <Providers>
-          <AppShellWrapper>
-            {children}
-          </AppShellWrapper>
+          <AppShellWrapper>{children}</AppShellWrapper>
         </Providers>
       </body>
     </html>

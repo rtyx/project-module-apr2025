@@ -1,4 +1,10 @@
-import { ActionIcon, Box, Group, Text, useMantineColorScheme } from '@mantine/core';
+import {
+  ActionIcon,
+  Box,
+  Group,
+  Text,
+  useMantineColorScheme,
+} from '@mantine/core';
 import { IconX } from '@tabler/icons-react';
 import { ReactNode } from 'react';
 

@@ -2,7 +2,13 @@
 
 import { CloudBackground } from '@/app/ui/artworks/cloud-background';
 import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
-import { FavoritesSection, Footer, HeroImage, HeroSection, ThemesGrid, } from '@/app/ui/homepage';
+import {
+  FavoritesSection,
+  Footer,
+  HeroImage,
+  HeroSection,
+  ThemesGrid,
+} from '@/app/ui/homepage';
 
 export default function Homepage() {
   return (

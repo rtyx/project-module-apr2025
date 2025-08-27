@@ -1,9 +1,9 @@
 export interface Citation {
   n: number;
   id: string;
-  type: "artwork" | "person";
+  type: 'artwork' | 'person';
   sourceId: number;
-  lang: "en" | "de";
+  lang: 'en' | 'de';
   title?: string;
   score?: number;
 }

@@ -1,6 +1,18 @@
 import { ReactNode } from 'react';
-import { ActionIcon, Autocomplete, CloseButton, MultiSelect, Popover, Tooltip, } from '@mantine/core';
-import { useCategories, useKeywords, useMovements, usePersons, } from '@/app/lib/hooks/use-cached-data';
+import {
+  ActionIcon,
+  Autocomplete,
+  CloseButton,
+  MultiSelect,
+  Popover,
+  Tooltip,
+} from '@mantine/core';
+import {
+  useCategories,
+  useKeywords,
+  useMovements,
+  usePersons,
+} from '@/app/lib/hooks/use-cached-data';
 
 interface BaseFilterProps {
   placeholder: string;

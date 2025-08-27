@@ -13,10 +13,7 @@ export function CategoriesChip({ categories, onClear }: CategoriesChipProps) {
   }
 
   const icon = (
-    <IconTag
-      size={18}
-      style={{ color: 'var(--mantine-color-gray-6)' }}
-    />
+    <IconTag size={18} style={{ color: 'var(--mantine-color-gray-6)' }} />
   );
 
   const formatCategories = () => {

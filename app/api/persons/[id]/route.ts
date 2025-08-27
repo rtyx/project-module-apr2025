@@ -1,5 +1,5 @@
 import { toPersonExpanded } from '@/app/lib/person-transform';
-import type { RawPersonDoc } from "@/app/lib/types";
+import type { RawPersonDoc } from '@/app/lib/types';
 import { getCollection } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -20,9 +20,11 @@ export async function GET(
 
     // Fetch person data from MongoDB
     const collection = await getCollection('persons');
-    
+
     // Find the person by ID
-    const personData = await collection.findOne({ Id: parseInt(id) }) as RawPersonDoc | null;
+    const personData = (await collection.findOne({
+      Id: parseInt(id),
+    })) as RawPersonDoc | null;
 
     if (!personData) {
       return NextResponse.json(

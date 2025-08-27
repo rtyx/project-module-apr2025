@@ -1,4 +1,4 @@
-import { toArtwork } from "@/app/lib/object-transform";
+import { toArtwork } from '@/app/lib/object-transform';
 import type { Obj } from '@/app/lib/types';
 import { getCollection } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
@@ -20,9 +20,11 @@ export async function GET(
 
     // Fetch artwork data from MongoDB
     const collection = await getCollection('artworks');
-    
+
     // Find the artwork by ID
-    const objData = await collection.findOne({ Id: parseInt(id) }) as Obj | null;
+    const objData = (await collection.findOne({
+      Id: parseInt(id),
+    })) as Obj | null;
 
     if (!objData) {
       return NextResponse.json(

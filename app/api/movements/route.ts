@@ -12,7 +12,8 @@ export async function GET(request: NextRequest) {
   try {
     // Get artistic movements from MongoDB
     const db = await getDb();
-    const movementsCollection = db.collection<MovementDocument>('artistic_movements');
+    const movementsCollection =
+      db.collection<MovementDocument>('artistic_movements');
     const artworksCollection = db.collection('artworks');
 
     // Get all artistic movements
@@ -20,13 +21,13 @@ export async function GET(request: NextRequest) {
 
     // Get count of artworks for each movement
     const movementsWithCounts = await Promise.all(
-      movements.map(async (movement) => {
+      movements.map(async movement => {
         const count = await artworksCollection.countDocuments({
-          'ObjContentDescriptionGrp': {
+          ObjContentDescriptionGrp: {
             $elemMatch: {
-              'ObjArtisticCurrencVoc.LabelTxt_de': movement.name_de
-            }
-          }
+              'ObjArtisticCurrencVoc.LabelTxt_de': movement.name_de,
+            },
+          },
         });
 
         return {

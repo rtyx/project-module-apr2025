@@ -21,16 +21,16 @@ export function ArtworkPeopleList({ people }: ArtworkPeopleListProps) {
         return (
           <span key={index}>
             {index > 0 && ', '}
-                            <Link
-                  href={`/persons/${personId}`}
-                  style={{
-                    color: 'inherit',
-                    textDecoration: 'none',
-                  }}
-                  className={styles.personLink}
-                >
-                  {personLabel}
-                </Link>
+            <Link
+              href={`/persons/${personId}`}
+              style={{
+                color: 'inherit',
+                textDecoration: 'none',
+              }}
+              className={styles.personLink}
+            >
+              {personLabel}
+            </Link>
             {person.date && (
               <Text
                 span

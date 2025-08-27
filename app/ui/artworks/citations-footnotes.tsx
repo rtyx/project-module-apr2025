@@ -1,6 +1,6 @@
-"use client";
+'use client';
 import { Stack, Text } from '@mantine/core';
-import type { Citation } from "./types";
+import type { Citation } from './types';
 
 export function CitationsFootnotes({ citations }: { citations: Citation[] }) {
   if (!citations?.length) return null;
@@ -8,7 +8,8 @@ export function CitationsFootnotes({ citations }: { citations: Citation[] }) {
     <Stack gap="xs" mt="xs">
       {citations.map(c => (
         <Text key={c.n} size="xs" c="dimmed">
-          [{c.n}] {c.type}:{c.sourceId} {c.title ? `— ${c.title}` : ""} ({c.lang})
+          [{c.n}] {c.type}:{c.sourceId} {c.title ? `— ${c.title}` : ''} (
+          {c.lang})
         </Text>
       ))}
     </Stack>

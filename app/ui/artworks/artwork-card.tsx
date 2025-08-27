@@ -50,15 +50,15 @@ export function ArtworkCard({
           <Box className={styles.overlay}>
             <Group gap="xs" className={styles.buttonsGroup}>
               {artwork.imageUrl && (
-                  <IIIFViewerButton
-                    artworkId={artwork.id.toString()}
-                    size="sm"
-                    variant="transparent"
-                    className={styles.whiteHeart}
-                    showTooltip={true}
-                    tooltipLabel="Hochauflösende Ansicht"
-                  />
-                )}
+                <IIIFViewerButton
+                  artworkId={artwork.id.toString()}
+                  size="sm"
+                  variant="transparent"
+                  className={styles.whiteHeart}
+                  showTooltip={true}
+                  tooltipLabel="Hochauflösende Ansicht"
+                />
+              )}
               <FavoriteButton
                 artworkId={artwork.id.toString()}
                 size="sm"

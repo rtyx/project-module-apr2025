@@ -6,7 +6,6 @@ interface ArtworkProvenanceProps {
 }
 
 export function ArtworkProvenance({ ownership }: ArtworkProvenanceProps) {
-
   if (!ownership || ownership.length === 0) {
     return null;
   }
@@ -33,7 +32,11 @@ export function ArtworkProvenance({ ownership }: ArtworkProvenanceProps) {
           >
             {entry.provenance}
             {entry.source && (
-              <Text size="xs" c="dimmed" style={{ display: 'block', marginTop: '2px' }}>
+              <Text
+                size="xs"
+                c="dimmed"
+                style={{ display: 'block', marginTop: '2px' }}
+              >
                 Quelle: {entry.source}
               </Text>
             )}

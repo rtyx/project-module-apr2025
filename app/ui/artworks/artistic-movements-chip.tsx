@@ -6,17 +6,17 @@ interface ArtisticMovementsChipProps {
   onClear: () => void;
 }
 
-export function ArtisticMovementsChip({ artisticMovements, onClear }: ArtisticMovementsChipProps) {
+export function ArtisticMovementsChip({
+  artisticMovements,
+  onClear,
+}: ArtisticMovementsChipProps) {
   // Don't render if no artistic movements are selected
   if (!artisticMovements || artisticMovements.length === 0) {
     return null;
   }
 
   const icon = (
-    <IconPalette
-      size={18}
-      style={{ color: 'var(--mantine-color-gray-6)' }}
-    />
+    <IconPalette size={18} style={{ color: 'var(--mantine-color-gray-6)' }} />
   );
 
   const formatMovements = () => {

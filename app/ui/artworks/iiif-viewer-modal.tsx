@@ -1,7 +1,16 @@
 'use client';
 
 import type { Artwork } from '@/app/lib/clean-models';
-import { ActionIcon, Alert, Box, Group, LoadingOverlay, Modal, Stack, Text, } from '@mantine/core';
+import {
+  ActionIcon,
+  Alert,
+  Box,
+  Group,
+  LoadingOverlay,
+  Modal,
+  Stack,
+  Text,
+} from '@mantine/core';
 import { IconX } from '@tabler/icons-react';
 import { useEffect, useState } from 'react';
 import { IIIFViewer } from './iiif-viewer';
@@ -162,7 +171,9 @@ export function IIIFViewerModal({
 
   // Check if we have multimedia items with high-resolution images
   const hasHighResImage =
-    artwork.mainImage && artwork.mainImage.items && artwork.mainImage.items.length > 0;
+    artwork.mainImage &&
+    artwork.mainImage.items &&
+    artwork.mainImage.items.length > 0;
 
   if (!hasHighResImage) {
     return (
@@ -262,7 +273,9 @@ export function IIIFViewerModal({
           showControls={true}
           showFullscreenButton={false} // Already fullscreen
           fallbackImageUrl={
-            artwork.mainImage && artwork.mainImage.items && artwork.mainImage.items.length > 0
+            artwork.mainImage &&
+            artwork.mainImage.items &&
+            artwork.mainImage.items.length > 0
               ? `/api/zetcom-images/${artwork.mainImage.items[0].thumbnails[0].sizes.extraLargeUri}`
               : undefined
           }

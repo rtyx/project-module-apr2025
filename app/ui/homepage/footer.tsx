@@ -1,6 +1,16 @@
 'use client';
 
-import { Anchor, Box, Container, Divider, Group, Image, SimpleGrid, Stack, Text, } from '@mantine/core';
+import {
+  Anchor,
+  Box,
+  Container,
+  Divider,
+  Group,
+  Image,
+  SimpleGrid,
+  Stack,
+  Text,
+} from '@mantine/core';
 import Link from 'next/link';
 import classes from './footer.module.css';
 

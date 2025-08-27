@@ -7,10 +7,12 @@ export { default as clientPromise, getCollection, getDb } from './client';
 export function validateMongoConfig() {
   const required = ['MONGODB_URI', 'MONGODB_DB_NAME'];
   const missing = required.filter(key => !process.env[key]);
-  
+
   if (missing.length > 0) {
-    throw new Error(`Missing required MongoDB environment variables: ${missing.join(', ')}`);
+    throw new Error(
+      `Missing required MongoDB environment variables: ${missing.join(', ')}`
+    );
   }
-  
+
   return true;
 }

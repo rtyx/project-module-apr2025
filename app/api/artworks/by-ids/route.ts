@@ -46,7 +46,9 @@ export async function GET(request: Request) {
             .filter((cd: any) => cd.type === 'artisticCurrency')
             .map((cd: any) => cd.label),
           place:
-            artwork.contentDescriptions.find((cd: any) => cd.type === 'placeGND')?.label || null,
+            artwork.contentDescriptions.find(
+              (cd: any) => cd.type === 'placeGND'
+            )?.label || null,
         };
 
         // TODO: Add image URL handling for Zetcom API integration

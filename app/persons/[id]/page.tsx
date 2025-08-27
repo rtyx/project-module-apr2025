@@ -1,7 +1,16 @@
 import type { PersonExpanded } from '@/app/lib/person-transform';
 import { BackButton } from '@/app/ui/button';
 import { PersonArtworksSection } from '@/app/ui/persons';
-import { Box, Container, Divider, Group, Space, Stack, Text, Title, } from '@mantine/core';
+import {
+  Box,
+  Container,
+  Divider,
+  Group,
+  Space,
+  Stack,
+  Text,
+  Title,
+} from '@mantine/core';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -90,9 +99,7 @@ export default async function PersonPage({ params }: PersonPageProps) {
           {/* Person header */}
           <Group justify="space-between" align="flex-start">
             <Stack gap="xs">
-              <Title order={1}>
-                {person.name || 'Unknown Person'}
-              </Title>
+              <Title order={1}>{person.name || 'Unknown Person'}</Title>
               {person.date && (
                 <Text size="sm" c="dimmed">
                   {person.date}
@@ -109,9 +116,9 @@ export default async function PersonPage({ params }: PersonPageProps) {
             {person.gnd && (
               <Box>
                 <Text>
-                  <a 
-                    href={person.gnd.href} 
-                    target="_blank" 
+                  <a
+                    href={person.gnd.href}
+                    target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: 'inherit', textDecoration: 'underline' }}
                   >
@@ -126,15 +133,18 @@ export default async function PersonPage({ params }: PersonPageProps) {
                   // Extract URL from HTML if present
                   const urlMatch = address.html?.match(/href="([^"]+)"/);
                   const url = urlMatch?.[1];
-                  
+
                   return (
                     <Text key={index}>
                       {url ? (
-                        <a 
-                          href={url} 
-                          target="_blank" 
+                        <a
+                          href={url}
+                          target="_blank"
                           rel="noopener noreferrer"
-                          style={{ color: 'inherit', textDecoration: 'underline' }}
+                          style={{
+                            color: 'inherit',
+                            textDecoration: 'underline',
+                          }}
                         >
                           {address.text || 'External Link'}
                         </a>

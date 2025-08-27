@@ -1,4 +1,8 @@
-import type { SolrArtwork, SolrSearchParams, SolrSearchResponse, } from './types';
+import type {
+  SolrArtwork,
+  SolrSearchParams,
+  SolrSearchResponse,
+} from './types';
 
 /**
  * Solr Client for Kunsthaus Zürich Collection

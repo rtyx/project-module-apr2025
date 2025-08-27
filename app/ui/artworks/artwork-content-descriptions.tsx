@@ -6,7 +6,9 @@ interface ArtworkContentDescriptionsProps {
   contentDescription: ContentDescription;
 }
 
-export function ArtworkContentDescriptions({ contentDescription }: ArtworkContentDescriptionsProps) {
+export function ArtworkContentDescriptions({
+  contentDescription,
+}: ArtworkContentDescriptionsProps) {
   if (!contentDescription || contentDescription.length === 0) {
     return null;
   }

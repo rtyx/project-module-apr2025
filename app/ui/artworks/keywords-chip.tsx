@@ -13,10 +13,7 @@ export function KeywordsChip({ keywords, onClear }: KeywordsChipProps) {
   }
 
   const icon = (
-    <IconSearch
-      size={18}
-      style={{ color: 'var(--mantine-color-gray-6)' }}
-    />
+    <IconSearch size={18} style={{ color: 'var(--mantine-color-gray-6)' }} />
   );
 
   const formatKeywords = () => {

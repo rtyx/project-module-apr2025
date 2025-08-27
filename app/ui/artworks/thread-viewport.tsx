@@ -7,9 +7,5 @@ interface ThreadViewportProps {
 }
 
 export function ThreadViewport({ children }: ThreadViewportProps) {
-  return (
-    <div className={styles.threadViewport}>
-      {children}
-    </div>
-  );
+  return <div className={styles.threadViewport}>{children}</div>;
 }

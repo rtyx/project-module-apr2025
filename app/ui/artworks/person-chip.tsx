@@ -14,10 +14,7 @@ export function PersonChip({ personId, personName, onClear }: PersonChipProps) {
   }
 
   const icon = (
-    <IconUser
-      size={18}
-      style={{ color: 'var(--mantine-color-gray-6)' }}
-    />
+    <IconUser size={18} style={{ color: 'var(--mantine-color-gray-6)' }} />
   );
 
   return (

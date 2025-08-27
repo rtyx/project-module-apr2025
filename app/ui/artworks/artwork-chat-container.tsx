@@ -13,12 +13,15 @@ interface ArtworkChatContainerProps {
   artworkTitle?: string;
 }
 
-function detectLang(): "en" | "de" {
-  if (typeof navigator === "undefined") return "en";
-  return /^de\b/i.test(navigator.language || "") ? "de" : "en";
+function detectLang(): 'en' | 'de' {
+  if (typeof navigator === 'undefined') return 'en';
+  return /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
 }
 
-export function ArtworkChatContainer({ artworkId, artworkTitle }: ArtworkChatContainerProps) {
+export function ArtworkChatContainer({
+  artworkId,
+  artworkTitle,
+}: ArtworkChatContainerProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isChatLoading, setIsChatLoading] = useState(false);
   const lang = useMemo(detectLang, []);
@@ -26,14 +29,23 @@ export function ArtworkChatContainer({ artworkId, artworkTitle }: ArtworkChatCon
   const turns: Turn[] = [
     ...messages.map(msg => ({
       id: msg.id,
-      role: msg.isUser ? 'user' as const : 'assistant' as const,
-      message: msg
+      role: msg.isUser ? ('user' as const) : ('assistant' as const),
+      message: msg,
     })),
-    ...(isChatLoading ? [{
-      id: 'loading',
-      role: 'assistant' as const,
-      message: { id: 'loading', content: 'Thinking…', isUser: false, timestamp: new Date() } as ChatMessage
-    }] : [])
+    ...(isChatLoading
+      ? [
+          {
+            id: 'loading',
+            role: 'assistant' as const,
+            message: {
+              id: 'loading',
+              content: 'Thinking…',
+              isUser: false,
+              timestamp: new Date(),
+            } as ChatMessage,
+          },
+        ]
+      : []),
   ];
 
   async function ask(content: string) {
@@ -49,24 +61,30 @@ export function ArtworkChatContainer({ artworkId, artworkTitle }: ArtworkChatCon
     try {
       // Keep a rolling history of the last ~8 turns
       const turns = messages.slice(-8).map(m => ({
-        role: m.isUser ? "user" : "assistant",
-        content: m.content
+        role: m.isUser ? 'user' : 'assistant',
+        content: m.content,
       }));
 
-      const res = await fetch(`/api/rag/answer/artwork/${encodeURIComponent(artworkId)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ q: content, lang, history: turns })
-      });
+      const res = await fetch(
+        `/api/rag/answer/artwork/${encodeURIComponent(artworkId)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ q: content, lang, history: turns }),
+        }
+      );
       if (!res.ok) throw new Error(await res.text());
-      const json = await res.json() as { answer: string; citations: Citation[] };
+      const json = (await res.json()) as {
+        answer: string;
+        citations: Citation[];
+      };
 
       const aiMessage: ChatMessage = {
         id: crypto.randomUUID(),
         content: json.answer || '(No answer)',
         isUser: false,
         timestamp: new Date(),
-        citations: json.citations || []
+        citations: json.citations || [],
       };
       setMessages(prev => [...prev, aiMessage]);
     } catch (err: any) {
@@ -74,7 +92,7 @@ export function ArtworkChatContainer({ artworkId, artworkTitle }: ArtworkChatCon
         id: crypto.randomUUID(),
         content: `Sorry, I ran into an error: ${err?.message || err}`,
         isUser: false,
-        timestamp: new Date()
+        timestamp: new Date(),
       };
       setMessages(prev => [...prev, aiError]);
     } finally {
@@ -102,7 +120,9 @@ export function ArtworkChatContainer({ artworkId, artworkTitle }: ArtworkChatCon
       <ArtworkComposer
         artworkId={artworkId}
         artworkTitle={artworkTitle}
-        onSendMessage={(content) => { void ask(content); }}
+        onSendMessage={content => {
+          void ask(content);
+        }}
         isLoading={isChatLoading}
       />
     </>

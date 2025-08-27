@@ -108,7 +108,9 @@ export function CloudBackground({
         {showGradient && (
           <div
             className={`${styles.gradient} ${
-              colorScheme === 'dark' ? styles.gradientDark : styles.gradientLight
+              colorScheme === 'dark'
+                ? styles.gradientDark
+                : styles.gradientLight
             }`}
           />
         )}

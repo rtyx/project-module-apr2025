@@ -11,7 +11,12 @@ interface ArtworkComposerProps {
   isLoading: boolean;
 }
 
-export function ArtworkComposer({ artworkId, artworkTitle, onSendMessage, isLoading }: ArtworkComposerProps) {
+export function ArtworkComposer({
+  artworkId,
+  artworkTitle,
+  onSendMessage,
+  isLoading,
+}: ArtworkComposerProps) {
   const [inputValue, setInputValue] = useState('');
 
   const handleSendMessage = () => {
@@ -35,7 +40,7 @@ export function ArtworkComposer({ artworkId, artworkTitle, onSendMessage, isLoad
         <div className={styles.chatInputWrapper}>
           <Textarea
             value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
+            onChange={e => setInputValue(e.target.value)}
             onKeyDown={handleKeyPress}
             placeholder="Ask about this artwork..."
             autosize
@@ -44,7 +49,7 @@ export function ArtworkComposer({ artworkId, artworkTitle, onSendMessage, isLoad
             className={styles.chatInput}
             classNames={{
               input: styles.chatInput,
-              wrapper: styles.mantineWrapper
+              wrapper: styles.mantineWrapper,
             }}
             disabled={isLoading}
           />

@@ -30,10 +30,7 @@ export function YearChip({ fromYear, toYear, onClear }: YearChipProps) {
   };
 
   const icon = (
-    <IconCalendar
-      size={18}
-      style={{ color: 'var(--mantine-color-gray-6)' }}
-    />
+    <IconCalendar size={18} style={{ color: 'var(--mantine-color-gray-6)' }} />
   );
 
   return (
