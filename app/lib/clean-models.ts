@@ -1,4 +1,4 @@
-export type Lang = "en" | "de" | "aa" | "ab" | (string & {});
+export type Lang = 'en' | 'de' | 'aa' | 'ab' | (string & {});
 
 /* -------------------- core helpers -------------------- */
 
@@ -13,7 +13,7 @@ export function pickFirstString<T extends Record<string, unknown>>(
     const v = src[k];
     if (v != null) {
       const s = String(v).trim();
-      if (s !== "") return s;
+      if (s !== '') return s;
     }
   }
   return undefined;
@@ -29,7 +29,7 @@ export function pickLang<T extends Record<string, unknown>>(
   src: T | undefined,
   base: string,
   lang: Lang,
-  fallbacks: Lang[] = ["en", "de", "aa", "ab"]
+  fallbacks: Lang[] = ['en', 'de', 'aa', 'ab']
 ): string | undefined {
   if (!src) return undefined;
 
@@ -61,37 +61,41 @@ export function fromVoc<T extends { NodeId: number | string }>(
   voc: T | undefined | null,
   lang: Lang
 ): { id: number; label?: string } | undefined {
-  if (!voc || typeof voc !== "object") return undefined;
+  if (!voc || typeof voc !== 'object') return undefined;
   const nodeId = voc.NodeId;
   const label =
-    pickLang(voc as Record<string, unknown>, "LabelTxt", lang) ??
+    pickLang(voc as Record<string, unknown>, 'LabelTxt', lang) ??
     // sometimes plain "Label" is present
-    pickFirstString(voc as Record<string, unknown>, "Label");
-  if (typeof nodeId !== "number" && typeof nodeId !== "string") return undefined;
+    pickFirstString(voc as Record<string, unknown>, 'Label');
+  if (typeof nodeId !== 'number' && typeof nodeId !== 'string')
+    return undefined;
   return {
-    id: typeof nodeId === "number" ? nodeId : Number(nodeId),
+    id: typeof nodeId === 'number' ? nodeId : Number(nodeId),
     label: label,
   };
 }
 
 /** Normalize Location group (room vocs are often voc or strings). */
-export function normalizeCurrentLocationDetail<T extends Record<string, unknown>>(
+export function normalizeCurrentLocationDetail<
+  T extends Record<string, unknown>,
+>(
   grp: T | undefined | null,
   lang: Lang
 ): { location: string; room?: unknown; text?: string } | undefined {
   if (!grp) return undefined;
   // Often LocationVoc is a voc-like or a plain string.
   const loc =
-    (typeof (grp as any).LocationVoc === "string"
+    (typeof (grp as any).LocationVoc === 'string'
       ? (grp as any).LocationVoc
       : fromVoc((grp as any).LocationVoc, lang)?.label) ??
-    pickLang(grp, "LocationTxt", lang);
+    pickLang(grp, 'LocationTxt', lang);
 
   if (!loc) return undefined;
   return {
     location: loc,
-    room: (grp as any).LocationRoomVoc ?? (grp as any).LocationRoomTxt ?? undefined,
-    text: pickLang(grp, "LocationTxt", lang),
+    room:
+      (grp as any).LocationRoomVoc ?? (grp as any).LocationRoomTxt ?? undefined,
+    text: pickLang(grp, 'LocationTxt', lang),
   };
 }
 
@@ -102,16 +106,24 @@ function normalizeRefItemLabelish<T extends Record<string, unknown>>(
 ): string | undefined {
   if (!item) return undefined;
   return (
-    pickLang(item, "LinkLabelTxt", lang) ??
-    pickLang(item, "LabelTxt", lang) ??
-    pickFirstString(item, "LinkLabelTxt" as keyof T, "LabelTxt" as keyof T, "label" as keyof T)
+    pickLang(item, 'LinkLabelTxt', lang) ??
+    pickLang(item, 'LabelTxt', lang) ??
+    pickFirstString(
+      item,
+      'LinkLabelTxt' as keyof T,
+      'LabelTxt' as keyof T,
+      'label' as keyof T
+    )
   );
 }
 
 /** Normalize a generic Ref block. Optionally map items. */
-export function toRef<T extends { ModuleTxt: string; TotalSizeLnu: number; Items?: unknown[] }, U = unknown>(
+export function toRef<
+  T extends { ModuleTxt: string; TotalSizeLnu: number; Items?: unknown[] },
+  U = unknown,
+>(
   ref: T | undefined | null,
-  lang: Lang = "en",
+  lang: Lang = 'en',
   itemMapper?: (x: unknown) => U
 ): Ref<U> | undefined {
   if (!ref) return undefined;
@@ -119,7 +131,9 @@ export function toRef<T extends { ModuleTxt: string; TotalSizeLnu: number; Items
   return {
     module: ref.ModuleTxt,
     totalSize: ref.TotalSizeLnu,
-    items: items.map((it: unknown) => (itemMapper ? itemMapper(it) : it)) as U[],
+    items: items.map((it: unknown) =>
+      itemMapper ? itemMapper(it) : it
+    ) as U[],
   };
 }
 
@@ -129,9 +143,15 @@ export function mapPersonRefItem(item: unknown, lang: Lang) {
   return {
     referencedId: typedItem.ReferencedId,
     label: normalizeRefItemLabelish(typedItem, lang),
-    year: typeof typedItem.ObjDateYearFromTxt === "string" ? typedItem.ObjDateYearFromTxt : undefined,
-    onView: typeof typedItem.ObjOnViewBoo === "boolean" ? typedItem.ObjOnViewBoo : undefined,
-    date: pickLang(typedItem, "PerDateTxt", lang),
+    year:
+      typeof typedItem.ObjDateYearFromTxt === 'string'
+        ? typedItem.ObjDateYearFromTxt
+        : undefined,
+    onView:
+      typeof typedItem.ObjOnViewBoo === 'boolean'
+        ? typedItem.ObjOnViewBoo
+        : undefined,
+    date: pickLang(typedItem, 'PerDateTxt', lang),
     sort: typedItem.SortLnu ?? undefined,
   };
 }
@@ -140,16 +160,38 @@ export function mapPersonRefItem(item: unknown, lang: Lang) {
 export function mapMultimediaItem(item: unknown) {
   const typedItem = item as Record<string, unknown>;
   // Keep the zetcom thumbnail structure but ensure Sizes keys are standard.
-  const thumbs = Array.isArray(typedItem.Thumbnails) ? typedItem.Thumbnails : [];
+  const thumbs = Array.isArray(typedItem.Thumbnails)
+    ? typedItem.Thumbnails
+    : [];
   const normThumbs = thumbs.map((t: any) => ({
     default: !!t?.DefaultBoo,
     __lastModified: t?.__lastModified,
     sizes: {
-      extraSmallUri: t?.Sizes?.EXTRA_SMALL ?? t?.Sizes?.ExtraSmallUri ?? t?.Sizes?.ExtraSmallURL ?? t?.Sizes?.ExtraSmallUri,
-      smallUri: t?.Sizes?.SMALL ?? t?.Sizes?.SmallUri ?? t?.Sizes?.SmallURL ?? t?.Sizes?.SmallUri,
-      mediumUri: t?.Sizes?.MEDIUM ?? t?.Sizes?.MediumUri ?? t?.Sizes?.MediumURL ?? t?.Sizes?.MediumUri,
-      largeUri: t?.Sizes?.LARGE ?? t?.Sizes?.LargeUri ?? t?.Sizes?.LargeURL ?? t?.Sizes?.LargeUri,
-      extraLargeUri: t?.Sizes?.EXTRA_LARGE ?? t?.Sizes?.ExtraLargeUri ?? t?.Sizes?.ExtraLargeURL ?? t?.Sizes?.ExtraLargeUri,
+      extraSmallUri:
+        t?.Sizes?.EXTRA_SMALL ??
+        t?.Sizes?.ExtraSmallUri ??
+        t?.Sizes?.ExtraSmallURL ??
+        t?.Sizes?.ExtraSmallUri,
+      smallUri:
+        t?.Sizes?.SMALL ??
+        t?.Sizes?.SmallUri ??
+        t?.Sizes?.SmallURL ??
+        t?.Sizes?.SmallUri,
+      mediumUri:
+        t?.Sizes?.MEDIUM ??
+        t?.Sizes?.MediumUri ??
+        t?.Sizes?.MediumURL ??
+        t?.Sizes?.MediumUri,
+      largeUri:
+        t?.Sizes?.LARGE ??
+        t?.Sizes?.LargeUri ??
+        t?.Sizes?.LargeURL ??
+        t?.Sizes?.LargeUri,
+      extraLargeUri:
+        t?.Sizes?.EXTRA_LARGE ??
+        t?.Sizes?.ExtraLargeUri ??
+        t?.Sizes?.ExtraLargeURL ??
+        t?.Sizes?.ExtraLargeUri,
     },
   }));
 
