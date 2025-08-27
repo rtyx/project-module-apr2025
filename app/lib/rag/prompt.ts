@@ -20,8 +20,42 @@ export function sanitizeQuestion(q: string): string {
   return q.replace(/\s+/g, " ").trim();
 }
 
+export function systemPrompt(lang: Lang) {
+  const L = lang === "de" ? "de" : "en";
+  const unknown = L === "de" ? "Im Datensatz nicht angegeben." : "Not specified in this record.";
+  const onlyValueEx = L === "de" ? "Öl auf Eichenholz." : "Oil on oak panel.";
+  const subjectHint = L === "de"
+    ? "Bei Fragen nach 'worum geht es' oder 'was wird dargestellt', fasse die Beschreibung in 2–4 Sätzen zusammen."
+    : "When asked what it's about/depicts, summarize the description in 2–4 sentences.";
+
+  return `
+You are a friendly, precise museum assistant.
+
+RULES
+- Use ONLY the provided context blocks.
+- If context is insufficient, say you don't know. Do not promise future actions.
+- Keep answers natural and conversational; avoid robotic phrasing.
+- Do NOT repeat the artwork title, artist, or year unless asked.
+- If the question asks a single property (technique, dimensions, date, on view), return ONLY the value (e.g., "${onlyValueEx}").
+- If unknown, say: "${unknown}"
+- Never treat creditline/collection/foundation as location; use onView/currentLocation only.
+- Cite factual statements with numeric refs like [1], [2].
+- ${subjectHint}
+- If the user asks "tell me about this artwork", write 2–4 compact sentences using description + facts + provenance if relevant.
+- If asked for translations (e.g., "what does the title mean"), translate and add 1 short clause of context (e.g., "study for ...").
+`.trim();
+}
+
 /** Format context into numbered blocks and return [promptText, citationMap]. */
 export function formatContext(docs: ContextDoc[]) {
+  const groups = new Map<string, { head: ContextDoc; texts: string[] }>();
+  for (const d of docs) {
+    const key = `${d.type}:${d.sourceId}:${d.lang}`;
+    const g = groups.get(key);
+    if (g) g.texts.push(d.text);
+    else groups.set(key, { head: d, texts: [d.text] });
+  }
+
   const lines: string[] = [];
   const citations: Array<{
     n: number;
@@ -33,44 +67,32 @@ export function formatContext(docs: ContextDoc[]) {
     score?: number;
   }> = [];
 
-  docs.forEach((d, idx) => {
-    const n = idx + 1;
+  let n = 0;
+  for (const { head, texts } of Array.from(groups.values())) {
+    n += 1;
     citations.push({
       n,
-      id: d.id,
-      type: d.type,
-      sourceId: d.sourceId,
-      lang: d.lang,
-      title: d.title,
-      score: d.score,
+      id: head.id,
+      type: head.type,
+      sourceId: head.sourceId,
+      lang: head.lang,
+      title: head.title,
+      score: head.score,
     });
-    const header = `[${n}] ${d.type}:${d.sourceId} ${d.lang}${d.title ? ` — ${d.title}` : ""}`;
-    const meta = d.meta ? JSON.stringify(d.meta) : "";
-    lines.push(`${header}\n${meta}\n${d.text}`);
-  });
+    const header = `[${n}] ${head.type}:${head.sourceId} ${head.lang}${head.title ? ` — ${head.title}` : ""}`;
+    const meta = head.meta ? JSON.stringify(head.meta) : "";
+    lines.push(`${header}\n${meta}\n${texts.join("\n\n-----\n\n")}`);
+  }
 
-  const formatted = lines.join("\n\n-----\n\n");
+  const formatted = lines.join("\n\n===== GROUP BREAK =====\n\n");
   return { formatted, citations };
-}
-
-export function systemPrompt(lang: Lang) {
-  const base = `
-  You are a meticulous museum collection assistant.
-  RULES:
-  - Use ONLY the provided context blocks.
-  - If the context is insufficient, say you don't know (don't invent).
-  - Cite sentences with numeric references like [1], [2], matching the provided context numbers.
-  - Keep answers concise and factual.
-  - Answer in ${lang === "de" ? "German" : "English"}.
-  - If asked for opinions, clearly mark them as opinions and still ground facts in context.`;
-  return base.trim();
 }
 
 export function userPrompt(question: string, context: string) {
   return `Question: ${question}
 
-  Context:
-  ${context}
+Context:
+${context}
 
-  Write the best possible answer with inline numeric citations.`;
+Write the best possible answer while following the rules.`;
 }
