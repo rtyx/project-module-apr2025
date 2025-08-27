@@ -81,12 +81,12 @@ export interface RawArtworkData {
   // Provenance fields
   ObjProvenanceWithoutDateTxt_de?: string;
   ObjProvenanceWithoutDateTxt_en?: string;
-  ObjAboutProvenanceTxt_de?: string;
-  ObjAboutProvenanceTxt_en?: string;
-  ObjProvenanceCategoryTxt_de?: string;
-  ObjProvenanceCategoryTxt_en?: string;
-  ObjProvenancePlaceholderTxt_de?: string;
-  ObjProvenancePlaceholderTxt_en?: string;
+  ObjAboutProvenanceTxt_de?: string | null;
+  ObjAboutProvenanceTxt_en?: string | null;
+  ObjProvenanceCategoryTxt_de?: string | null;
+  ObjProvenanceCategoryTxt_en?: string | null;
+  ObjProvenancePlaceholderTxt_de?: string | null;
+  ObjProvenancePlaceholderTxt_en?: string | null;
   ObjProvenanceLitTxt?: string;
 
   // Special fields
@@ -229,7 +229,7 @@ export interface RawObjectGroupItem {
  * Raw current location structure
  */
 export interface RawCurrentLocation {
-  LocationVoc?: string;
+  LocationVoc?: string | RawVocab;
   LocationTxt_de?: string;
   LocationTxt_en?: string;
   LocationRoomVoc?: RawVocab;
