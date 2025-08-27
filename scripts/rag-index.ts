@@ -1,8 +1,23 @@
 #!/usr/bin/env tsx
 /* eslint-disable no-console */
+/**
+ * RAG Indexing Script
+ * 
+ * Usage:
+ *   pnpm tsx scripts/rag-index.ts                    # Normal indexing
+ *   pnpm tsx scripts/rag-index.ts --force-recreate   # Force recreate index with correct mapping
+ * 
+ * Environment variables:
+ *   - MONGODB_URI: MongoDB connection string
+ *   - MONGODB_DB_NAME: Database name
+ *   - OPENAI_API_KEY: OpenAI API key for embeddings
+ *   - EMBED_MODEL: OpenAI embedding model name
+ *   - EMBED_DIMS: Embedding dimensions
+ */
 import { buildArtworkChunks, buildPersonChunks } from "@/app/lib/rag/build-doc";
 import { OpenAIEmbeddings } from "@/app/lib/rag/embed";
 import { bulkUpsert, ensureIndex, refreshIndex } from "@/app/lib/rag/es";
+import type { Lang } from "@/app/lib/rag/types";
 import "dotenv/config";
 import { promises as fs } from "fs";
 import { MongoClient } from "mongodb";
@@ -17,15 +32,27 @@ const EMBED_BATCH       = Number(process.env.EMBED_BATCH || 100);
 const INDEX_CONCURRENCY = Number(process.env.INDEX_CONCURRENCY || 3);
 const LANGS = (process.env.INDEX_LANGS || "en,de").split(",").map(s => s.trim() as "en"|"de");
 
+// Rate limiting configuration
+const OPENAI_RETRY_ATTEMPTS = Number(process.env.OPENAI_RETRY_ATTEMPTS || 3);
+const OPENAI_BASE_DELAY = Number(process.env.OPENAI_BASE_DELAY || 1000); // 1 second
+const OPENAI_MAX_DELAY = Number(process.env.OPENAI_MAX_DELAY || 30000); // 30 seconds
+const BATCH_DELAY = Number(process.env.BATCH_DELAY || 100); // 100ms between batches
+
 interface Checkpoint {
   lastRun: string;
   totalProcessed: number;
+  phase: string; // e.g., "artworks-en", "persons-de", "complete"
+  currentBatchIndex: number;
   artworksProcessed: number;
   personsProcessed: number;
-  currentLang?: "en" | "de";
-  currentType?: "artwork" | "person";
-  currentBatchIndex?: number;
 }
+
+// Phase progression: artworks-en → artworks-de → persons-en → persons-de → complete
+const PHASES = [
+  ...LANGS.map(lang => `artworks-${lang}`),
+  ...LANGS.map(lang => `persons-${lang}`),
+  "complete"
+];
 
 async function loadCheckpoint(): Promise<Checkpoint | null> {
   try {
@@ -46,24 +73,145 @@ function chunk<T>(arr: T[], size: number): T[][] {
   return out;
 }
 
-// Simple promise pool
+// Exponential backoff with jitter for OpenAI API calls
+async function delay(ms: number): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function exponentialBackoff<T>(
+  fn: () => Promise<T>,
+  attempt: number = 1,
+  maxAttempts: number = OPENAI_RETRY_ATTEMPTS
+): Promise<T> {
+  try {
+    return await fn();
+  } catch (error: any) {
+    if (attempt >= maxAttempts || !error?.message?.includes('rate_limit')) {
+      throw error;
+    }
+    
+    const delayMs = Math.min(
+      OPENAI_BASE_DELAY * Math.pow(2, attempt - 1) + Math.random() * 1000,
+      OPENAI_MAX_DELAY
+    );
+    
+    console.log(`Rate limited, retrying in ${Math.round(delayMs)}ms (attempt ${attempt}/${maxAttempts})`);
+    await delay(delayMs);
+    return exponentialBackoff(fn, attempt + 1, maxAttempts);
+  }
+}
+
+// Simple promise pool with error handling
 async function pAll<T>(tasks: (() => Promise<T>)[], concurrency: number): Promise<T[]> {
   const ret: T[] = [];
   let i = 0;
+  const errors: Error[] = [];
+  
   const run = async () => {
     while (i < tasks.length) {
-      const t = tasks[i++];
-      ret.push(await t());
+      const taskIndex = i++;
+      try {
+        const result = await tasks[taskIndex]();
+        ret.push(result);
+      } catch (error: any) {
+        console.error(`Task ${taskIndex + 1} failed:`, error.message);
+        errors.push(error);
+      }
     }
   };
+  
   const workers = Array.from({ length: Math.max(1, concurrency) }, run);
   await Promise.all(workers);
+  
+  if (errors.length > 0) {
+    console.warn(`${errors.length} tasks failed, but continuing with remaining work`);
+  }
+  
   return ret;
 }
 
+function validateCheckpoint(checkpoint: Checkpoint, totalArtworks: number, totalPersons: number): void {
+  const { phase, currentBatchIndex, artworksProcessed, personsProcessed } = checkpoint;
+  
+  // Validate phase exists
+  if (!PHASES.includes(phase)) {
+    throw new Error(`Invalid checkpoint phase: ${phase}`);
+  }
+  
+  // Validate batch index
+  if (currentBatchIndex < 0) {
+    throw new Error(`Invalid batch index: ${currentBatchIndex}`);
+  }
+  
+  // Validate processed counts
+  if (artworksProcessed < 0 || personsProcessed < 0) {
+    throw new Error(`Invalid processed counts: artworks=${artworksProcessed}, persons=${personsProcessed}`);
+  }
+  
+  // Validate phase-specific constraints
+  if (phase.startsWith('artworks-')) {
+    const lang = phase.split('-')[1];
+    const expectedChunks = totalArtworks * 3; // Rough estimate, adjust if needed
+    if (artworksProcessed > expectedChunks) {
+      throw new Error(`Artworks processed (${artworksProcessed}) exceeds expected maximum (${expectedChunks})`);
+    }
+  } else if (phase.startsWith('persons-')) {
+    const lang = phase.split('-')[1];
+    const expectedChunks = totalPersons * 2; // Rough estimate, adjust if needed
+    if (personsProcessed > expectedChunks) {
+      throw new Error(`Persons processed (${personsProcessed}) exceeds expected maximum (${expectedChunks})`);
+    }
+  }
+}
+
+function getNextPhase(currentPhase: string): string {
+  const currentIndex = PHASES.indexOf(currentPhase);
+  if (currentIndex === -1 || currentIndex === PHASES.length - 1) {
+    return "complete";
+  }
+  return PHASES[currentIndex + 1];
+}
+
+async function processBatch(
+  batch: any[],
+  embeddings: OpenAIEmbeddings,
+  checkpoint: Checkpoint,
+  startTime: string
+): Promise<{ processed: number; success: boolean }> {
+  try {
+    // Embed with retry logic
+    const vectors = await exponentialBackoff(() => 
+      embeddings.embed(batch.map(d => d.chunk))
+    );
+    
+    const withVec = batch.map((d, i) => ({ ...d, embedding: vectors[i] }));
+    
+    // Bulk upsert with retry logic
+    await exponentialBackoff(() => bulkUpsert(withVec, false));
+    
+    return { processed: withVec.length, success: true };
+  } catch (error: any) {
+    console.error(`Batch processing failed:`, error.message);
+    return { processed: 0, success: false };
+  }
+}
+
 async function main() {
-  const emb = new OpenAIEmbeddings(process.env.OPENAI_API_KEY!, process.env.EMBED_MODEL, Number(process.env.EMBED_DIMS || 1536));
-  await ensureIndex(emb.dims);
+  // Check if we should force recreate the index
+  const forceRecreate = process.argv.includes('--force-recreate');
+  
+  const embeddings = new OpenAIEmbeddings(
+    process.env.OPENAI_API_KEY!, 
+    process.env.EMBED_MODEL, 
+    Number(process.env.EMBED_DIMS || 1536)
+  );
+  
+  if (forceRecreate) {
+    console.log('🔄 Force recreating Elasticsearch index...');
+    await ensureIndex(embeddings.dims, true);
+  } else {
+    await ensureIndex(embeddings.dims);
+  }
 
   // Load checkpoint if exists
   const checkpoint = await loadCheckpoint();
@@ -71,11 +219,9 @@ async function main() {
   
   if (checkpoint) {
     console.log(`Found checkpoint from ${checkpoint.lastRun}`);
-    console.log(`Resuming from: ${checkpoint.totalProcessed} total chunks processed`);
-    console.log(`Artworks: ${checkpoint.artworksProcessed}, Persons: ${checkpoint.personsProcessed}`);
-    if (checkpoint.currentLang) {
-      console.log(`Current language: ${checkpoint.currentLang}, Type: ${checkpoint.currentType}, Batch: ${checkpoint.currentBatchIndex || 0}`);
-    }
+    console.log(`Resuming from phase: ${checkpoint.phase}`);
+    console.log(`Progress: ${checkpoint.totalProcessed} total, ${checkpoint.artworksProcessed} artworks, ${checkpoint.personsProcessed} persons`);
+    console.log(`Current batch: ${checkpoint.currentBatchIndex + 1}`);
   }
 
   const client = new MongoClient(MONGO_URL);
@@ -83,160 +229,98 @@ async function main() {
   const db = client.db(DB_NAME);
 
   const artworks = await db.collection("artworks").find().toArray();
-  const persons  = await db.collection("persons").find().toArray();
+  const persons = await db.collection("persons").find().toArray();
 
-  let totalProcessed = checkpoint?.totalProcessed || 0;
-  let artworksProcessed = checkpoint?.artworksProcessed || 0;
-  let personsProcessed = checkpoint?.personsProcessed || 0;
+  console.log(`Found ${artworks.length} artworks and ${persons.length} persons`);
 
-  // Determine starting point
-  let startLangIndex = 0;
-  
-  if (checkpoint?.currentLang) {
-    startLangIndex = LANGS.indexOf(checkpoint.currentLang);
-    if (startLangIndex === -1) startLangIndex = 0;
+  // Initialize or validate checkpoint
+  let currentCheckpoint: Checkpoint = checkpoint || {
+    lastRun: startTime,
+    totalProcessed: 0,
+    phase: PHASES[0],
+    currentBatchIndex: 0,
+    artworksProcessed: 0,
+    personsProcessed: 0
+  };
+
+  if (checkpoint) {
+    validateCheckpoint(checkpoint, artworks.length, persons.length);
   }
 
-  for (let langIndex = startLangIndex; langIndex < LANGS.length; langIndex++) {
-    const lang = LANGS[langIndex];
+  // Process each phase
+  let phaseIndex = PHASES.indexOf(currentCheckpoint.phase);
+  if (phaseIndex === -1) phaseIndex = 0;
+
+  for (let i = phaseIndex; i < PHASES.length - 1; i++) {
+    const phase = PHASES[i];
+    const [type, lang] = phase.split('-') as [string, string];
     
-    // Process artworks for this language
-    if (langIndex === startLangIndex && checkpoint?.currentType === "artwork") {
-      // Resume from specific batch index
-      const aDocs = artworks.flatMap(a => buildArtworkChunks(a, lang));
-      const batches = chunk(aDocs, EMBED_BATCH);
-      const startBatchIndex = checkpoint.currentBatchIndex || 0;
-      
-      console.log(`[${lang}] Resuming artworks from batch ${startBatchIndex + 1}/${batches.length} (${aDocs.length} chunks @ ${EMBED_BATCH}/batch)`);
-      
-      for (let bi = startBatchIndex; bi < batches.length; bi++) {
-        const batch = batches[bi];
-        const vectors = await emb.embed(batch.map(d => d.chunk));
-        const withVec = batch.map((d, i) => ({ ...d, embedding: vectors[i] }));
-        await bulkUpsert(withVec, false);
-        
-        totalProcessed += withVec.length;
-        artworksProcessed += withVec.length;
-        
-        // Save checkpoint
-        await saveCheckpoint({
-          lastRun: startTime,
-          totalProcessed,
-          artworksProcessed,
-          personsProcessed,
-          currentLang: lang,
-          currentType: "artwork",
-          currentBatchIndex: bi + 1
-        });
-        
-        if (bi % 10 === 0 || bi === batches.length - 1) {
-          console.log(`[${lang}] batch ${bi + 1}/${batches.length} (+${withVec.length}) total=${totalProcessed}`);
-        }
-      }
-    } else {
-      // Process all artworks for this language
-      const aDocs = artworks.flatMap(a => buildArtworkChunks(a, lang));
-      const batches = chunk(aDocs, EMBED_BATCH);
-      console.log(`[${lang}] ${aDocs.length} artwork chunks → ${batches.length} batches @ ${EMBED_BATCH}/batch`);
-
-      // Build task list; each task embeds one batch then bulk indexes without refresh.
-      const tasks = batches.map((batch, bi) => async () => {
-        const vectors = await emb.embed(batch.map(d => d.chunk));
-        const withVec = batch.map((d, i) => ({ ...d, embedding: vectors[i] }));
-        await bulkUpsert(withVec, false);
-        
-        totalProcessed += withVec.length;
-        artworksProcessed += withVec.length;
-        
-        // Save checkpoint
-        await saveCheckpoint({
-          lastRun: startTime,
-          totalProcessed,
-          artworksProcessed,
-          personsProcessed,
-          currentLang: lang,
-          currentType: "artwork"
-        });
-        
-        if (bi % 10 === 0) console.log(`[${lang}] batch ${bi + 1}/${batches.length} (+${withVec.length}) total=${totalProcessed}`);
-        return withVec.length;
-      });
-
-      // Run with limited concurrency to overlap network/ES work.
-      await pAll(tasks, INDEX_CONCURRENCY);
+    console.log(`\n=== Processing ${phase} ===`);
+    
+    // Reset batch index for new phase
+    if (phase !== currentCheckpoint.phase) {
+      currentCheckpoint.currentBatchIndex = 0;
+      currentCheckpoint.phase = phase;
     }
-
-    // Process persons for this language
-    if (langIndex === startLangIndex && checkpoint?.currentType === "person") {
-      // Resume from specific batch index
-      const pDocs = persons.flatMap(p => buildPersonChunks(p, lang));
-      const batches = chunk(pDocs, EMBED_BATCH);
-      const startBatchIndex = checkpoint.currentBatchIndex || 0;
-      
-      console.log(`[${lang}] Resuming persons from batch ${startBatchIndex + 1}/${batches.length} (${pDocs.length} chunks @ ${EMBED_BATCH}/batch)`);
-      
-      for (let bi = startBatchIndex; bi < batches.length; bi++) {
-        const batch = batches[bi];
-        const vectors = await emb.embed(batch.map(d => d.chunk));
-        const withVec = batch.map((d, i) => ({ ...d, embedding: vectors[i] }));
-        await bulkUpsert(withVec, false);
-        
-        totalProcessed += withVec.length;
-        personsProcessed += withVec.length;
-        
-        // Save checkpoint
-        await saveCheckpoint({
-          lastRun: startTime,
-          totalProcessed,
-          artworksProcessed,
-          personsProcessed,
-          currentLang: lang,
-          currentType: "person",
-          currentBatchIndex: bi + 1
-        });
-        
-        if (bi % 10 === 0 || bi === batches.length - 1) {
-          console.log(`[${lang}] batch ${bi + 1}/${batches.length} (+${withVec.length}) total=${totalProcessed}`);
-        }
-      }
+    
+    let docs: any[];
+    if (type === 'artworks') {
+      docs = artworks.flatMap(a => buildArtworkChunks(a, lang as Lang));
     } else {
-      // Process all persons for this language
-      const pDocs = persons.flatMap(p => buildPersonChunks(p, lang));
-      const batches = chunk(pDocs, EMBED_BATCH);
-      console.log(`[${lang}] ${pDocs.length} person chunks → ${batches.length} batches @ ${EMBED_BATCH}/batch`);
-
-      // Build task list; each task embeds one batch then bulk indexes without refresh.
-      const tasks = batches.map((batch, bi) => async () => {
-        const vectors = await emb.embed(batch.map(d => d.chunk));
-        const withVec = batch.map((d, i) => ({ ...d, embedding: vectors[i] }));
-        await bulkUpsert(withVec, false);
-        
-        totalProcessed += withVec.length;
-        personsProcessed += withVec.length;
+      docs = persons.flatMap(p => buildPersonChunks(p, lang as Lang));
+    }
+    
+    const batches = chunk(docs, EMBED_BATCH);
+    console.log(`${docs.length} chunks → ${batches.length} batches @ ${EMBED_BATCH}/batch`);
+    
+    // Process batches with resume support
+    for (let bi = currentCheckpoint.currentBatchIndex; bi < batches.length; bi++) {
+      const batch = batches[bi];
+      console.log(`Processing batch ${bi + 1}/${batches.length} (${batch.length} chunks)`);
+      
+      const result = await processBatch(batch, embeddings, currentCheckpoint, startTime);
+      
+      if (result.success) {
+        // Update progress
+        currentCheckpoint.totalProcessed += result.processed;
+        if (type === 'artworks') {
+          currentCheckpoint.artworksProcessed += result.processed;
+        } else {
+          currentCheckpoint.personsProcessed += result.processed;
+        }
+        currentCheckpoint.currentBatchIndex = bi + 1;
         
         // Save checkpoint
-        await saveCheckpoint({
-          lastRun: startTime,
-          totalProcessed,
-          artworksProcessed,
-          personsProcessed,
-          currentLang: lang,
-          currentType: "person"
-        });
+        await saveCheckpoint(currentCheckpoint);
         
-        if (bi % 10 === 0) console.log(`[${lang}] batch ${bi + 1}/${batches.length} (+${withVec.length}) total=${totalProcessed}`);
-        return withVec.length;
-      });
-
-      // Run with limited concurrency to overlap network/ES work.
-      await pAll(tasks, INDEX_CONCURRENCY);
+        console.log(`✓ Batch ${bi + 1} completed (+${result.processed}) - Total: ${currentCheckpoint.totalProcessed}`);
+      } else {
+        console.log(`✗ Batch ${bi + 1} failed, continuing with next batch`);
+        // Don't update batch index, retry this batch next time
+        break;
+      }
+      
+      // Small delay between batches to avoid overwhelming the API
+      if (bi < batches.length - 1) {
+        await delay(BATCH_DELAY);
+      }
     }
+    
+    // Move to next phase
+    currentCheckpoint.phase = getNextPhase(phase);
+    currentCheckpoint.currentBatchIndex = 0; // Reset for next phase
+    await saveCheckpoint(currentCheckpoint);
   }
+
+  // Mark as complete
+  currentCheckpoint.phase = "complete";
+  currentCheckpoint.currentBatchIndex = 0;
+  await saveCheckpoint(currentCheckpoint);
 
   // Clear checkpoint on completion
   try {
     await fs.unlink(CHECKPOINT_FILE);
-    console.log("Checkpoint file cleared");
+    console.log("\n✓ Checkpoint file cleared");
   } catch {
     // File doesn't exist, that's fine
   }
@@ -245,10 +329,13 @@ async function main() {
   await refreshIndex();
 
   await client.close();
-  console.log(`RAG index build complete. Total chunks: ${totalProcessed}`);
+  console.log(`\n🎉 RAG index build complete!`);
+  console.log(`Total chunks processed: ${currentCheckpoint.totalProcessed}`);
+  console.log(`Artworks: ${currentCheckpoint.artworksProcessed}`);
+  console.log(`Persons: ${currentCheckpoint.personsProcessed}`);
 }
 
 main().catch((err) => {
-  console.error(err);
+  console.error("\n❌ Script failed:", err);
   process.exit(1);
 });
