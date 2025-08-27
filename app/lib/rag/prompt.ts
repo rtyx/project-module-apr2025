@@ -1,8 +1,8 @@
-import type { Lang } from "./types";
+import type { Lang } from './types';
 
 export interface ContextDoc {
   id: string;
-  type: "artwork" | "person";
+  type: 'artwork' | 'person';
   sourceId: number;
   lang: Lang;
   title?: string;
@@ -17,16 +17,20 @@ export interface ContextDoc {
 }
 
 export function sanitizeQuestion(q: string): string {
-  return q.replace(/\s+/g, " ").trim();
+  return q.replace(/\s+/g, ' ').trim();
 }
 
 export function systemPrompt(lang: Lang) {
-  const L = lang === "de" ? "de" : "en";
-  const unknown = L === "de" ? "Im Datensatz nicht angegeben." : "Not specified in this record.";
-  const onlyValueEx = L === "de" ? "Öl auf Eichenholz." : "Oil on oak panel.";
-  const subjectHint = L === "de"
-    ? "Bei Fragen nach 'worum geht es' oder 'was wird dargestellt', fasse die Beschreibung in 2–4 Sätzen zusammen."
-    : "When asked what it's about/depicts, summarize the description in 2–4 sentences.";
+  const L = lang === 'de' ? 'de' : 'en';
+  const unknown =
+    L === 'de'
+      ? 'Im Datensatz nicht angegeben.'
+      : 'Not specified in this record.';
+  const onlyValueEx = L === 'de' ? 'Öl auf Eichenholz.' : 'Oil on oak panel.';
+  const subjectHint =
+    L === 'de'
+      ? "Bei Fragen nach 'worum geht es' oder 'was wird dargestellt', fasse die Beschreibung in 2–4 Sätzen zusammen."
+      : "When asked what it's about/depicts, summarize the description in 2–4 sentences.";
 
   return `
 You are a friendly, precise museum assistant.
@@ -60,7 +64,7 @@ export function formatContext(docs: ContextDoc[]) {
   const citations: Array<{
     n: number;
     id: string;
-    type: "artwork" | "person";
+    type: 'artwork' | 'person';
     sourceId: number;
     lang: Lang;
     title?: string;
@@ -79,12 +83,12 @@ export function formatContext(docs: ContextDoc[]) {
       title: head.title,
       score: head.score,
     });
-    const header = `[${n}] ${head.type}:${head.sourceId} ${head.lang}${head.title ? ` — ${head.title}` : ""}`;
-    const meta = head.meta ? JSON.stringify(head.meta) : "";
-    lines.push(`${header}\n${meta}\n${texts.join("\n\n-----\n\n")}`);
+    const header = `[${n}] ${head.type}:${head.sourceId} ${head.lang}${head.title ? ` — ${head.title}` : ''}`;
+    const meta = head.meta ? JSON.stringify(head.meta) : '';
+    lines.push(`${header}\n${meta}\n${texts.join('\n\n-----\n\n')}`);
   }
 
-  const formatted = lines.join("\n\n===== GROUP BREAK =====\n\n");
+  const formatted = lines.join('\n\n===== GROUP BREAK =====\n\n');
   return { formatted, citations };
 }
 
