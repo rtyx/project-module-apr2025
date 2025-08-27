@@ -9,11 +9,11 @@ export class OpenAIEmbeddings implements Embeddings {
   private model: string;
 
   constructor(
-    apiKey = process.env.OPENAI_API_KEY || "",
-    model = process.env.EMBED_MODEL || "text-embedding-3-small",
+    apiKey = process.env.OPENAI_API_KEY || '',
+    model = process.env.EMBED_MODEL || 'text-embedding-3-small',
     dims = Number(process.env.EMBED_DIMS || 1536)
   ) {
-    if (!apiKey) throw new Error("OPENAI_API_KEY missing");
+    if (!apiKey) throw new Error('OPENAI_API_KEY missing');
     this.apiKey = apiKey;
     this.model = model;
     this.dims = dims;
@@ -24,13 +24,13 @@ export class OpenAIEmbeddings implements Embeddings {
     const out: number[][] = [];
     for (let i = 0; i < texts.length; i += BATCH) {
       const batch = texts.slice(i, i + BATCH);
-      const res = await fetch("https://api.openai.com/v1/embeddings", {
-        method: "POST",
+      const res = await fetch('https://api.openai.com/v1/embeddings', {
+        method: 'POST',
         headers: {
-          "Authorization": `Bearer ${this.apiKey}`,
-          "Content-Type": "application/json"
+          Authorization: `Bearer ${this.apiKey}`,
+          'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ input: batch, model: this.model })
+        body: JSON.stringify({ input: batch, model: this.model }),
       });
       if (!res.ok) {
         const t = await res.text();
