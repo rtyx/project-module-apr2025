@@ -58,9 +58,9 @@ export default async function ArtworkDetail({
         {/* Left Column - Image */}
         <div className={styles.imageColumn}>
           <Box style={{ width: '100%', overflow: 'hidden' }}>
-            {artwork.mainImage?.items && artwork.mainImage.items.length > 0 ? (
+            {artwork.multimediaMainImageRef?.items && artwork.multimediaMainImageRef.items.length > 0 ? (
               <Image
-                src={`/api/zetcom-images/${artwork.mainImage.items[0].thumbnails[0].sizes.extraLargeUri}`}
+                src={`/api/zetcom-images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.extraLargeUri}`}
                 alt={artwork.title || 'Artwork'}
                 style={{
                   width: '100%',
@@ -96,8 +96,8 @@ export default async function ArtworkDetail({
                   variant="default"
                   className={styles.glassButton}
                 />
-                {artwork.mainImage?.totalSize &&
-                  artwork.mainImage.totalSize > 0 && (
+                {artwork.multimediaMainImageRef?.totalSizeLnu &&
+                  artwork.multimediaMainImageRef.totalSizeLnu > 0 && (
                     <IIIFViewerButton
                       artworkId={id}
                       size="md"
@@ -134,8 +134,8 @@ export default async function ArtworkDetail({
             <Group gap="xl" align="flex-start">
               {/* Left Column - People */}
               <Box style={{ flex: 1 }}>
-                {artwork.people?.items && artwork.people.items.length > 0 && (
-                  <ArtworkPeopleList people={artwork.people.items} />
+                {artwork.personRef?.items && artwork.personRef.items.length > 0 && (
+                  <ArtworkPeopleList people={artwork.personRef.items} />
                 )}
               </Box>
 
@@ -173,7 +173,7 @@ export default async function ArtworkDetail({
                       style={{ marginBottom: '8px' }}
                       ta="right"
                     >
-                      {artwork.currentLocationDetail?.location}
+                      {artwork.currentLocation.location}
                     </Text>
                     <Text
                       size="sm"
@@ -182,7 +182,7 @@ export default async function ArtworkDetail({
                       style={{ marginBottom: '8px' }}
                       ta="right"
                     >
-                      {artwork.currentLocationDetail?.location}
+                      {artwork.currentLocation.location}
                     </Text>
                   </>
                 )}
@@ -271,10 +271,10 @@ export default async function ArtworkDetail({
             )}
 
             {/* Provenance Literature */}
-            {artwork.provenanceLiterature && (
+            {artwork.provenanceLit && (
               <ArtworkDetailAttribute
                 label="Literatur (Provenienz)"
-                value={artwork.provenanceLiterature}
+                value={artwork.provenanceLit}
               ></ArtworkDetailAttribute>
             )}
 
@@ -300,22 +300,7 @@ export default async function ArtworkDetail({
             {/* Divider */}
             <Divider my="md" />
 
-            {/* Category/Object Type */}
-            {artwork.category?.label && (
-              <ArtworkDetailAttribute
-                label="Objekttyp"
-                value={artwork.category.label}
-                queryParam="categories"
-              ></ArtworkDetailAttribute>
-            )}
-
-            {/* Classification/Systematic */}
-            {artwork.systematics?.label && (
-              <ArtworkDetailAttribute
-                label="Klassifizierung"
-                value={artwork.systematics.label}
-              ></ArtworkDetailAttribute>
-            )}
+            {/* Note: Category and Systematics fields are not available in the new interface */}
 
             {/* Content Descriptions */}
             {artwork.contentDescription && (

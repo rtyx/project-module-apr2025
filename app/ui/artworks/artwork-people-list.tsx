@@ -1,10 +1,16 @@
-import type { mapPersonRefItem } from '@/app/lib/clean-models';
 import { Text } from '@mantine/core';
 import Link from 'next/link';
 import styles from './artwork-people-list.module.css';
 
+interface PersonItem {
+  perDate: string;
+  linkLabel: string;
+  referencedId: number;
+  sort?: number | null;
+}
+
 interface ArtworkPeopleListProps {
-  people: ReturnType<typeof mapPersonRefItem>[];
+  people: PersonItem[];
 }
 
 export function ArtworkPeopleList({ people }: ArtworkPeopleListProps) {
@@ -15,7 +21,7 @@ export function ArtworkPeopleList({ people }: ArtworkPeopleListProps) {
   const renderPeople = () => {
     return people.map((person, index) => {
       const personId = person.referencedId;
-      const personLabel = person.label || `Person ${index + 1}`;
+      const personLabel = person.linkLabel || `Person ${index + 1}`;
 
       if (personId) {
         return (
@@ -31,14 +37,14 @@ export function ArtworkPeopleList({ people }: ArtworkPeopleListProps) {
             >
               {personLabel}
             </Link>
-            {person.date && (
+            {person.perDate && (
               <Text
                 span
                 size="xs"
                 c="dimmed"
                 style={{ display: 'block', marginTop: '2px' }}
               >
-                {person.date}
+                {person.perDate}
               </Text>
             )}
           </span>
@@ -49,14 +55,14 @@ export function ArtworkPeopleList({ people }: ArtworkPeopleListProps) {
         <span key={index}>
           {index > 0 && ', '}
           {personLabel}
-          {person.date && (
+          {person.perDate && (
             <Text
               span
               size="xs"
               c="dimmed"
               style={{ display: 'block', marginTop: '2px' }}
             >
-              {person.date}
+              {person.perDate}
             </Text>
           )}
         </span>

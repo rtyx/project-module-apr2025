@@ -1,5 +1,5 @@
-import { toPersonExpanded } from '@/app/lib/person-transform';
-import type { RawPersonDoc } from '@/app/lib/types';
+// import { toPersonExpanded } from '@/app/lib/person-transform';
+// import type { RawPersonDoc } from '@/app/lib/types';
 import { getCollection } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -22,9 +22,9 @@ export async function GET(
     const collection = await getCollection('persons');
 
     // Find the person by ID
-    const personData = (await collection.findOne({
+    const personData = await collection.findOne({
       Id: parseInt(id),
-    })) as RawPersonDoc | null;
+    }) as any; // TODO: type as RawPersonDoc when person-transform is created
 
     if (!personData) {
       return NextResponse.json(
@@ -37,12 +37,12 @@ export async function GET(
       );
     }
 
-    // Transform the data using the clean models system
-    const cleanPerson = toPersonExpanded(personData);
+    // Transform the data using the clean models system (TODO: restore when person-transform is created)
+    // const cleanPerson = toPersonExpanded(personData);
 
     return NextResponse.json({
       success: true,
-      data: cleanPerson,
+      data: personData, // TODO: change to cleanPerson when transform is ready
     });
   } catch (error) {
     console.error('Error fetching person from MongoDB:', error);
