@@ -93,6 +93,9 @@ importers:
       depcheck:
         specifier: ^1.4.7
         version: 1.4.7
+      eslint:
+        specifier: ^9.33.0
+        version: 9.33.0
       eslint-config-prettier:
         specifier: ^10.1.8
         version: 10.1.8(eslint@9.33.0)
