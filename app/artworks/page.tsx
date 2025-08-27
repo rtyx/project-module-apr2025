@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, Button, Center, Group, Stack, } from '@mantine/core';
+import { Box, Button, Center, Group, Stack } from '@mantine/core';
 import { ArtworkInfiniteList } from '@/app/ui/artworks/artwork-infinite-list';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
 import { ArtworkTableSkeleton } from '@/app/ui/artworks/artwork-table-skeleton';
@@ -85,10 +85,7 @@ export default function Page() {
                   setToYear(null);
                 }}
               />
-              <PersonChip
-                personId={person}
-                onClear={() => setArtist(null)}
-              />
+              <PersonChip personId={person} onClear={() => setArtist(null)} />
               <CategoriesChip
                 categories={categories}
                 onClear={() => setCategories([])}

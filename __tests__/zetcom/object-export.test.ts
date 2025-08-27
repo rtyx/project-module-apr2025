@@ -16,16 +16,22 @@ describe('ZetcomClient getObjectExport', () => {
       return;
     }
 
-    console.log('Testing getObjectExport with artwork 4161 and default export ID 100344066...');
+    console.log(
+      'Testing getObjectExport with artwork 4161 and default export ID 100344066...'
+    );
     console.log('Base URL:', client.getBaseUrl());
 
     const result = await client.getObjectExport('4161');
-    
+
     expect(result).toBeDefined();
     expect(result instanceof ArrayBuffer).toBe(true);
     expect(result.byteLength).toBeGreaterThan(0);
-    
-    console.log('Successfully fetched binary object, size:', result.byteLength, 'bytes');
+
+    console.log(
+      'Successfully fetched binary object, size:',
+      result.byteLength,
+      'bytes'
+    );
   }, 30000); // 30 second timeout for API call
 
   it('should handle explicit export ID parameter', async () => {
@@ -37,7 +43,7 @@ describe('ZetcomClient getObjectExport', () => {
 
     // Test with explicit export ID (same as default)
     const result = await client.getObjectExport('4161', '100344066');
-    
+
     expect(result).toBeDefined();
     expect(result instanceof ArrayBuffer).toBe(true);
     expect(result.byteLength).toBeGreaterThan(0);
@@ -55,7 +61,7 @@ describe('ZetcomClient getObjectExport', () => {
     const result = await client.getObjectExport('4161', '100344066');
     expect(result instanceof ArrayBuffer).toBe(true);
     expect(result.byteLength).toBeGreaterThan(0);
-    
+
     console.log('Successfully tested with different export ID');
   }, 30000);
 });

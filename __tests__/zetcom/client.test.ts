@@ -74,8 +74,6 @@ describe('ZetcomClient', () => {
     });
   });
 
-
-
   describe('searchModule', () => {
     it('should search module successfully', async () => {
       const searchQuery = '<search><field name="__id">4161</field></search>';

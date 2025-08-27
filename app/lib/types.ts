@@ -105,7 +105,7 @@ export interface Obj extends MongoDocument {
   ObjMaterialTechniqueTxt_en: string;
   ObjDimensionsTxt_de: string;
   ObjDimensionsTxt_en: string;
-  "Inv. Nr.": string;
+  'Inv. Nr.': string;
   ObjCreditlineTxt_de: string;
   ObjCreditlineTxt_en: string;
   ObjInscriptionTxt_de: string;
@@ -215,7 +215,7 @@ export interface RawRef<TItem> {
 }
 
 export interface Per extends MongoDocument {
-  _id?: { $oid: string; };
+  _id?: { $oid: string };
   Id: number;
   __lastModified: string;
 

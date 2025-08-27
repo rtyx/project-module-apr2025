@@ -11,7 +11,7 @@ describe('toArtwork mapper', () => {
     it('should return true for "Ausgestellt"', () => {
       const modifiedRaw = {
         ...RAW_MINIMAL,
-        ObjOnViewTxt_de: 'Ausgestellt'
+        ObjOnViewTxt_de: 'Ausgestellt',
       };
       const artwork = toArtwork(modifiedRaw, 'de');
       expect(artwork.onView).toBe(true);
@@ -20,7 +20,7 @@ describe('toArtwork mapper', () => {
     it('should return true for "on display"', () => {
       const modifiedRaw = {
         ...RAW_MINIMAL,
-        ObjOnViewTxt_en: 'on display'
+        ObjOnViewTxt_en: 'on display',
       };
       const artwork = toArtwork(modifiedRaw, 'en');
       expect(artwork.onView).toBe(true);
@@ -29,7 +29,7 @@ describe('toArtwork mapper', () => {
     it('should return false for "not on display"', () => {
       const modifiedRaw = {
         ...RAW_MINIMAL,
-        ObjOnViewTxt_en: 'not on display'
+        ObjOnViewTxt_en: 'not on display',
       };
       const artwork = toArtwork(modifiedRaw, 'en');
       expect(artwork.onView).toBe(false);
@@ -38,7 +38,7 @@ describe('toArtwork mapper', () => {
     it('should default to false for unknown values', () => {
       const modifiedRaw = {
         ...RAW_MINIMAL,
-        ObjOnViewTxt_de: 'Unbekannt'
+        ObjOnViewTxt_de: 'Unbekannt',
       };
       const artwork = toArtwork(modifiedRaw, 'de');
       expect(artwork.onView).toBe(false);
@@ -56,7 +56,7 @@ describe('toArtwork mapper', () => {
       expect(artwork.currentLocationDetail).toEqual({
         location: 'Dauerleihgabe',
         room: 'Raum 5',
-        text: 'Dauerleihgabe'
+        text: 'Dauerleihgabe',
       });
     });
   });
@@ -69,7 +69,9 @@ describe('toArtwork mapper', () => {
 
     it('should keep personWorksCount from ObjPersonWorksCountTxt', () => {
       const artwork = toArtwork(RAW_MINIMAL, 'de');
-      expect(artwork.personWorksCount).toBe('Es sind 301 Werke von Alberto Giacometti online.');
+      expect(artwork.personWorksCount).toBe(
+        'Es sind 301 Werke von Alberto Giacometti online.'
+      );
     });
   });
 
@@ -98,7 +100,7 @@ describe('toArtwork mapper', () => {
         expect(provenanceValues).toEqual([
           'Galerie Maeght, Paris, Kauf',
           'Galerie Beyeler, Kauf, 1963',
-          'Alberto Giacometti-Stiftung, Zürich, 16.12.1965, Übernahme'
+          'Alberto Giacometti-Stiftung, Zürich, 16.12.1965, Übernahme',
         ]);
       }
     });
@@ -118,19 +120,15 @@ describe('toArtwork mapper', () => {
       const modifiedRaw = {
         ...RAW_MINIMAL,
         ObjPersonRef: {
-          ModuleTxt: "Person",
+          ModuleTxt: 'Person',
           TotalSizeLnu: 1,
-          Items: [
-            { ReferencedId: 942, LinkLabelTxt_de: "Alberto Giacometti" }
-          ]
+          Items: [{ ReferencedId: 942, LinkLabelTxt_de: 'Alberto Giacometti' }],
         },
         ObjPersonMultipleRef: {
-          ModuleTxt: "Person",
+          ModuleTxt: 'Person',
           TotalSizeLnu: 1,
-          Items: [
-            { ReferencedId: 942, LinkLabelTxt_de: "Alberto Giacometti" }
-          ]
-        }
+          Items: [{ ReferencedId: 942, LinkLabelTxt_de: 'Alberto Giacometti' }],
+        },
       };
       const artwork = toArtwork(modifiedRaw, 'de');
       expect(artwork.people).toBeDefined();
@@ -157,7 +155,9 @@ describe('toArtwork mapper', () => {
       const artwork = toArtwork(RAW_MINIMAL, 'de');
       expect(artwork.contentDescription).toBeDefined();
       if (artwork.contentDescription) {
-        const personItem = artwork.contentDescription.find(item => item.type === 'person');
+        const personItem = artwork.contentDescription.find(
+          item => item.type === 'person'
+        );
         expect(personItem).toBeDefined();
         if (personItem) {
           expect(personItem.filterKey).toBe('person_de_ss');
@@ -169,7 +169,9 @@ describe('toArtwork mapper', () => {
       const artwork = toArtwork(RAW_MINIMAL, 'en');
       expect(artwork.contentDescription).toBeDefined();
       if (artwork.contentDescription) {
-        const personItem = artwork.contentDescription.find(item => item.type === 'person');
+        const personItem = artwork.contentDescription.find(
+          item => item.type === 'person'
+        );
         expect(personItem).toBeDefined();
         if (personItem) {
           expect(personItem.filterKey).toBe('person_en_ss');
@@ -182,16 +184,19 @@ describe('toArtwork mapper', () => {
     it('should trim inscriptions', () => {
       const modifiedRaw = {
         ...RAW_MINIMAL,
-        ObjInscriptionTxt_de: "  bez. rückseitig am Sockelrand links: Alberto Giacometti  "
+        ObjInscriptionTxt_de:
+          '  bez. rückseitig am Sockelrand links: Alberto Giacometti  ',
       };
       const artwork = toArtwork(modifiedRaw, 'de');
-      expect(artwork.inscription).toBe('bez. rückseitig am Sockelrand links: Alberto Giacometti');
+      expect(artwork.inscription).toBe(
+        'bez. rückseitig am Sockelrand links: Alberto Giacometti'
+      );
     });
 
     it('should trim literature', () => {
       const modifiedRaw = {
         ...RAW_MINIMAL,
-        ObjLiteratureTxt: "  - One\n- Two  "
+        ObjLiteratureTxt: '  - One\n- Two  ',
       };
       const artwork = toArtwork(modifiedRaw, 'de');
       expect(artwork.literature).toBe('- One\n- Two');
@@ -208,12 +213,12 @@ describe('toArtwork mapper', () => {
       const modifiedRaw = {
         ...RAW_MINIMAL,
         ObjOwnershipStatusGrp: {
-          CategoryVoc: { NodeId: 123, LabelTxt_de: 'Eigentum' }
-        }
+          CategoryVoc: { NodeId: 123, LabelTxt_de: 'Eigentum' },
+        },
       };
       const artwork = toArtwork(modifiedRaw, 'de');
       expect(artwork.ownershipStatus).toEqual({
-        category: 'Eigentum'
+        category: 'Eigentum',
       });
     });
 
@@ -221,8 +226,8 @@ describe('toArtwork mapper', () => {
       const modifiedRaw = {
         ...RAW_MINIMAL,
         ObjOwnershipStatusGrp: {
-          CategoryVoc: { NodeId: 123 }
-        }
+          CategoryVoc: { NodeId: 123 },
+        },
       };
       const artwork = toArtwork(modifiedRaw, 'de');
       expect(artwork.ownershipStatus).toBeUndefined();
@@ -231,7 +236,7 @@ describe('toArtwork mapper', () => {
     it('should not return empty ownershipStatus object', () => {
       const modifiedRaw = {
         ...RAW_MINIMAL,
-        ObjOwnershipStatusGrp: {}
+        ObjOwnershipStatusGrp: {},
       };
       const artwork = toArtwork(modifiedRaw, 'de');
       expect(artwork.ownershipStatus).toBeUndefined();

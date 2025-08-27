@@ -160,9 +160,7 @@ describe('Persons API Endpoints', () => {
 
   describe.skip('Error Handling', () => {
     it('should handle invalid page parameters gracefully', async () => {
-      const response = await fetch(
-        `${baseUrl}/api/persons?pageSize=invalid`
-      );
+      const response = await fetch(`${baseUrl}/api/persons?pageSize=invalid`);
 
       // Note: The API currently returns 500 for invalid page parameters
       // This test documents the current behavior

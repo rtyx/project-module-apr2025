@@ -9,42 +9,42 @@ describe('toArtwork - ContentDescription transformation', () => {
         {
           ObjArtisticCurrencVoc: {
             NodeId: 100441601,
-            LabelTxt_de: "Moderne",
-            LabelTxt_en: "Modern"
+            LabelTxt_de: 'Moderne',
+            LabelTxt_en: 'Modern',
           },
           ObjKeyWordVoc: null,
           ObjPlaceGNDVoc: null,
-          ObjPersonTxt: "",
+          ObjPersonTxt: '',
           ObjTypeVoc: {
             NodeId: 100062244,
-            LabelTxt_de: "Kunstströmung"
-          }
+            LabelTxt_de: 'Kunstströmung',
+          },
         },
         {
           ObjArtisticCurrencVoc: null,
           ObjKeyWordVoc: {
             NodeId: 100099091,
-            LabelTxt_de: "Bildnis",
-            LabelTxt_en: "portrait"
+            LabelTxt_de: 'Bildnis',
+            LabelTxt_en: 'portrait',
           },
           ObjPlaceGNDVoc: null,
-          ObjPersonTxt: "",
+          ObjPersonTxt: '',
           ObjTypeVoc: {
             NodeId: 100037792,
-            LabelTxt_de: "Ikonografie/Sachbegriff"
-          }
+            LabelTxt_de: 'Ikonografie/Sachbegriff',
+          },
         },
         {
           ObjArtisticCurrencVoc: null,
           ObjKeyWordVoc: null,
           ObjPlaceGNDVoc: null,
-          ObjPersonTxt: "Diego Giacometti",
+          ObjPersonTxt: 'Diego Giacometti',
           ObjTypeVoc: {
             NodeId: 100059245,
-            LabelTxt_de: "Person/Körperschaft"
-          }
-        }
-      ]
+            LabelTxt_de: 'Person/Körperschaft',
+          },
+        },
+      ],
     };
 
     const result = toArtwork(mockSrc, 'de');
@@ -58,7 +58,7 @@ describe('toArtwork - ContentDescription transformation', () => {
       type: 'artisticCurrency',
       label: 'Moderne',
       value: 'Moderne',
-      filterKey: 'art_currenc_de_ss'
+      filterKey: 'art_currenc_de_ss',
     });
 
     // Check second item (keyword from second group)
@@ -66,7 +66,7 @@ describe('toArtwork - ContentDescription transformation', () => {
       type: 'keyword',
       label: 'Bildnis',
       value: 'Bildnis',
-      filterKey: 'key_word_de_ss'
+      filterKey: 'key_word_de_ss',
     });
 
     // Check third item (person from third group)
@@ -74,7 +74,7 @@ describe('toArtwork - ContentDescription transformation', () => {
       type: 'person',
       label: 'Diego Giacometti',
       value: 'Diego Giacometti',
-      filterKey: 'person_de_ss'
+      filterKey: 'person_de_ss',
     });
   });
 
@@ -84,10 +84,10 @@ describe('toArtwork - ContentDescription transformation', () => {
       __lastModified: '2025-01-01',
       ObjContentDescriptionGrp: {
         ObjKeyWordVoc: {
-          LabelTxt_de: "Test Keyword",
-          LabelTxt_en: "Test Keyword EN"
-        }
-      }
+          LabelTxt_de: 'Test Keyword',
+          LabelTxt_en: 'Test Keyword EN',
+        },
+      },
     };
 
     const result = toArtwork(mockSrc, 'de');
@@ -99,14 +99,14 @@ describe('toArtwork - ContentDescription transformation', () => {
       type: 'keyword',
       label: 'Test Keyword',
       value: 'Test Keyword',
-      filterKey: 'key_word_de_ss'
+      filterKey: 'key_word_de_ss',
     });
   });
 
   it('should return undefined when ObjContentDescriptionGrp is not present', () => {
     const mockSrc = {
       Id: 123,
-      __lastModified: '2025-01-01'
+      __lastModified: '2025-01-01',
     };
 
     const result = toArtwork(mockSrc, 'de');
