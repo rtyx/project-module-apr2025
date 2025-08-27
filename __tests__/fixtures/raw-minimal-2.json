@@ -1,0 +1,208 @@
+[
+  {
+    "_id": {
+      "$oid": "68a6ba17ddaeaad07e2a44ac"
+    },
+    "ObjOnViewTxt_de": "Nicht ausgestellt",
+    "ObjOnViewTxt_en": "not on display",
+    "ObjBriefDescriptionTxt_en": "",
+    "ObjBriefDescriptionTxt_de": "",
+    "ObjBriefDescriptionSourceTxt_de": "",
+    "ObjBriefDescriptionSourceTxt_en": "",
+    "ObjTitleFurtherTxt_de": "Ort II\nPlace II\nLieu II",
+    "ObjTitleFurtherTxt_en": "Ort II\nPlace II\nLieu II",
+    "ObjMaterialTechniqueTxt_de": "Beton",
+    "ObjMaterialTechniqueTxt_en": "Cement",
+    "ObjDimensionsTxt_de": "Objektmass: 82,5 x 76,5 x 50 cm",
+    "ObjDimensionsTxt_en": "Object: 82.5 x 76.5 x 50 cm",
+    "Inv. Nr.": "2004/0027",
+    "ObjCreditlineTxt_de": "Kunsthaus Zürich, Vereinigung Zürcher Kunstfreunde, Geschenk Gustav Zumsteg, 2004",
+    "ObjCreditlineTxt_en": "Kunsthaus Zürich, Vereinigung Zürcher Kunstfreunde, Donated by Gustav Zumsteg, 2004",
+    "ObjInscriptionTxt_de": "",
+    "ObjInscriptionTxt_en": "-",
+    "ObjInscriptionsMarks_de": "",
+    "ObjInscriptionsMarks_en": "-",
+    "ObjEditionNrTxt": null,
+    "ObjEditionTxt": null,
+    "ObjObjectNumberTxt": "2004/0027",
+    "ObjAcquisitionYearTxt": "2004",
+    "ObjLiteratureTxt": "- Kunsthaus Zürich. Gesamtkatalog der Gemälde und Skulpturen, hrsg. von Zürcher Kunstgesellschaft et al., Sammlungskatalog, Ostfildern: Hatje Cantz, 2007, S. 681.",
+    "ObjCategoryVoc": {
+      "NodeId": 100102357,
+      "LabelTxt_en": "sculpture",
+      "LabelTxt_aa": "Skulpturen/Plastiken",
+      "LabelTxt_ab": "sculptures",
+      "LabelTxt_de": "Skulptur/Plastik"
+    },
+    "ObjSystematicsVoc": {
+      "NodeId": 100102449,
+      "LabelTxt_en": "D 1[2] art 20th century worldwide",
+      "LabelTxt_de": "D 1[2] Kunst 20. Jh. Welt"
+    },
+    "ObjDateSortTxt": "1976",
+    "ObjPersonSortTxt": "Chillida, Eduardo",
+    "ObjCurrentLocationTxt": "Depots/Depots extern/Magazin Urdorf/47/UG/Stapel, Sektor G",
+    "ObjRecentAcquisitionBoo": false,
+    "ObjPersonListTxt_de": "Eduardo Chillida (1924 – 2002)",
+    "ObjPersonListTxt_en": "Eduardo Chillida  (1924 – 2002)",
+    "ObjDurationTxt_en": "",
+    "ObjDurationTxt_de": "",
+    "ObjTitleTxt": "Leku II",
+    "ObjDateTxt_en": "1976",
+    "ObjDateTxt_de": "1976",
+    "ObjPersonWorksCountTxt_de": "Es sind 4 Werke von Eduardo Chillida online.",
+    "ObjPersonWorksCountTxt_en": "We have 4 artworks by Eduardo Chillida online.",
+    "ObjWorksCountTxt_de": "Es sind 584 Skulpturen/Plastiken",
+    "ObjWorksCountTxt_en": "We have 584 sculptures",
+    "ObjPersonMasonryTxt_de": "Eduardo Chillida",
+    "ObjPersonMasonryTxt_en": "Eduardo Chillida",
+    "ObjTitleDateTxt_en": "Leku II, 1976",
+    "ObjTitleDateTxt_de": "Leku II, 1976",
+    "ObjMultiplePersonsBoo": false,
+    "ObjProvenanceWithoutDateTxt_de": "Placeholder Provenance Without Date output",
+    "ObjProvenanceWithoutDateTxt_en": "Placeholder prov. without date output",
+    "ObjEncodedIdTxt": "N1DzKUijFt5E_WQbbzDuwA",
+    "ObjOtherNumberTxt": null,
+    "ObjAboutProvenanceTxt_de": "Recherchestand 01.01.2007\n\nHaben Sie Fragen, Kritik, Anregungen, weiterführende Informationen? Bitte richten Sie eine Nachricht an provenienzforschung(at)kunsthaus.ch.",
+    "ObjAboutProvenanceTxt_en": "State of research 01.01.2007\n\nDo you have questions, criticism, suggestions, and further information? Please send us a message to provenienzforschung(at)kunsthaus.ch.",
+    "ObjProvenanceCategoryTxt_en": null,
+    "ObjProvenanceCategoryTxt_de": null,
+    "ObjProvenancePlaceholderTxt_en": "The digitisation of the inventory of the Kunsthaus is an ongoing work in progress. Due to the time-consuming nature of comprehensive scientific research on each individual artwork, we have decided to disclose some works also without provenance information to the public. The progression of provenance research will be continuously updated online. If you have any questions or comments, please contact us at provenanceresearch(at)kunsthaus.ch.",
+    "ObjProvenancePlaceholderTxt_de": "Das Kunsthaus publiziert fortlaufend seine Bestände auf der Sammlung Online. Aufgrund des hohen zeitlichen Aufwands für eine umfassende wissenschaftliche Erschliessung einzelner Werke, haben wir entschieden, auch Werke ohne Provenienzangaben der Öffentlichkeit zur Verfügung zu stellen. Die Erschliessung der Provenienzen wird fortlaufend nachgeholt und online aktualisiert. Für Rückfragen und Hinweise erreichen Sie uns unter provenienzforschung(at)kunsthaus.ch.",
+    "ObjProvenanceInternetPublicBoo": false,
+    "ObjProvenanceLitTxt": "",
+    "ObjBernerAmpelTxt_de": "",
+    "ObjLocationCountTxt": 16,
+    "ObjBernerAmpelTxt_en": "",
+    "Id": 5307,
+    "__lastModified": "2023-08-29 11:38:49.890",
+    "ObjMultimediaRef": {
+      "ModuleTxt": "Multimedia",
+      "TotalSizeLnu": 0,
+      "Items": []
+    },
+    "ObjPersonRef": {
+      "ModuleTxt": "Person",
+      "TotalSizeLnu": 1,
+      "Items": [
+        {
+          "PerDateTxt_en": "1924 San Sebastian  – 2002 San Sebastian ",
+          "PerDateTxt_de": "1924 San Sebastian  – 2002 San Sebastian ",
+          "ReferencedId": 347,
+          "LinkLabelTxt_en": "Eduardo Chillida",
+          "LinkLabelTxt_de": "Eduardo Chillida"
+        }
+      ]
+    },
+    "ObjPersonMultipleRef": {
+      "ModuleTxt": "Person",
+      "TotalSizeLnu": 1,
+      "Items": [
+        {
+          "PerDateTxt_de": "1924 San Sebastian  – 2002 San Sebastian ",
+          "PerDateTxt_en": "1924 San Sebastian  – 2002 San Sebastian ",
+          "LinkLabelTxt_de": "Eduardo Chillida",
+          "LinkLabelTxt_en": "Eduardo Chillida",
+          "ReferencedId": 347,
+          "SortLnu": null
+        }
+      ]
+    },
+    "ObjContentDescriptionGrp": [],
+    "ObjMultimediaMainImageRef": {
+      "ModuleTxt": "Multimedia",
+      "TotalSizeLnu": 1,
+      "Items": [
+        {
+          "ReferencedId": 924210,
+          "Thumbnails": [
+            {
+              "DefaultBoo": true,
+              "__lastModified": "2024-02-06T07:44:42.906",
+              "Sizes": {
+                "ExtraSmallUri": "/ria-ws/application/module/Multimedia/924210/thumbnail?size=EXTRA_SMALL",
+                "SmallUri": "/ria-ws/application/module/Multimedia/924210/thumbnail?size=SMALL",
+                "MediumUri": "/ria-ws/application/module/Multimedia/924210/thumbnail?size=MEDIUM",
+                "LargeUri": "/ria-ws/application/module/Multimedia/924210/thumbnail?size=LARGE",
+                "ExtraLargeUri": "/ria-ws/application/module/Multimedia/924210/thumbnail?size=EXTRA_LARGE"
+              }
+            }
+          ],
+          "MulPhotocreditTxt": "© 2024, ProLitteris, Zurich",
+          "MulUsageBoo": true,
+          "MulInternetVoc": {
+            "NodeId": 101175589,
+            "LabelTxt_de": "ONLINE (600 px)"
+          }
+        }
+      ]
+    },
+    "ObjObjectARef": {
+      "ModuleTxt": "Object",
+      "TotalSizeLnu": 0,
+      "Items": []
+    },
+    "ObjObjectBRef": {
+      "ModuleTxt": "Object",
+      "TotalSizeLnu": 0,
+      "Items": []
+    },
+    "ObjOwnershipGrp": [
+      {
+        "ObjProvenanceTxt": "Provenienz, Eduardo Chillida (Künstler/-in)",
+        "ObjSourceTxt": null,
+        "ObjSortLnu": 1
+      },
+      {
+        "ObjProvenanceTxt": "Provenienz, Gustav Zumsteg (Sammler/-in), Zürich, bis 2004",
+        "ObjSourceTxt": null,
+        "ObjSortLnu": 2
+      },
+      {
+        "ObjProvenanceTxt": "Provenienz, Vereinigung Zürcher Kunstfreunde (Sammlung), Zürich, 2004, Geschenk",
+        "ObjSourceTxt": null,
+        "ObjSortLnu": 3
+      },
+      {
+        "ObjProvenanceTxt": "Provenienz, Zürcher Kunstgesellschaft | Kunsthaus Zürich (Museum), Zürich, ab 2004, Leihgabe",
+        "ObjSourceTxt": null,
+        "ObjSortLnu": 4
+      }
+    ],
+    "ObjObjectGroupRef": {
+      "ModuleTxt": "ObjectGroup",
+      "TotalSizeLnu": 2,
+      "Items": [
+        {
+          "ReferencedId": 1
+        },
+        {
+          "ReferencedId": 1722222
+        }
+      ]
+    },
+    "ObjCurrentLocationGrp": [
+      {
+        "LocationVoc": "Stapel",
+        "LocationRoomVoc": {
+          "NodeId": 100343848,
+          "LabelTxt_de": "Stapel"
+        },
+        "LocationTxt_de": "Stapel",
+        "LocationTxt_en": "Stapel"
+      }
+    ],
+    "ObjOwnershipStatusGrp": [
+      {
+        "CategoryVoc": null
+      }
+    ],
+    "ObjOnlineCollectionRef": {
+      "ModuleTxt": "OnlineCollection",
+      "TotalSizeLnu": 0,
+      "Items": []
+    },
+    "ObjObjectAMulRef": [],
+    "ObjObjectBMulRef": []
+  }
+]
