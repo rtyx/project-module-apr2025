@@ -1,0 +1,234 @@
+{
+  "_id": "68a6ba17ddaeaad07e2a4173",
+  "ObjOnViewTxt_de": "Nicht ausgestellt",
+  "ObjOnViewTxt_en": "not on display",
+  "ObjBriefDescriptionTxt_en": "",
+  "ObjBriefDescriptionTxt_de": "",
+  "ObjBriefDescriptionSourceTxt_de": "",
+  "ObjBriefDescriptionSourceTxt_en": "",
+  "ObjTitleFurtherTxt_de": "Die endlose Säule\nThe Endless Column",
+  "ObjTitleFurtherTxt_en": "Die endlose Säule\nThe Endless Column",
+  "ObjMaterialTechniqueTxt_de": "Bromsilberabzug auf Papier",
+  "ObjMaterialTechniqueTxt_en": "Bromide print on paper",
+  "ObjDimensionsTxt_de": "Bildmass: 36 x 29,7 cm",
+  "ObjDimensionsTxt_en": "image: 36 x 29.7 cm",
+  "Inv. Nr.": "PH.2004/0089",
+  "ObjCreditlineTxt_de": "Kunsthaus Zürich, Fotosammlung, Geschenk in memoriam Carola Giedion-Welcker, 1986",
+  "ObjCreditlineTxt_en": "Kunsthaus Zürich, Collection of Photography, Donated in memory of Carola Giedion-Welcker, 1986",
+  "ObjInscriptionTxt_de": "nicht bezeichnet",
+  "ObjInscriptionTxt_en": "not inscribed",
+  "ObjInscriptionsMarks_de": "",
+  "ObjInscriptionsMarks_en": "-",
+  "ObjEditionNrTxt": null,
+  "ObjEditionTxt": null,
+  "ObjObjectNumberTxt": "PH.2004/0089",
+  "ObjAcquisitionYearTxt": "1986",
+  "ObjLiteratureTxt": "- Brancusi als Fotograf. Ein Bildhauer fotografiert sein Werk, hrsg. von Erika Billeter, Ausst.-Kat. Kunsthaus Zürich/Liechtensteinische Staatliche Kunstsammlung Vaduz/Wilhelm-Lehmbruck-Museum Duisburg/Städtische Kunsthalle Mannheim, Bern: Benteli, 1996, No. 36 (ill.).",
+  "ObjCategoryVoc": {
+    "NodeId": 100102358,
+    "LabelTxt_de": "Fotografie",
+    "LabelTxt_ab": "photographs",
+    "LabelTxt_en": "photograph",
+    "LabelTxt_aa": "Fotografien"
+  },
+  "ObjSystematicsVoc": {
+    "NodeId": 100102449,
+    "LabelTxt_en": "D 1[2] art 20th century worldwide",
+    "LabelTxt_de": "D 1[2] Kunst 20. Jh. Welt"
+  },
+  "ObjDateSortTxt": "1920",
+  "ObjPersonSortTxt": "Brancusi, Constantin",
+  "ObjCurrentLocationTxt": "Gr.-Slg./B/B 53 B 2",
+  "ObjRecentAcquisitionBoo": false,
+  "ObjPersonListTxt_de": "Constantin Brancusi (1876 – 1957)",
+  "ObjPersonListTxt_en": "Constantin Brancusi  (1876 – 1957)",
+  "ObjDurationTxt_en": "",
+  "ObjDurationTxt_de": "",
+  "ObjTitleTxt": "La Colonne sans fin",
+  "ObjDateTxt_en": "1920–1927",
+  "ObjDateTxt_de": "1920–1927",
+  "ObjPersonWorksCountTxt_de": "Es sind 30 Werke von Constantin Brancusi online.",
+  "ObjPersonWorksCountTxt_en": "We have 30 artworks by Constantin Brancusi online.",
+  "ObjWorksCountTxt_de": "Es sind 97 Fotografien",
+  "ObjWorksCountTxt_en": "We have 97 photographs",
+  "ObjPersonMasonryTxt_de": "Constantin Brancusi",
+  "ObjPersonMasonryTxt_en": "Constantin Brancusi",
+  "ObjTitleDateTxt_en": "La Colonne sans fin, 1920–1927",
+  "ObjTitleDateTxt_de": "La Colonne sans fin, 1920–1927",
+  "ObjMultiplePersonsBoo": false,
+  "ObjProvenanceWithoutDateTxt_de": "Placeholder Provenance Without Date output",
+  "ObjProvenanceWithoutDateTxt_en": "Placeholder prov. without date output",
+  "ObjEncodedIdTxt": "bqu8DklW0zjv6l4wzqUt8Q",
+  "ObjOtherNumberTxt": null,
+  "ObjAboutProvenanceTxt_de": null,
+  "ObjAboutProvenanceTxt_en": null,
+  "ObjProvenanceCategoryTxt_en": null,
+  "ObjProvenanceCategoryTxt_de": null,
+  "ObjProvenancePlaceholderTxt_en": "The digitisation of the inventory of the Kunsthaus is an ongoing work in progress. Due to the time-consuming nature of comprehensive scientific research on each individual artwork, we have decided to disclose some works also without provenance information to the public. The progression of provenance research will be continuously updated online. If you have any questions or comments, please contact us at provenanceresearch(at)kunsthaus.ch.",
+  "ObjProvenancePlaceholderTxt_de": "Das Kunsthaus publiziert fortlaufend seine Bestände auf der Sammlung Online. Aufgrund des hohen zeitlichen Aufwands für eine umfassende wissenschaftliche Erschliessung einzelner Werke, haben wir entschieden, auch Werke ohne Provenienzangaben der Öffentlichkeit zur Verfügung zu stellen. Die Erschliessung der Provenienzen wird fortlaufend nachgeholt und online aktualisiert. Für Rückfragen und Hinweise erreichen Sie uns unter provenienzforschung(at)kunsthaus.ch.",
+  "ObjProvenanceInternetPublicBoo": false,
+  "ObjProvenanceLitTxt": "",
+  "ObjBernerAmpelTxt_de": "",
+  "ObjLocationCountTxt": 3,
+  "ObjBernerAmpelTxt_en": "",
+  "Id": 6705,
+  "__lastModified": "2024-10-29 08:53:24.877",
+  "ObjMultimediaRef": {
+    "ModuleTxt": "Multimedia",
+    "TotalSizeLnu": 0,
+    "Items": []
+  },
+  "ObjPersonRef": {
+    "ModuleTxt": "Person",
+    "TotalSizeLnu": 1,
+    "Items": [
+      {
+        "PerDateTxt_en": "1876 Hobitza  – 1957 Paris ",
+        "PerDateTxt_de": "1876 Hobitza  – 1957 Paris ",
+        "ReferencedId": 403,
+        "LinkLabelTxt_en": "Constantin Brancusi",
+        "LinkLabelTxt_de": "Constantin Brancusi"
+      }
+    ]
+  },
+  "ObjPersonMultipleRef": {
+    "ModuleTxt": "Person",
+    "TotalSizeLnu": 1,
+    "Items": [
+      {
+        "PerDateTxt_de": "1876 Hobitza  – 1957 Paris ",
+        "PerDateTxt_en": "1876 Hobitza  – 1957 Paris ",
+        "LinkLabelTxt_de": "Constantin Brancusi",
+        "LinkLabelTxt_en": "Constantin Brancusi",
+        "ReferencedId": 403,
+        "SortLnu": null
+      }
+    ]
+  },
+  "ObjContentDescriptionGrp": [
+    {
+      "ObjArtisticCurrencVoc": {
+        "NodeId": 100441586,
+        "LabelTxt_en": "Abstract",
+        "LabelTxt_de": "Abstrakt"
+      },
+      "ObjKeyWordVoc": null,
+      "ObjPlaceGNDVoc": null,
+      "ObjPersonTxt": "",
+      "ObjTypeVoc": {
+        "NodeId": 100062244,
+        "LabelTxt_de": "Kunstströmung"
+      }
+    },
+    {
+      "ObjArtisticCurrencVoc": null,
+      "ObjKeyWordVoc": null,
+      "ObjPlaceGNDVoc": {
+        "NodeId": 100973603,
+        "LabelTxt_de": "Île-de-France"
+      },
+      "ObjPersonTxt": "",
+      "ObjTypeVoc": {
+        "NodeId": 100059247,
+        "LabelTxt_de": "Ort"
+      }
+    }
+  ],
+  "ObjMultimediaMainImageRef": {
+    "ModuleTxt": "Multimedia",
+    "TotalSizeLnu": 1,
+    "Items": [
+      {
+        "ReferencedId": 474345,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:52:14.928",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474345/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474345/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474345/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474345/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474345/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "MulPhotocreditTxt": "© Succession Brancusi – All rights reserved / 2024, ProLitteris, Zurich",
+        "MulUsageBoo": true,
+        "MulInternetVoc": {
+          "NodeId": 101175589,
+          "LabelTxt_de": "ONLINE (600 px)"
+        }
+      }
+    ]
+  },
+  "ObjObjectARef": {
+    "ModuleTxt": "Object",
+    "TotalSizeLnu": 0,
+    "Items": []
+  },
+  "ObjObjectBRef": {
+    "ModuleTxt": "Object",
+    "TotalSizeLnu": 0,
+    "Items": []
+  },
+  "ObjOwnershipGrp": [],
+  "ObjObjectGroupRef": {
+    "ModuleTxt": "ObjectGroup",
+    "TotalSizeLnu": 11,
+    "Items": [
+      {
+        "ReferencedId": 1
+      },
+      {
+        "ReferencedId": 203268
+      },
+      {
+        "ReferencedId": 226227
+      },
+      {
+        "ReferencedId": 310244
+      },
+      {
+        "ReferencedId": 512296
+      },
+      {
+        "ReferencedId": 1520221
+      },
+      {
+        "ReferencedId": 1722222
+      },
+      {
+        "ReferencedId": 1876265
+      },
+      {
+        "ReferencedId": 1911236
+      },
+      {
+        "ReferencedId": 1935348
+      },
+      {
+        "ReferencedId": 1935366
+      }
+    ]
+  },
+  "ObjCurrentLocationGrp": [
+    {
+      "LocationVoc": "B 53 B 2",
+      "LocationRoomVoc": {
+        "NodeId": 100345769,
+        "LabelTxt_de": "B 53 B 2"
+      },
+      "LocationTxt_de": "B 53 B 2",
+      "LocationTxt_en": "B 53 B 2"
+    }
+  ],
+  "ObjOwnershipStatusGrp": [],
+  "ObjOnlineCollectionRef": {
+    "ModuleTxt": "OnlineCollection",
+    "TotalSizeLnu": 0,
+    "Items": []
+  },
+  "ObjObjectAMulRef": [],
+  "ObjObjectBMulRef": []
+}

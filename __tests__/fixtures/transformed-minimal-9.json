@@ -1,0 +1,274 @@
+{
+  "id": 1095,
+  "onView": false,
+  "title": "Bildnis eines Unbekannten. Sitzender Winzer",
+  "titleFurther": "Portrait of an Unknown Man (Wine-Grower, Seated)\nSitzender Winzer [historic]",
+  "titleDate": "Bildnis eines Unbekannten. Sitzender Winzer, c. 1887",
+  "date": "c. 1887",
+  "dateSort": "1887",
+  "personSort": "Hodler, Ferdinand",
+  "briefDescription": "One of several similarly composed genre pictures that began around 1885 (see 'Portrait Emile Borgeaud (?) (Miller Seated at a Table)', inv. 1949); in the frontal, symmetrical alignment of the figure, it approaches the 'Unemployed' of 1891 and the 'The Disappointed Souls' (1892; Kunstmuseum Bern)",
+  "briefDescriptionSource": "In: Kunsthaus Zürich. Gesamtkatalog der Gemälde und Skulpturen, Zürcher Kunstgesellschaft (ed.), edited by Christian Klemm, Franziska Lentzsch, Gian Casper Bott et al., Ostfildern, Hatje Cantz Verlag, 2007.",
+  "materialTechnique": "Oil on canvas",
+  "dimensions": "image: 55 x 38 cm",
+  "creditline": "Kunsthaus Zürich, 1912",
+  "inscription": "inscr. b. r.: Ferd. Hodler.",
+  "inscriptionsMarks": "-",
+  "editionNumber": null,
+  "edition": null,
+  "objectNumber": "975",
+  "acquisitionYear": "1912",
+  "literature": "- Kunsthaus Zürich. Gesamtkatalog der Gemälde und Skulpturen, hrsg. von Zürcher Kunstgesellschaft et al., Sammlungskatalog, Ostfildern: Hatje Cantz, 2007, S. 277.\n- Oskar Bätschmann/Paul Müller/Schweizerisches Institut für Kunstwissenschaft et al.: Ferdinand Hodler. Catalogue raisonné der Gemälde. Band 2, Die Bildnisse (Œuvrekataloge Schweizer Künstler 23), Zürich: Scheidegger & Spiess, 2012, No. 756.\n- Der frühe Hodler. Das Werk 1870–1890, hrsg. von Schweizerischen Institut für Kunstwissenschaft, Ausst.-Kat. Seedamm-Kulturzentrum Pfäffikon, Bern: Benteli, 1981, S. 73.\n- Carl-Albert Loosli: Ferdinand Hodler. Leben, Werk und Nachlass, Bern: Suter, 1921, No. 2287.\n- Hans Mühlestein/Georg Schmidt: Ferdinand Hodler 1853–1918. Sein Leben und sein Werk, Erlenbach: Rentsch Verlag, 1942, S. 219.\n- Simon Kelly/Maite van Dijk: Jean-François Millet - Sowing the Seeds of Modern Art, Bussum: Thoth, 2019, S. 177.\n- Ferdinand Hodler. Un modèle pour l'art suisse, hrsg. von Niklaus Manuel Güdel/Laurent Langer/Philippe Clerc, Ausst.-Kat. Musée d'art de Pully (14.02.2025-25.05.2025)/Musée d'art et d'histoire de Neuchâtel (22.06.2025-12.10.2025), Genève: Notari, 2025, S. 11, ill. No. 6.",
+  "currentLocationLabel": "Depots/Depots intern/DC/DC U1 096/Sektor D/W 03",
+  "currentLocation": {
+    "location": "Depots intern W 03",
+    "room": {
+      "nodeId": 100849688,
+      "label": "W 03"
+    },
+    "text": "Depots intern W 03"
+  },
+  "recentAcquisition": false,
+  "personListLabel": "Ferdinand Hodler  (1853 – 1918)",
+  "personList": "Ferdinand Hodler  (1853 – 1918)",
+  "personMasonry": "Ferdinand Hodler",
+  "multiplePersons": false,
+  "duration": null,
+  "objectWorksCount": "We have 1949 paintings",
+  "personWorksCount": "We have 150 artworks by Ferdinand Hodler online.",
+  "provenanceWithoutDate": "Placeholder prov. without date output",
+  "aboutProvenance": "State of research 01.01.2007\n\nDo you have questions, criticism, suggestions, and further information? Please send us a message to provenienzforschung(at)kunsthaus.ch.",
+  "provenanceCategory": null,
+  "provenancePlaceholder": null,
+  "provenanceInternetPublic": true,
+  "provenanceLit": "",
+  "encodedId": "EE_qtLuNKtwlTVSUkB4BSA",
+  "otherNumber": "Bätschmann/Müller 2012 II.756",
+  "bernerAmpel": null,
+  "locationCount": 9,
+  "lastModified": "2025-07-01 07:34:18.308",
+  "multimediaRef": {
+    "module": "Multimedia",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "multimediaMainImageRef": {
+    "module": "Multimedia",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "referencedId": 573234,
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2022-02-23T15:50:23.023",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/573234/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/573234/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/573234/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/573234/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/573234/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "photocredit": null,
+        "usage": true,
+        "internetVoc": {
+          "nodeId": 100042822,
+          "label": "ONLINE (1200 px)"
+        }
+      }
+    ]
+  },
+  "personRef": {
+    "module": "Person",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "perDate": "1853 Bern  – 1918 Genf ",
+        "linkLabel": "Ferdinand Hodler",
+        "referencedId": 752,
+        "sort": null
+      }
+    ]
+  },
+  "personMultipleRef": {
+    "module": "Person",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "perDate": "1853 Bern  – 1918 Genf ",
+        "linkLabel": "Ferdinand Hodler, artist",
+        "referencedId": 752,
+        "sort": 1
+      }
+    ]
+  },
+  "contentDescription": [
+    {
+      "artisticCurrencVoc": {
+        "id": 100441631,
+        "label": "Realism"
+      },
+      "keyWordVoc": null,
+      "placeGNDVoc": null,
+      "person": "",
+      "typeVoc": {
+        "id": 100062244,
+        "label": "Kunstströmung"
+      }
+    },
+    {
+      "artisticCurrencVoc": null,
+      "keyWordVoc": {
+        "id": 100099126,
+        "label": "genre"
+      },
+      "placeGNDVoc": null,
+      "person": "",
+      "typeVoc": {
+        "id": 100037792,
+        "label": "Ikonografie/Sachbegriff"
+      }
+    },
+    {
+      "artisticCurrencVoc": null,
+      "keyWordVoc": {
+        "id": 100099091,
+        "label": "portrait"
+      },
+      "placeGNDVoc": null,
+      "person": "",
+      "typeVoc": {
+        "id": 100037792,
+        "label": "Ikonografie/Sachbegriff"
+      }
+    },
+    {
+      "artisticCurrencVoc": null,
+      "keyWordVoc": {
+        "id": 100234716,
+        "label": "man"
+      },
+      "placeGNDVoc": null,
+      "person": "",
+      "typeVoc": {
+        "id": 100037792,
+        "label": "Ikonografie/Sachbegriff"
+      }
+    }
+  ],
+  "objectARef": {
+    "module": "Object",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2022-02-23T15:49:28.866",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/323230/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/323230/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/323230/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/323230/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/323230/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "ReferencedId": 1067,
+        "LinkLabelTxt_de": "Vergleichsbeispiel: Ferdinand Hodler, Künstler/-in",
+        "LinkLabelTxt_en": "comparison: Ferdinand Hodler, artist",
+        "ObjTitleDateTxt_de": "Bildnis Emile Borgeaud (?). Müller am Tisch, um 1887",
+        "ObjTitleDateTxt_en": "Bildnis Emile Borgeaud (?). Müller am Tisch, c. 1887"
+      }
+    ]
+  },
+  "objectBRef": {
+    "module": "Object",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "ownership": [
+    {
+      "provenance": "Ferdinand Hodler (*1853 Bern, +1918 Genf) (Künstler/-in)",
+      "source": null,
+      "sort": 1
+    },
+    {
+      "provenance": "[Verbleib unbekannt?]",
+      "source": null,
+      "sort": 2
+    },
+    {
+      "provenance": "1912, Salon Bollag (Galerie), Zürich",
+      "source": null,
+      "sort": 3
+    },
+    {
+      "provenance": "ab 1912, Zürcher Kunstgesellschaft | Kunsthaus Zürich (Museum), Zürich, Kauf",
+      "source": null,
+      "sort": 4
+    }
+  ],
+  "objectGroupRef": {
+    "module": "ObjectGroup",
+    "totalSizeLnu": 6,
+    "items": [
+      {
+        "referencedId": 764230
+      },
+      {
+        "referencedId": 1100262
+      },
+      {
+        "referencedId": 1722222
+      },
+      {
+        "referencedId": 1808232
+      },
+      {
+        "referencedId": 1882486
+      },
+      {
+        "referencedId": 1928223
+      }
+    ]
+  },
+  "ownershipStatus": [
+    {
+      "categoryVoc": null
+    }
+  ],
+  "onlineCollectionRef": {
+    "module": "OnlineCollection",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "ReferencedId": 4001
+      }
+    ]
+  },
+  "objectAMulRef": [
+    {
+      "Referenced_Id": 323230,
+      "Thumbnails": [
+        {
+          "DefaultBoo": true,
+          "__lastModified": "2022-02-23T15:49:28.866",
+          "Sizes": {
+            "ExtraSmallUri": "/ria-ws/application/module/Multimedia/323230/thumbnail?size=EXTRA_SMALL",
+            "SmallUri": "/ria-ws/application/module/Multimedia/323230/thumbnail?size=SMALL",
+            "MediumUri": "/ria-ws/application/module/Multimedia/323230/thumbnail?size=MEDIUM",
+            "LargeUri": "/ria-ws/application/module/Multimedia/323230/thumbnail?size=LARGE",
+            "ExtraLargeUri": "/ria-ws/application/module/Multimedia/323230/thumbnail?size=EXTRA_LARGE"
+          }
+        }
+      ],
+      "MulOnlineBoo": "true",
+      "MulObjectId": "1067"
+    }
+  ],
+  "objectBMulRef": [],
+  "inventoryNumber": "975"
+}

@@ -1,0 +1,162 @@
+{
+    "id": 5307,
+    "onView": false,
+    "briefDescription": null,
+    "briefDescriptionSource": null,
+    "titleFurther": "Ort II\nPlace II\nLieu II",
+    "materialTechnique": "Beton",
+    "dimensions": "Objektmass: 82,5 x 76,5 x 50 cm",
+    "creditline": "Kunsthaus Zürich, Vereinigung Zürcher Kunstfreunde, Geschenk Gustav Zumsteg, 2004",
+    "inscription": "-",
+    "inscriptionsMarks": "-",
+    "editionNumber": null,
+    "edition": null,
+    "objectNumber": "2004/0027",
+    "acquisitionYear": "2004",
+    "literature": "- Kunsthaus Zürich. Gesamtkatalog der Gemälde und Skulpturen, hrsg. von Zürcher Kunstgesellschaft et al., Sammlungskatalog, Ostfildern: Hatje Cantz, 2007, S. 681.",
+    "dateSort": "1976",
+    "personSort": "Chillida, Eduardo",
+    "currentLocationLabel": "Depots/Depots extern/Magazin Urdorf/47/UG/Stapel, Sektor G",
+    "recentAcquisition": false,
+    "personListLabel": "Eduardo Chillida (1924 – 2002)",
+    "duration": null,
+    "title": "Leku II",
+    "date": "1976",
+    "personWorksCount": "Es sind 4 Werke von Eduardo Chillida online.",
+    "objectWorksCount": "Es sind 584 Skulpturen/Plastiken",
+    "personMasonry": "Eduardo Chillida",
+    "titleDate": "Leku II, 1976",
+    "multiplePersons": false,
+    "provenanceWithoutDate": "Placeholder Provenance Without Date output",
+    "aboutProvenance": "Recherchestand 01.01.2007\n\nHaben Sie Fragen, Kritik, Anregungen, weiterführende Informationen? Bitte richten Sie eine Nachricht an provenienzforschung(at)kunsthaus.ch.",
+    "provenanceCategory": null,
+    "provenancePlaceholder": "The digitisation of the inventory of the Kunsthaus is an ongoing work in progress. Due to the time-consuming nature of comprehensive scientific research on each individual artwork, we have decided to disclose some works also without provenance information to the public. The progression of provenance research will be continuously updated online. If you have any questions or comments, please contact us at provenanceresearch(at)kunsthaus.ch.",
+    "provenanceInternetPublic": false,
+    "encodedId": "N1DzKUijFt5E_WQbbzDuwA",
+    "otherNumber": null,
+    "locationCount": 16,
+    "bernerAmpel": null,
+    "lastModified": "2023-08-29 11:38:49.890",
+    "multimediaRef": {
+        "module": "Multimedia",
+        "totalSizeLnu": 0,
+        "items": []
+    },
+    "personRef": {
+        "module": "Person",
+        "totalSizeLnu": 1,
+        "items": [
+            {
+                "perDate": "1924 San Sebastian  – 2002 San Sebastian ",
+                "linkLabel": "Eduardo Chillida",
+                "referencedId": 347,
+                "sort": null
+            }
+        ]
+    },
+    "personMultipleRef": {
+        "module": "Person",
+        "totalSizeLnu": 1,
+        "items": [
+            {
+                "perDate": "1924 San Sebastian  – 2002 San Sebastian ",
+                "linkLabel": "Eduardo Chillida",
+                "referencedId": 347,
+                "sort": null
+            }
+        ]
+    },
+    "contentDescription": [],
+    "multimediaMainImageRef": {
+        "module": "Multimedia",
+        "totalSizeLnu": 1,
+        "items": [
+            {
+                "referencedId": 924210,
+                "thumbnails": [
+                    {
+                        "default": true,
+                        "lastModified": "2024-02-06T07:44:42.906",
+                        "sizes": {
+                            "extraSmallUri": "/ria-ws/application/module/Multimedia/924210/thumbnail?size=EXTRA_SMALL",
+                            "smallUri": "/ria-ws/application/module/Multimedia/924210/thumbnail?size=SMALL",
+                            "mediumUri": "/ria-ws/application/module/Multimedia/924210/thumbnail?size=MEDIUM",
+                            "largeUri": "/ria-ws/application/module/Multimedia/924210/thumbnail?size=LARGE",
+                            "extraLargeUri": "/ria-ws/application/module/Multimedia/924210/thumbnail?size=EXTRA_LARGE"
+                        }
+                    }
+                ],
+                "photocredit": "© 2024, ProLitteris, Zurich",
+                "usage": true,
+                "internet": {
+                    "nodeId": 101175589,
+                    "label": "ONLINE (600 px)"
+                }
+            }
+        ]
+    },
+    "objectARef": {
+        "module": "Object",
+        "totalSizeLnu": 0,
+        "items": []
+    },
+    "objectBRef": {
+        "module": "Object",
+        "totalSizeLnu": 0,
+        "items": []
+    },
+    "ownership": [
+        {
+            "provenance": "Provenienz, Eduardo Chillida (Künstler/-in)",
+            "source": null,
+            "sort": 1
+        },
+        {
+            "provenance": "Provenienz, Gustav Zumsteg (Sammler/-in), Zürich, bis 2004",
+            "source": null,
+            "sort": 2
+        },
+        {
+            "provenance": "Provenienz, Vereinigung Zürcher Kunstfreunde (Sammlung), Zürich, 2004, Geschenk",
+            "source": null,
+            "sort": 3
+        },
+        {
+            "provenance": "Provenienz, Zürcher Kunstgesellschaft | Kunsthaus Zürich (Museum), Zürich, ab 2004, Leihgabe",
+            "source": null,
+            "sort": 4
+        }
+    ],
+    "objectGroupRef": {
+        "module": "ObjectGroup",
+        "totalSizeLnu": 2,
+        "items": [
+            {
+                "referencedId": 1
+            },
+            {
+                "referencedId": 1722222
+            }
+        ]
+    },
+    "currentLocation": {
+        "location": "Stapel",
+        "room": {
+            "nodeId": 100343848,
+            "label": "Stapel"
+        },
+        "text": "Stapel"
+    },
+    "ownershipStatus": [
+        {
+            "category": null
+        }
+    ],
+    "onlineCollectionRef": {
+        "module": "OnlineCollection",
+        "totalSizeLnu": 0,
+        "items": []
+    },
+    "objectAMulRef": [],
+    "objectBMulRef": []
+}

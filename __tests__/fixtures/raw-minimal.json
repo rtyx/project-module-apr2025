@@ -4,39 +4,55 @@
   "ObjEncodedIdTxt": "leMoeJq0kAfvBaAJK73aGw",
   "ObjTitleTxt": "Tête qui regarde",
   "ObjTitleFurtherTxt_de": "Blickender Kopf\nGazing Head",
+  "ObjTitleFurtherTxt_en": "Blickender Kopf\nGazing Head",
   "ObjTitleDateTxt_de": "Tête qui regarde, 1928",
+  "ObjTitleDateTxt_en": "Tête qui regarde, 1928",
   "ObjDateTxt_de": "1928",
+  "ObjDateTxt_en": "1928",
   "ObjDateSortTxt": "1928",
   "ObjPersonSortTxt": "Giacometti, Alberto",
   "ObjOnViewTxt_de": "Nicht ausgestellt",
+  "ObjOnViewTxt_en": "not on display",
   "ObjBriefDescriptionTxt_de": "… die körperlose, nur das Licht modulierende Membran begeisterte die Surrealisten …",
+  "ObjBriefDescriptionTxt_en": "'Tête qui regarde' and the other disc-shaped sculptures are Giacometti's first entirely independent and novel contribution to modern sculpture (see GS 010, GS 011, GS 169). The reduction of the face to a horizontal and a vertical element echoes Ferdinand Hodler's 'Parallelism', with its symbolist amplification of the two fundamental orientations. The disembodied membrane that merely modulates light excited the Surrealists, who saw in it a projection from the world of inner imaginings.",
   "ObjBriefDescriptionSourceTxt_de": "Christian Klemm, 2007",
+  "ObjBriefDescriptionSourceTxt_en": "Christian Klemm, 2007",
   "ObjMaterialTechniqueTxt_de": "Marmor",
+  "ObjMaterialTechniqueTxt_en": "Marble",
   "ObjDimensionsTxt_de": "Objektmass: 41 x 37 x 8 cm",
+  "ObjDimensionsTxt_en": "object: 41 x 37 x 8 cm",
   "Inv. Nr.": "GS 012",
   "ObjCreditlineTxt_de": "Kunst Museum Winterthur, Depositum der Alberto Giacometti-Stiftung, 1976",
+  "ObjCreditlineTxt_en": "Kunst Museum Winterthur, on permanent loan from the Alberto Giacometti-Stiftung, 1976",
   "ObjInscriptionTxt_de": "bez. rückseitig am Sockelrand links: Alberto Giacometti",
+  "ObjInscriptionTxt_en": "inscr. on plinth, back left: Alberto Giacometti",
   "ObjInscriptionsMarks_de": "-",
+  "ObjInscriptionsMarks_en": "-",
   "ObjObjectNumberTxt": "GS 012",
   "ObjAcquisitionYearTxt": "1965",
   "ObjLiteratureTxt": "- One\n- Two",
-  "ObjCategoryVoc": { "NodeId": 100102357, "LabelTxt_de": "Skulptur/Plastik" },
-  "ObjSystematicsVoc": { "NodeId": 100102450, "LabelTxt_de": "D 1[1] Kunst 20. Jh. CHE" },
+  "ObjCategoryVoc": { "NodeId": 100102357, "LabelTxt_de": "Skulptur/Plastik", "LabelTxt_en": "sculpture" },
+  "ObjSystematicsVoc": { "NodeId": 100102450, "LabelTxt_de": "D 1[1] Kunst 20. Jh. CHE", "LabelTxt_en": "D 1[1] art 20th century CHE" },
   "ObjCurrentLocationTxt": "Extern/Dauerleihgabe, Winterthur, Kunst Museum Winterthur",
   "ObjCurrentLocationGrp": [
     {
-      "LocationVoc": { "LabelTxt_de": "Dauerleihgabe" },
-      "LocationRoomVoc": { "LabelTxt_de": "Raum 5" },
-      "LocationTxt_de": "Dauerleihgabe"
+      "LocationVoc": { "LabelTxt_de": "Dauerleihgabe", "LabelTxt_en": "Permanent loan" },
+      "LocationRoomVoc": { "LabelTxt_de": "Raum 5", "LabelTxt_en": "Room 5" },
+      "LocationTxt_de": "Dauerleihgabe",
+      "LocationTxt_en": "Permanent loan"
     }
   ],
   "ObjLocationCountTxt": 36,
   "ObjRecentAcquisitionBoo": false,
   "ObjMultiplePersonsBoo": false,
   "ObjPersonListTxt_de": "Alberto Giacometti (1901 – 1966)",
+  "ObjPersonListTxt_en": "Alberto Giacometti (1901 – 1966)",
   "ObjPersonWorksCountTxt_de": "Es sind 301 Werke von Alberto Giacometti online.",
+  "ObjPersonWorksCountTxt_en": "We have 301 artworks by Alberto Giacometti online.",
   "ObjWorksCountTxt_de": "Es sind 584 Skulpturen/Plastiken",
+  "ObjWorksCountTxt_en": "We have 584 sculptures",
   "ObjPersonMasonryTxt_de": "Alberto Giacometti",
+  "ObjPersonMasonryTxt_en": "Alberto Giacometti",
   "ObjProvenanceInternetPublicBoo": true,
   "ObjProvenanceLitTxt": "- Katalog 2007.",
   "ObjMultimediaMainImageRef": {
@@ -60,7 +76,7 @@
         ],
         "MulPhotocreditTxt": "© Succession Alberto Giacometti / 2024, ProLitteris, Zurich",
         "MulUsageBoo": true,
-        "MulInternetVoc": { "NodeId": 101175589, "LabelTxt_de": "ONLINE (600 px)" }
+        "MulInternetVoc": { "NodeId": 101175589, "LabelTxt_de": "ONLINE (600 px)", "LabelTxt_en": "ONLINE (600 px)" }
       }
     ]
   },
@@ -68,14 +84,14 @@
     "ModuleTxt": "Person",
     "TotalSizeLnu": 1,
     "Items": [
-      { "ReferencedId": 942, "LinkLabelTxt_de": "Alberto Giacometti", "PerDateTxt_de": "1901–1966" }
+      { "ReferencedId": 942, "LinkLabelTxt_de": "Alberto Giacometti", "LinkLabelTxt_en": "Alberto Giacometti", "PerDateTxt_de": "1901–1966", "PerDateTxt_en": "1901–1966" }
     ]
   },
   "ObjPersonMultipleRef": {
     "ModuleTxt": "Person",
     "TotalSizeLnu": 1,
     "Items": [
-      { "ReferencedId": 942, "LinkLabelTxt_de": "Alberto Giacometti", "PerDateTxt_de": "1901–1966" }
+      { "ReferencedId": 942, "LinkLabelTxt_de": "Alberto Giacometti", "LinkLabelTxt_en": "Alberto Giacometti", "PerDateTxt_de": "1901–1966", "PerDateTxt_en": "1901–1966" }
     ]
   },
   "ObjOwnershipGrp": [

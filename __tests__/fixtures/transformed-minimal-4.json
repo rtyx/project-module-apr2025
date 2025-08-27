@@ -1,0 +1,160 @@
+{
+  "id": 1952,
+  "onView": false,
+  "title": "Grau, rosa, schwarz",
+  "titleFurther": "Grey, Pink, Black",
+  "titleDate": "Grau, rosa, schwarz, 1974",
+  "date": "1974",
+  "dateSort": "1974",
+  "personSort": "Haubensak, Pierre",
+  "briefDescription": null,
+  "briefDescriptionSource": null,
+  "materialTechnique": "Acryl auf Baumwolle",
+  "dimensions": "Bildmass: 163 x 131 cm",
+  "creditline": "Kunsthaus Zürich, Geschenk eines Kunstfreundes, 1974",
+  "inscription": "bez. auf der Rückseite: Haubensak 1974",
+  "inscriptionsMarks": "",
+  "editionNumber": null,
+  "edition": null,
+  "objectNumber": "1974/0011",
+  "acquisitionYear": "1974",
+  "literature": "- Kunsthaus Zürich. Gesamtkatalog der Gemälde und Skulpturen, hrsg. von Zürcher Kunstgesellschaft et al., Sammlungskatalog, Ostfildern: Hatje Cantz, 2007, S. 556.",
+  "currentLocationLabel": "Depots/Depots intern/DC/DC U1 096/Sektor A/W 87",
+  "currentLocation": {
+    "location": "Depots intern W 87",
+    "room": {
+      "nodeId": 100849678,
+      "label": "W 87"
+    },
+    "text": "Depots intern W 87"
+  },
+  "recentAcquisition": false,
+  "personListLabel": "Pierre Haubensak (*1935)",
+  "personList": "Pierre Haubensak (*1935)",
+  "personMasonry": "Pierre Haubensak",
+  "multiplePersons": false,
+  "duration": null,
+  "objectWorksCount": "Es sind 1949 Malereien",
+  "personWorksCount": "Es ist 1 Werk von Pierre Haubensak online.",
+  "provenanceWithoutDate": "Placeholder Provenance Without Date output",
+  "aboutProvenance": "Recherchestand 01.01.2007\n\nHaben Sie Fragen, Kritik, Anregungen, weiterführende Informationen? Bitte richten Sie eine Nachricht an provenienzforschung(at)kunsthaus.ch.",
+  "provenanceCategory": null,
+  "provenancePlaceholder": "Das Kunsthaus publiziert fortlaufend seine Bestände auf der Sammlung Online. Aufgrund des hohen zeitlichen Aufwands für eine umfassende wissenschaftliche Erschliessung einzelner Werke, haben wir entschieden, auch Werke ohne Provenienzangaben der Öffentlichkeit zur Verfügung zu stellen. Die Erschliessung der Provenienzen wird fortlaufend nachgeholt und online aktualisiert. Für Rückfragen und Hinweise erreichen Sie uns unter provenienzforschung(at)kunsthaus.ch.",
+  "provenanceInternetPublic": false,
+  "provenanceLit": "",
+  "encodedId": "iANm5JcPcI_tiFy1mkwpHw",
+  "otherNumber": null,
+  "bernerAmpel": null,
+  "locationCount": 5,
+  "lastModified": "2023-07-04 07:02:45.784",
+  "multimediaRef": {
+    "module": "Multimedia",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "multimediaMainImageRef": {
+    "module": "Multimedia",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "referencedId": 1365208,
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2023-03-30T12:51:42.903",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/1365208/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/1365208/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/1365208/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/1365208/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/1365208/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "photocredit": "© Pierre Haubensak",
+        "usage": true,
+        "internetVoc": {
+          "nodeId": 100042822,
+          "label": "ONLINE (1200 px)"
+        }
+      }
+    ]
+  },
+  "personRef": {
+    "module": "Person",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "perDate": "*1935 Brünig ",
+        "linkLabel": "Pierre Haubensak",
+        "referencedId": 356,
+        "sort": null
+      }
+    ]
+  },
+  "personMultipleRef": {
+    "module": "Person",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "perDate": "*1935 Brünig ",
+        "linkLabel": "Pierre Haubensak",
+        "referencedId": 356,
+        "sort": null
+      }
+    ]
+  },
+  "contentDescription": [],
+  "objectARef": {
+    "module": "Object",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "objectBRef": {
+    "module": "Object",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "ownership": [
+    {
+      "provenance": "Provenienz, Pierre Haubensak (Künstler/-in)",
+      "source": null,
+      "sort": 1
+    },
+    {
+      "provenance": "Kunsthandel, Galerie Renée Ziegler (Galerie), Zürich, 1974",
+      "source": null,
+      "sort": 2
+    },
+    {
+      "provenance": "Provenienz, Zürcher Kunstgesellschaft | Kunsthaus Zürich (Museum), Zürich, ab 1974, Geschenk eines Kunstfreundes",
+      "source": null,
+      "sort": 3
+    }
+  ],
+  "objectGroupRef": {
+    "module": "ObjectGroup",
+    "totalSizeLnu": 2,
+    "items": [
+      {
+        "referencedId": 1
+      },
+      {
+        "referencedId": 1722222
+      }
+    ]
+  },
+  "ownershipStatus": [
+    {
+      "categoryVoc": null
+    }
+  ],
+  "onlineCollectionRef": {
+    "module": "OnlineCollection",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "objectAMulRef": [],
+  "objectBMulRef": [],
+  "inventoryNumber": "1974/0011"
+}

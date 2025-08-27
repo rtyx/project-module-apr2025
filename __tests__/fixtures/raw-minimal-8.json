@@ -1,0 +1,287 @@
+{
+  "_id": "68a6ba17ddaeaad07e2a4385",
+  "ObjOnViewTxt_de": "Nicht ausgestellt",
+  "ObjOnViewTxt_en": "not on display",
+  "ObjBriefDescriptionTxt_en": "",
+  "ObjBriefDescriptionTxt_de": "",
+  "ObjBriefDescriptionSourceTxt_de": "",
+  "ObjBriefDescriptionSourceTxt_en": "",
+  "ObjTitleFurtherTxt_de": "",
+  "ObjTitleFurtherTxt_en": "",
+  "ObjMaterialTechniqueTxt_de": "Schwarze Kreide auf Papier",
+  "ObjMaterialTechniqueTxt_en": "Black chalk on paper",
+  "ObjDimensionsTxt_de": "Blattmass: 32,2 x 20,6 cm",
+  "ObjDimensionsTxt_en": "sheet: 32.2 x 20.6 cm",
+  "Inv. Nr.": "Z.1914/0003",
+  "ObjCreditlineTxt_de": "Kunsthaus Zürich, Grafische Sammlung, Geschenk, 1914",
+  "ObjCreditlineTxt_en": "Kunsthaus Zürich, Collection of Prints and Drawings, Donated by, 1914",
+  "ObjInscriptionTxt_de": "bez. u. r.: K. R. May 23.19",
+  "ObjInscriptionTxt_en": "inscr. b. r.: K. R. May 23.19",
+  "ObjInscriptionsMarks_de": "verso Stempel: [Sammlungsstempel der Countess of Guilford]",
+  "ObjInscriptionsMarks_en": "verso stamp: [collection's stamp of Countess of Guilford]",
+  "ObjEditionNrTxt": null,
+  "ObjEditionTxt": null,
+  "ObjObjectNumberTxt": "Z.1914/0003",
+  "ObjAcquisitionYearTxt": "1914",
+  "ObjLiteratureTxt": "- Gert Schiff: Johann Heinrich Füssli 1741-1825, Bd. 2 von 2, Zürich: Berichthaus, 1973.\n- Gert Schiff: Johann Heinrich Füssli 1741-1825. Vol. I: Text und Œuvrekatalog, Bd. 1 von 2, Zürich: Berichthaus, 1973, No. 1581, S. 614.",
+  "ObjCategoryVoc": {
+    "NodeId": 100106680,
+    "LabelTxt_en": "drawing",
+    "LabelTxt_de": "Zeichnung",
+    "LabelTxt_aa": "Zeichnungen",
+    "LabelTxt_ab": "drawings"
+  },
+  "ObjSystematicsVoc": {
+    "NodeId": 101229587,
+    "LabelTxt_en": "B 2[1] drawings and prints 16th to 18th century",
+    "LabelTxt_de": "B 2[1] Zeichnung und Druckgrafik 16. bis 18. Jh."
+  },
+  "ObjDateSortTxt": "1819",
+  "ObjPersonSortTxt": "Füssli, Johann Heinrich",
+  "ObjCurrentLocationTxt": "Gr.-Slg./MU U1-05/Kasten 20/N 10 A 03",
+  "ObjRecentAcquisitionBoo": false,
+  "ObjPersonListTxt_de": "Johann Heinrich Füssli (1741 – 1825)",
+  "ObjPersonListTxt_en": "Henry Fuseli (1741 – 1825)",
+  "ObjDurationTxt_en": "",
+  "ObjDurationTxt_de": "",
+  "ObjTitleTxt": "Ungedeutete Szene. Eine Frau bedroht ein Paar in liebestoller Umarmung mit einem Dolch",
+  "ObjDateTxt_en": "1819",
+  "ObjDateTxt_de": "1819",
+  "ObjPersonWorksCountTxt_de": "Es sind 120 Werke von Johann Heinrich Füssli online.",
+  "ObjPersonWorksCountTxt_en": "We have 120 artworks by Henry Fuseli online.",
+  "ObjWorksCountTxt_de": "Es sind 823 Zeichnungen",
+  "ObjWorksCountTxt_en": "We have 823 drawings",
+  "ObjPersonMasonryTxt_de": "Johann Heinrich Füssli",
+  "ObjPersonMasonryTxt_en": "Henry Fuseli",
+  "ObjTitleDateTxt_en": "Ungedeutete Szene. Eine Frau bedroht ein Paar in liebestoller Umarmung mit einem Dolch, 1819",
+  "ObjTitleDateTxt_de": "Ungedeutete Szene. Eine Frau bedroht ein Paar in liebestoller Umarmung mit einem Dolch, 1819",
+  "ObjMultiplePersonsBoo": false,
+  "ObjProvenanceWithoutDateTxt_de": "Placeholder Provenance Without Date output",
+  "ObjProvenanceWithoutDateTxt_en": "Placeholder prov. without date output",
+  "ObjEncodedIdTxt": "lcH_iHI_8ifwFsTn9hkVRw",
+  "ObjOtherNumberTxt": "Schiff I.614.1581",
+  "ObjAboutProvenanceTxt_de": null,
+  "ObjAboutProvenanceTxt_en": null,
+  "ObjProvenanceCategoryTxt_en": null,
+  "ObjProvenanceCategoryTxt_de": null,
+  "ObjProvenancePlaceholderTxt_en": null,
+  "ObjProvenancePlaceholderTxt_de": null,
+  "ObjProvenanceInternetPublicBoo": true,
+  "ObjProvenanceLitTxt": "",
+  "ObjBernerAmpelTxt_de": "",
+  "ObjLocationCountTxt": 3,
+  "ObjBernerAmpelTxt_en": "",
+  "Id": 17440,
+  "__lastModified": "2023-12-21 13:54:52.315",
+  "ObjMultimediaRef": {
+    "ModuleTxt": "Multimedia",
+    "TotalSizeLnu": 0,
+    "Items": []
+  },
+  "ObjPersonRef": {
+    "ModuleTxt": "Person",
+    "TotalSizeLnu": 1,
+    "Items": [
+      {
+        "PerDateTxt_en": "1741 Zürich  – 1825 Putney Hill/London ",
+        "PerDateTxt_de": "1741 Zürich  – 1825 Putney Hill/London ",
+        "ReferencedId": 3644,
+        "LinkLabelTxt_en": "Henry Fuseli",
+        "LinkLabelTxt_de": "Johann Heinrich Füssli"
+      }
+    ]
+  },
+  "ObjPersonMultipleRef": {
+    "ModuleTxt": "Person",
+    "TotalSizeLnu": 1,
+    "Items": [
+      {
+        "PerDateTxt_de": "1741 Zürich  – 1825 Putney Hill/London ",
+        "PerDateTxt_en": "1741 Zürich  – 1825 Putney Hill/London ",
+        "LinkLabelTxt_de": "Johann Heinrich Füssli, Künstler/-in",
+        "LinkLabelTxt_en": "Henry Fuseli, artist",
+        "ReferencedId": 3644,
+        "SortLnu": 1
+      }
+    ]
+  },
+  "ObjContentDescriptionGrp": [
+    {
+      "ObjArtisticCurrencVoc": {
+        "NodeId": 100441634,
+        "LabelTxt_en": "Romanticism",
+        "LabelTxt_de": "Romantik"
+      },
+      "ObjKeyWordVoc": null,
+      "ObjPlaceGNDVoc": null,
+      "ObjPersonTxt": "",
+      "ObjTypeVoc": {
+        "NodeId": 100062244,
+        "LabelTxt_de": "Kunstströmung"
+      }
+    },
+    {
+      "ObjArtisticCurrencVoc": {
+        "NodeId": 101023586,
+        "LabelTxt_en": "Sturm und Drang",
+        "LabelTxt_de": "Sturm und Drang"
+      },
+      "ObjKeyWordVoc": null,
+      "ObjPlaceGNDVoc": null,
+      "ObjPersonTxt": "",
+      "ObjTypeVoc": {
+        "NodeId": 100062244,
+        "LabelTxt_de": "Kunstströmung"
+      }
+    },
+    {
+      "ObjArtisticCurrencVoc": null,
+      "ObjKeyWordVoc": {
+        "NodeId": 100638619,
+        "LabelTxt_en": "lovers",
+        "LabelTxt_de": "Liebespaar"
+      },
+      "ObjPlaceGNDVoc": null,
+      "ObjPersonTxt": "",
+      "ObjTypeVoc": {
+        "NodeId": 100037792,
+        "LabelTxt_de": "Ikonografie/Sachbegriff"
+      }
+    },
+    {
+      "ObjArtisticCurrencVoc": null,
+      "ObjKeyWordVoc": {
+        "NodeId": 100234717,
+        "LabelTxt_en": "woman",
+        "LabelTxt_de": "Frau"
+      },
+      "ObjPlaceGNDVoc": null,
+      "ObjPersonTxt": "",
+      "ObjTypeVoc": {
+        "NodeId": 100037792,
+        "LabelTxt_de": "Ikonografie/Sachbegriff"
+      }
+    }
+  ],
+  "ObjMultimediaMainImageRef": {
+    "ModuleTxt": "Multimedia",
+    "TotalSizeLnu": 1,
+    "Items": [
+      {
+        "ReferencedId": 499245,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2022-02-23T15:50:18.586",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/499245/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/499245/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/499245/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/499245/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/499245/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "MulPhotocreditTxt": null,
+        "MulUsageBoo": true,
+        "MulInternetVoc": {
+          "NodeId": 100042822,
+          "LabelTxt_de": "ONLINE (1200 px)"
+        }
+      }
+    ]
+  },
+  "ObjObjectARef": {
+    "ModuleTxt": "Object",
+    "TotalSizeLnu": 0,
+    "Items": []
+  },
+  "ObjObjectBRef": {
+    "ModuleTxt": "Object",
+    "TotalSizeLnu": 0,
+    "Items": []
+  },
+  "ObjOwnershipGrp": [
+    {
+      "ObjProvenanceTxt": "Johann Heinrich Füssli (*1741 Zürich, +1825 Putney Hill/London) (Künstler/-in)",
+      "ObjSourceTxt": null,
+      "ObjSortLnu": 1
+    },
+    {
+      "ObjProvenanceTxt": "Thomas Lawrence (*1769 Bristol, +1830 London)",
+      "ObjSourceTxt": null,
+      "ObjSortLnu": 2
+    },
+    {
+      "ObjProvenanceTxt": "Susan North, Countess of Guilford (*1771, +1837) (Sammler/in)",
+      "ObjSourceTxt": null,
+      "ObjSortLnu": 3
+    },
+    {
+      "ObjProvenanceTxt": "Baroness Susan North (*1797, +1884) (Sammler/-in)",
+      "ObjSourceTxt": null,
+      "ObjSortLnu": 4
+    },
+    {
+      "ObjProvenanceTxt": "7.1885, Sotheby's (Auktion), London",
+      "ObjSourceTxt": null,
+      "ObjSortLnu": 5
+    },
+    {
+      "ObjProvenanceTxt": "o.D. – 12.3.1913, Arnold Otto Meyer (*1825 Hamburg, +1913 Hamburg) (Sammler/-in), Hamburg",
+      "ObjSourceTxt": null,
+      "ObjSortLnu": 6
+    },
+    {
+      "ObjProvenanceTxt": "12.3.1913 – 19.3.1914, Eduard Lorenz Lorenz-Meyer (*1856 Singapur, +1926 Hamburg), Erbe",
+      "ObjSourceTxt": null,
+      "ObjSortLnu": 7
+    },
+    {
+      "ObjProvenanceTxt": "19.3.1914 – 20.3.1914, C.G. Boerner (Auktion), Leipzig",
+      "ObjSourceTxt": null,
+      "ObjSortLnu": 8
+    },
+    {
+      "ObjProvenanceTxt": "20.3.1914, Unbekannt (Sammler/-in), Kauf",
+      "ObjSourceTxt": null,
+      "ObjSortLnu": 9
+    },
+    {
+      "ObjProvenanceTxt": "ab 1914, Zürcher Kunstgesellschaft | Kunsthaus Zürich (Museum), Zürich, Geschenk von Freunden und Gönnern",
+      "ObjSourceTxt": null,
+      "ObjSortLnu": 10
+    }
+  ],
+  "ObjObjectGroupRef": {
+    "ModuleTxt": "ObjectGroup",
+    "TotalSizeLnu": 2,
+    "Items": [
+      {
+        "ReferencedId": 698249
+      },
+      {
+        "ReferencedId": 1722222
+      }
+    ]
+  },
+  "ObjCurrentLocationGrp": [
+    {
+      "LocationVoc": "N 10 A 03",
+      "LocationRoomVoc": {
+        "NodeId": 100344590,
+        "LabelTxt_de": "N 10 A 03"
+      },
+      "LocationTxt_de": "N 10 A 03",
+      "LocationTxt_en": "N 10 A 03"
+    }
+  ],
+  "ObjOwnershipStatusGrp": [],
+  "ObjOnlineCollectionRef": {
+    "ModuleTxt": "OnlineCollection",
+    "TotalSizeLnu": 0,
+    "Items": []
+  },
+  "ObjObjectAMulRef": [],
+  "ObjObjectBMulRef": []
+}

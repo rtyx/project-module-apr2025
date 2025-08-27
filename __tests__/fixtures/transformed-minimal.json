@@ -1,0 +1,215 @@
+{
+  "id": 4161,
+  "onView": false,
+  "briefDescription": "'Tête qui regarde' and the other disc-shaped sculptures are Giacometti’s first entirely independent and novel contribution to modern sculpture (see GS 010, GS 011, GS 169). The reduction of the face to a horizontal and a vertical element echoes Ferdinand Hodler’s 'Parallelism', with its symbolist amplification of the two fundamental orientations. The disembodied membrane that merely modulates light excited the Surrealists, who saw in it a projection from the world of inner imaginings.",
+  "lastModified": "2025-02-24 10:29:19.857",
+  "title": "Tête qui regarde",
+  "titleFurther": "Blickender Kopf\nGazing Head",
+  "titleDate": "Tête qui regarde, 1928",
+  "date": "1928",
+  "briefDescriptionSource": "Christian Klemm, 2007",
+  "materialTechnique": "Marble",
+  "dimensions": "object: 41 x 37 x 8 cm",
+  "inventoryNumber": "GS 012",
+  "creditline": "Kunst Museum Winterthur, on permanent loan from the Alberto Giacometti-Stiftung, 1976",
+  "inscription": "inscr. on plinth, back left: Alberto Giacometti",
+  "inscriptionsMarks": "-",
+  "editionNumber": null,
+  "edition": null,
+  "objectNumber": "GS 012",
+  "acquisitionYear": "1965",
+  "literature": "- Alberto Giacometti. Material und Vision: Die Meisterwerke in Gips, Stein, Ton und Bronze, hrsg. von Philippe Büttner et al., Ausst.-Kat. Kunsthaus Zürich, Zürich: Scheidegger & Spiess, 2016, S. 90 (ill.).\n- Lorella Scacco: Alberto Giacometti e Maurice Merleau-Ponty. Un dialogo sulla percezione, Rom: Gangemi editore SpA, 2017, S. 63.\n- Die Sammlung der Alberto Giacometti-Stiftung, hrsg. von Christian Klemm, Sammlungskatalog Kunsthaus Zürich, Zürich: Zürcher Kunstgesellschaft, 1990, No. 16.\n- Die Sammlung der Alberto Giacometti-Stiftung, hrsg. von Bettina von Meyenburg-Campell et al., Sammlungskatalog im Auftrag der Alberto Giacometti-Stiftung vom Kunsthaus Zürich, 1971, S. 78.\n- Il tempo di Giacometti da Chagall a Kandinsky. Capolavori dalla Fondazione Maeght, hrsg. von Marco Goldin, Ausst.-Kat. Palazzo della Gran Guardia, Treviso: Linea d'ombra, 2019, S. 64.",
+  "dateSort": "1928",
+  "personSort": "Giacometti, Alberto",
+  "currentLocationLabel": "Extern/Dauerleihgabe, Winterthur, Kunst Museum Winterthur",
+  "recentAcquisition": false,
+  "personListLabel": "Alberto Giacometti  (1901 – 1966)",
+  "duration": null,
+  "objectWorksCount": "We have 584 sculptures",
+  "personMasonry": "Alberto Giacometti",
+  "multiplePersons": false,
+  "provenanceWithoutDate": "Placeholder Provenance Without Date output",
+  "encodedId": "leMoeJq0kAfvBaAJK73aGw",
+  "otherNumber": null,
+  "aboutProvenance": null,
+  "provenanceCategory": null,
+  "provenancePlaceholder": null,
+  "provenanceInternetPublic": true,
+  "provenanceLit": "- Kunsthaus Zürich. Gesamtkatalog der Gemälde und Skulpturen, hrsg. von Zürcher Kunstgesellschaft et al., Sammlungskatalog, Ostfildern: Hatje Cantz, 2007.",
+  "bernerAmpel": null,
+  "locationCount": 36,
+  "multimediaRef": {
+    "module": "Multimedia",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "personRef": {
+    "module": "Person",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "perDate": "1901 Borgonovo bei Stampa  – 1966 Chur ",
+        "linkLabel": "Alberto Giacometti",
+        "referencedId": 942
+      }
+    ]
+  },
+  "personMultipleRef": {
+    "module": "Person",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "perDate": "1901 Borgonovo bei Stampa  – 1966 Chur ",
+        "linkLabel": "Alberto Giacometti",
+        "referencedId": 942,
+        "sort": null
+      }  
+    ]
+  },
+  "contentDescription": [
+    {
+      "artisticCurrent": {
+        "id": 100441637,
+        "label": "Surrealism"
+      },
+      "keyword": null,
+      "placeGND": null,
+      "person": "",
+      "type": {
+        "id": 100062244,
+        "label": "Kunstströmung"
+      }
+    },
+    {
+      "artisticCurrent": null,
+      "keyword": {
+        "id": 100098924,
+        "label": "head"
+      },
+      "placeGND": null,
+      "person": "",
+      "type": {
+        "id": 100037792,
+        "label": "Ikonografie/Sachbegriff"
+      }
+    }
+  ],
+  "multimediaMainImageRef": {
+    "module": "Multimedia",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "referencedId": 369226,
+        "thumbnails": [
+          {
+            "default": true,
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/369226/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/369226/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/369226/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/369226/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/369226/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "photocredit": "© Succession Alberto Giacometti / 2024, ProLitteris, Zurich",
+    "usage": true,
+    "internet": {
+      "nodeId": 101175589,
+      "label": "ONLINE (600 px)"
+    }
+      }
+    ]
+  },
+  "objectARef": {
+    "module": "Object",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "objectBRef": {
+    "module": "Object",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "ownership": [
+    {
+      "provenance": "Alberto Giacometti",
+      "source": null,
+      "sort": 1
+    },
+    {
+      "provenance": "Galerie Maeght, Paris, Kauf",
+      "source": null,
+      "sort": 2
+    },
+    {
+      "provenance": "Galerie Beyeler, Basel, Kauf",
+      "source": null,
+      "sort": 3
+    },
+    {
+      "provenance": "Sammlung G. David Thompson, Pittsburgh, Kauf, 1956",
+      "source": null,
+      "sort": 4
+    },
+    {
+      "provenance": "Galerie Beyeler, Kauf, 1963",
+      "source": null,
+      "sort": 5
+    },
+    {
+      "provenance": "Alberto Giacometti-Syndikat, Oktober 1963, Kauf",
+      "source": null,
+      "sort": 6
+    },
+    {
+      "provenance": "Alberto Giacometti-Stiftung (Sammlung), Zürich, 16.12.1965, Übernahme\n",
+      "source": null,
+      "sort": 7
+    },
+    {
+      "provenance": "Kunst Museum Winterthur, ab 1976, Dauerleihgabe",
+      "source": null,
+      "sort": 8
+    }
+  ],
+  "objectGroupRef": {
+    "module": "ObjectGroup",
+    "totalSizeLnu": 5,
+    "items": [
+      {
+        "referencedId": 1
+      },
+      {
+        "referencedId": 148221
+      },
+      {
+        "referencedId": 1722222
+      },
+      {
+        "referencedId": 1750226
+      },
+      {
+        "referencedId": 1882222
+      }
+    ]
+  },
+  "currentLocation": {
+    "location": "Dauerleihgabe",
+    "room": {
+      "nodeId": 100344125,
+      "label": "Dauerleihgabe"
+    },
+    "text": "Dauerleihgabe"
+  },
+  "ownershipStatus": [],
+  "onlineCollectionRef": {
+    "module": "OnlineCollection",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "objectAMulRef": [],
+  "objectBMulRef": [],
+  "personList": "Alberto Giacometti  (1901 – 1966)",
+  "personWorksCount": "We have 301 artworks by Alberto Giacometti online."
+}

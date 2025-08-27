@@ -1,0 +1,244 @@
+{
+  "id": 17440,
+  "onView": false,
+  "title": "Ungedeutete Szene. Eine Frau bedroht ein Paar in liebestoller Umarmung mit einem Dolch",
+  "titleFurther": "",
+  "titleDate": "Ungedeutete Szene. Eine Frau bedroht ein Paar in liebestoller Umarmung mit einem Dolch, 1819",
+  "date": "1819",
+  "dateSort": "1819",
+  "personSort": "Füssli, Johann Heinrich",
+  "briefDescription": null,
+  "briefDescriptionSource": null,
+  "materialTechnique": "Black chalk on paper",
+  "dimensions": "sheet: 32.2 x 20.6 cm",
+  "creditline": "Kunsthaus Zürich, Collection of Prints and Drawings, Donated by, 1914",
+  "inscription": "inscr. b. r.: K. R. May 23.19",
+  "inscriptionsMarks": "verso stamp: [collection's stamp of Countess of Guilford]",
+  "editionNumber": null,
+  "edition": null,
+  "objectNumber": "Z.1914/0003",
+  "acquisitionYear": "1914",
+  "literature": "- Gert Schiff: Johann Heinrich Füssli 1741-1825, Bd. 2 von 2, Zürich: Berichthaus, 1973.\n- Gert Schiff: Johann Heinrich Füssli 1741-1825. Vol. I: Text und Œuvrekatalog, Bd. 1 von 2, Zürich: Berichthaus, 1973, No. 1581, S. 614.",
+  "currentLocationLabel": "Gr.-Slg./MU U1-05/Kasten 20/N 10 A 03",
+  "currentLocation": {
+    "location": "N 10 A 03",
+    "room": {
+      "nodeId": 100344590,
+      "label": "N 10 A 03"
+    },
+    "text": "N 10 A 03"
+  },
+  "recentAcquisition": false,
+  "personListLabel": "Henry Fuseli (1741 – 1825)",
+  "personList": "Henry Fuseli (1741 – 1825)",
+  "personMasonry": "Henry Fuseli",
+  "multiplePersons": false,
+  "duration": null,
+  "objectWorksCount": "We have 823 drawings",
+  "personWorksCount": "We have 120 artworks by Henry Fuseli online.",
+  "provenanceWithoutDate": "Placeholder prov. without date output",
+  "aboutProvenance": null,
+  "provenanceCategory": null,
+  "provenancePlaceholder": null,
+  "provenanceInternetPublic": true,
+  "provenanceLit": "",
+  "encodedId": "lcH_iHI_8ifwFsTn9hkVRw",
+  "otherNumber": "Schiff I.614.1581",
+  "bernerAmpel": null,
+  "locationCount": 3,
+  "lastModified": "2023-12-21 13:54:52.315",
+  "multimediaRef": {
+    "module": "Multimedia",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "multimediaMainImageRef": {
+    "module": "Multimedia",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "referencedId": 499245,
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2022-02-23T15:50:18.586",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/499245/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/499245/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/499245/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/499245/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/499245/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "photocredit": null,
+        "usage": true,
+        "internetVoc": {
+          "nodeId": 100042822,
+          "label": "ONLINE (1200 px)"
+        }
+      }
+    ]
+  },
+  "personRef": {
+    "module": "Person",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "perDate": "1741 Zürich  – 1825 Putney Hill/London ",
+        "linkLabel": "Henry Fuseli",
+        "referencedId": 3644,
+        "sort": null
+      }
+    ]
+  },
+  "personMultipleRef": {
+    "module": "Person",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "perDate": "1741 Zürich  – 1825 Putney Hill/London ",
+        "linkLabel": "Henry Fuseli, artist",
+        "referencedId": 3644,
+        "sort": 1
+      }
+    ]
+  },
+  "contentDescription": [
+    {
+      "artisticCurrencVoc": {
+        "id": 100441634,
+        "label": "Romanticism"
+      },
+      "keyWordVoc": null,
+      "placeGNDVoc": null,
+      "person": "",
+      "typeVoc": {
+        "id": 100062244,
+        "label": "Kunstströmung"
+      }
+    },
+    {
+      "artisticCurrencVoc": {
+        "id": 101023586,
+        "label": "Sturm und Drang"
+      },
+      "keyWordVoc": null,
+      "placeGNDVoc": null,
+      "person": "",
+      "typeVoc": {
+        "id": 100062244,
+        "label": "Kunstströmung"
+      }
+    },
+    {
+      "artisticCurrencVoc": null,
+      "keyWordVoc": {
+        "id": 100638619,
+        "label": "lovers"
+      },
+      "placeGNDVoc": null,
+      "person": "",
+      "typeVoc": {
+        "id": 100037792,
+        "label": "Ikonografie/Sachbegriff"
+      }
+    },
+    {
+      "artisticCurrencVoc": null,
+      "keyWordVoc": {
+        "id": 100234717,
+        "label": "woman"
+      },
+      "placeGNDVoc": null,
+      "person": "",
+      "typeVoc": {
+        "id": 100037792,
+        "label": "Ikonografie/Sachbegriff"
+      }
+    }
+  ],
+  "objectARef": {
+    "module": "Object",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "objectBRef": {
+    "module": "Object",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "ownership": [
+    {
+      "provenance": "Johann Heinrich Füssli (*1741 Zürich, +1825 Putney Hill/London) (Künstler/-in)",
+      "source": null,
+      "sort": 1
+    },
+    {
+      "provenance": "Thomas Lawrence (*1769 Bristol, +1830 London)",
+      "source": null,
+      "sort": 2
+    },
+    {
+      "provenance": "Susan North, Countess of Guilford (*1771, +1837) (Sammler/in)",
+      "source": null,
+      "sort": 3
+    },
+    {
+      "provenance": "Baroness Susan North (*1797, +1884) (Sammler/-in)",
+      "source": null,
+      "sort": 4
+    },
+    {
+      "provenance": "7.1885, Sotheby's (Auktion), London",
+      "source": null,
+      "sort": 5
+    },
+    {
+      "provenance": "o.D. – 12.3.1913, Arnold Otto Meyer (*1825 Hamburg, +1913 Hamburg) (Sammler/-in), Hamburg",
+      "source": null,
+      "sort": 6
+    },
+    {
+      "provenance": "12.3.1913 – 19.3.1914, Eduard Lorenz Lorenz-Meyer (*1856 Singapur, +1926 Hamburg), Erbe",
+      "source": null,
+      "sort": 7
+    },
+    {
+      "provenance": "19.3.1914 – 20.3.1914, C.G. Boerner (Auktion), Leipzig",
+      "source": null,
+      "sort": 8
+    },
+    {
+      "provenance": "20.3.1914, Unbekannt (Sammler/-in), Kauf",
+      "source": null,
+      "sort": 9
+    },
+    {
+      "provenance": "ab 1914, Zürcher Kunstgesellschaft | Kunsthaus Zürich (Museum), Zürich, Geschenk von Freunden und Gönnern",
+      "source": null,
+      "sort": 10
+    }
+  ],
+  "objectGroupRef": {
+    "module": "ObjectGroup",
+    "totalSizeLnu": 2,
+    "items": [
+      {
+        "referencedId": 698249
+      },
+      {
+        "referencedId": 1722222
+      }
+    ]
+  },
+  "ownershipStatus": [],
+  "onlineCollectionRef": {
+    "module": "OnlineCollection",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "objectAMulRef": [],
+  "objectBMulRef": [],
+  "inventoryNumber": "Z.1914/0003"
+}

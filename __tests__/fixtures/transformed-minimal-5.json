@@ -1,0 +1,224 @@
+{
+  "id": 1342980,
+  "onView": false,
+  "title": "Ohne Titel. Aus: «In der Ferne», 5",
+  "titleFurther": "Untitled. From: 'In the Distance'",
+  "titleDate": "Ohne Titel. Aus: «In der Ferne», 5, 1972",
+  "date": "1972",
+  "dateSort": "1972",
+  "personSort": "Roth, Dieter; Pretzell & Siebrasse",
+  "briefDescription": null,
+  "briefDescriptionSource": null,
+  "materialTechnique": "Radierung (Zinkplatte) auf Papier",
+  "dimensions": "Bildmass: 17,6 x 16,1 cm\nPlattenmass: 20,2 x 25,5 cm\nBlattmass: 30,2 x 37,4 cm",
+  "creditline": "Kunsthaus Zürich, Grafische Sammlung, 1981",
+  "inscription": "bez. u. l. mit Grafitstift: 73/90; u. r. mit Grafitstift: Dieter Roth 72",
+  "inscriptionsMarks": "keine Bezeichnungen",
+  "editionNumber": "73/90",
+  "edition": "Rainer Verlag, Berlin",
+  "objectNumber": "Gr.1981/0145.e",
+  "acquisitionYear": "1981",
+  "literature": "- Dieter Roth – Gesammelte Werke, Bücher und Grafik (2. Teil), Bd. 40, Stuttgart: Ed. Hansjörg Mayer,, 1972, No. 249.",
+  "currentLocationLabel": "Gr.-Slg./Korpus/TST 1",
+  "currentLocation": {
+    "location": "TST 1",
+    "room": {
+      "nodeId": 100907596,
+      "label": "TST 1"
+    },
+    "text": "TST 1"
+  },
+  "recentAcquisition": false,
+  "personListLabel": "Dieter Roth (1930 – 1998)\nPretzell & Siebrasse",
+  "personList": "Dieter Roth (1930 – 1998)\nPretzell & Siebrasse",
+  "personMasonry": "Dieter Roth; Pretzell & Siebrasse",
+  "multiplePersons": true,
+  "duration": null,
+  "objectWorksCount": "Es sind 535 Druckgrafiken",
+  "personWorksCount": "Es sind 16 Werke von Dieter Roth online.\nEs ist 1 Werk von Pretzell & Siebrasse online.",
+  "provenanceWithoutDate": "Placeholder Provenance Without Date output",
+  "aboutProvenance": null,
+  "provenanceCategory": null,
+  "provenancePlaceholder": "Das Kunsthaus publiziert fortlaufend seine Bestände auf der Sammlung Online. Aufgrund des hohen zeitlichen Aufwands für eine umfassende wissenschaftliche Erschliessung einzelner Werke, haben wir entschieden, auch Werke ohne Provenienzangaben der Öffentlichkeit zur Verfügung zu stellen. Die Erschliessung der Provenienzen wird fortlaufend nachgeholt und online aktualisiert. Für Rückfragen und Hinweise erreichen Sie uns unter provenienzforschung(at)kunsthaus.ch.",
+  "provenanceInternetPublic": false,
+  "provenanceLit": "",
+  "encodedId": "cXkXmT3tSdCksRKQQFJNlQ",
+  "otherNumber": "Dobke 149.249",
+  "bernerAmpel": null,
+  "locationCount": 7,
+  "lastModified": "2025-06-27 08:33:47.397",
+  "multimediaRef": {
+    "module": "Multimedia",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "MulPhotocreditTxt": null,
+        "ReferencedId": 1619263,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2025-06-27T08:31:06.36",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1619263/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1619263/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1619263/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1619263/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1619263/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "MulInternetVoc": {
+          "NodeId": 100042822,
+          "LabelTxt_de": "ONLINE (1200 px)"
+        }
+      }
+    ]
+  },
+  "multimediaMainImageRef": {
+    "module": "Multimedia",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "referencedId": 1619265,
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2025-06-27T08:31:06.361",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/1619265/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/1619265/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/1619265/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/1619265/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/1619265/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "photocredit": null,
+        "usage": true,
+        "internetVoc": {
+          "nodeId": 100042822,
+          "label": "ONLINE (1200 px)"
+        }
+      }
+    ]
+  },
+  "personRef": {
+    "module": "Person",
+    "totalSizeLnu": 2,
+    "items": [
+      {
+        "perDate": "1930 Hannover  – 1998 Basel ",
+        "linkLabel": "Dieter Roth",
+        "referencedId": 1760,
+        "sort": null
+      },
+      {
+        "perDate": "",
+        "linkLabel": "Pretzell & Siebrasse, Drucker/-in",
+        "referencedId": 4942,
+        "sort": null
+      }
+    ]
+  },
+  "personMultipleRef": {
+    "module": "Person",
+    "totalSizeLnu": 2,
+    "items": [
+      {
+        "perDate": "1930 Hannover  – 1998 Basel ",
+        "linkLabel": "Dieter Roth, Künstler/-in",
+        "referencedId": 1760,
+        "sort": 1
+      },
+      {
+        "perDate": "",
+        "linkLabel": "Pretzell & Siebrasse, Drucker/-in",
+        "referencedId": 4942,
+        "sort": 2
+      }
+    ]
+  },
+  "contentDescription": [
+    {
+      "artisticCurrencVoc": null,
+      "keyWordVoc": {
+        "id": 100099113,
+        "label": "Landschaft"
+      },
+      "placeGNDVoc": null,
+      "person": "",
+      "typeVoc": {
+        "id": 100037792,
+        "label": "Ikonografie/Sachbegriff"
+      }
+    },
+    {
+      "artisticCurrencVoc": null,
+      "keyWordVoc": {
+        "id": 101299588,
+        "label": "Horizont"
+      },
+      "placeGNDVoc": null,
+      "person": "",
+      "typeVoc": {
+        "id": 100037792,
+        "label": "Ikonografie/Sachbegriff"
+      }
+    },
+    {
+      "artisticCurrencVoc": null,
+      "keyWordVoc": {
+        "id": 101299589,
+        "label": "Fernglas"
+      },
+      "placeGNDVoc": null,
+      "person": "",
+      "typeVoc": {
+        "id": 100037792,
+        "label": "Ikonografie/Sachbegriff"
+      }
+    },
+    {
+      "artisticCurrencVoc": null,
+      "keyWordVoc": {
+        "id": 101273685,
+        "label": "Linie"
+      },
+      "placeGNDVoc": null,
+      "person": "",
+      "typeVoc": {
+        "id": 100037792,
+        "label": "Ikonografie/Sachbegriff"
+      }
+    }
+  ],
+  "objectARef": {
+    "module": "Object",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "objectBRef": {
+    "module": "Object",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "ownership": [],
+  "objectGroupRef": {
+    "module": "ObjectGroup",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "referencedId": 1928236
+      }
+    ]
+  },
+  "ownershipStatus": [],
+  "onlineCollectionRef": {
+    "module": "OnlineCollection",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "objectAMulRef": [],
+  "objectBMulRef": [],
+  "inventoryNumber": "Gr.1981/0145.e"
+}

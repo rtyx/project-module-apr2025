@@ -1,0 +1,186 @@
+{
+  "id": 13015,
+  "onView": false,
+  "title": "Bildarchitektur I. No. 3646",
+  "titleFurther": "Image Architecture I. No. 3646",
+  "titleDate": "Bildarchitektur I. No. 3646, 1921",
+  "date": "1921",
+  "dateSort": "1921",
+  "personSort": "Kassák, Lajos",
+  "briefDescription": null,
+  "briefDescriptionSource": null,
+  "materialTechnique": "Aquarell und Tusche in Schwarz auf Papier",
+  "dimensions": "Bildmass: 26,4 x 20 cm\nLichtmass: 28,6 x 22 cm\nBlattmass: 31,2 x 24,7 cm",
+  "creditline": "Kunsthaus Zürich, Grafische Sammlung, Geschenk Dr. Georg und Josi Guggenheim-Stiftung, 2004",
+  "inscription": "bez. u. l. mit Feder in Schwarz: L Kassák N 21",
+  "inscriptionsMarks": "verso zwei Etiketten Galerie Krugier, verso o. r. Stempel in Violett, auf Rahmen Etikette Galerie Jan Krugier",
+  "editionNumber": null,
+  "edition": null,
+  "objectNumber": "Z.2004/0039",
+  "acquisitionYear": "2004",
+  "literature": "",
+  "currentLocationLabel": "Depots/Depots intern/MU U1-02/rechts 31-55/W 55",
+  "currentLocation": {
+    "location": "W 55",
+    "room": {
+      "nodeId": 100344084,
+      "label": "W 55"
+    },
+    "text": "W 55"
+  },
+  "recentAcquisition": false,
+  "personListLabel": "Lajos Kassák (1887 – 1967)",
+  "personList": "Lajos Kassák (1887 – 1967)",
+  "personMasonry": "Lajos Kassák",
+  "multiplePersons": false,
+  "duration": null,
+  "objectWorksCount": "Es sind 823 Zeichnungen",
+  "personWorksCount": "Es sind 4 Werke von Lajos Kassák online.",
+  "provenanceWithoutDate": "Placeholder Provenance Without Date output",
+  "aboutProvenance": null,
+  "provenanceCategory": null,
+  "provenancePlaceholder": "Das Kunsthaus publiziert fortlaufend seine Bestände auf der Sammlung Online. Aufgrund des hohen zeitlichen Aufwands für eine umfassende wissenschaftliche Erschliessung einzelner Werke, haben wir entschieden, auch Werke ohne Provenienzangaben der Öffentlichkeit zur Verfügung zu stellen. Die Erschliessung der Provenienzen wird fortlaufend nachgeholt und online aktualisiert. Für Rückfragen und Hinweise erreichen Sie uns unter provenienzforschung(at)kunsthaus.ch.",
+  "provenanceInternetPublic": false,
+  "provenanceLit": "",
+  "encodedId": "dzXgBHX-hJCQnSu8lUmUFA",
+  "otherNumber": null,
+  "bernerAmpel": null,
+  "locationCount": 13,
+  "lastModified": "2023-07-04 07:06:52.824",
+  "multimediaRef": {
+    "module": "Multimedia",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "multimediaMainImageRef": {
+    "module": "Multimedia",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "referencedId": 417487,
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-02-06T07:44:41.484",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/417487/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/417487/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/417487/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/417487/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/417487/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "photocredit": "© 2024, ProLitteris, Zurich",
+        "usage": true,
+        "internetVoc": {
+          "nodeId": 101175589,
+          "label": "ONLINE (600 px)"
+        }
+      }
+    ]
+  },
+  "personRef": {
+    "module": "Person",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "perDate": "1887 Ersekújvár  – 1967 Budapest ",
+        "linkLabel": "Lajos Kassák",
+        "referencedId": 657,
+        "sort": null
+      }
+    ]
+  },
+  "personMultipleRef": {
+    "module": "Person",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "perDate": "1887 Ersekújvár  – 1967 Budapest ",
+        "linkLabel": "Lajos Kassák",
+        "referencedId": 657,
+        "sort": null
+      }
+    ]
+  },
+  "contentDescription": [
+    {
+      "artisticCurrencVoc": {
+        "id": 100441588,
+        "label": "Dada"
+      },
+      "keyWordVoc": null,
+      "placeGNDVoc": null,
+      "person": "",
+      "typeVoc": {
+        "id": 100062244,
+        "label": "Kunstströmung"
+      }
+    }
+  ],
+  "objectARef": {
+    "module": "Object",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "objectBRef": {
+    "module": "Object",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "ownership": [
+    {
+      "provenance": "Galerie Jan Krugier, Genf, 1974",
+      "source": null,
+      "sort": 1
+    },
+    {
+      "provenance": "Dr. Georg und Josi Guggenheim, 1974",
+      "source": null,
+      "sort": 2
+    },
+    {
+      "provenance": "Dr. Georg und Josi Guggenheim-Stiftung (bis 2004)",
+      "source": "Jahresbericht ZKG 2004",
+      "sort": 3
+    }
+  ],
+  "objectGroupRef": {
+    "module": "ObjectGroup",
+    "totalSizeLnu": 6,
+    "items": [
+      {
+        "referencedId": 143
+      },
+      {
+        "referencedId": 151
+      },
+      {
+        "referencedId": 1251274
+      },
+      {
+        "referencedId": 1605222
+      },
+      {
+        "referencedId": 1722222
+      },
+      {
+        "referencedId": 1724222
+      }
+    ]
+  },
+  "ownershipStatus": [],
+  "onlineCollectionRef": {
+    "module": "OnlineCollection",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "ReferencedId": 5002
+      }
+    ]
+  },
+  "objectAMulRef": [],
+  "objectBMulRef": [],
+  "inventoryNumber": "Z.2004/0039"
+}

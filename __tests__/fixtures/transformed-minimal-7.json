@@ -1,0 +1,194 @@
+{
+  "id": 6705,
+  "onView": false,
+  "title": "La Colonne sans fin",
+  "titleFurther": "Die endlose Säule\nThe Endless Column",
+  "titleDate": "La Colonne sans fin, 1920–1927",
+  "date": "1920–1927",
+  "dateSort": "1920",
+  "personSort": "Brancusi, Constantin",
+  "briefDescription": null,
+  "briefDescriptionSource": null,
+  "materialTechnique": "Bromide print on paper",
+  "dimensions": "image: 36 x 29.7 cm",
+  "creditline": "Kunsthaus Zürich, Collection of Photography, Donated in memory of Carola Giedion-Welcker, 1986",
+  "inscription": "not inscribed",
+  "inscriptionsMarks": "-",
+  "editionNumber": null,
+  "edition": null,
+  "objectNumber": "PH.2004/0089",
+  "acquisitionYear": "1986",
+  "literature": "- Brancusi als Fotograf. Ein Bildhauer fotografiert sein Werk, hrsg. von Erika Billeter, Ausst.-Kat. Kunsthaus Zürich/Liechtensteinische Staatliche Kunstsammlung Vaduz/Wilhelm-Lehmbruck-Museum Duisburg/Städtische Kunsthalle Mannheim, Bern: Benteli, 1996, No. 36 (ill.).",
+  "currentLocationLabel": "Gr.-Slg./B/B 53 B 2",
+  "currentLocation": {
+    "location": "B 53 B 2",
+    "room": {
+      "nodeId": 100345769,
+      "label": "B 53 B 2"
+    },
+    "text": "B 53 B 2"
+  },
+  "recentAcquisition": false,
+  "personListLabel": "Constantin Brancusi  (1876 – 1957)",
+  "personList": "Constantin Brancusi  (1876 – 1957)",
+  "personMasonry": "Constantin Brancusi",
+  "multiplePersons": false,
+  "duration": null,
+  "objectWorksCount": "We have 97 photographs",
+  "personWorksCount": "We have 30 artworks by Constantin Brancusi online.",
+  "provenanceWithoutDate": "Placeholder prov. without date output",
+  "aboutProvenance": null,
+  "provenanceCategory": null,
+  "provenancePlaceholder": "The digitisation of the inventory of the Kunsthaus is an ongoing work in progress. Due to the time-consuming nature of comprehensive scientific research on each individual artwork, we have decided to disclose some works also without provenance information to the public. The progression of provenance research will be continuously updated online. If you have any questions or comments, please contact us at provenanceresearch(at)kunsthaus.ch.",
+  "provenanceInternetPublic": false,
+  "provenanceLit": "",
+  "encodedId": "bqu8DklW0zjv6l4wzqUt8Q",
+  "otherNumber": null,
+  "bernerAmpel": null,
+  "locationCount": 3,
+  "lastModified": "2024-10-29 08:53:24.877",
+  "multimediaRef": {
+    "module": "Multimedia",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "multimediaMainImageRef": {
+    "module": "Multimedia",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "referencedId": 474345,
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-02-06T07:52:14.928",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/474345/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/474345/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/474345/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/474345/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/474345/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "photocredit": "© Succession Brancusi – All rights reserved / 2024, ProLitteris, Zurich",
+        "usage": true,
+        "internetVoc": {
+          "nodeId": 101175589,
+          "label": "ONLINE (600 px)"
+        }
+      }
+    ]
+  },
+  "personRef": {
+    "module": "Person",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "perDate": "1876 Hobitza  – 1957 Paris ",
+        "linkLabel": "Constantin Brancusi",
+        "referencedId": 403,
+        "sort": null
+      }
+    ]
+  },
+  "personMultipleRef": {
+    "module": "Person",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "perDate": "1876 Hobitza  – 1957 Paris ",
+        "linkLabel": "Constantin Brancusi",
+        "referencedId": 403,
+        "sort": null
+      }
+    ]
+  },
+  "contentDescription": [
+    {
+      "artisticCurrencVoc": {
+        "id": 100441586,
+        "label": "Abstract"
+      },
+      "keyWordVoc": null,
+      "placeGNDVoc": null,
+      "person": "",
+      "typeVoc": {
+        "id": 100062244,
+        "label": "Kunstströmung"
+      }
+    },
+    {
+      "artisticCurrencVoc": null,
+      "keyWordVoc": null,
+      "placeGNDVoc": {
+        "id": 100973603,
+        "label": "Île-de-France"
+      },
+      "person": "",
+      "typeVoc": {
+        "id": 100059247,
+        "label": "Ort"
+      }
+    }
+  ],
+  "objectARef": {
+    "module": "Object",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "objectBRef": {
+    "module": "Object",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "ownership": [],
+  "objectGroupRef": {
+    "module": "ObjectGroup",
+    "totalSizeLnu": 11,
+    "items": [
+      {
+        "referencedId": 1
+      },
+      {
+        "referencedId": 203268
+      },
+      {
+        "referencedId": 226227
+      },
+      {
+        "referencedId": 310244
+      },
+      {
+        "referencedId": 512296
+      },
+      {
+        "referencedId": 1520221
+      },
+      {
+        "referencedId": 1722222
+      },
+      {
+        "referencedId": 1876265
+      },
+      {
+        "referencedId": 1911236
+      },
+      {
+        "referencedId": 1935348
+      },
+      {
+        "referencedId": 1935366
+      }
+    ]
+  },
+  "ownershipStatus": [],
+  "onlineCollectionRef": {
+    "module": "OnlineCollection",
+    "totalSizeLnu": 0,
+    "items": []
+  },
+  "objectAMulRef": [],
+  "objectBMulRef": [],
+  "inventoryNumber": "PH.2004/0089"
+}
