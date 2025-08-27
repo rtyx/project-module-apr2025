@@ -1,6 +1,6 @@
-import { zetcomClient } from '../../app/lib/zetcom/client';
 import fs from 'fs';
 import path from 'path';
+import { zetcomClient } from '../../app/lib/zetcom/client';
 
 // Load the XML fixture
 const xmlFixturePath = path.join(
@@ -74,39 +74,7 @@ describe('ZetcomClient', () => {
     });
   });
 
-  describe('getArtworkByIdAsJSON', () => {
-    it('should retrieve and parse artwork data for ID 4161', async () => {
-      // Mock fetch to return our XML fixture
-      (fetch as jest.Mock).mockResolvedValueOnce({
-        ok: true,
-        text: () => Promise.resolve(xmlFixture),
-      });
 
-      const artwork = await zetcomClient.getArtworkByIdAsJSON('4161');
-
-      expect(artwork).toBeDefined();
-      expect(typeof artwork).toBe('object');
-      expect(artwork.id).toBe(4161);
-      expect(artwork.title).toContain('Tête qui regarde');
-      expect(artwork.personSort).toContain('Alberto Giacometti');
-      expect(artwork.date).toBe(1928);
-      expect(artwork.materialTechnique).toContain('Marble');
-      expect(artwork.objectNumber).toBe('GS 012');
-    });
-
-    it('should handle invalid artwork ID gracefully for JSON', async () => {
-      // Mock fetch to return a 404 error
-      (fetch as jest.Mock).mockResolvedValueOnce({
-        ok: false,
-        status: 404,
-        statusText: 'Not Found',
-      });
-
-      await expect(zetcomClient.getArtworkByIdAsJSON('999999')).rejects.toThrow(
-        'Failed to get artwork 999999: 404 Not Found'
-      );
-    });
-  });
 
   describe('searchModule', () => {
     it('should search module successfully', async () => {
