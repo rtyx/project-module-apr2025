@@ -1,12 +1,12 @@
-import { roughTokens } from "./chunk";
-import type { ContextDoc } from "./prompt";
-import type { Lang } from "./types";
+import { roughTokens } from './chunk';
+import type { ContextDoc } from './prompt';
+import type { Lang } from './types';
 
 /** Select top docs within a rough token budget. */
 export function selectContext(
   docs: Array<{
     id: string;
-    type: "artwork" | "person";
+    type: 'artwork' | 'person';
     sourceId: number;
     lang: Lang;
     title?: string;
@@ -33,9 +33,8 @@ export function selectContext(
       title: d.title,
       text: d.chunk,
       score: d.score,
-      meta: d.metadata
+      meta: d.metadata,
     });
   }
   return out;
 }
-
