@@ -74,7 +74,7 @@ describe('toArtwork - ContentDescription transformation', () => {
       type: 'person',
       label: 'Diego Giacometti',
       value: 'Diego Giacometti',
-      filterKey: 'key_word_de_ss'
+      filterKey: 'person_de_ss'
     });
   });
 

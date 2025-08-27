@@ -196,12 +196,14 @@ export interface CurrentLocationDetail {
   text?: string;
 }
 
-export interface ContentDescription {
+export interface ContentDescriptionItem {
   type: 'artisticCurrency' | 'keyword' | 'placeGND' | 'person';
   label: string;
   value: string;
   filterKey: string;
-}[]
+}
+
+export type ContentDescription = ContentDescriptionItem[];
 
 export interface Artwork {
   id: number;

@@ -1,5 +1,78 @@
 import { Artwork, fromVoc, Lang, mapMultimediaItem, mapPersonRefItem, Person, PersonUrl, pickFirstString, pickLang, toRef } from "./clean-models";
 
+/* -------------------- helper functions -------------------- */
+
+/** Coerce onView from text fields with fallback to false */
+function coerceOnView(src: any, lang: Lang): boolean {
+  // Try German text fields first
+  const deText = pickLang(src, "ObjOnViewTxt", lang);
+  if (deText === "Ausgestellt") return true;
+  if (deText === "Nicht ausgestellt") return false;
+  
+  // Try English text fields
+  const enText = pickLang(src, "ObjOnViewTxt", "en");
+  if (enText === "on display") return true;
+  if (enText === "not on display") return false;
+  
+  // Default to false for unknown values
+  return false;
+}
+
+/** Safe trim with fallback */
+function trimOr(value: any, fallback: string = ""): string {
+  return typeof value === "string" ? value.trim() : fallback;
+}
+
+/** Safe number conversion */
+function asNumber(value: any): number | undefined {
+  const num = Number(value);
+  return Number.isFinite(num) ? num : undefined;
+}
+
+/** Normalize location detail with proper fallbacks */
+function normalizeLocationDetail(grp: any, lang: Lang): { location: string; room?: string; text?: string } | undefined {
+  if (!grp) return undefined;
+  
+  // Get location from various sources
+  let location = pickLang(grp, "LocationTxt", lang);
+  if (!location) {
+    if (typeof grp.LocationVoc === "string") {
+      location = grp.LocationVoc;
+    } else if (grp.LocationVoc && typeof grp.LocationVoc === "object") {
+      location = pickLang(grp.LocationVoc, "LabelTxt", lang);
+    }
+  }
+  
+  if (!location) return undefined;
+  
+  // Get room information
+  let room: string | undefined;
+  if (grp.LocationRoomVoc) {
+    if (typeof grp.LocationRoomVoc === "string") {
+      room = grp.LocationRoomVoc;
+    } else if (typeof grp.LocationRoomVoc === "object") {
+      room = pickLang(grp.LocationRoomVoc, "LabelTxt", lang);
+    }
+  }
+  
+  return {
+    location: String(location),
+    room: room ? String(room) : undefined,
+    text: pickLang(grp, "LocationTxt", lang) ? String(pickLang(grp, "LocationTxt", lang)) : undefined,
+  };
+}
+
+/** Deduplicate array by a key, normalizing casing */
+function dedupBy<T>(array: T[], key: keyof T, normalizeKey: (k: keyof T) => keyof T = (k) => k): T[] {
+  const seen = new Set<any>();
+  return array.filter(item => {
+    const normalizedKey = normalizeKey(key);
+    const value = item[normalizedKey];
+    if (seen.has(value)) return false;
+    seen.add(value);
+    return true;
+  });
+}
 
 export function toArtwork(src: any, lang: Lang = "en"): Artwork {
     return {
@@ -15,7 +88,7 @@ export function toArtwork(src: any, lang: Lang = "en"): Artwork {
         dateSort: pickFirstString(src, "ObjDateSortTxt"),
         personSort: pickFirstString(src, "ObjPersonSortTxt"),
 
-        onView: !!src.ObjOnViewBoo,
+        onView: coerceOnView(src, lang),
         briefDescription: pickLang(src, "ObjBriefDescriptionTxt", lang),
         briefDescriptionSource: pickLang(src, "ObjBriefDescriptionSourceTxt", lang),
         materialTechnique: pickLang(src, "ObjMaterialTechniqueTxt", lang),
@@ -23,27 +96,20 @@ export function toArtwork(src: any, lang: Lang = "en"): Artwork {
 
         inventoryNumber: src["Inv. Nr."],
         creditline: pickLang(src, "ObjCreditlineTxt", lang),
-        inscription: pickLang(src, "ObjInscriptionTxt", lang),
+        inscription: trimOr(pickLang(src, "ObjInscriptionTxt", lang)),
         inscriptionsMarks: pickLang(src, "ObjInscriptionsMarks", lang),
         editionNumber: src.ObjEditionNrTxt ?? null,
         edition: src.ObjEditionTxt ?? null,
         objectNumber: pickFirstString(src, "ObjObjectNumberTxt"),
         acquisitionYear: pickFirstString(src, "ObjAcquisitionYearTxt"),
 
-        literature: pickFirstString(src, "ObjLiteratureTxt"),
+        literature: trimOr(pickFirstString(src, "ObjLiteratureTxt")),
 
         category: fromVoc(src.ObjCategoryVoc, lang),
         systematics: fromVoc(src.ObjSystematicsVoc, lang),
 
         currentLocation: (() => {
-            const isOnView = !!src.ObjOnViewBoo;
-            if (!isOnView) return undefined;
-            
-            // First try the direct text field
-            const directLocation = pickFirstString(src, "ObjCurrentLocationTxt");
-            if (directLocation) return directLocation;
-            
-            // Then try the location group structure
+            // First try the location group structure (more specific)
             if (src.ObjCurrentLocationGrp && Array.isArray(src.ObjCurrentLocationGrp)) {
                 for (const group of src.ObjCurrentLocationGrp) {
                     // Try to get location from LocationTxt fields
@@ -63,57 +129,31 @@ export function toArtwork(src: any, lang: Lang = "en"): Artwork {
                 }
             }
             
+            // Fallback to direct text field
+            const directLocation = pickFirstString(src, "ObjCurrentLocationTxt");
+            if (directLocation) return directLocation;
+            
             return undefined;
         })(),
         currentLocationDetail: (() => {
-            const isOnView = !!src.ObjOnViewBoo;
-            if (!isOnView) return undefined;
-            
             if (!src.ObjCurrentLocationGrp || !Array.isArray(src.ObjCurrentLocationGrp)) return undefined;
             
+            // Use the helper function for consistency
             for (const group of src.ObjCurrentLocationGrp) {
-                // Get the main location
-                let location = pickLang(group, "LocationTxt", lang);
-                if (!location) {
-                    if (typeof group.LocationVoc === "string") {
-                        location = group.LocationVoc;
-                    } else if (group.LocationVoc && typeof group.LocationVoc === "object") {
-                        location = pickLang(group.LocationVoc as any, "LabelTxt", lang);
-                    }
-                }
-                
-                if (location) {
-                    // Get room information
-                    let room: string | undefined;
-                    if (group.LocationRoomVoc) {
-                        if (typeof group.LocationRoomVoc === "string") {
-                            room = group.LocationRoomVoc;
-                        } else if (typeof group.LocationRoomVoc === "object") {
-                            room = pickLang(group.LocationRoomVoc as any, "LabelTxt", lang);
-                        }
-                    }
-                    
-                    return {
-                        location: String(location),
-                        room: room ? String(room) : undefined,
-                        text: pickLang(group, "LocationTxt", lang) ? String(pickLang(group, "LocationTxt", lang)) : undefined,
-                    };
-                }
+                const detail = normalizeLocationDetail(group, lang);
+                if (detail) return detail;
             }
             
             return undefined;
         })(),
 
-        locationCount: (() => {
-            const isOnView = !!src.ObjOnViewBoo;
-            return isOnView ? (Number(src.ObjLocationCountTxt ?? 0) || undefined) : undefined;
-        })(),
+        locationCount: asNumber(src.ObjLocationCountTxt),
         recentAcquisition: !!src.ObjRecentAcquisitionBoo,
         multiplePersons: !!src.ObjMultiplePersonsBoo,
 
         personList: pickLang(src, "ObjPersonListTxt", lang),
         personWorksCount: pickLang(src, "ObjPersonWorksCountTxt", lang),
-        worksCount: pickLang(src, "ObjPersonWorksCountTxt", lang),
+        worksCount: pickLang(src, "ObjWorksCountTxt", lang),
         personMasonry: pickLang(src, "ObjPersonMasonryTxt", lang),
         duration: pickLang(src, "ObjDurationTxt", lang),
 
@@ -129,8 +169,38 @@ export function toArtwork(src: any, lang: Lang = "en"): Artwork {
 
         multimedia: toRef(src.ObjMultimediaRef, lang, mapMultimediaItem),
         mainImage: toRef(src.ObjMultimediaMainImageRef, lang, mapMultimediaItem),
-        people: toRef(src.ObjPersonRef, lang, (item) => mapPersonRefItem(item, lang)),
-        peopleAdditional: toRef(src.ObjPersonMultipleRef, lang, (item) => mapPersonRefItem(item, lang)),
+        people: (() => {
+            const personRef = toRef(src.ObjPersonRef, lang, (item) => mapPersonRefItem(item, lang));
+            const personMultipleRef = toRef(src.ObjPersonMultipleRef, lang, (item) => mapPersonRefItem(item, lang));
+            
+            if (!personRef && !personMultipleRef) return undefined;
+            
+            // Combine and deduplicate people
+            const allPeople = [
+                ...(personRef?.items || []),
+                ...(personMultipleRef?.items || [])
+            ];
+            
+            // Normalize referencedId casing before deduplication
+            const normalizedPeople = allPeople.map(person => {
+                // Handle both ReferencedId and referencedId casings from raw data
+                const rawItem = person as any;
+                if (rawItem.ReferencedId !== undefined) {
+                    return { ...person, referencedId: rawItem.ReferencedId };
+                }
+                return person;
+            });
+            
+            // Deduplicate by referencedId
+            const dedupedPeople = dedupBy(normalizedPeople, 'referencedId');
+            
+            return {
+                module: 'Person',
+                totalSize: dedupedPeople.length,
+                items: dedupedPeople
+            };
+        })(),
+        peopleAdditional: undefined, // No longer needed since we combine them above
         objectA: toRef(src.ObjObjectARef, lang),
         objectB: toRef(src.ObjObjectBRef, lang),
         objectGroup: toRef(src.ObjObjectGroupRef, lang),
@@ -139,30 +209,30 @@ export function toArtwork(src: any, lang: Lang = "en"): Artwork {
         objectARefs: src.ObjObjectAMulRef,
         objectBRefs: src.ObjObjectBMulRef,
 
-        ownership: Array.isArray(src.ObjOwnershipGrp)
-            ? src.ObjOwnershipGrp.map((entry: any) => ({
-                provenance: String(entry.ObjProvenanceTxt ?? ""),
-                source: entry.ObjSourceTxt != null
-                    ? String(entry.ObjSourceTxt)
-                    : null,
-                sort: Number(entry.ObjSortLnu ?? 0),
-            }))
-            : src.ObjOwnershipGrp
-            ? [{
-                provenance: String(src.ObjOwnershipGrp.ObjProvenanceTxt ?? ""),
-                source: src.ObjOwnershipGrp.ObjSourceTxt != null
-                    ? String(src.ObjOwnershipGrp.ObjSourceTxt)
-                    : null,
-                sort: Number(src.ObjOwnershipGrp.ObjSortLnu ?? 0),
-            }]
-            : undefined,
+        ownership: (() => {
+            if (!src.ObjOwnershipGrp) return undefined;
+            
+            const entries = Array.isArray(src.ObjOwnershipGrp) 
+                ? src.ObjOwnershipGrp 
+                : [src.ObjOwnershipGrp];
+            
+            return entries
+                .map((entry: any) => ({
+                    provenance: trimOr(entry.ObjProvenanceTxt, ""),
+                    source: entry.ObjSourceTxt != null ? trimOr(entry.ObjSourceTxt) : null,
+                    sort: asNumber(entry.ObjSortLnu) ?? 0,
+                }))
+                .sort((a: any, b: any) => a.sort - b.sort);
+        })(),
 
-        ownershipStatus: src.ObjOwnershipStatusGrp
-            ? {
-                category: fromVoc(src.ObjOwnershipStatusGrp?.CategoryVoc, lang)
-                    ?.label,
-            }
-            : undefined,
+        ownershipStatus: (() => {
+            if (!src.ObjOwnershipStatusGrp) return undefined;
+            
+            const category = fromVoc(src.ObjOwnershipStatusGrp.CategoryVoc, lang);
+            if (!category?.label) return undefined;
+            
+            return { category: category.label };
+        })(),
 
         contentDescription: (() => {
             if (!src.ObjContentDescriptionGrp) return undefined;
@@ -242,14 +312,14 @@ export function toArtwork(src: any, lang: Lang = "en"): Artwork {
                 }
                 
                 // Person
-                if (group?.ObjPersonTxt) {
+                if (group?.ObjPersonTxt || group?.ObjPersonTxt_de || group?.ObjPersonTxt_en) {
                     const personText = pickLang(group, "ObjPersonTxt", lang);
                     if (personText && personText.trim()) {
                         items.push({
                             type: 'person',
                             label: personText,
                             value: personText,
-                            filterKey: lang === 'de' ? 'key_word_de_ss' : 'key_word_en_ss'
+                            filterKey: lang === 'de' ? 'person_de_ss' : 'person_en_ss'
                         });
                     }
                 }

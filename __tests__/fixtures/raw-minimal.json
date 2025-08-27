@@ -1,0 +1,91 @@
+{
+  "Id": 4161,
+  "__lastModified": "2025-02-24 10:29:19.857",
+  "ObjEncodedIdTxt": "leMoeJq0kAfvBaAJK73aGw",
+  "ObjTitleTxt": "Tête qui regarde",
+  "ObjTitleFurtherTxt_de": "Blickender Kopf\nGazing Head",
+  "ObjTitleDateTxt_de": "Tête qui regarde, 1928",
+  "ObjDateTxt_de": "1928",
+  "ObjDateSortTxt": "1928",
+  "ObjPersonSortTxt": "Giacometti, Alberto",
+  "ObjOnViewTxt_de": "Nicht ausgestellt",
+  "ObjBriefDescriptionTxt_de": "… die körperlose, nur das Licht modulierende Membran begeisterte die Surrealisten …",
+  "ObjBriefDescriptionSourceTxt_de": "Christian Klemm, 2007",
+  "ObjMaterialTechniqueTxt_de": "Marmor",
+  "ObjDimensionsTxt_de": "Objektmass: 41 x 37 x 8 cm",
+  "Inv. Nr.": "GS 012",
+  "ObjCreditlineTxt_de": "Kunst Museum Winterthur, Depositum der Alberto Giacometti-Stiftung, 1976",
+  "ObjInscriptionTxt_de": "bez. rückseitig am Sockelrand links: Alberto Giacometti",
+  "ObjInscriptionsMarks_de": "-",
+  "ObjObjectNumberTxt": "GS 012",
+  "ObjAcquisitionYearTxt": "1965",
+  "ObjLiteratureTxt": "- One\n- Two",
+  "ObjCategoryVoc": { "NodeId": 100102357, "LabelTxt_de": "Skulptur/Plastik" },
+  "ObjSystematicsVoc": { "NodeId": 100102450, "LabelTxt_de": "D 1[1] Kunst 20. Jh. CHE" },
+  "ObjCurrentLocationTxt": "Extern/Dauerleihgabe, Winterthur, Kunst Museum Winterthur",
+  "ObjCurrentLocationGrp": [
+    {
+      "LocationVoc": { "LabelTxt_de": "Dauerleihgabe" },
+      "LocationRoomVoc": { "LabelTxt_de": "Raum 5" },
+      "LocationTxt_de": "Dauerleihgabe"
+    }
+  ],
+  "ObjLocationCountTxt": 36,
+  "ObjRecentAcquisitionBoo": false,
+  "ObjMultiplePersonsBoo": false,
+  "ObjPersonListTxt_de": "Alberto Giacometti (1901 – 1966)",
+  "ObjPersonWorksCountTxt_de": "Es sind 301 Werke von Alberto Giacometti online.",
+  "ObjWorksCountTxt_de": "Es sind 584 Skulpturen/Plastiken",
+  "ObjPersonMasonryTxt_de": "Alberto Giacometti",
+  "ObjProvenanceInternetPublicBoo": true,
+  "ObjProvenanceLitTxt": "- Katalog 2007.",
+  "ObjMultimediaMainImageRef": {
+    "ModuleTxt": "Multimedia",
+    "TotalSizeLnu": 1,
+    "Items": [
+      {
+        "ReferencedId": 369226,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:47:11.872",
+            "Sizes": {
+              "ExtraSmallUri": "/thumb?size=EXTRA_SMALL",
+              "SmallUri": "/thumb?size=SMALL",
+              "MediumUri": "/thumb?size=MEDIUM",
+              "LargeUri": "/thumb?size=LARGE",
+              "ExtraLargeUri": "/thumb?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "MulPhotocreditTxt": "© Succession Alberto Giacometti / 2024, ProLitteris, Zurich",
+        "MulUsageBoo": true,
+        "MulInternetVoc": { "NodeId": 101175589, "LabelTxt_de": "ONLINE (600 px)" }
+      }
+    ]
+  },
+  "ObjPersonRef": {
+    "ModuleTxt": "Person",
+    "TotalSizeLnu": 1,
+    "Items": [
+      { "ReferencedId": 942, "LinkLabelTxt_de": "Alberto Giacometti", "PerDateTxt_de": "1901–1966" }
+    ]
+  },
+  "ObjPersonMultipleRef": {
+    "ModuleTxt": "Person",
+    "TotalSizeLnu": 1,
+    "Items": [
+      { "ReferencedId": 942, "LinkLabelTxt_de": "Alberto Giacometti", "PerDateTxt_de": "1901–1966" }
+    ]
+  },
+  "ObjOwnershipGrp": [
+    { "ObjProvenanceTxt": " Galerie Beyeler, Kauf, 1963 ", "ObjSortLnu": 5 },
+    { "ObjProvenanceTxt": "Alberto Giacometti-Stiftung, Zürich, 16.12.1965, Übernahme\n", "ObjSortLnu": 7 },
+    { "ObjProvenanceTxt": "Galerie Maeght, Paris, Kauf", "ObjSortLnu": 2 }
+  ],
+  "ObjContentDescriptionGrp": [
+    { "ObjArtisticCurrencVoc": { "LabelTxt_de": "Surrealismus" } },
+    { "ObjKeyWordVoc": { "LabelTxt_de": "Kopf" } },
+    { "ObjPersonTxt_de": "Diego" }
+  ]
+}
