@@ -1,10 +1,13 @@
-export function chunkText(text: string, opts: { size?: number; overlap?: number } = {}): string[] {
+export function chunkText(
+  text: string,
+  opts: { size?: number; overlap?: number } = {}
+): string[] {
   const size = opts.size ?? 1400;
   const overlap = opts.overlap ?? 100;
-  const clean = (text || "")
-    .replace(/\r/g, "")
-    .replace(/\s+\n/g, "\n")
-    .replace(/\n{3,}/g, "\n\n")
+  const clean = (text || '')
+    .replace(/\r/g, '')
+    .replace(/\s+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
     .trim();
   if (!clean) return [];
   if (clean.length <= size) return [clean];
@@ -20,5 +23,5 @@ export function chunkText(text: string, opts: { size?: number; overlap?: number 
 }
 
 export function roughTokens(s: string): number {
-  return Math.ceil((s || "").length / 4);
+  return Math.ceil((s || '').length / 4);
 }
