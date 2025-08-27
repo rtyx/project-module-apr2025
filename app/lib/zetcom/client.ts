@@ -1,5 +1,3 @@
-import type { Artwork } from '../types';
-import { parseZetcomXML } from './parser';
 import type { ZetcomConfig, } from './types';
 
 /**
@@ -76,17 +74,6 @@ export class ZetcomClient {
     }
 
     return response.text();
-  }
-
-  /**
-   * Get artwork by ID and return parsed JSON
-   */
-  async getArtworkByIdAsJSON(
-    id: string,
-    language: string = 'en'
-  ): Promise<Artwork> {
-    const xmlData = await this.getArtworkById(id);
-    return parseZetcomXML(xmlData, language);
   }
 
   /**
