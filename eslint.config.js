@@ -38,8 +38,15 @@ export default [
         process: 'readonly',
         module: 'readonly',
         require: 'readonly',
+        console: 'readonly',
+        Buffer: 'readonly',
+        setInterval: 'readonly',
+        clearInterval: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
         // Browser globals
         self: 'readonly',
+        fetch: 'readonly',
         // MongoDB shell globals
         db: 'readonly',
         print: 'readonly',
@@ -106,6 +113,20 @@ export default [
     },
   },
   {
+    files: ['app/api/**/*.ts', 'app/api/**/*.tsx', 'app/lib/**/*.ts', 'app/lib/**/*.tsx'],
+    languageOptions: {
+      globals: {
+        console: 'readonly',
+        Buffer: 'readonly',
+        fetch: 'readonly',
+        setInterval: 'readonly',
+        clearInterval: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+      },
+    },
+  },
+  {
     files: ['**/*.config.js', '**/*.config.mjs', '**/*.setup.js'],
     languageOptions: {
       globals: {
@@ -122,6 +143,20 @@ export default [
       globals: {
         db: 'readonly',
         print: 'readonly',
+      },
+    },
+  },
+  {
+    files: ['**/*.test.ts', '**/*.test.tsx', '**/*.spec.ts', '**/*.spec.tsx', '__tests__/**/*'],
+    languageOptions: {
+      globals: {
+        console: 'readonly',
+        fetch: 'readonly',
+        Buffer: 'readonly',
+        setInterval: 'readonly',
+        clearInterval: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
       },
     },
   },
