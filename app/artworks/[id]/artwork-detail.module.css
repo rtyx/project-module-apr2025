@@ -70,6 +70,7 @@
   height: calc(100vh - 32px);
   overflow-y: auto;
   padding-right: 8px;
+  padding-bottom: 120px;
   margin: 0;
   box-sizing: border-box;
 }
