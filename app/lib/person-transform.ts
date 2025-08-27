@@ -1,6 +1,6 @@
-import { RawObjectRefItem, RawRef, ThumbSizes, Thumbnail } from "./types";
+import { RawObjectRefItem, RawRef, ThumbSizes, Thumbnail } from './types';
 
-export type Lang = "en" | "de" | (string & {});
+export type Lang = 'en' | 'de' | (string & {});
 
 /* =============== Utility template types =============== */
 
@@ -36,12 +36,12 @@ function pickFirstString<T extends Record<string, any>, K extends keyof T>(
 function pickLang<
   T extends Record<string, any>,
   Base extends string,
-  L extends string
+  L extends string,
 >(
   src: T | undefined,
   base: Base,
   lang: L,
-  fallbacks: readonly L[] = ["en", "de"] as const
+  fallbacks: readonly L[] = ['en', 'de'] as const
 ): Stringy<ValueAt<T, LangKey<Base, L>>> | undefined {
   if (!src) return undefined;
   const tryFor = (L0: L) =>
@@ -52,13 +52,22 @@ function pickLang<
       `${base}Txt` as keyof T,
       base as keyof T
     );
-  return tryFor(lang) ?? fallbacks.filter(f => f !== lang).map(tryFor).find(Boolean);
+  return (
+    tryFor(lang) ??
+    fallbacks
+      .filter(f => f !== lang)
+      .map(tryFor)
+      .find(Boolean)
+  );
 }
 
 /** Tiny helper: strip HTML tags (for addresses / GND link text). */
 function stripHtml(input?: string): string | undefined {
   if (!input) return undefined;
-  return input.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+  return input
+    .replace(/<[^>]*>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 /** Extract first href from an HTML anchor if present. */
@@ -101,20 +110,20 @@ export interface PersonExpanded {
   lastModified: string;
 
   name?: string;
-  date?: string;             // "1881 Malaga – 1973 Mougins"
+  date?: string; // "1881 Malaga – 1973 Mougins"
   birthYear?: number;
 
   gnd: {
-    html?: string;           // original HTML
-    href?: string;           // extracted URL (http…)
-    text?: string;           // stripped anchor text
+    html?: string; // original HTML
+    href?: string; // extracted URL (http…)
+    text?: string; // stripped anchor text
   };
 
   personSort?: string;
 
   addresses: {
-    html?: string;           // keep as-is if you want to render links
-    text?: string;           // plain text version
+    html?: string; // keep as-is if you want to render links
+    text?: string; // plain text version
   }[];
 
   objects?: Ref<PersonObjectRefItem>;
@@ -147,8 +156,11 @@ function mapObjectRefItem<L extends Lang>(
   x: RawObjectRefItem,
   lang: L
 ): PersonObjectRefItem {
-  const label = pickLang(x as any, "LinkLabelTxt", lang) ?? x.LinkLabelTxt ?? undefined;
-  const thumbs = Array.isArray(x.Thumbnails) ? x.Thumbnails.map(normalizeThumbnail) : [];
+  const label =
+    pickLang(x as any, 'LinkLabelTxt', lang) ?? x.LinkLabelTxt ?? undefined;
+  const thumbs = Array.isArray(x.Thumbnails)
+    ? x.Thumbnails.map(normalizeThumbnail)
+    : [];
   return {
     id: x.ReferencedId,
     label,
@@ -173,9 +185,9 @@ function toRef<TItem, TOut = TItem>(
 
 /* =============== Main transform =============== */
 
-export function toPersonExpanded(raw: any, lang: Lang = "en"): PersonExpanded {
-  const name = pickLang(raw as any, "PerPersonTxt", lang);
-  const date = pickLang(raw as any, "PerDateTxt", lang);
+export function toPersonExpanded(raw: any, lang: Lang = 'en'): PersonExpanded {
+  const name = pickLang(raw as any, 'PerPersonTxt', lang);
+  const date = pickLang(raw as any, 'PerDateTxt', lang);
 
   // GND link: keep original html; extract href + text
   const gndHtml = raw.PerGNDLinkTxt?.trim();
@@ -184,19 +196,20 @@ export function toPersonExpanded(raw: any, lang: Lang = "en"): PersonExpanded {
 
   // Addresses (PerURLGrp: array of { ObjAddressTxt_* })
   const addresses = (raw.PerURLGrp ?? []).map(a => {
-    const html = pickLang(a as any, "ObjAddressTxt", lang) ?? a.ObjAddressTxt ?? undefined;
+    const html =
+      pickLang(a as any, 'ObjAddressTxt', lang) ?? a.ObjAddressTxt ?? undefined;
     return { html, text: stripHtml(html) };
   });
 
   // Person objects (ref)
   const objects = toRef<RawObjectRefItem, PersonObjectRefItem>(
     raw.PerObjectRef,
-    (x) => mapObjectRefItem(x, lang)
+    x => mapObjectRefItem(x, lang)
   );
 
   // Normalize birth year
   const birthYear =
-    typeof raw.PerBirthYearTxt === "number"
+    typeof raw.PerBirthYearTxt === 'number'
       ? raw.PerBirthYearTxt
       : Number(raw.PerBirthYearTxt ?? NaN) || undefined;
 
