@@ -69,6 +69,8 @@
     "@types/jest": "^30.0.0",
     "@types/node": "^24.0.14",
     "@types/react": "^19.1.8",
+    "@typescript-eslint/eslint-plugin": "^8.15.0",
+    "@typescript-eslint/parser": "^8.15.0",
     "depcheck": "^1.4.7",
     "eslint": "^9.33.0",
     "eslint-config-prettier": "^10.1.8",
