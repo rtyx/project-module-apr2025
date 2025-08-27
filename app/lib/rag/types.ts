@@ -14,7 +14,7 @@ export interface ChunkDoc {
   personSort?: string;
   categories?: string[];
   systematics?: string[];
-  section?: "facts" | "description" | "exhibition" | "provenance" | "literature" | "identifiers" | "people" | "bio" | "works" | "raw-lite" | "full" | "provenance-actors";
+  section?: "facts" | "description" | "exhibition" | "provenance" | "literature" | "identifiers" | "people" | "bio" | "works" | "raw-lite" | "full" | "provenance-actors" | "overview";
   entities?: string[];
   currentLocation?: string;
   creditline?: string;
@@ -23,6 +23,7 @@ export interface ChunkDoc {
   date?: string;
   titleDate?: string;
   embedding?: number[];
+  priority: number;
 }
 
 export interface QueryRequest {
