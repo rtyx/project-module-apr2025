@@ -21,6 +21,8 @@ jobs:
 
     - name: Setup pnpm
       uses: pnpm/action-setup@v4
+      with:
+        version: 10.14.0
 
     - name: Get pnpm store directory
       shell: bash
@@ -37,6 +39,13 @@ jobs:
 
     - name: Install dependencies
       run: pnpm install --frozen-lockfile
+
+    - name: Verify eslint installation
+      run: |
+        echo "ESLint version:"
+        pnpm eslint --version
+        echo "Available scripts:"
+        pnpm run --silent
 
     - name: Run linting
       run: pnpm lint
