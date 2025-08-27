@@ -40,14 +40,13 @@ export async function GET(request: Request) {
           persons: artwork.personReferences.map((pr: any) => pr.personId),
           personsDisplay: artwork.personList,
           keywords: artwork.contentDescriptions
-            .filter((cd: any) => cd.keyword)
-            .map((cd: any) => cd.keyword!.name),
+            .filter((cd: any) => cd.type === 'keyword')
+            .map((cd: any) => cd.label),
           movements: artwork.contentDescriptions
-            .filter((cd: any) => cd.artisticMovement)
-            .map((cd: any) => cd.artisticMovement!.name),
+            .filter((cd: any) => cd.type === 'artisticCurrency')
+            .map((cd: any) => cd.label),
           place:
-            artwork.contentDescriptions.find((cd: any) => cd.place)?.place
-              ?.name || null,
+            artwork.contentDescriptions.find((cd: any) => cd.type === 'placeGND')?.label || null,
         };
 
         // TODO: Add image URL handling for Zetcom API integration
