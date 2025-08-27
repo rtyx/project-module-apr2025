@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<application xmlns="http://www.zetcom.com/ria/ws/module">
+  <modules>
+    <module name="Object">
+      <moduleItem id="4161">
+        <dataField name="ObjTitleTxt">
+          <value>Tête qui regarde</value>
+        </dataField>
+        <dataField name="ObjPersonSortTxt">
+          <value>Alberto Giacometti</value>
+        </dataField>
+        <dataField name="ObjDateTxt">
+          <value>1928</value>
+        </dataField>
+        <dataField name="ObjMaterialTechniqueTxt">
+          <value>Marble</value>
+        </dataField>
+        <dataField name="ObjObjectNumberTxt">
+          <value>GS 012</value>
+        </dataField>
+      </moduleItem>
+    </module>
+  </modules>
+</application>
