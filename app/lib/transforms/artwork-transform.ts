@@ -12,7 +12,7 @@ import {
 } from '../../types/artwork';
 import {
   FIELD_NAMES,
-  Language,
+  Lang,
   MAGIC_VALUES,
   createLangField,
   getFallbackLanguage
@@ -24,7 +24,7 @@ import {
  * @param lang - Target language for localized fields (defaults to German)
  * @returns Fully transformed Artwork object
  */
-export function transformArtwork(raw: RawArtworkData, lang: Language = MAGIC_VALUES.LANGUAGE_GERMAN): Artwork {
+export function transformArtwork(raw: RawArtworkData, lang: Lang = MAGIC_VALUES.LANGUAGE_GERMAN): Artwork {
   return {
     // Core identification
     id: extractId(raw),
@@ -67,7 +67,7 @@ function safeGet<T>(obj: any, path: string, defaultValue?: T): T {
 /**
  * Helper function to pick language-specific field with fallback
  */
-function pickLangField<T>(obj: any, fieldPrefix: string, lang: Language, defaultValue?: T): T | undefined {
+function pickLangField<T>(obj: any, fieldPrefix: string, lang: Lang, defaultValue?: T): T | undefined {
   const primaryField = safeGet(obj, createLangField(fieldPrefix, lang), defaultValue);
   if (primaryField !== undefined && primaryField !== '') {
     return primaryField;
@@ -100,8 +100,8 @@ function extractId(raw: RawArtworkData): number {
 /**
  * Parse on-view status with language awareness
  */
-function parseOnViewStatus(raw: RawArtworkData, lang: Language): boolean {
-  const onViewText = pickLangField(raw, FIELD_NAMES.ON_VIEW, lang, '').toLowerCase();
+function parseOnViewStatus(raw: RawArtworkData, lang: Lang): boolean {
+  const onViewText = (pickLangField(raw, FIELD_NAMES.ON_VIEW, lang, '') || '').toLowerCase();
   
   if (lang === MAGIC_VALUES.LANGUAGE_GERMAN) {
     return onViewText === MAGIC_VALUES.ON_VIEW_GERMAN;
@@ -113,7 +113,7 @@ function parseOnViewStatus(raw: RawArtworkData, lang: Language): boolean {
 /**
  * Transform basic artwork fields
  */
-function transformBasicFields(raw: RawArtworkData, lang: Language) {
+function transformBasicFields(raw: RawArtworkData, lang: Lang) {
   return {
     title: raw.ObjTitleTxt || '',
     titleFurther: pickLangField(raw, FIELD_NAMES.TITLE_FURTHER, lang, '') || '',
@@ -130,7 +130,7 @@ function transformBasicFields(raw: RawArtworkData, lang: Language) {
 /**
  * Transform technical fields (materials, dimensions, etc.)
  */
-function transformTechnicalFields(raw: RawArtworkData, lang: Language) {
+function transformTechnicalFields(raw: RawArtworkData, lang: Lang) {
   return {
     materialTechnique: pickLangField(raw, FIELD_NAMES.MATERIAL_TECHNIQUE, lang, '') || '',
     dimensions: pickLangField(raw, FIELD_NAMES.DIMENSIONS, lang, '') || '',
@@ -147,7 +147,7 @@ function transformTechnicalFields(raw: RawArtworkData, lang: Language) {
 /**
  * Transform location and status fields
  */
-function transformLocationFields(raw: RawArtworkData, lang: Language) {
+function transformLocationFields(raw: RawArtworkData, lang: Lang) {
   return {
     currentLocationLabel: raw.ObjCurrentLocationTxt || '',
     currentLocation: transformCurrentLocation(raw, lang),
@@ -159,24 +159,24 @@ function transformLocationFields(raw: RawArtworkData, lang: Language) {
 /**
  * Transform person-related fields
  */
-function transformPersonFields(raw: RawArtworkData, lang: Language) {
+function transformPersonFields(raw: RawArtworkData, lang: Lang) {
   return {
-    personListLabel: pickLangField(raw, FIELD_NAMES.PERSON_LIST, lang, ''),
+    personListLabel: pickLangField(raw, FIELD_NAMES.PERSON_LIST, lang, '') || '',
     personList: pickLangField(raw, FIELD_NAMES.PERSON_LIST, lang, undefined),
-    personMasonry: pickLangField(raw, FIELD_NAMES.PERSON_MASONRY, lang, ''),
+    personMasonry: pickLangField(raw, FIELD_NAMES.PERSON_MASONRY, lang, '') || '',
     multiplePersons: raw.ObjMultiplePersonsBoo || false,
     duration: pickLangField(raw, FIELD_NAMES.DURATION, lang, null) as string | null,
-    objectWorksCount: pickLangField(raw, FIELD_NAMES.WORKS_COUNT, lang, ''),
-    personWorksCount: pickLangField(raw, FIELD_NAMES.PERSON_WORKS_COUNT, lang, '')
+    objectWorksCount: pickLangField(raw, FIELD_NAMES.WORKS_COUNT, lang, '') || '',
+    personWorksCount: pickLangField(raw, FIELD_NAMES.PERSON_WORKS_COUNT, lang, '') || ''
   };
 }
 
 /**
  * Transform provenance-related fields
  */
-function transformProvenanceFields(raw: RawArtworkData, lang: Language) {
+function transformProvenanceFields(raw: RawArtworkData, lang: Lang) {
   return {
-    provenanceWithoutDate: pickLangField(raw, FIELD_NAMES.PROVENANCE_WITHOUT_DATE, lang, ''),
+    provenanceWithoutDate: pickLangField(raw, FIELD_NAMES.PROVENANCE_WITHOUT_DATE, lang, '') || '',
     aboutProvenance: pickLangField(raw, FIELD_NAMES.ABOUT_PROVENANCE, lang, null) as string | null,
     provenanceCategory: pickLangField(raw, FIELD_NAMES.PROVENANCE_CATEGORY, lang, null) as string | null,
     provenancePlaceholder: pickLangField(raw, FIELD_NAMES.PROVENANCE_PLACEHOLDER, lang, null) as string | null,
@@ -188,7 +188,7 @@ function transformProvenanceFields(raw: RawArtworkData, lang: Language) {
 /**
  * Transform special fields (encoded ID, etc.)
  */
-function transformSpecialFields(raw: RawArtworkData, lang: Language) {
+function transformSpecialFields(raw: RawArtworkData, lang: Lang) {
   return {
     encodedId: raw.ObjEncodedIdTxt || '',
     otherNumber: raw.ObjOtherNumberTxt || null,
@@ -199,7 +199,7 @@ function transformSpecialFields(raw: RawArtworkData, lang: Language) {
 /**
  * Transform all reference structures
  */
-function transformReferenceStructures(raw: RawArtworkData, lang: Language) {
+function transformReferenceStructures(raw: RawArtworkData, lang: Lang) {
   return {
     multimediaRef: createModuleRef(raw.ObjMultimediaRef, MAGIC_VALUES.MODULE_MULTIMEDIA),
     multimediaMainImageRef: {
@@ -249,7 +249,7 @@ function createModuleRef(moduleData: any, defaultModule: string) {
 /**
  * Transform multimedia items with proper typing
  */
-function transformMultimediaItems(items: RawMultimediaItem[] = [], lang: Language) {
+function transformMultimediaItems(items: RawMultimediaItem[] = [], lang: Lang) {
   return _.map(items, (item) => ({
     referencedId: item.ReferencedId || 0,
     thumbnails: _.map(item.Thumbnails || [], (thumb) => ({
@@ -260,14 +260,14 @@ function transformMultimediaItems(items: RawMultimediaItem[] = [], lang: Languag
         smallUri: safeGet(thumb.Sizes, FIELD_NAMES.SMALL_URI, ''),
         mediumUri: safeGet(thumb.Sizes, FIELD_NAMES.MEDIUM_URI, ''),
         largeUri: safeGet(thumb.Sizes, FIELD_NAMES.LARGE_URI, ''),
-        extraLargeUri: safeGet(thumb.Sizes, FIELD_NAMES.EXTRA_LARGE_URI)
+        extraLargeUri: safeGet(thumb.Sizes, FIELD_NAMES.EXTRA_LARGE_URI, undefined) as string | undefined
       }
     })),
     photocredit: item.MulPhotocreditTxt || '',
     usage: item.MulUsageBoo || false,
     internetVoc: {
       nodeId: item.MulInternetVoc?.NodeId || 0,
-      label: pickLangField(item.MulInternetVoc || {}, FIELD_NAMES.LABEL, lang, '')
+      label: pickLangField(item.MulInternetVoc || {}, FIELD_NAMES.LABEL, lang, '') || ''
     }
   }));
 }
@@ -275,10 +275,10 @@ function transformMultimediaItems(items: RawMultimediaItem[] = [], lang: Languag
 /**
  * Transform person reference items with proper typing
  */
-function transformPersonItems(items: RawPersonItem[] = [], lang: Language) {
+function transformPersonItems(items: RawPersonItem[] = [], lang: Lang) {
   return _.map(items, (item) => ({
-    perDate: pickLangField(item, FIELD_NAMES.PER_DATE, lang, ''),
-    linkLabel: pickLangField(item, FIELD_NAMES.LINK_LABEL, lang, ''),
+    perDate: pickLangField(item, FIELD_NAMES.PER_DATE, lang, '') || '',
+    linkLabel: pickLangField(item, FIELD_NAMES.LINK_LABEL, lang, '') || '',
     referencedId: item.ReferencedId || 0,
     sort: item.SortLnu || null
   }));
@@ -305,7 +305,7 @@ function transformOwnership(items: RawOwnership[] = []) {
 /**
  * Transform content description items
  */
-function transformContentDescription(items: RawContentDescription[] = [], lang: Language) {
+function transformContentDescription(items: RawContentDescription[] = [], lang: Lang) {
   if (!items || items.length === 0) {
     return [];
   }
@@ -322,21 +322,21 @@ function transformContentDescription(items: RawContentDescription[] = [], lang: 
 /**
  * Transform vocabulary items with consistent structure
  */
-function transformVocab(vocabItem: any, lang: Language): Vocab | null {
+function transformVocab(vocabItem: any, lang: Lang): Vocab | null {
   if (!vocabItem) {
     return null;
   }
   
   return {
     id: vocabItem.NodeId || 0,
-    label: pickLangField(vocabItem, FIELD_NAMES.LABEL, lang, '')
+    label: pickLangField(vocabItem, FIELD_NAMES.LABEL, lang, '') || ''
   };
 }
 
 /**
  * Transform ownership status items
  */
-function transformOwnershipStatus(items: RawOwnershipStatus[] = [], lang: Language) {
+function transformOwnershipStatus(items: RawOwnershipStatus[] = [], lang: Lang) {
   if (!items || items.length === 0) {
     return [];
   }
@@ -349,18 +349,18 @@ function transformOwnershipStatus(items: RawOwnershipStatus[] = [], lang: Langua
 /**
  * Transform current location with proper structure
  */
-function transformCurrentLocation(raw: RawArtworkData, lang: Language) {
+function transformCurrentLocation(raw: RawArtworkData, lang: Lang) {
   const locationGroup = safeGet(raw, 'ObjCurrentLocationGrp[0]', {}) as RawCurrentLocation;
   
   return {
     location: typeof locationGroup.LocationVoc === 'string' 
       ? locationGroup.LocationVoc 
       : (locationGroup.LocationVoc ? pickLangField(locationGroup.LocationVoc, FIELD_NAMES.LABEL, lang, '') : '') ||
-        pickLangField(locationGroup, FIELD_NAMES.LOCATION_TEXT, lang, ''),
+        pickLangField(locationGroup, FIELD_NAMES.LOCATION_TEXT, lang, '') || '',
     room: locationGroup.LocationRoomVoc ? {
       nodeId: locationGroup.LocationRoomVoc.NodeId || 0,
-      label: pickLangField(locationGroup.LocationRoomVoc, FIELD_NAMES.LABEL, lang, '')
+      label: pickLangField(locationGroup.LocationRoomVoc, FIELD_NAMES.LABEL, lang, '') || ''
     } : undefined,
-    text: pickLangField(locationGroup, FIELD_NAMES.LOCATION_TEXT, lang, '')
+    text: pickLangField(locationGroup, FIELD_NAMES.LOCATION_TEXT, lang, '') || ''
   };
 }
