@@ -1,9 +1,9 @@
-import type { ContentDescription } from '@/app/lib/clean-models';
+import type { ContentDescriptionItem, Vocab } from '@/app/types/artwork';
 import { Chip, Group, Space, Text } from '@mantine/core';
 import Link from 'next/link';
 
 interface ArtworkContentDescriptionsProps {
-  contentDescription: ContentDescription;
+  contentDescription: ContentDescriptionItem[];
 }
 
 export function ArtworkContentDescriptions({
@@ -13,16 +13,31 @@ export function ArtworkContentDescriptions({
     return null;
   }
 
+  // Extract keyword vocabulary and artistic current vocabulary items and filter out duplicates
+  const keywordItems = contentDescription
+    .flatMap(item => [
+      ...(item.keyWordVoc ? [item.keyWordVoc] : []),
+      ...(item.artisticCurrencVoc ? [item.artisticCurrencVoc] : [])
+    ])
+    .filter((item): item is Vocab => item !== null && item !== undefined && item.label !== undefined)
+    .filter((item, index, self) => 
+      index === self.findIndex(t => t.label === item.label)
+    );
+
+  if (keywordItems.length === 0) {
+    return null;
+  }
+
   return (
     <>
       <Text size="xs" c="gray.5" fw={400}>
         Stichworte
       </Text>
       <Group gap="xs" mt={8}>
-        {contentDescription.map((item, index) => (
+        {keywordItems.map((item, index) => (
           <Link
-            key={index}
-            href={`/de/collection?ff=%7B%22${item.filterKey}%22%3A%5B%22${encodeURIComponent(item.value)}%22%5D%7D`}
+            key={`${item.id}-${index}`}
+            href={`/artworks?keywords=${encodeURIComponent(item.label)}`}
             style={{ textDecoration: 'none' }}
           >
             <Chip

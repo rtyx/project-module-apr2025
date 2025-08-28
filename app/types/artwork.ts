@@ -386,3 +386,12 @@ export interface Artwork {
 
 // Export the Vocab type as well
 export type { Vocab };
+
+// Extract content description interface for reuse
+export interface ContentDescriptionItem {
+  artisticCurrencVoc?: Vocab | null;
+  keyWordVoc?: Vocab | null;
+  placeGNDVoc?: Vocab | null;
+  person?: string;
+  typeVoc?: Vocab | null;
+}

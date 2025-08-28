@@ -51,7 +51,10 @@ export async function GET(
       // Transform the data using the artwork transformation system
       const cleanArtwork = transformArtwork(objData, preferredLang);
 
-      return NextResponse.json(cleanArtwork);
+      return NextResponse.json({
+        success: true,
+        data: cleanArtwork
+      });
       
     } catch (transformError) {
       console.error('Error transforming artwork data:', transformError);
