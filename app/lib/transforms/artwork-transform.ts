@@ -117,8 +117,8 @@ function transformBasicFields(raw: RawArtworkData, lang: Language) {
   return {
     title: raw.ObjTitleTxt || '',
     titleFurther: pickLangField(raw, FIELD_NAMES.TITLE_FURTHER, lang, '') || '',
-    titleDate: pickLangField(raw, FIELD_NAMES.TITLE_DATE, lang, ''),
-    date: pickLangField(raw, FIELD_NAMES.DATE, lang, ''),
+    titleDate: pickLangField(raw, FIELD_NAMES.TITLE_DATE, lang, '') || '',
+    date: pickLangField(raw, FIELD_NAMES.DATE, lang, '') || '',
     dateSort: raw.ObjDateSortTxt || '',
     personSort: raw.ObjPersonSortTxt || '',
     briefDescription: pickLangField(raw, FIELD_NAMES.BRIEF_DESCRIPTION, lang, null) as string | null,
@@ -132,11 +132,11 @@ function transformBasicFields(raw: RawArtworkData, lang: Language) {
  */
 function transformTechnicalFields(raw: RawArtworkData, lang: Language) {
   return {
-    materialTechnique: pickLangField(raw, FIELD_NAMES.MATERIAL_TECHNIQUE, lang, ''),
-    dimensions: pickLangField(raw, FIELD_NAMES.DIMENSIONS, lang, ''),
-    creditline: pickLangField(raw, FIELD_NAMES.CREDITLINE, lang, ''),
-    inscription: pickLangField(raw, FIELD_NAMES.INSCRIPTION, lang, ''),
-    inscriptionsMarks: pickLangField(raw, FIELD_NAMES.INSCRIPTIONS_MARKS, lang, ''),
+    materialTechnique: pickLangField(raw, FIELD_NAMES.MATERIAL_TECHNIQUE, lang, '') || '',
+    dimensions: pickLangField(raw, FIELD_NAMES.DIMENSIONS, lang, '') || '',
+    creditline: pickLangField(raw, FIELD_NAMES.CREDITLINE, lang, '') || '',
+    inscription: pickLangField(raw, FIELD_NAMES.INSCRIPTION, lang, '') || '',
+    inscriptionsMarks: pickLangField(raw, FIELD_NAMES.INSCRIPTIONS_MARKS, lang, '') || '',
     editionNumber: raw.ObjEditionNrTxt || null,
     edition: raw.ObjEditionTxt || null,
     objectNumber: raw.ObjObjectNumberTxt || raw[FIELD_NAMES.INVENTORY_NUMBER] || '',
