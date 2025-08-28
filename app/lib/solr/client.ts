@@ -271,6 +271,8 @@ export class SolrClient {
         keywords: this.parseFacetArray(facets.key_word_de_ss),
         locations: this.parseFacetArray(facets.location_de_ss),
         systematics: this.parseFacetArray(facets.systematics_de_s),
+        birthYears: [],
+        deathYears: [],
       },
     };
   }
@@ -303,6 +305,12 @@ export class SolrClient {
       start: response.start,
       pageSize: response.docs.length,
       facets: {
+        artisticMovements: [],
+        categories: [],
+        provenanceCategories: [],
+        keywords: [],
+        locations: [],
+        systematics: [],
         birthYears: this.parseFacetArray(facets.birth_year_n),
         deathYears: this.parseFacetArray(facets.death_year_n),
       },

@@ -29,6 +29,8 @@ export interface SolrFacets {
   keywords: SolrFacet[];
   locations: SolrFacet[];
   systematics: SolrFacet[];
+  birthYears: SolrFacet[];
+  deathYears: SolrFacet[];
 }
 
 export interface SolrSearchResponse {
