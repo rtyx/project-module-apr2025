@@ -3,12 +3,18 @@
  * Centralizes field names and magic strings to improve maintainability
  */
 
+import {
+  Lang,
+  LANGUAGE_CODES,
+  LANGUAGES,
+  createLangField,
+  getFallbackLanguage,
+  SHARED_MODULE_NAMES,
+  SHARED_FIELD_NAMES
+} from './shared-constants';
+
 export const FIELD_NAMES = {
-  // Core identification
-  ID: 'Id',
-  OBJECT_ID: '_id',
-  OBJECT_ID_PATH: '_id.$oid',
-  LAST_MODIFIED: '__lastModified',
+  ...SHARED_FIELD_NAMES,
   INVENTORY_NUMBER: 'Inv. Nr.',
 
   // Title fields
@@ -86,22 +92,11 @@ export const FIELD_NAMES = {
   OBJECT_A_MUL_REF: 'ObjObjectAMulRef',
   OBJECT_B_MUL_REF: 'ObjObjectBMulRef',
 
-  // Nested structure fields
-  MODULE: 'ModuleTxt',
-  TOTAL_SIZE: 'TotalSizeLnu',
-  ITEMS: 'Items',
-  REFERENCED_ID: 'ReferencedId',
-  THUMBNAILS: 'Thumbnails',
-  DEFAULT: 'DefaultBoo',
-  SIZES: 'Sizes',
+  // Artwork-specific nested fields
   PHOTOCREDIT: 'MulPhotocreditTxt',
   USAGE: 'MulUsageBoo',
   INTERNET_VOC: 'MulInternetVoc',
-  NODE_ID: 'NodeId',
-  LABEL: 'LabelTxt',
   PER_DATE: 'PerDateTxt',
-  LINK_LABEL: 'LinkLabelTxt',
-  SORT: 'SortLnu',
   PROVENANCE: 'ObjProvenanceTxt',
   SOURCE: 'ObjSourceTxt',
   SORT_OWNERSHIP: 'ObjSortLnu',
@@ -119,14 +114,7 @@ export const FIELD_NAMES = {
   LOCATION_ROOM_VOC: 'LocationRoomVoc',
 
   // Ownership status
-  CATEGORY_VOC: 'CategoryVoc',
-
-  // Thumbnail size fields
-  EXTRA_SMALL_URI: 'ExtraSmallUri',
-  SMALL_URI: 'SmallUri',
-  MEDIUM_URI: 'MediumUri',
-  LARGE_URI: 'LargeUri',
-  EXTRA_LARGE_URI: 'ExtraLargeUri'
+  CATEGORY_VOC: 'CategoryVoc'
 } as const;
 
 export const MAGIC_VALUES = {
@@ -134,34 +122,18 @@ export const MAGIC_VALUES = {
   ON_VIEW_GERMAN: 'ausgestellt',
   ON_VIEW_ENGLISH: 'on display',
 
-  // Default module names
-  MODULE_MULTIMEDIA: 'Multimedia',
-  MODULE_PERSON: 'Person',
-  MODULE_OBJECT: 'Object',
-  MODULE_OBJECT_GROUP: 'ObjectGroup',
-  MODULE_ONLINE_COLLECTION: 'OnlineCollection',
+  // Default module names (using shared constants)
+  MODULE_MULTIMEDIA: SHARED_MODULE_NAMES.MULTIMEDIA,
+  MODULE_PERSON: SHARED_MODULE_NAMES.PERSON,
+  MODULE_OBJECT: SHARED_MODULE_NAMES.OBJECT,
+  MODULE_OBJECT_GROUP: SHARED_MODULE_NAMES.OBJECT_GROUP,
+  MODULE_ONLINE_COLLECTION: SHARED_MODULE_NAMES.ONLINE_COLLECTION,
 
-  // Language codes
-  LANGUAGE_GERMAN: 'de',
-  LANGUAGE_ENGLISH: 'en'
+  // Language codes (using shared constants)
+  LANGUAGE_GERMAN: LANGUAGE_CODES.GERMAN,
+  LANGUAGE_ENGLISH: LANGUAGE_CODES.ENGLISH
 } as const;
 
-export const LANGUAGES = [MAGIC_VALUES.LANGUAGE_GERMAN, MAGIC_VALUES.LANGUAGE_ENGLISH] as const;
-
-export type Language = typeof LANGUAGES[number];
-
-/**
- * Creates a language-specific field name
- */
-export function createLangField(fieldName: string, lang: Language): string {
-  return `${fieldName}_${lang}`;
-}
-
-/**
- * Gets the fallback language for a given language
- */
-export function getFallbackLanguage(lang: Language): Language {
-  return lang === MAGIC_VALUES.LANGUAGE_GERMAN 
-    ? MAGIC_VALUES.LANGUAGE_ENGLISH 
-    : MAGIC_VALUES.LANGUAGE_GERMAN;
-}
+// Re-export shared types and functions with consistent naming
+export type { Lang };
+export { LANGUAGES, createLangField, getFallbackLanguage };
