@@ -1,0 +1,634 @@
+{
+  "_id": {
+    "$oid": "68a6ba17ddaeaad07e2a4979"
+  },
+  "PerDateTxt_de": "1876 Hobitza  – 1957 Paris ",
+  "PerDateTxt_en": "1876 Hobitza  – 1957 Paris ",
+  "PerGNDLinkTxt": "<a href=”http://d-nb.info/gnd/118673076” target=”_blank”>GND: Brâncuşi, Constantin</a>",
+  "PerPersonSortTxt": "Brancusi, Constantin",
+  "PerBirthYearTxt": 1876,
+  "PerPersonTxt_en": "Constantin Brancusi",
+  "PerPersonTxt_de": "Constantin Brancusi",
+  "Id": 403,
+  "__lastModified": "2023-07-14 06:42:03.310",
+  "PerURLGrp": [
+    {
+      "ObjAddressTxt_de": "<a href=\"https://www.guggenheim.org/artwork/artist/constantin-brancusi\" target=”_blank”>Quelle: https://www.guggenheim.org/artwork/artist/constantin-brancusi</a>",
+      "ObjAddressTxt_en": "<a href=\"https://www.guggenheim.org/artwork/artist/constantin-brancusi\" target=”_blank”>Source: https://www.guggenheim.org/artwork/artist/constantin-brancusi</a>"
+    },
+    {
+      "ObjAddressTxt_de": "<a href=\"http://vocab.getty.edu/page/ulan/500016157\" target=”_blank”>ULAN Online (Getty Research Institute): http://vocab.getty.edu/page/ulan/500016157</a>",
+      "ObjAddressTxt_en": "<a href=\"http://vocab.getty.edu/page/ulan/500016157\" target=”_blank”>ULAN Online (Getty Research Institute): http://vocab.getty.edu/page/ulan/500016157</a>"
+    },
+    {
+      "ObjAddressTxt_de": "<a href=\"https://de.wikipedia.org/wiki/Constantin_Br%C3%A2ncu%C8%99i\" target=”_blank”>Wikipedia: https://de.wikipedia.org/wiki/Constantin_Br%C3%A2ncu%C8%99i</a>",
+      "ObjAddressTxt_en": "<a href=\"https://de.wikipedia.org/wiki/Constantin_Br%C3%A2ncu%C8%99i\" target=”_blank”>Wikipedia: https://de.wikipedia.org/wiki/Constantin_Br%C3%A2ncu%C8%99i</a>"
+    }
+  ],
+  "PerObjectRef": {
+    "ModuleTxt": "Object",
+    "TotalSizeLnu": 30,
+    "Items": [
+      {
+        "ObjDateYearFromTxt": "1907",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 5412,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:52:22.119",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474349/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474349/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474349/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474349/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474349/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Le Supplice II, um 1907",
+        "LinkLabelTxt_en": "Le Supplice II, c. 1907"
+      },
+      {
+        "ObjDateYearFromTxt": "1908",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 5227,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:54:09.349",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474429/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474429/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474429/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474429/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474429/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Le Sommeil, 1908–1909",
+        "LinkLabelTxt_en": "Le Sommeil, 1908–1909"
+      },
+      {
+        "ObjDateYearFromTxt": "1909",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 5159,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:53:38.342",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474415/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474415/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474415/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474415/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474415/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "La Muse endormie I, 1909–1929",
+        "LinkLabelTxt_en": "La Muse endormie I, 1909–1929"
+      },
+      {
+        "ObjDateYearFromTxt": "1911",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 5552,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:52:36.675",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474366/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474366/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474366/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474366/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474366/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Prométhée, 1911–1919",
+        "LinkLabelTxt_en": "Prométhée, 1911–1919"
+      },
+      {
+        "ObjDateYearFromTxt": "1912",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6726,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:53:01.986",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474388/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474388/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474388/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474388/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474388/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Maiastra, 1912–1914",
+        "LinkLabelTxt_en": "Maiastra, 1912–1914"
+      },
+      {
+        "ObjDateYearFromTxt": "1915",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 5408,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:54:13.424",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474430/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474430/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474430/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474430/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474430/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Le Nouveau-né I et Tête d'enfant, 1915–1916",
+        "LinkLabelTxt_en": "Le Nouveau-né I et Tête d'enfant, 1915–1916"
+      },
+      {
+        "ObjDateYearFromTxt": "1917",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6363,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:53:16.085",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474402/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474402/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474402/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474402/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474402/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "La Timidité, 1917–1929",
+        "LinkLabelTxt_en": "La Timidité, 1917–1929"
+      },
+      {
+        "ObjDateYearFromTxt": "1920",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6165,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:53:20.398",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474403/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474403/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474403/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474403/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474403/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "La Colonne sans fin, 1920–1927",
+        "LinkLabelTxt_en": "La Colonne sans fin, 1920–1927"
+      },
+      {
+        "ObjDateYearFromTxt": "1920",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6196,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:53:42.23",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474416/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474416/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474416/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474416/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474416/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Atelieransicht. Mit Holzliege, selbstgebautem Kamin sowie Das Neugeborene II und Plato, 1920–1923",
+        "LinkLabelTxt_en": "Atelieransicht. Mit Holzliege, selbstgebautem Kamin sowie Das Neugeborene II und Plato, 1920–1923"
+      },
+      {
+        "ObjDateYearFromTxt": "1920",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6329,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:54:18.362",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474431/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474431/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474431/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474431/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474431/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Atelieransicht. Mit Portrait Madame L. R., Plato, Kuss-Säule, 1920",
+        "LinkLabelTxt_en": "Atelieransicht. Mit Portrait Madame L. R., Plato, Kuss-Säule, 1920"
+      },
+      {
+        "ObjDateYearFromTxt": "1920",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6389,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:53:08.787",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474395/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474395/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474395/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474395/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474395/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Eve, um 1920",
+        "LinkLabelTxt_en": "Eve, c. 1920"
+      },
+      {
+        "ObjDateYearFromTxt": "1920",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6705,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:52:14.928",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474345/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474345/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474345/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474345/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474345/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "La Colonne sans fin, 1920–1927",
+        "LinkLabelTxt_en": "La Colonne sans fin, 1920–1927"
+      },
+      {
+        "ObjDateYearFromTxt": "1920",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6775,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:53:05.676",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474391/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474391/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474391/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474391/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474391/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Le Nouveau-Né II, 1920–1926",
+        "LinkLabelTxt_en": "Le Nouveau-Né II, 1920–1926"
+      },
+      {
+        "ObjDateYearFromTxt": "1922",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6416,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:54:05.412",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474428/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474428/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474428/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474428/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474428/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Atelieransicht. Mit Danaide, Plato, Leda, Sokrates, 1922–1923",
+        "LinkLabelTxt_en": "Atelieransicht. Mit Danaide, Plato, Leda, Sokrates, 1922–1923"
+      },
+      {
+        "ObjDateYearFromTxt": "1922",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6499,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:52:33.231",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474359/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474359/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474359/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474359/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474359/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "La Fontaine de Narcisse, 1922–1923",
+        "LinkLabelTxt_en": "La Fontaine de Narcisse, 1922–1923"
+      },
+      {
+        "ObjDateYearFromTxt": "1922",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6679,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:53:29.915",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474413/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474413/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474413/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474413/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474413/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Atelieransicht. Mit Holzbank, Plato, Das Neugeborene II, 1922–1923",
+        "LinkLabelTxt_en": "Atelieransicht. Mit Holzbank, Plato, Das Neugeborene II, 1922–1923"
+      },
+      {
+        "ObjDateYearFromTxt": "1924",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6885,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:54:01.677",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474427/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474427/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474427/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474427/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474427/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Socle, um 1924",
+        "LinkLabelTxt_en": "Socle, c. 1924"
+      },
+      {
+        "ObjDateYearFromTxt": "1925",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 672,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:49:56.202",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/323183/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/323183/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/323183/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/323183/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/323183/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Muse endormie II, um 1925",
+        "LinkLabelTxt_en": "Muse endormie II, c. 1925"
+      },
+      {
+        "ObjDateYearFromTxt": "1925",
+        "ObjOnViewBoo": true,
+        "ReferencedId": 700,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:57:31.772",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/743221/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/743221/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/743221/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/743221/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/743221/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "L'Oiseau dans l'espace, um 1925–1931",
+        "LinkLabelTxt_en": "L'Oiseau dans l'espace, c. 1925–1931"
+      },
+      {
+        "ObjDateYearFromTxt": "1925",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6099,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:53:12.271",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474397/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474397/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474397/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474397/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474397/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Plante exotique, 1925",
+        "LinkLabelTxt_en": "Plante exotique, 1925"
+      },
+      {
+        "ObjDateYearFromTxt": "1926",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6082,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:52:29.09",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474357/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474357/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474357/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474357/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474357/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Le Poisson, 1926–1928",
+        "LinkLabelTxt_en": "Le Poisson, 1926–1928"
+      },
+      {
+        "ObjDateYearFromTxt": "1926",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6480,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:53:49.19",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474426/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474426/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474426/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474426/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474426/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "L'Oiseau dans l'espace, 1926",
+        "LinkLabelTxt_en": "L'Oiseau dans l'espace, 1926"
+      },
+      {
+        "ObjDateYearFromTxt": "1926",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 383969,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:53:34.324",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474414/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474414/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474414/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474414/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474414/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Le Poisson, 1926–1928",
+        "LinkLabelTxt_en": "Le Poisson, 1926–1928"
+      },
+      {
+        "ObjDateYearFromTxt": "1926",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 384959,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:56:32.247",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/598238/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/598238/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/598238/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/598238/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/598238/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "L'Oiseau dans l'espace, 1926",
+        "LinkLabelTxt_en": "L'Oiseau dans l'espace, 1926"
+      },
+      {
+        "ObjDateYearFromTxt": "1927",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6208,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:52:54.647",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474371/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474371/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474371/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474371/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474371/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "L'Oiseau dans l'espace, 1927–1929",
+        "LinkLabelTxt_en": "L'Oiseau dans l'espace, 1927–1929"
+      },
+      {
+        "ObjDateYearFromTxt": "1930",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6310,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:52:18.21",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474346/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474346/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474346/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474346/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474346/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Atelieransicht. Mit Frau Meyer, Die endlose Säule (verschiedene Versionen), Der grosse Fisch, Leda, 1930–1931",
+        "LinkLabelTxt_en": "Atelieransicht. Mit Frau Meyer, Die endlose Säule (verschiedene Versionen), Der grosse Fisch, Leda, 1930–1931"
+      },
+      {
+        "ObjDateYearFromTxt": "1932",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 5480,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:53:24.867",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474410/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474410/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474410/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474410/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474410/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Le Nouveau-né II, 1932–1933",
+        "LinkLabelTxt_en": "Le Nouveau-né II, 1932–1933"
+      },
+      {
+        "ObjDateYearFromTxt": "1936",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6584,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:52:48.225",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474368/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474368/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474368/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474368/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474368/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Le Miracle (Le Phoque), 1936–1937",
+        "LinkLabelTxt_en": "Le Miracle (Le Phoque), 1936–1937"
+      },
+      {
+        "ObjDateYearFromTxt": "1937",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6399,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:52:58.382",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474378/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474378/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474378/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474378/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474378/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "La Colonne sans fin, 1937–1938",
+        "LinkLabelTxt_en": "La Colonne sans fin, 1937–1938"
+      },
+      {
+        "ObjDateYearFromTxt": "1937",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 6602,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-02-06T07:52:25.385",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474351/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474351/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474351/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474351/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474351/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "La Colonne sans fin, 1937–1938",
+        "LinkLabelTxt_en": "La Colonne sans fin, 1937–1938"
+      }
+    ]
+  }
+}

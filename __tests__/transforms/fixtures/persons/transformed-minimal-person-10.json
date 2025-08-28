@@ -1,0 +1,45 @@
+{
+  "id": 322,
+  "lastModified": "2022-05-12 10:27:42.184",
+  "name": "Heinrich Corrodi",
+  "nameSort": "Corrodi, Heinrich",
+  "dates": "1762 Zürich  – 1833 Zürich ",
+  "birthYear": 1762,
+  "gndLink": "<a href=”http://d-nb.info/gnd/135724457” target=”_blank”>GND: Corrodi, Heinrich</a>",
+  "externalUrls": [
+    {
+      "url": "http://www.sikart.ch/KuenstlerInnen.aspx?id=4029670&lng=de",
+      "label": "SIKART: http://www.sikart.ch/KuenstlerInnen.aspx?id=4029670&lng=de"
+    }
+  ],
+  "artworksRef": {
+    "module": "Object",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "referencedId": 437,
+        "dateYear": "1804",
+        "onView": false,
+        "title": "Der Alte unterm Fenster, 1804",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2023-02-06T14:35:46.677",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/931247/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/931247/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/931247/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/931247/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/931247/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "personsRef": {
+    "module": "Person",
+    "totalSizeLnu": 0,
+    "items": []
+  }
+}

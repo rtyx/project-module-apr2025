@@ -1,0 +1,46 @@
+{
+  "_id": {
+    "$oid": "68a6ba17ddaeaad07e2a4ad1"
+  },
+  "PerDateTxt_de": "1594 Dordrecht  – 1652 Dordrecht ",
+  "PerDateTxt_en": "1594 Dordrecht  – 1652 Dordrecht ",
+  "PerGNDLinkTxt": "<a href=”http://d-nb.info/gnd/123896452” target=”_blank”>GND: Cuyp, Jacob Gerritsz.</a>",
+  "PerPersonSortTxt": "Cuyp, Jacob Gerritsz.",
+  "PerBirthYearTxt": 1594,
+  "PerPersonTxt_en": "Jacob Gerritsz. Cuyp",
+  "PerPersonTxt_de": "Jacob Gerritsz. Cuyp",
+  "Id": 754,
+  "__lastModified": "2024-11-11 13:36:43.958",
+  "PerURLGrp": [
+    {
+      "ObjAddressTxt_de": "<a href=\"https://rkd.nl/artists/19500\" target=”_blank”>Lexikon: https://rkd.nl/artists/19500</a>",
+      "ObjAddressTxt_en": "<a href=\"https://rkd.nl/artists/19500\" target=”_blank”>Encyclopaedia: https://rkd.nl/artists/19500</a>"
+    }
+  ],
+  "PerObjectRef": {
+    "ModuleTxt": "Object",
+    "TotalSizeLnu": 1,
+    "Items": [
+      {
+        "ObjDateYearFromTxt": "1639",
+        "ObjOnViewBoo": true,
+        "ReferencedId": 5344,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2022-02-23T15:49:46.913",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/364250/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/364250/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/364250/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/364250/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/364250/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Zwei Jaguare, 1639",
+        "LinkLabelTxt_en": "Zwei Jaguare, 1639"
+      }
+    ]
+  }
+}

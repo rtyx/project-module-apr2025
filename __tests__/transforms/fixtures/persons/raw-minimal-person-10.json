@@ -1,0 +1,46 @@
+{
+  "_id": {
+    "$oid": "68a6ba17ddaeaad07e2a4a91"
+  },
+  "PerDateTxt_de": "1762 Zürich  – 1833 Zürich ",
+  "PerDateTxt_en": "1762 Zürich  – 1833 Zürich ",
+  "PerGNDLinkTxt": "<a href=”http://d-nb.info/gnd/135724457” target=”_blank”>GND: Corrodi, Heinrich</a>",
+  "PerPersonSortTxt": "Corrodi, Heinrich",
+  "PerBirthYearTxt": 1762,
+  "PerPersonTxt_en": "Heinrich Corrodi",
+  "PerPersonTxt_de": "Heinrich Corrodi",
+  "Id": 322,
+  "__lastModified": "2022-05-12 10:27:42.184",
+  "PerURLGrp": [
+    {
+      "ObjAddressTxt_de": "<a href=\"http://www.sikart.ch/KuenstlerInnen.aspx?id=4029670&lng=de\" target=”_blank”>SIKART: http://www.sikart.ch/KuenstlerInnen.aspx?id=4029670&lng=de</a>",
+      "ObjAddressTxt_en": "<a href=\"http://www.sikart.ch/KuenstlerInnen.aspx?id=4029670&lng=de\" target=”_blank”>SIKART: http://www.sikart.ch/KuenstlerInnen.aspx?id=4029670&lng=de</a>"
+    }
+  ],
+  "PerObjectRef": {
+    "ModuleTxt": "Object",
+    "TotalSizeLnu": 1,
+    "Items": [
+      {
+        "ObjDateYearFromTxt": "1804",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 437,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2023-02-06T14:35:46.677",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/931247/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/931247/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/931247/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/931247/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/931247/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Der Alte unterm Fenster, 1804",
+        "LinkLabelTxt_en": "Der Alte unterm Fenster, 1804"
+      }
+    ]
+  }
+}

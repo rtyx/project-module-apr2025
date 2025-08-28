@@ -1,0 +1,304 @@
+{
+  "id": 471,
+  "lastModified": "2023-02-22 11:12:19.453",
+  "name": "Adolf Dietrich",
+  "nameSort": "Dietrich, Adolf",
+  "dates": "1877 Berlingen  – 1957 Berlingen ",
+  "birthYear": 1877,
+  "gndLink": "<a href=”http://d-nb.info/gnd/118525557” target=”_blank”>GND: Dietrich, Adolf</a>",
+  "externalUrls": [
+    {
+      "url": "http://www.sikart.ch/kuenstlerinnen.aspx?id=4000040",
+      "label": "SIKART: http://www.sikart.ch/kuenstlerinnen.aspx?id=4000040"
+    },
+    {
+      "url": "www.dietrichstiftung.ch",
+      "label": "Künstlerwebseite: www.dietrichstiftung.ch"
+    },
+    {
+      "url": "http://vocab.getty.edu/page/ulan/500048101",
+      "label": "ULAN Online (Getty Research Institute): http://vocab.getty.edu/page/ulan/500048101"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Adolf_Dietrich",
+      "label": "Wikipedia: https://de.wikipedia.org/wiki/Adolf_Dietrich"
+    }
+  ],
+  "artworksRef": {
+    "module": "Object",
+    "totalSizeLnu": 14,
+    "items": [
+      {
+        "referencedId": 69,
+        "dateYear": "1923",
+        "onView": false,
+        "title": "Mädchen mit gestreifter Schürze, 1923",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-02-06T07:44:46.609",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/1546286/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/1546286/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/1546286/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/1546286/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/1546286/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      },
+      {
+        "referencedId": 576,
+        "dateYear": "1924",
+        "onView": false,
+        "title": "Im Wirtshaus, 1924",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-02-06T07:44:41.484",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/153213/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/153213/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/153213/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/153213/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/153213/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      },
+      {
+        "referencedId": 6368,
+        "dateYear": "1926",
+        "onView": false,
+        "title": "Gelbrote Abendwolken über dem See, 1926",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-02-06T07:44:41.484",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/366184/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/366184/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/366184/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/366184/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/366184/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      },
+      {
+        "referencedId": 953,
+        "dateYear": "1927",
+        "onView": false,
+        "title": "Geburtstagsstilleben, 1927",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-02-06T07:44:44.75",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/1112209/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/1112209/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/1112209/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/1112209/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/1112209/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      },
+      {
+        "referencedId": 50,
+        "dateYear": "1929",
+        "onView": false,
+        "title": "Bildnis eines Neffen des Künstlers, 1929",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-02-06T07:44:44.75",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/1112216/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/1112216/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/1112216/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/1112216/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/1112216/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      },
+      {
+        "referencedId": 373,
+        "dateYear": "1929",
+        "onView": false,
+        "title": "Seegfrörni bei Berlingen, 1929",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-02-06T07:44:44.75",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/1112212/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/1112212/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/1112212/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/1112212/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/1112212/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      },
+      {
+        "referencedId": 880,
+        "dateYear": "1929",
+        "onView": false,
+        "title": "Weihnachtskaktus, 1929",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-02-06T07:44:44.75",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/1112217/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/1112217/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/1112217/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/1112217/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/1112217/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      },
+      {
+        "referencedId": 383,
+        "dateYear": "1931",
+        "onView": false,
+        "title": "Eisbild, 1931",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-02-06T07:44:44.75",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/1112219/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/1112219/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/1112219/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/1112219/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/1112219/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      },
+      {
+        "referencedId": 237,
+        "dateYear": "1937",
+        "onView": false,
+        "title": "Kühe im Stall, 1937",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-02-06T07:44:41.484",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/320849/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/320849/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/320849/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/320849/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/320849/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      },
+      {
+        "referencedId": 391,
+        "dateYear": "1937",
+        "onView": false,
+        "title": "Kohlmeise, 1937",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-02-06T07:44:42.906",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/817242/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/817242/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/817242/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/817242/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/817242/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      },
+      {
+        "referencedId": 762,
+        "dateYear": "1938",
+        "onView": false,
+        "title": "Das Grüne Haus, 1938",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-02-06T07:44:44.75",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/1112215/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/1112215/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/1112215/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/1112215/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/1112215/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      },
+      {
+        "referencedId": 6752,
+        "dateYear": "1939",
+        "onView": false,
+        "title": "Blick in den Nachbargarten, 1939",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-02-06T07:44:44.75",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/1112211/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/1112211/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/1112211/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/1112211/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/1112211/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      },
+      {
+        "referencedId": 233,
+        "dateYear": "1941",
+        "onView": false,
+        "title": "Regen über dem See, 1941",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-02-06T07:44:41.484",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/320850/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/320850/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/320850/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/320850/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/320850/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      },
+      {
+        "referencedId": 507,
+        "dateYear": "1941",
+        "onView": false,
+        "title": "Winter am Untersee, 1941",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-02-06T07:44:44.75",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/1112213/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/1112213/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/1112213/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/1112213/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/1112213/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "personsRef": {
+    "module": "Person",
+    "totalSizeLnu": 0,
+    "items": []
+  }
+}

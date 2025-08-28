@@ -1,0 +1,45 @@
+{
+  "id": 142058,
+  "lastModified": "2022-05-12 10:28:00.950",
+  "name": "Masolino da Panicale",
+  "nameSort": "da Panicale, Masolino",
+  "dates": "1383 Panicale im Valdarno  – nach 1447 Florenz ",
+  "birthYear": 1383,
+  "gndLink": "<a href=”http://d-nb.info/gnd/118869205” target=”_blank”>GND: Masolino, da Panicale</a>",
+  "externalUrls": [
+    {
+      "url": "http://www.getty.edu/vow/ULANFullDisplay?find=masolino&role=&nation=&prev_page=1&subjectid=500004819",
+      "label": "ULAN Online (Getty Research Institute): http://www.getty.edu/vow/ULANFullDisplay?find=masolino&role=&nation=&prev_page=1&subjectid=500004819"
+    }
+  ],
+  "artworksRef": {
+    "module": "Object",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "referencedId": 2653,
+        "dateYear": "1921",
+        "onView": false,
+        "title": "Anna Selbdritt, 1921–1923",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2025-01-06T15:53:12.775",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/1510/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/1510/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/1510/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/1510/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/1510/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "personsRef": {
+    "module": "Person",
+    "totalSizeLnu": 0,
+    "items": []
+  }
+}

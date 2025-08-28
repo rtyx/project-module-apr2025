@@ -1,0 +1,49 @@
+{
+  "id": 4322,
+  "lastModified": "2022-05-12 10:28:02.325",
+  "name": "Max Klinger",
+  "nameSort": "Klinger, Max",
+  "dates": "1857 Leipzig  – 1920 Grossjena bei Naumburg ",
+  "birthYear": 1857,
+  "gndLink": "<a href=”http://d-nb.info/gnd/118563335” target=”_blank”>GND: Klinger, Max</a>",
+  "externalUrls": [
+    {
+      "url": "http://vocab.getty.edu/ulan/500023867",
+      "label": "ULAN Online (Getty Research Institute): http://vocab.getty.edu/ulan/500023867"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Max_Klinger",
+      "label": "Wikipedia: https://de.wikipedia.org/wiki/Max_Klinger"
+    }
+  ],
+  "artworksRef": {
+    "module": "Object",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "referencedId": 1308109,
+        "dateYear": "1898",
+        "onView": false,
+        "title": "Ängste. Aus: «Ein Handschuh», 7, 1898",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2025-03-20T08:08:44.147",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/1578438/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/1578438/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/1578438/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/1578438/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/1578438/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "personsRef": {
+    "module": "Person",
+    "totalSizeLnu": 0,
+    "items": []
+  }
+}

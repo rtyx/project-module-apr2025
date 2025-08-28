@@ -1,0 +1,46 @@
+{
+  "_id": {
+    "$oid": "68a6ba17ddaeaad07e2a4b58"
+  },
+  "PerDateTxt_de": "1898 Sharon, MA  – 1976 Dana Point, CA ",
+  "PerDateTxt_en": "1898 Sharon, MA  – 1976 Dana Point, CA ",
+  "PerGNDLinkTxt": "<a href=”http://d-nb.info/gnd/119280507” target=”_blank”>GND: McLaughlin, John</a>",
+  "PerPersonSortTxt": "Mc Laughlin, John",
+  "PerBirthYearTxt": 1898,
+  "PerPersonTxt_en": "John Mc Laughlin",
+  "PerPersonTxt_de": "John Mc Laughlin",
+  "Id": 1323,
+  "__lastModified": "2023-08-31 12:53:09.404",
+  "PerURLGrp": [
+    {
+      "ObjAddressTxt_de": "<a href=\"http://www.getty.edu/vow/ULANFullDisplay?find=john+Mc+Laughlin&role=&nation=&prev_page=1&subjectid=500028436\" target=”_blank”>ULAN Online (Getty Research Institute): http://www.getty.edu/vow/ULANFullDisplay?find=john+Mc+Laughlin&role=&nation=&prev_page=1&subjectid=500028436</a>",
+      "ObjAddressTxt_en": "<a href=\"http://www.getty.edu/vow/ULANFullDisplay?find=john+Mc+Laughlin&role=&nation=&prev_page=1&subjectid=500028436\" target=”_blank”>ULAN Online (Getty Research Institute): http://www.getty.edu/vow/ULANFullDisplay?find=john+Mc+Laughlin&role=&nation=&prev_page=1&subjectid=500028436</a>"
+    }
+  ],
+  "PerObjectRef": {
+    "ModuleTxt": "Object",
+    "TotalSizeLnu": 1,
+    "Items": [
+      {
+        "ObjDateYearFromTxt": "1961",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 2424,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-11-26T15:35:15.147",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1444259/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1444259/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1444259/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1444259/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1444259/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "19 - 1961, 1961",
+        "LinkLabelTxt_en": "19 - 1961, 1961"
+      }
+    ]
+  }
+}

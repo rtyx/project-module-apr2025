@@ -1,0 +1,74 @@
+{
+  "_id": {
+    "$oid": "68a6ba17ddaeaad07e2a4958"
+  },
+  "PerDateTxt_de": "1757 Berlin  – 1835 Dessau ",
+  "PerDateTxt_en": "1757 Berlin  – 1835 Dessau ",
+  "PerGNDLinkTxt": "<a href=”http://d-nb.info/gnd/118564781” target=”_blank”>GND: Kolbe, Carl Wilhelm, der Ältere</a>",
+  "PerPersonSortTxt": "Kolbe, Carl Wilhelm",
+  "PerBirthYearTxt": 1757,
+  "PerPersonTxt_en": "Carl Wilhelm Kolbe",
+  "PerPersonTxt_de": "Carl Wilhelm Kolbe",
+  "Id": 4005,
+  "__lastModified": "2025-01-17 10:41:13.435",
+  "PerURLGrp": [
+    {
+      "ObjAddressTxt_de": "<a href=\"http://vocab.getty.edu/page/ulan/500017855\" target=”_blank”>ULAN Online (Getty Research Institute): http://vocab.getty.edu/page/ulan/500017855</a>",
+      "ObjAddressTxt_en": "<a href=\"http://vocab.getty.edu/page/ulan/500017855\" target=”_blank”>ULAN Online (Getty Research Institute): http://vocab.getty.edu/page/ulan/500017855</a>"
+    },
+    {
+      "ObjAddressTxt_de": "<a href=\"http://www.sikart.ch/kuenstlerInnen.aspx?id=4030734\" target=”_blank”>SIKART: http://www.sikart.ch/kuenstlerInnen.aspx?id=4030734</a>",
+      "ObjAddressTxt_en": "<a href=\"http://www.sikart.ch/kuenstlerInnen.aspx?id=4030734\" target=”_blank”>SIKART: http://www.sikart.ch/kuenstlerInnen.aspx?id=4030734</a>"
+    },
+    {
+      "ObjAddressTxt_de": "<a href=\"https://de.wikipedia.org/wiki/Carl_Wilhelm_Kolbe_der_%C3%84ltere\" target=”_blank”>Wikipedia: https://de.wikipedia.org/wiki/Carl_Wilhelm_Kolbe_der_%C3%84ltere</a>",
+      "ObjAddressTxt_en": "<a href=\"https://de.wikipedia.org/wiki/Carl_Wilhelm_Kolbe_der_%C3%84ltere\" target=”_blank”>Wikipedia: https://de.wikipedia.org/wiki/Carl_Wilhelm_Kolbe_der_%C3%84ltere</a>"
+    }
+  ],
+  "PerObjectRef": {
+    "ModuleTxt": "Object",
+    "TotalSizeLnu": 2,
+    "Items": [
+      {
+        "ObjDateYearFromTxt": "1807",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 8473,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2022-02-23T15:50:13.632",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/474468/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/474468/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/474468/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/474468/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/474468/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Fantastischer, toter Weidenstamm, 1807–1808",
+        "LinkLabelTxt_en": "Fantastischer, toter Weidenstamm, 1807–1808"
+      },
+      {
+        "ObjDateYearFromTxt": "1808",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 15618,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2025-02-24T14:45:53.222",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1587244/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1587244/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1587244/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1587244/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1587244/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Kräuterstudie. Aus: Malerbuch IV, fol. 31, vor 1808",
+        "LinkLabelTxt_en": "Kräuterstudie. Aus: Malerbuch IV, fol. 31, before 1808"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": 1323,
+  "lastModified": "2023-08-31 12:53:09.404",
+  "name": "John Mc Laughlin",
+  "nameSort": "Mc Laughlin, John",
+  "dates": "1898 Sharon, MA  – 1976 Dana Point, CA ",
+  "birthYear": 1898,
+  "gndLink": "<a href=”http://d-nb.info/gnd/119280507” target=”_blank”>GND: McLaughlin, John</a>",
+  "externalUrls": [
+    {
+      "url": "http://www.getty.edu/vow/ULANFullDisplay?find=john+Mc+Laughlin&role=&nation=&prev_page=1&subjectid=500028436",
+      "label": "ULAN Online (Getty Research Institute): http://www.getty.edu/vow/ULANFullDisplay?find=john+Mc+Laughlin&role=&nation=&prev_page=1&subjectid=500028436"
+    }
+  ],
+  "artworksRef": {
+    "module": "Object",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "referencedId": 2424,
+        "dateYear": "1961",
+        "onView": false,
+        "title": "19 - 1961, 1961",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-11-26T15:35:15.147",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/1444259/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/1444259/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/1444259/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/1444259/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/1444259/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "personsRef": {
+    "module": "Person",
+    "totalSizeLnu": 0,
+    "items": []
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": 4005,
+  "lastModified": "2025-01-17 10:41:13.435",
+  "name": "Carl Wilhelm Kolbe",
+  "nameSort": "Kolbe, Carl Wilhelm",
+  "dates": "1757 Berlin  – 1835 Dessau ",
+  "birthYear": 1757,
+  "gndLink": "<a href=”http://d-nb.info/gnd/118564781” target=”_blank”>GND: Kolbe, Carl Wilhelm, der Ältere</a>",
+  "externalUrls": [
+    {
+      "url": "http://vocab.getty.edu/page/ulan/500017855",
+      "label": "ULAN Online (Getty Research Institute): http://vocab.getty.edu/page/ulan/500017855"
+    },
+    {
+      "url": "http://www.sikart.ch/kuenstlerInnen.aspx?id=4030734",
+      "label": "SIKART: http://www.sikart.ch/kuenstlerInnen.aspx?id=4030734"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Carl_Wilhelm_Kolbe_der_%C3%84ltere",
+      "label": "Wikipedia: https://de.wikipedia.org/wiki/Carl_Wilhelm_Kolbe_der_%C3%84ltere"
+    }
+  ],
+  "artworksRef": {
+    "module": "Object",
+    "totalSizeLnu": 2,
+    "items": [
+      {
+        "referencedId": 8473,
+        "dateYear": "1807",
+        "onView": false,
+        "title": "Fantastischer, toter Weidenstamm, 1807–1808",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2022-02-23T15:50:13.632",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/474468/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/474468/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/474468/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/474468/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/474468/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      },
+      {
+        "referencedId": 15618,
+        "dateYear": "1808",
+        "onView": false,
+        "title": "Kräuterstudie. Aus: Malerbuch IV, fol. 31, vor 1808",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2025-02-24T14:45:53.222",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/1587244/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/1587244/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/1587244/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/1587244/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/1587244/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "personsRef": {
+    "module": "Person",
+    "totalSizeLnu": 0,
+    "items": []
+  }
+}

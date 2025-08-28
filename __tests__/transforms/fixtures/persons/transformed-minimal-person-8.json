@@ -1,0 +1,45 @@
+{
+  "id": 754,
+  "lastModified": "2024-11-11 13:36:43.958",
+  "name": "Jacob Gerritsz. Cuyp",
+  "nameSort": "Cuyp, Jacob Gerritsz.",
+  "dates": "1594 Dordrecht  – 1652 Dordrecht ",
+  "birthYear": 1594,
+  "gndLink": "<a href=”http://d-nb.info/gnd/123896452” target=”_blank”>GND: Cuyp, Jacob Gerritsz.</a>",
+  "externalUrls": [
+    {
+      "url": "https://rkd.nl/artists/19500",
+      "label": "Lexikon: https://rkd.nl/artists/19500"
+    }
+  ],
+  "artworksRef": {
+    "module": "Object",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "referencedId": 5344,
+        "dateYear": "1639",
+        "onView": true,
+        "title": "Zwei Jaguare, 1639",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2022-02-23T15:49:46.913",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/364250/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/364250/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/364250/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/364250/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/364250/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "personsRef": {
+    "module": "Person",
+    "totalSizeLnu": 0,
+    "items": []
+  }
+}

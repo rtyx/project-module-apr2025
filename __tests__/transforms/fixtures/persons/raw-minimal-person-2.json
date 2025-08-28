@@ -1,0 +1,66 @@
+{
+  "_id": {
+    "$oid": "68a6ba17ddaeaad07e2a49ea"
+  },
+  "PerDateTxt_de": "um 1395 Vicchio di Mugello  – 1455 Rom ",
+  "PerDateTxt_en": "c. 1395 Vicchio di Mugello  – 1455 Rom ",
+  "PerGNDLinkTxt": "<a href=”http://d-nb.info/gnd/118503081” target=”_blank”>GND: Angelico, Fra</a>",
+  "PerPersonSortTxt": "Angelico, Fra",
+  "PerBirthYearTxt": 1395,
+  "PerPersonTxt_en": "Fra Angelico",
+  "PerPersonTxt_de": "Fra Angelico",
+  "Id": 681,
+  "__lastModified": "2022-05-12 10:27:31.934",
+  "PerURLGrp": [
+    {
+      "ObjAddressTxt_de": "<a href=\"http://www.getty.edu/vow/ULANFullDisplay?find=fra+angelico&role=&nation=&prev_page=1&subjectid=500029319\" target=”_blank”>ULAN Online (Getty Research Institute): http://www.getty.edu/vow/ULANFullDisplay?find=fra+angelico&role=&nation=&prev_page=1&subjectid=500029319</a>",
+      "ObjAddressTxt_en": "<a href=\"http://www.getty.edu/vow/ULANFullDisplay?find=fra+angelico&role=&nation=&prev_page=1&subjectid=500029319\" target=”_blank”>ULAN Online (Getty Research Institute): http://www.getty.edu/vow/ULANFullDisplay?find=fra+angelico&role=&nation=&prev_page=1&subjectid=500029319</a>"
+    }
+  ],
+  "PerObjectRef": {
+    "ModuleTxt": "Object",
+    "TotalSizeLnu": 2,
+    "Items": [
+      {
+        "ObjDateYearFromTxt": "1435",
+        "ObjOnViewBoo": true,
+        "ReferencedId": 600,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2022-02-23T15:49:28.866",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/323223/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/323223/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/323223/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/323223/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/323223/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Guarigione del diacono Giustiniano da parte dei Santi Cosma e Damiano, um 1435/1440",
+        "LinkLabelTxt_en": "Guarigione del diacono Giustiniano da parte dei Santi Cosma e Damiano, c. 1435/1440"
+      },
+      {
+        "ObjDateYearFromTxt": "1921",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 3734,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-11-26T15:35:15.147",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1119260/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1119260/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1119260/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1119260/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1119260/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Martyrium von Cosmas und Damian, 1921",
+        "LinkLabelTxt_en": "Martyrium von Cosmas und Damian, 1921"
+      }
+    ]
+  }
+}

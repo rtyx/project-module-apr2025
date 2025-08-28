@@ -1,0 +1,266 @@
+{
+  "_id": {
+    "$oid": "68a6ba17ddaeaad07e2a4b1d"
+  },
+  "PerDateTxt_de": "1777 Zürich  – 1844 Küssnacht ",
+  "PerDateTxt_en": "1777 Zürich  – 1844 Küssnacht ",
+  "PerGNDLinkTxt": "<a href=”http://d-nb.info/gnd/118664913” target=”_blank”>GND: Bullinger, Johann Balthasar</a>",
+  "PerPersonSortTxt": "Bullinger (der Jüngere), Johann Balthasar",
+  "PerBirthYearTxt": 1777,
+  "PerPersonTxt_en": "Johann Balthasar Bullinger the Younger",
+  "PerPersonTxt_de": "Johann Balthasar Bullinger (der Jüngere)",
+  "Id": 270052,
+  "__lastModified": "2025-07-31 08:18:37.216",
+  "PerURLGrp": [
+    {
+      "ObjAddressTxt_de": "<a href=\"http://www.sikart.ch/kuenstlerinnen.aspx?id=4028863\" target=”_blank”>SIKART: http://www.sikart.ch/kuenstlerinnen.aspx?id=4028863</a>",
+      "ObjAddressTxt_en": "<a href=\"http://www.sikart.ch/kuenstlerinnen.aspx?id=4028863\" target=”_blank”>SIKART: http://www.sikart.ch/kuenstlerinnen.aspx?id=4028863</a>"
+    }
+  ],
+  "PerObjectRef": {
+    "ModuleTxt": "Object",
+    "TotalSizeLnu": 12,
+    "Items": [
+      {
+        "ObjDateYearFromTxt": "1808",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 429966,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2025-01-20T08:13:21.962",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1587261/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1587261/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1587261/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1587261/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1587261/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Der alte Thurm zu Hallweil. Aus: Malerbuch IV, fol. 6, vor 1808",
+        "LinkLabelTxt_en": "Der alte Thurm zu Hallweil. Aus: Malerbuch IV, fol. 6, before 1808"
+      },
+      {
+        "ObjDateYearFromTxt": "1808",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 429984,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2025-01-20T11:08:41.766",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1587272/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1587272/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1587272/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1587272/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1587272/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Bey Erlenbach am Zürichsee. Aus: Malerbuch IV, fol. 24, vor 1808",
+        "LinkLabelTxt_en": "Bey Erlenbach am Zürichsee. Aus: Malerbuch IV, fol. 24, before 1808"
+      },
+      {
+        "ObjDateYearFromTxt": "1808",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 1316974,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2024-11-06T08:06:58.53",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1587269/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1587269/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1587269/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1587269/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1587269/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "St. Adrian am Zuger-See. Aus: Malerbuch IV, fol. 44, vor 1808",
+        "LinkLabelTxt_en": "St. Adrian am Zuger-See. Aus: Malerbuch IV, fol. 44, before 1808"
+      },
+      {
+        "ObjDateYearFromTxt": "1809",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 1316999,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2025-02-24T14:45:54.124",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1588265/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1588265/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1588265/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1588265/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1588265/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Bey Altendorf gegen Lachen am Zürichsee. Aus: Malerbuch V, fol. 17, vor 1809",
+        "LinkLabelTxt_en": "Bey Altendorf gegen Lachen am Zürichsee. Aus: Malerbuch V, fol. 17, before 1809"
+      },
+      {
+        "ObjDateYearFromTxt": "1809",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 1317971,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2025-02-24T14:45:54.124",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1588271/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1588271/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1588271/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1588271/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1588271/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Von Enge gegen Matt im Sernftthal. Aus: Malerbuch V, fol. 43, vor 1809",
+        "LinkLabelTxt_en": "Von Enge gegen Matt im Sernftthal. Aus: Malerbuch V, fol. 43, before 1809"
+      },
+      {
+        "ObjDateYearFromTxt": "1811",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 1318972,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2025-03-10T10:15:41.666",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1592264/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1592264/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1592264/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1592264/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1592264/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Bey Rapperschweil. Aus: Malerbuch VI, fol. 11 oben, vor 1811",
+        "LinkLabelTxt_en": "Bey Rapperschweil. Aus: Malerbuch VI, fol. 11 oben, before 1811"
+      },
+      {
+        "ObjDateYearFromTxt": "1811",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 1318974,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2025-03-10T10:15:50.907",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1592272/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1592272/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1592272/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1592272/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1592272/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "St. Verena Kapelle bei Baden. Aus: Malerbuch VI, fol. 11 unten, vor 1811",
+        "LinkLabelTxt_en": "St. Verena Kapelle bei Baden. Aus: Malerbuch VI, fol. 11 unten, before 1811"
+      },
+      {
+        "ObjDateYearFromTxt": "1813",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 1320959,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2025-04-04T09:24:27.793",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1593305/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1593305/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1593305/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1593305/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1593305/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Müsseck bey Baden. Aus: Malerbuch VII, fol. 1, vor 1813",
+        "LinkLabelTxt_en": "Müsseck bey Baden. Aus: Malerbuch VII, fol. 1, before 1813"
+      },
+      {
+        "ObjDateYearFromTxt": "1813",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 1320977,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2025-04-04T09:24:27.793",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1593301/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1593301/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1593301/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1593301/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1593301/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Bey Brunnen am Vierwaldstättersee. Aus: Malerbuch VII, fol. 18, vor 1813",
+        "LinkLabelTxt_en": "Bey Brunnen am Vierwaldstättersee. Aus: Malerbuch VII, fol. 18, before 1813"
+      },
+      {
+        "ObjDateYearFromTxt": "1813",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 1321036,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2025-04-04T09:24:27.793",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1593309/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1593309/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1593309/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1593309/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1593309/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Gegen der Einsiedeley auf dem Rigiberg. Aus: Malerbuch VII, fol. 35, vor 1813",
+        "LinkLabelTxt_en": "Gegen der Einsiedeley auf dem Rigiberg. Aus: Malerbuch VII, fol. 35, before 1813"
+      },
+      {
+        "ObjDateYearFromTxt": "1818",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 1322075,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2025-07-15T14:42:30.753",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1594243/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1594243/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1594243/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1594243/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1594243/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Zwinglis Geburtsort, bey Wildhaus im Toggenburg. Aus: Malerbuch IX, fol. 32, 1818",
+        "LinkLabelTxt_en": "Zwinglis Geburtsort, bey Wildhaus im Toggenburg. Aus: Malerbuch IX, fol. 32, 1818"
+      },
+      {
+        "ObjDateYearFromTxt": "1821",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 1321996,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2025-07-15T14:42:30.748",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1594236/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1594236/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1594236/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1594236/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1594236/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Am Engstlensee. Aus: Malerbuch IX, fol. 11, vor 1821",
+        "LinkLabelTxt_en": "Am Engstlensee. Aus: Malerbuch IX, fol. 11, before 1821"
+      }
+    ]
+  }
+}

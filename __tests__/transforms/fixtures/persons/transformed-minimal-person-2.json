@@ -1,0 +1,64 @@
+{
+  "id": 681,
+  "lastModified": "2022-05-12 10:27:31.934",
+  "name": "Fra Angelico",
+  "nameSort": "Angelico, Fra",
+  "dates": "um 1395 Vicchio di Mugello  – 1455 Rom ",
+  "birthYear": 1395,
+  "gndLink": "<a href=”http://d-nb.info/gnd/118503081” target=”_blank”>GND: Angelico, Fra</a>",
+  "externalUrls": [
+    {
+      "url": "http://www.getty.edu/vow/ULANFullDisplay?find=fra+angelico&role=&nation=&prev_page=1&subjectid=500029319",
+      "label": "ULAN Online (Getty Research Institute): http://www.getty.edu/vow/ULANFullDisplay?find=fra+angelico&role=&nation=&prev_page=1&subjectid=500029319"
+    }
+  ],
+  "artworksRef": {
+    "module": "Object",
+    "totalSizeLnu": 2,
+    "items": [
+      {
+        "referencedId": 600,
+        "dateYear": "1435",
+        "onView": true,
+        "title": "Guarigione del diacono Giustiniano da parte dei Santi Cosma e Damiano, um 1435/1440",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2022-02-23T15:49:28.866",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/323223/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/323223/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/323223/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/323223/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/323223/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      },
+      {
+        "referencedId": 3734,
+        "dateYear": "1921",
+        "onView": false,
+        "title": "Martyrium von Cosmas und Damian, 1921",
+        "thumbnails": [
+          {
+            "default": true,
+            "lastModified": "2024-11-26T15:35:15.147",
+            "sizes": {
+              "extraSmallUri": "/ria-ws/application/module/Multimedia/1119260/thumbnail?size=EXTRA_SMALL",
+              "smallUri": "/ria-ws/application/module/Multimedia/1119260/thumbnail?size=SMALL",
+              "mediumUri": "/ria-ws/application/module/Multimedia/1119260/thumbnail?size=MEDIUM",
+              "largeUri": "/ria-ws/application/module/Multimedia/1119260/thumbnail?size=LARGE",
+              "extraLargeUri": "/ria-ws/application/module/Multimedia/1119260/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "personsRef": {
+    "module": "Person",
+    "totalSizeLnu": 0,
+    "items": []
+  }
+}

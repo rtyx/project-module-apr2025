@@ -1,0 +1,46 @@
+{
+  "_id": {
+    "$oid": "68a6ba17ddaeaad07e2a4bd7"
+  },
+  "PerDateTxt_de": "1383 Panicale im Valdarno  – nach 1447 Florenz ",
+  "PerDateTxt_en": "1383 Panicale im Valdarno  – after 1447 Florenz ",
+  "PerGNDLinkTxt": "<a href=”http://d-nb.info/gnd/118869205” target=”_blank”>GND: Masolino, da Panicale</a>",
+  "PerPersonSortTxt": "da Panicale, Masolino",
+  "PerBirthYearTxt": 1383,
+  "PerPersonTxt_en": "Masolino da Panicale",
+  "PerPersonTxt_de": "Masolino da Panicale",
+  "Id": 142058,
+  "__lastModified": "2022-05-12 10:28:00.950",
+  "PerURLGrp": [
+    {
+      "ObjAddressTxt_de": "<a href=\"http://www.getty.edu/vow/ULANFullDisplay?find=masolino&role=&nation=&prev_page=1&subjectid=500004819\" target=”_blank”>ULAN Online (Getty Research Institute): http://www.getty.edu/vow/ULANFullDisplay?find=masolino&role=&nation=&prev_page=1&subjectid=500004819</a>",
+      "ObjAddressTxt_en": "<a href=\"http://www.getty.edu/vow/ULANFullDisplay?find=masolino&role=&nation=&prev_page=1&subjectid=500004819\" target=”_blank”>ULAN Online (Getty Research Institute): http://www.getty.edu/vow/ULANFullDisplay?find=masolino&role=&nation=&prev_page=1&subjectid=500004819</a>"
+    }
+  ],
+  "PerObjectRef": {
+    "ModuleTxt": "Object",
+    "TotalSizeLnu": 1,
+    "Items": [
+      {
+        "ObjDateYearFromTxt": "1921",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 2653,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2025-01-06T15:53:12.775",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1510/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1510/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1510/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1510/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1510/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Anna Selbdritt, 1921–1923",
+        "LinkLabelTxt_en": "Anna Selbdritt, 1921–1923"
+      }
+    ]
+  }
+}

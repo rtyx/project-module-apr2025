@@ -1,0 +1,50 @@
+{
+  "_id": {
+    "$oid": "68a6ba17ddaeaad07e2a4bee"
+  },
+  "PerDateTxt_de": "1857 Leipzig  – 1920 Grossjena bei Naumburg ",
+  "PerDateTxt_en": "1857 Leipzig  – 1920 Grossjena bei Naumburg ",
+  "PerGNDLinkTxt": "<a href=”http://d-nb.info/gnd/118563335” target=”_blank”>GND: Klinger, Max</a>",
+  "PerPersonSortTxt": "Klinger, Max",
+  "PerBirthYearTxt": 1857,
+  "PerPersonTxt_en": "Max Klinger",
+  "PerPersonTxt_de": "Max Klinger",
+  "Id": 4322,
+  "__lastModified": "2022-05-12 10:28:02.325",
+  "PerURLGrp": [
+    {
+      "ObjAddressTxt_de": "<a href=\"http://vocab.getty.edu/ulan/500023867\" target=”_blank”>ULAN Online (Getty Research Institute): http://vocab.getty.edu/ulan/500023867</a>",
+      "ObjAddressTxt_en": "<a href=\"http://vocab.getty.edu/ulan/500023867\" target=”_blank”>ULAN Online (Getty Research Institute): http://vocab.getty.edu/ulan/500023867</a>"
+    },
+    {
+      "ObjAddressTxt_de": "<a href=\"https://de.wikipedia.org/wiki/Max_Klinger\" target=”_blank”>Wikipedia: https://de.wikipedia.org/wiki/Max_Klinger</a>",
+      "ObjAddressTxt_en": "<a href=\"https://de.wikipedia.org/wiki/Max_Klinger\" target=”_blank”>Wikipedia: https://de.wikipedia.org/wiki/Max_Klinger</a>"
+    }
+  ],
+  "PerObjectRef": {
+    "ModuleTxt": "Object",
+    "TotalSizeLnu": 1,
+    "Items": [
+      {
+        "ObjDateYearFromTxt": "1898",
+        "ObjOnViewBoo": false,
+        "ReferencedId": 1308109,
+        "Thumbnails": [
+          {
+            "DefaultBoo": true,
+            "__lastModified": "2025-03-20T08:08:44.147",
+            "Sizes": {
+              "ExtraSmallUri": "/ria-ws/application/module/Multimedia/1578438/thumbnail?size=EXTRA_SMALL",
+              "SmallUri": "/ria-ws/application/module/Multimedia/1578438/thumbnail?size=SMALL",
+              "MediumUri": "/ria-ws/application/module/Multimedia/1578438/thumbnail?size=MEDIUM",
+              "LargeUri": "/ria-ws/application/module/Multimedia/1578438/thumbnail?size=LARGE",
+              "ExtraLargeUri": "/ria-ws/application/module/Multimedia/1578438/thumbnail?size=EXTRA_LARGE"
+            }
+          }
+        ],
+        "LinkLabelTxt_de": "Ängste. Aus: «Ein Handschuh», 7, 1898",
+        "LinkLabelTxt_en": "Ängste. Aus: «Ein Handschuh», 7, 1898"
+      }
+    ]
+  }
+}
