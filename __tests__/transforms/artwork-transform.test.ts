@@ -2,26 +2,26 @@
  * Test to validate transformation against fixtures
  */
 import { transformArtwork } from '../../app/lib/transforms/artwork-transform';
-import rawMinimal from './fixtures/raw-minimal.json';
-import transformedMinimal from './fixtures/transformed-minimal.json';
-import rawMinimal2 from './fixtures/raw-minimal-2.json';
-import transformedMinimal2 from './fixtures/transformed-minimal-2.json';
-import rawMinimal3 from './fixtures/raw-minimal-3.json';
-import transformedMinimal3 from './fixtures/transformed-minimal-3.json';
-import rawMinimal4 from './fixtures/raw-minimal-4.json';
-import transformedMinimal4 from './fixtures/transformed-minimal-4.json';
-import rawMinimal5 from './fixtures/raw-minimal-5.json';
-import transformedMinimal5 from './fixtures/transformed-minimal-5.json';
-import rawMinimal6 from './fixtures/raw-minimal-6.json';
-import transformedMinimal6 from './fixtures/transformed-minimal-6.json';
-import rawMinimal7 from './fixtures/raw-minimal-7.json';
-import transformedMinimal7 from './fixtures/transformed-minimal-7.json';
-import rawMinimal8 from './fixtures/raw-minimal-8.json';
-import transformedMinimal8 from './fixtures/transformed-minimal-8.json';
-import rawMinimal9 from './fixtures/raw-minimal-9.json';
-import transformedMinimal9 from './fixtures/transformed-minimal-9.json';
-import rawMinimal10 from './fixtures/raw-minimal-10.json';
-import transformedMinimal10 from './fixtures/transformed-minimal-10.json';
+import rawMinimal from './fixtures/artworks/raw-minimal.json';
+import transformedMinimal from './fixtures/artworks/transformed-minimal.json';
+import rawMinimal2 from './fixtures/artworks/raw-minimal-2.json';
+import transformedMinimal2 from './fixtures/artworks/transformed-minimal-2.json';
+import rawMinimal3 from './fixtures/artworks/raw-minimal-3.json';
+import transformedMinimal3 from './fixtures/artworks/transformed-minimal-3.json';
+import rawMinimal4 from './fixtures/artworks/raw-minimal-4.json';
+import transformedMinimal4 from './fixtures/artworks/transformed-minimal-4.json';
+import rawMinimal5 from './fixtures/artworks/raw-minimal-5.json';
+import transformedMinimal5 from './fixtures/artworks/transformed-minimal-5.json';
+import rawMinimal6 from './fixtures/artworks/raw-minimal-6.json';
+import transformedMinimal6 from './fixtures/artworks/transformed-minimal-6.json';
+import rawMinimal7 from './fixtures/artworks/raw-minimal-7.json';
+import transformedMinimal7 from './fixtures/artworks/transformed-minimal-7.json';
+import rawMinimal8 from './fixtures/artworks/raw-minimal-8.json';
+import transformedMinimal8 from './fixtures/artworks/transformed-minimal-8.json';
+import rawMinimal9 from './fixtures/artworks/raw-minimal-9.json';
+import transformedMinimal9 from './fixtures/artworks/transformed-minimal-9.json';
+import rawMinimal10 from './fixtures/artworks/raw-minimal-10.json';
+import transformedMinimal10 from './fixtures/artworks/transformed-minimal-10.json';
 
 describe('Artwork Transformation', () => {
   test('should transform the first artwork correctly (English)', () => {
