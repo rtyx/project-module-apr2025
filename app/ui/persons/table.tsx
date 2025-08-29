@@ -1,6 +1,6 @@
+import type { Person } from '@/app/types/person';
 import { Stack, Table, Text } from '@mantine/core';
 import Link from 'next/link';
-import type { Person } from '@/app/lib/types';
 
 interface PersonsTableProps {
   persons: Person[];
@@ -31,9 +31,9 @@ export function PersonsTable({ persons }: PersonsTableProps) {
                     {person.name}
                   </Text>
 
-                  {person.date && (
+                  {person.dates && (
                     <Text size="sm" c="dimmed">
-                      {person.date}
+                      {person.dates}
                     </Text>
                   )}
                 </Stack>

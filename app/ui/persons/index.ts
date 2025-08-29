@@ -5,5 +5,6 @@ export { PersonsGrid } from './persons-grid';
 export { PersonsInfiniteList } from './persons-infinite-list';
 export { PersonsMasonrySkeleton } from './persons-masonry-skeleton';
 export { PersonsTableSkeleton } from './persons-table-skeleton';
-export { Table } from './table';
+export { PersonsTable } from './table';
 export { usePersonsInfiniteSearch } from './use-persons-infinite-search';
+

@@ -1,8 +1,8 @@
 'use client';
 
+import type { Person } from '@/app/types/person';
 import { Card, SimpleGrid, Stack, Text } from '@mantine/core';
 import Link from 'next/link';
-import type { Person } from '@/app/lib/types';
 
 interface PersonsGridProps {
   persons: Person[];
@@ -29,9 +29,9 @@ export function PersonsGrid({ persons }: PersonsGridProps) {
                 {person.name}
               </Text>
 
-              {person.date && (
+              {person.dates && (
                 <Text size="sm" c="dimmed">
-                  {person.date}
+                  {person.dates}
                 </Text>
               )}
 

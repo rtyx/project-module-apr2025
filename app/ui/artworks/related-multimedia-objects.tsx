@@ -1,10 +1,21 @@
 'use client';
 
+import type { Artwork } from '@/app/types/artwork';
 import { Box, Text, Title } from '@mantine/core';
 import { useEffect, useState } from 'react';
-import { ArtworkCard } from './artwork-card';
+import { ArtworkCard, type ArtworkCardArtwork } from './artwork-card';
 import styles from './related-multimedia-objects.module.css';
-import type { Artwork } from '@/app/lib/types';
+
+// Transform Artwork to ArtworkCardArtwork
+function transformToArtworkCard(artwork: Artwork): ArtworkCardArtwork {
+  return {
+    id: artwork.id,
+    title: artwork.title,
+    imageUrl: artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes?.mediumUri || null,
+    personsDisplay: artwork.personList,
+    movements: [], // Movements not available in full Artwork type
+  };
+}
 
 interface MultimediaObjectReference {
   id: number;
@@ -110,14 +121,14 @@ export function RelatedMultimediaObjects({
         <Box className={styles.column}>
           {column1.map(artwork => (
             <Box key={artwork.id} className={styles.item}>
-              <ArtworkCard artwork={artwork} showArtistName={false} />
+              <ArtworkCard artwork={transformToArtworkCard(artwork)} showArtistName={false} />
             </Box>
           ))}
         </Box>
         <Box className={styles.column}>
           {column2.map(artwork => (
             <Box key={artwork.id} className={styles.item}>
-              <ArtworkCard artwork={artwork} showArtistName={false} />
+              <ArtworkCard artwork={transformToArtworkCard(artwork)} showArtistName={false} />
             </Box>
           ))}
         </Box>

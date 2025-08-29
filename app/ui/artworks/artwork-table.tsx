@@ -1,12 +1,12 @@
 'use client';
 
 import { Code, Image, Table, Text } from '@mantine/core';
-import { Artwork } from '@/app/lib/types';
+import { ArtworkCardArtwork } from './artwork-card';
 import Link from 'next/link';
 import styles from './artwork-table.module.css';
 import { usePathname, useSearchParams } from 'next/navigation';
 
-export function ArtworkTable({ artworks }: { artworks: Artwork[] }) {
+export function ArtworkTable({ artworks }: { artworks: ArtworkCardArtwork[] }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const currentUrl = encodeURIComponent(
@@ -59,12 +59,12 @@ export function ArtworkTable({ artworks }: { artworks: Artwork[] }) {
           {injectNewlineBeforeParenthesis(artwork.personsDisplay || '')}
         </Text>
       </Table.Td>
-      <Table.Td>{artwork.date}</Table.Td>
+      <Table.Td>{/* Date not available in ArtworkCardArtwork */}</Table.Td>
       <Table.Td>
-        <Text lineClamp={2}>{artwork.technique}</Text>
+        <Text lineClamp={2}>{/* Technique not available in ArtworkCardArtwork */}</Text>
       </Table.Td>
       <Table.Td ta="right">
-        {artwork.inventoryKey && <Code>{artwork.inventoryKey}</Code>}
+        {/* Inventory key not available in ArtworkCardArtwork */}
       </Table.Td>
     </Table.Tr>
   ));

@@ -1,6 +1,6 @@
 'use client';
 
-import type { Artwork } from '@/app/lib/clean-models';
+import type { Artwork } from '@/app/types/artwork';
 import {
   ActionIcon,
   Alert,
@@ -171,9 +171,9 @@ export function IIIFViewerModal({
 
   // Check if we have multimedia items with high-resolution images
   const hasHighResImage =
-    artwork.mainImage &&
-    artwork.mainImage.items &&
-    artwork.mainImage.items.length > 0;
+    artwork.multimediaMainImageRef &&
+    artwork.multimediaMainImageRef.items &&
+    artwork.multimediaMainImageRef.items.length > 0;
 
   if (!hasHighResImage) {
     return (
@@ -256,9 +256,9 @@ export function IIIFViewerModal({
               <Text size="sm" fw={600} className={styles.titleText}>
                 {artwork.title || 'Untitled'}
               </Text>
-              {artwork.people && (
+              {artwork.personRef && (
                 <Text size="xs" className={styles.artistText}>
-                  {artwork.people.items?.map(person => person.label).join(', ')}
+                  {artwork.personRef.items?.map(person => person.linkLabel).join(', ')}
                 </Text>
               )}
             </Stack>
@@ -273,10 +273,10 @@ export function IIIFViewerModal({
           showControls={true}
           showFullscreenButton={false} // Already fullscreen
           fallbackImageUrl={
-            artwork.mainImage &&
-            artwork.mainImage.items &&
-            artwork.mainImage.items.length > 0
-              ? `/api/zetcom-images/${artwork.mainImage.items[0].thumbnails[0].sizes.extraLargeUri}`
+                    artwork.multimediaMainImageRef &&
+        artwork.multimediaMainImageRef.items &&
+        artwork.multimediaMainImageRef.items.length > 0
+      ? `/api/zetcom-images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.extraLargeUri}`
               : undefined
           }
           forceFullscreenStyle={true}

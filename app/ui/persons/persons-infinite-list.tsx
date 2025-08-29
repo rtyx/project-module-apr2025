@@ -4,7 +4,7 @@ import { Box, Center, Loader, Text } from '@mantine/core';
 import { useEffect, useRef } from 'react';
 import { PersonsTable } from './table';
 import { PersonsGrid } from './persons-grid';
-import type { Person } from '@/app/lib/types';
+import type { Person } from '@/app/types/person';
 
 interface PersonsInfiniteListProps {
   persons: Person[];

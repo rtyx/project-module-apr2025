@@ -4,7 +4,8 @@ import { Container, SimpleGrid, Stack, Text, Title } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { useFavorites } from '@/app/lib/hooks/use-favorites';
 import { ArtworkCard } from '@/app/ui/artworks/artwork-card';
-import type { Artwork } from '@/app/lib/types';
+import type { Artwork } from '@/app/types/artwork';
+import type { ArtworkCardArtwork } from '@/app/ui/artworks/artwork-card';
 import classes from './favorites-section.module.css';
 
 interface FavoriteArtwork extends Artwork {
@@ -13,7 +14,7 @@ interface FavoriteArtwork extends Artwork {
 
 export function FavoritesSection() {
   const { getFavoriteIds, isLoaded } = useFavorites();
-  const [favoriteArtworks, setFavoriteArtworks] = useState<FavoriteArtwork[]>(
+  const [favoriteArtworks, setFavoriteArtworks] = useState<ArtworkCardArtwork[]>(
     []
   );
   const [loading, setLoading] = useState(false);
@@ -47,7 +48,17 @@ export function FavoritesSection() {
         const validArtworks = artworks.filter(
           artwork => artwork !== null && artwork.id
         );
-        setFavoriteArtworks(validArtworks);
+        
+        // Transform Artwork objects to ArtworkCardArtwork for the ArtworkCard component
+        const transformedArtworks = validArtworks.map(artwork => ({
+          id: artwork.id,
+          title: artwork.title,
+          imageUrl: artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes?.mediumUri || null,
+          personsDisplay: artwork.personList,
+          movements: [], // Movements not available in full Artwork type
+        }));
+        
+        setFavoriteArtworks(transformedArtworks);
       } catch (error) {
         console.error('Failed to fetch favorite artworks:', error);
         setFavoriteArtworks([]);
