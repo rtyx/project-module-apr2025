@@ -1,5 +1,7 @@
-import type { Ownership } from '@/app/lib/clean-models';
+import type { Artwork } from '@/app/types/artwork';
 import { Text } from '@mantine/core';
+
+type Ownership = Artwork['ownership'][0];
 
 interface ArtworkProvenanceProps {
   ownership: Ownership[];
