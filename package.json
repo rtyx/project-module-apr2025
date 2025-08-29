@@ -37,7 +37,8 @@
     "seed": "node --env-file=.env -r tsx/cjs mongodb/scripts/seed.ts",
     "seed:artworks": "node --env-file=.env -r tsx/cjs mongodb/scripts/seed.ts --artworks-only",
     "seed:persons": "node --env-file=.env -r tsx/cjs mongodb/scripts/seed.ts --persons-only",
-    "rag:index": "tsx scripts/rag-index.ts"
+    "rag:index": "tsx scripts/rag-index.ts",
+    "rag:test": "tsx scripts/test-doc-builder.ts"
   },
   "dependencies": {
     "@elastic/elasticsearch": "^8.19.0",
@@ -61,6 +62,8 @@
     "next-usequerystate": "^1.20.0",
     "object-mapper": "^6.2.0",
     "openseadragon": "^5.0.1",
+    "pino": "^9.9.0",
+    "pino-pretty": "^13.1.1",
     "ramda": "^0.31.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
