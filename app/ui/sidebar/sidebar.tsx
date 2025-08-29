@@ -7,7 +7,6 @@ import {
   Stack,
   Text,
   useMantineColorScheme,
-  useMantineTheme,
 } from '@mantine/core';
 import {
   IconHeart,
@@ -21,9 +20,16 @@ import styles from './sidebar.module.css';
 
 export function Sidebar() {
   const { colorScheme } = useMantineColorScheme();
-  const theme = useMantineTheme();
-  const light = colorScheme === 'light';
+  const [mounted, setMounted] = useState(false);
   const [searchModalOpened, setSearchModalOpened] = useState(false);
+
+  // Prevent hydration mismatch by only rendering after mount
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Use a default light theme until mounted to prevent hydration mismatch
+  const light = mounted ? colorScheme === 'light' : true;
 
   // Handle Cmd+K shortcut
   useEffect(() => {

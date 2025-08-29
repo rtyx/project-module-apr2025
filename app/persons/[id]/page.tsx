@@ -1,4 +1,5 @@
-import type { PersonExpanded } from '@/app/lib/person-transform';
+import { apiLogger } from '@/app/lib/logger';
+import type { Person } from '@/app/types/person';
 import { BackButton } from '@/app/ui/button';
 import { PersonArtworksSection } from '@/app/ui/persons';
 import {
@@ -84,7 +85,7 @@ export default async function PersonPage({ params }: PersonPageProps) {
     }
 
     const data = await response.json();
-    const person = data.data as PersonExpanded; // Note: API returns { success: true, data: person }
+    const person = data.data as Person;
 
     if (!person) {
       notFound();
@@ -100,9 +101,9 @@ export default async function PersonPage({ params }: PersonPageProps) {
           <Group justify="space-between" align="flex-start">
             <Stack gap="xs">
               <Title order={1}>{person.name || 'Unknown Person'}</Title>
-              {person.date && (
+              {person.dates && (
                 <Text size="sm" c="dimmed">
-                  {person.date}
+                  {person.dates}
                 </Text>
               )}
             </Stack>
@@ -113,47 +114,50 @@ export default async function PersonPage({ params }: PersonPageProps) {
           {/* Person details */}
           <Stack gap="md">
             <Text>Weiterführende Informationen</Text>
-            {person.gnd && (
+            {person.gndLink && (
               <Box>
                 <Text>
-                  <a
-                    href={person.gnd.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: 'inherit', textDecoration: 'underline' }}
-                  >
-                    {person.gnd.text || 'GND Link'}
-                  </a>
-                </Text>
-              </Box>
-            )}
-            {person.addresses && person.addresses.length > 0 && (
-              <Box>
-                {person.addresses.map((address, index) => {
-                  // Extract URL from HTML if present
-                  const urlMatch = address.html?.match(/href="([^"]+)"/);
-                  const url = urlMatch?.[1];
+                  {(() => {
+                    // Extract URL and text from HTML if present
+                    const urlMatch = person.gndLink.match(/href="([^"]+)"/);
+                    const url = urlMatch?.[1];
+                    const textMatch = person.gndLink.match(/>([^<]+)</);
+                    const text = textMatch?.[1];
 
-                  return (
-                    <Text key={index}>
-                      {url ? (
+                    if (url) {
+                      return (
                         <a
                           href={url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          style={{
-                            color: 'inherit',
-                            textDecoration: 'underline',
-                          }}
+                          style={{ color: 'inherit', textDecoration: 'underline' }}
                         >
-                          {address.text || 'External Link'}
+                          {text || 'GND Link'}
                         </a>
-                      ) : (
-                        address.text || 'External Link'
-                      )}
-                    </Text>
-                  );
-                })}
+                      );
+                    }
+                    return person.gndLink;
+                  })()}
+                </Text>
+              </Box>
+            )}
+            {person.externalUrls && person.externalUrls.length > 0 && (
+              <Box>
+                {person.externalUrls.map((externalUrl, index) => (
+                  <Text key={index}>
+                    <a
+                      href={externalUrl.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        color: 'inherit',
+                        textDecoration: 'underline',
+                      }}
+                    >
+                      {externalUrl.label || 'External Link'}
+                    </a>
+                  </Text>
+                ))}
               </Box>
             )}
           </Stack>
@@ -161,13 +165,13 @@ export default async function PersonPage({ params }: PersonPageProps) {
           <Divider />
 
           {/* Artworks section */}
-          <PersonArtworksSection objects={person.objects} />
+          <PersonArtworksSection objects={person.artworksRef} />
         </Stack>
         <Space h="xl" />
       </Container>
     );
   } catch (error) {
-    console.error('Error in PersonPage:', error);
+    apiLogger.error({ error }, 'Error in PersonPage');
     notFound();
   }
 }

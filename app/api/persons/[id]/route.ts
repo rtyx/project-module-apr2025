@@ -1,8 +1,8 @@
-// import { toPersonExpanded } from '@/app/lib/person-transform';
-// import type { RawPersonDoc } from '@/app/lib/types';
+import { apiLogger } from '@/app/lib/logger';
+import { transformPerson } from '@/app/lib/transforms/person-transform';
+import type { RawPersonData } from '@/app/types/person';
 import { getCollection } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
-import { apiLogger } from '@/app/lib/logger';
 
 export async function GET(
   request: NextRequest,
@@ -38,12 +38,12 @@ export async function GET(
       );
     }
 
-    // Transform the data using the clean models system (TODO: restore when person-transform is created)
-    // const cleanPerson = toPersonExpanded(personData);
+    // Transform the data using the clean models system
+    const cleanPerson = transformPerson(personData as RawPersonData);
 
     return NextResponse.json({
       success: true,
-      data: personData, // TODO: change to cleanPerson when transform is ready
+      data: cleanPerson,
     });
   } catch (error) {
     apiLogger.error({ error, personId: id }, 'Error fetching person from MongoDB');

@@ -2,11 +2,20 @@
 
 import { SIDEBAR_GAP, SIDEBAR_WIDTH } from '@/app/const';
 import { AppShell, useMantineColorScheme } from '@mantine/core';
+import { useEffect, useState } from 'react';
 import { Sidebar } from './sidebar';
 
 export function AppShellWrapper({ children }: { children: React.ReactNode }) {
   const { colorScheme } = useMantineColorScheme();
-  const isLight = colorScheme === 'light';
+  const [mounted, setMounted] = useState(false);
+  
+  // Prevent hydration mismatch by only rendering after mount
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Use a default light theme style until mounted to prevent hydration mismatch
+  const isLight = mounted ? colorScheme === 'light' : true;
 
   return (
     <AppShell
