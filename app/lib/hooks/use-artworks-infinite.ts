@@ -1,3 +1,4 @@
+import { buildApiUrl } from '@/app/lib/utils/api-url';
 import { useInfiniteQuery } from '@tanstack/react-query';
 
 export interface ArtworksInfiniteParams {
@@ -13,7 +14,7 @@ export interface ArtworksInfiniteParams {
   imgSize?: string;
 }
 
-export function useArtworksInfinite(params: ArtworksInfiniteParams) {
+export function useArtworksInfinite(params: ArtworksInfiniteParams, locale: string = 'de') {
   // Create a more stable query key by normalizing parameters
   const normalizedParams = {
     ...params,
@@ -24,7 +25,7 @@ export function useArtworksInfinite(params: ArtworksInfiniteParams) {
     keywords: params.keywords?.length ? params.keywords : undefined,
   };
 
-  const queryKey = ['artworks-infinite', normalizedParams];
+  const queryKey = ['artworks-infinite', normalizedParams, locale];
 
   // Use React Query for infinite loading
   const {
@@ -74,7 +75,7 @@ export function useArtworksInfinite(params: ArtworksInfiniteParams) {
         searchParams.set('imgSize', '514');
       }
 
-      const response = await fetch(`/api/artworks?${searchParams.toString()}`);
+      const response = await fetch(buildApiUrl(`artworks?${searchParams.toString()}`, locale));
       if (!response.ok) {
         throw new Error('Failed to fetch artworks');
       }

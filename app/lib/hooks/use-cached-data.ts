@@ -1,11 +1,12 @@
+import { buildApiUrl } from '@/app/lib/utils/api-url';
 import { useQuery } from '@tanstack/react-query';
 
 // Hook for categories
-export function useCategories() {
+export function useCategories(locale: string = 'de') {
   return useQuery({
-    queryKey: ['categories'],
+    queryKey: ['categories', locale],
     queryFn: async () => {
-      const response = await fetch('/api/categories');
+      const response = await fetch(buildApiUrl('categories', locale));
       if (!response.ok) {
         throw new Error('Failed to fetch categories');
       }
@@ -18,11 +19,11 @@ export function useCategories() {
 }
 
 // Hook for keywords
-export function useKeywords() {
+export function useKeywords(locale: string = 'de') {
   return useQuery({
-    queryKey: ['keywords'],
+    queryKey: ['keywords', locale],
     queryFn: async () => {
-      const response = await fetch('/api/keywords');
+      const response = await fetch(buildApiUrl('keywords', locale));
       if (!response.ok) {
         throw new Error('Failed to fetch keywords');
       }
@@ -35,11 +36,11 @@ export function useKeywords() {
 }
 
 // Hook for movements
-export function useMovements() {
+export function useMovements(locale: string = 'de') {
   return useQuery({
-    queryKey: ['movements'],
+    queryKey: ['movements', locale],
     queryFn: async () => {
-      const response = await fetch('/api/movements');
+      const response = await fetch(buildApiUrl('movements', locale));
       if (!response.ok) {
         throw new Error('Failed to fetch movements');
       }
@@ -52,9 +53,9 @@ export function useMovements() {
 }
 
 // Hook for persons with search
-export function usePersons(search: string = '', page: number = 1) {
+export function usePersons(search: string = '', page: number = 1, locale: string = 'de') {
   return useQuery({
-    queryKey: ['persons', search, page],
+    queryKey: ['persons', search, page, locale],
     queryFn: async () => {
       // TODO: Replace with Zetcom API call
       return { data: [], pagination: { total: 0, totalPages: 0 } };
@@ -70,12 +71,12 @@ export function usePersons(search: string = '', page: number = 1) {
 }
 
 // Hook for getting a specific person by ID
-export function usePerson(id: number | null) {
+export function usePerson(id: number | null, locale: string = 'de') {
   return useQuery({
-    queryKey: ['person', id],
+    queryKey: ['person', id, locale],
     queryFn: async () => {
       if (!id) return null;
-      const response = await fetch(`/api/persons/${id}`);
+      const response = await fetch(buildApiUrl(`persons/${id}`, locale));
       if (!response.ok) {
         throw new Error('Failed to fetch person');
       }

@@ -1,3 +1,4 @@
+import { buildApiUrl } from '@/app/lib/utils/api-url';
 import { useQuery } from '@tanstack/react-query';
 
 export interface ArtworksSearchParams {
@@ -14,7 +15,7 @@ export interface ArtworksSearchParams {
   imgSize?: string;
 }
 
-export function useArtworksSearch(params: ArtworksSearchParams) {
+export function useArtworksSearch(params: ArtworksSearchParams, locale: string = 'de') {
   // Create a more stable query key by normalizing parameters
   const normalizedParams = {
     ...params,
@@ -25,7 +26,7 @@ export function useArtworksSearch(params: ArtworksSearchParams) {
     keywords: params.keywords?.length ? params.keywords : undefined,
   };
 
-  const queryKey = ['artworks', normalizedParams];
+  const queryKey = ['artworks', normalizedParams, locale];
 
   return useQuery({
     queryKey,
@@ -54,7 +55,7 @@ export function useArtworksSearch(params: ArtworksSearchParams) {
         searchParams.set('imgSize', '514');
       }
 
-      const response = await fetch(`/api/artworks?${searchParams.toString()}`);
+      const response = await fetch(buildApiUrl(`artworks?${searchParams.toString()}`, locale));
       if (!response.ok) {
         throw new Error('Failed to fetch artworks');
       }
