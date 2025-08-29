@@ -1,5 +1,6 @@
 'use client';
 
+import { apiLogger } from '@/app/lib/logger';
 import { Button, Center, Container, Stack, Text, Title } from '@mantine/core';
 import { useEffect } from 'react';
 
@@ -11,7 +12,7 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error(error);
+    apiLogger.error({ error }, 'Artwork page error');
   }, [error]);
 
   return (

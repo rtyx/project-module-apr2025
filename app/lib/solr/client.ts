@@ -1,3 +1,4 @@
+import { apiLogger } from '@/app/lib/logger';
 import type {
   SolrArtwork,
   SolrSearchParams,
@@ -116,7 +117,7 @@ export class SolrClient {
       const data = await response.json();
       return this.parseSolrResponse(data);
     } catch (error) {
-      console.error('Error searching Solr:', error);
+      apiLogger.error({ error }, 'Error searching Solr');
       throw new Error(
         `Failed to search Solr: ${error instanceof Error ? error.message : 'Unknown error'}`
       );
@@ -181,7 +182,7 @@ export class SolrClient {
       const data = await response.json();
       return this.parseSolrArtistResponse(data);
     } catch (error) {
-      console.error('Error searching persons in Solr:', error);
+      apiLogger.error({ error }, 'Error searching persons in Solr');
       throw new Error(
         `Failed to search persons in Solr: ${error instanceof Error ? error.message : 'Unknown error'}`
       );

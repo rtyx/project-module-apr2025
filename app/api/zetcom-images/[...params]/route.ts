@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { apiLogger } from '@/app/lib/logger';
 
 export async function GET(
   request: NextRequest,
@@ -59,7 +60,7 @@ export async function GET(
       },
     });
   } catch (error) {
-    console.error('Error proxying Zetcom image:', error);
+    apiLogger.error({ error, zetcomPath: pathParams?.join('/') }, 'Error proxying Zetcom image');
     return NextResponse.json(
       { error: 'Internal server error' },
       { status: 500 }

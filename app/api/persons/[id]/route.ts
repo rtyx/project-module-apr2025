@@ -2,6 +2,7 @@
 // import type { RawPersonDoc } from '@/app/lib/types';
 import { getCollection } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
+import { apiLogger } from '@/app/lib/logger';
 
 export async function GET(
   request: NextRequest,
@@ -45,7 +46,7 @@ export async function GET(
       data: personData, // TODO: change to cleanPerson when transform is ready
     });
   } catch (error) {
-    console.error('Error fetching person from MongoDB:', error);
+    apiLogger.error({ error, personId: id }, 'Error fetching person from MongoDB');
 
     // Handle specific error cases
     if (error instanceof Error) {

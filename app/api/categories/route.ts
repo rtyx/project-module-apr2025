@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { solrClient } from '@/app/lib/solr';
+import { apiLogger } from '@/app/lib/logger';
 
 export async function GET(request: NextRequest) {
   try {
@@ -27,7 +28,7 @@ export async function GET(request: NextRequest) {
 
     return response;
   } catch (error) {
-    console.error('Error fetching categories from Solr:', error);
+    apiLogger.error({ error }, 'Error fetching categories from Solr');
     return NextResponse.json(
       { error: 'Failed to fetch categories' },
       { status: 500 }

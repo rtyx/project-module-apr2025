@@ -4,6 +4,7 @@ import { getCollection } from '../../../../../../mongodb/config';
 import { answerRag, rewriteQuery } from '../../../../../lib/rag/answer-core';
 import { ES_INDEX, esClient } from '../../../../../lib/rag/es';
 import type { Lang } from '../../../../../lib/rag/types';
+import { apiLogger } from '../../../../../lib/logger';
 
 export const runtime = 'nodejs';
 
@@ -119,7 +120,7 @@ export async function POST(
     });
 
     if (process.env.RAG_DEBUG === '1') {
-      console.log(`[RAG] Query rewrite: "${q}" → "${standalone}"`);
+      apiLogger.info({ original: q, standalone }, 'RAG query rewrite');
     }
 
     // Build filters to include both the artwork and those persons

@@ -1,5 +1,6 @@
 'use client';
 
+import { apiLogger } from '@/app/lib/logger';
 import { useCallback, useEffect, useState } from 'react';
 
 const FAVORITES_KEY = 'artcollection.favorites';
@@ -20,7 +21,7 @@ export function useFavorites() {
         setFavorites(JSON.parse(stored));
       }
     } catch (error) {
-      console.error('Failed to load favorites from localStorage:', error);
+      apiLogger.error({ error }, 'Failed to load favorites from localStorage');
     } finally {
       setIsLoaded(true);
     }
@@ -32,7 +33,7 @@ export function useFavorites() {
       try {
         localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
       } catch (error) {
-        console.error('Failed to save favorites to localStorage:', error);
+        apiLogger.error({ error }, 'Failed to save favorites to localStorage');
       }
     }
   }, [favorites, isLoaded]);

@@ -1,3 +1,5 @@
+import { apiLogger } from '@/app/lib/logger';
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
 
@@ -20,7 +22,7 @@ export async function GET(request: Request) {
       total: result.total,
     });
   } catch (error) {
-    console.error('Error counting artworks:', error);
+    apiLogger.error({ error }, 'Error counting artworks');
     return Response.json(
       { error: 'Failed to count artworks' },
       { status: 500 }

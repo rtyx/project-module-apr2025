@@ -1,3 +1,5 @@
+import { apiLogger } from '@/app/lib/logger';
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const idsParam = searchParams.get('ids');
@@ -64,7 +66,7 @@ export async function GET(request: Request) {
       total: processedArtworks.length,
     });
   } catch (error) {
-    console.error('Error fetching artworks by IDs:', error);
+    apiLogger.error({ error, idsParam }, 'Error fetching artworks by IDs');
     return Response.json(
       { error: 'Failed to fetch artworks' },
       { status: 500 }

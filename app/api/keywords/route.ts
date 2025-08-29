@@ -1,5 +1,6 @@
 import { getDb } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
+import { apiLogger } from '@/app/lib/logger';
 
 interface KeywordDocument {
   _id?: any;
@@ -56,7 +57,7 @@ export async function GET(request: NextRequest) {
 
     return response;
   } catch (error) {
-    console.error('Error fetching keywords from MongoDB:', error);
+    apiLogger.error({ error }, 'Error fetching keywords from MongoDB');
     return NextResponse.json(
       { error: 'Failed to fetch keywords' },
       { status: 500 }

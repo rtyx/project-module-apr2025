@@ -2,6 +2,7 @@ import { transformArtwork } from '@/app/lib/transforms/artwork-transform';
 import type { Obj } from '@/app/lib/types';
 import { getCollection } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
+import { apiLogger } from '@/app/lib/logger';
 
 export async function GET(
   request: NextRequest,
@@ -57,7 +58,7 @@ export async function GET(
       });
       
     } catch (transformError) {
-      console.error('Error transforming artwork data:', transformError);
+      apiLogger.error({ error: transformError, artworkId: id }, 'Error transforming artwork data');
       
       return NextResponse.json(
         {
@@ -73,7 +74,7 @@ export async function GET(
     }
 
   } catch (error) {
-    console.error('Error fetching artwork from MongoDB:', error);
+    apiLogger.error({ error, artworkId: id }, 'Error fetching artwork from MongoDB');
 
     // Handle specific error cases
     if (error instanceof Error) {

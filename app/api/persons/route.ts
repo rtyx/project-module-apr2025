@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { solrClient } from '@/app/lib/solr';
+import { apiLogger } from '@/app/lib/logger';
 
 export async function GET(request: NextRequest) {
   try {
@@ -40,7 +41,7 @@ export async function GET(request: NextRequest) {
       },
     });
   } catch (error) {
-    console.error('Error fetching persons from Solr:', error);
+    apiLogger.error({ error }, 'Error fetching persons from Solr');
     return NextResponse.json(
       { error: 'Failed to fetch persons' },
       { status: 500 }

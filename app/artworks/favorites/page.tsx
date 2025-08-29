@@ -1,5 +1,6 @@
 'use client';
 
+import { apiLogger } from '@/app/lib/logger';
 import { Box, Center, Stack, Text, Title } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { useFavorites } from '@/app/lib/hooks/use-favorites';
@@ -35,7 +36,7 @@ export default function FavoritesPage() {
         const data = await response.json();
         setArtworks(data.artworks || []);
       } catch (error) {
-        console.error('Error fetching favorites:', error);
+        apiLogger.error({ error }, 'Error fetching favorites');
         setArtworks([]);
       } finally {
         setLoading(false);

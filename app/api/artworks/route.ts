@@ -1,4 +1,5 @@
 import { solrClient } from '@/app/lib/solr';
+import { apiLogger } from '@/app/lib/logger';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -105,7 +106,7 @@ export async function GET(request: Request) {
       },
     });
   } catch (error) {
-    console.error('Error searching artworks:', error);
+    apiLogger.error({ error }, 'Error searching artworks');
     return Response.json(
       { error: 'Failed to search artworks' },
       { status: 500 }
