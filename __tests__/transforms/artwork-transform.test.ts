@@ -22,10 +22,11 @@ import rawMinimal9 from './fixtures/artworks/raw-minimal-9.json';
 import transformedMinimal9 from './fixtures/artworks/transformed-minimal-9.json';
 import rawMinimal10 from './fixtures/artworks/raw-minimal-10.json';
 import transformedMinimal10 from './fixtures/artworks/transformed-minimal-10.json';
+import type { RawArtworkData } from '../../app/types/artwork';
 
 describe('Artwork Transformation', () => {
   test('should transform the first artwork correctly (English)', () => {
-    const result = transformArtwork(rawMinimal, 'en');
+    const result = transformArtwork(rawMinimal as unknown as RawArtworkData, 'en');
     
     // Core fields validation
     expect(result.id).toBe(transformedMinimal.id);
@@ -56,7 +57,7 @@ describe('Artwork Transformation', () => {
   test('should transform the second artwork correctly (German)', () => {
     // Extract the first (and only) artwork from the array
     const rawData = rawMinimal2[0];
-    const result = transformArtwork(rawData, 'de');
+    const result = transformArtwork(rawData as unknown as RawArtworkData, 'de');
     
     // Core fields validation
     expect(result.id).toBe(transformedMinimal2.id);
@@ -81,8 +82,8 @@ describe('Artwork Transformation', () => {
 
   test('should handle language switching properly', () => {
     const rawData = rawMinimal2[0];
-    const germanResult = transformArtwork(rawData, 'de');
-    const englishResult = transformArtwork(rawData, 'en');
+    const germanResult = transformArtwork(rawData as unknown as RawArtworkData, 'de');
+    const englishResult = transformArtwork(rawData as unknown as RawArtworkData, 'en');
     
     // These should be the same regardless of language
     expect(germanResult.id).toBe(englishResult.id);
@@ -101,7 +102,7 @@ describe('Artwork Transformation', () => {
 
   test('should transform person references correctly', () => {
     const rawData = rawMinimal2[0];
-    const result = transformArtwork(rawData, 'de');
+    const result = transformArtwork(rawData as unknown as RawArtworkData, 'de');
     
     // Module structures
     expect(result.personRef.module).toBe(transformedMinimal2.personRef.module);
@@ -120,7 +121,7 @@ describe('Artwork Transformation', () => {
 
   test('should transform multimedia correctly', () => {
     const rawData = rawMinimal2[0];
-    const result = transformArtwork(rawData, 'de');
+    const result = transformArtwork(rawData as unknown as RawArtworkData, 'de');
     
     // Multimedia validation
     expect(result.multimediaMainImageRef.totalSizeLnu).toBe(transformedMinimal2.multimediaMainImageRef.totalSizeLnu);
@@ -145,7 +146,7 @@ describe('Artwork Transformation', () => {
 
   test('should transform ownership correctly', () => {
     const rawData = rawMinimal2[0];
-    const result = transformArtwork(rawData, 'de');
+    const result = transformArtwork(rawData as unknown as RawArtworkData, 'de');
     
     // Ownership validation
     expect(result.ownership.length).toBeGreaterThan(0);
@@ -171,7 +172,7 @@ describe('Artwork Transformation', () => {
       ObjTitleTxt: 'Test Artwork'
     };
     
-    const result = transformArtwork(minimalRaw, 'de');
+    const result = transformArtwork(minimalRaw as unknown as RawArtworkData, 'de');
     
     expect(result.id).toBe(12345);
     expect(result.lastModified).toBe('2025-08-27 10:00:00');
@@ -189,7 +190,7 @@ describe('Artwork Transformation', () => {
 
   test('should validate complex object structures', () => {
     const rawData = rawMinimal2[0];
-    const result = transformArtwork(rawData, 'de');
+    const result = transformArtwork(rawData as unknown as RawArtworkData, 'de');
     
     // Validate all required module structures exist
     expect(result).toHaveProperty('multimediaRef');
@@ -212,8 +213,8 @@ describe('Artwork Transformation', () => {
   });
 
   test('should prove no hardcoding by comparing two different artworks', () => {
-    const result1 = transformArtwork(rawMinimal, 'de');
-    const result2 = transformArtwork(rawMinimal2[0], 'de');
+    const result1 = transformArtwork(rawMinimal as unknown as RawArtworkData, 'de');
+    const result2 = transformArtwork(rawMinimal2[0] as unknown as RawArtworkData, 'de');
     
     // These should be different between artworks (proving no hardcoding)
     expect(result1.id).not.toBe(result2.id);
@@ -237,7 +238,7 @@ describe('Artwork Transformation', () => {
     [rawMinimal10, transformedMinimal10, 'fixture 10'],
   ])('should transform %s correctly', (rawData, expectedTransformed, fixtureName) => {
     const inputData = Array.isArray(rawData) ? rawData[0] : rawData;
-    const result = transformArtwork(inputData, 'en');
+    const result = transformArtwork(inputData as unknown as RawArtworkData, 'en');
     
     expect(result.id).toBe(expectedTransformed.id);
     expect(result.title).toBe(expectedTransformed.title);
