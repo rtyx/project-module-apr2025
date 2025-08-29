@@ -1,3 +1,5 @@
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
+import { LanguageSwitcher } from '@/app/ui/language-switcher';
 import { SearchModal } from '@/app/ui/search-modal';
 import { ThemeSwitcher } from '@/app/ui/theme-switcher';
 import {
@@ -20,6 +22,7 @@ import styles from './sidebar.module.css';
 
 export function Sidebar() {
   const { colorScheme } = useMantineColorScheme();
+  const { t } = useTranslations();
   const [mounted, setMounted] = useState(false);
   const [searchModalOpened, setSearchModalOpened] = useState(false);
 
@@ -45,13 +48,13 @@ export function Sidebar() {
   }, []);
 
   const navigationLinks = [
-    { label: 'Sammlung', href: '/artworks', icon: <IconPalette size={18} /> },
-    { label: 'Personen', href: '/persons', icon: <IconUsers size={18} /> },
+    { label: t('navigation.artworks', 'Sammlung'), href: '/artworks', icon: <IconPalette size={18} /> },
+    { label: t('navigation.persons', 'Personen'), href: '/persons', icon: <IconUsers size={18} /> },
   ];
 
   const libraryLinks = [
     {
-      label: 'Favoriten',
+      label: t('navigation.favorites', 'Favoriten'),
       href: '/artworks/favorites',
       icon: <IconHeart size={18} />,
     },
@@ -95,7 +98,7 @@ export function Sidebar() {
             onClick={() => setSearchModalOpened(true)}
             fullWidth
           >
-            Suche...
+            {t('search.placeholder', 'Suche...')}
           </Button>
         </Box>
 
@@ -129,7 +132,7 @@ export function Sidebar() {
             lts={0.5}
             className={styles.sectionTitle}
           >
-            Bibliothek
+            {t('sidebar.library', 'Bibliothek')}
           </Text>
           <Stack gap="xs">
             {libraryLinks.map(link => (
@@ -147,6 +150,11 @@ export function Sidebar() {
               </Link>
             ))}
           </Stack>
+        </Box>
+
+        {/* Language switcher */}
+        <Box className={styles.languageSection}>
+          <LanguageSwitcher />
         </Box>
 
         {/* Theme switcher at bottom */}

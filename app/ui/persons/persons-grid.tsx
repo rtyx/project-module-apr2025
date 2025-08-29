@@ -14,7 +14,7 @@ export function PersonsGrid({ persons }: PersonsGridProps) {
       {persons.map(person => (
         <Link
           key={person.id}
-          href={`/persons/${person.id}`}
+          href={`/app/%5Blang%5D/persons/${person.id}`}
           style={{ textDecoration: 'none', display: 'block' }}
         >
           <Card

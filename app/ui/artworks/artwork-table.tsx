@@ -24,7 +24,7 @@ export function ArtworkTable({ artworks }: { artworks: ArtworkCardArtwork[] }) {
     <Table.Tr key={artwork.id}>
       <Table.Td>
         <Link
-          href={`/artworks/${artwork.id}?backUrl=${currentUrl}`}
+          href={`/app/%5Blang%5D/artworks/${artwork.id}?backUrl=${currentUrl}`}
           className={styles.link}
         >
           <Image
@@ -42,7 +42,7 @@ export function ArtworkTable({ artworks }: { artworks: ArtworkCardArtwork[] }) {
       </Table.Td>
       <Table.Td>
         <Link
-          href={`/artworks/${artwork.id}?backUrl=${currentUrl}`}
+          href={`/app/%5Blang%5D/artworks/${artwork.id}?backUrl=${currentUrl}`}
           className={styles.link}
         >
           <Text lineClamp={2} title={artwork.title || 'Kein Titel'} fw={700}>

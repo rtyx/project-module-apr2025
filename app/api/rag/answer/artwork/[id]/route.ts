@@ -1,10 +1,10 @@
 import 'dotenv/config';
 import { NextRequest } from 'next/server';
-import { getCollection } from '../../../../../../../mongodb/config';
-import { answerRag, rewriteQuery } from '../../../../../../lib/rag/answer-core';
-import { ES_INDEX, esClient } from '../../../../../../lib/rag/es';
-import type { Lang } from '../../../../../../lib/rag/types';
-import { apiLogger } from '../../../../../../lib/logger';
+import { getCollection } from '../../../../../../mongodb/config';
+import { answerRag, rewriteQuery } from '../../../../../lib/rag/answer-core';
+import { ES_INDEX, esClient } from '../../../../../lib/rag/es';
+import type { Lang } from '../../../../../lib/rag/types';
+import { apiLogger } from '../../../../../lib/logger';
 
 export const runtime = 'nodejs';
 

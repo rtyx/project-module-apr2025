@@ -10,7 +10,7 @@ import {
 } from '@mantine/core';
 import { IconArrowLeft, IconFilter } from '@tabler/icons-react';
 import Link from 'next/link';
-import styles from '../artworks/[id]/artwork-detail.module.css';
+import styles from '@/app/[lang]/artworks/[id]/artwork-detail.module.css';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;

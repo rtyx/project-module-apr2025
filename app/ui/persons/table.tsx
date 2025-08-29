@@ -19,7 +19,7 @@ export function PersonsTable({ persons }: PersonsTableProps) {
           <Table.Tr key={person.id} style={{ cursor: 'pointer' }}>
             <Table.Td>
               <Link
-                href={`/persons/${person.id}`}
+                href={`/app/%5Blang%5D/persons/${person.id}`}
                 style={{
                   textDecoration: 'none',
                   color: 'inherit',
