@@ -216,7 +216,7 @@ function transformPersonRelationItems(items: RawPersonRelationItem[] = [], lang:
   return _.map(items, (item) => ({
     referencedId: item.ReferencedId || 0,
     name: pickPersonLangField(item, FIELD_NAMES.LINK_LABEL, lang, '') || '',
-    relation: pickPersonLangField(item, FIELD_NAMES.RELATION, lang)
+    relation: pickPersonLangField(item, FIELD_NAMES.RELATION, lang) as string | undefined
   }));
 }
 
@@ -232,7 +232,7 @@ function transformPersonThumbnail(thumb: RawThumbnail) {
       smallUri: safePersonGet(thumb.Sizes, FIELD_NAMES.SMALL_URI, ''),
       mediumUri: safePersonGet(thumb.Sizes, FIELD_NAMES.MEDIUM_URI, ''),
       largeUri: safePersonGet(thumb.Sizes, FIELD_NAMES.LARGE_URI, ''),
-      extraLargeUri: safePersonGet(thumb.Sizes, FIELD_NAMES.EXTRA_LARGE_URI)
+      extraLargeUri: safePersonGet(thumb.Sizes, FIELD_NAMES.EXTRA_LARGE_URI, undefined) as string | undefined
     }
   };
 }
