@@ -1,0 +1,101 @@
+{
+  "navigation": {
+    "home": "Startseite",
+    "artworks": "Kunstwerke",
+    "persons": "Personen",
+    "favorites": "Favoriten",
+    "search": "Suchen"
+  },
+  "common": {
+    "loading": "Laden...",
+    "error": "Fehler",
+    "notFound": "Nicht gefunden",
+    "back": "Zurück",
+    "close": "Schließen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "search": "Suchen",
+    "filter": "Filter",
+    "clear": "Löschen",
+    "apply": "Anwenden"
+  },
+  "homepage": {
+    "title": "KUNSTHAUS - Sammlung Online",
+    "subtitle": "Entdecken Sie die digitale Sammlung des Kunsthaus Zürich",
+    "hero": {
+      "title": "Sammlung Online",
+      "description": "Unsere stetig wachsende Sammlung umfasst über 100'000 Werke – Gemälde, Skulpturen, Installationen, Zeichnungen, Druckgrafiken, Fotografien, Videos und Medienkunst – aus elf Jahrhunderten, vom europäischen Mittelalter bis heute.",
+      "description2": "Das Fotografieren, Recherchieren und Digitalisieren der Bestände ist ein Langzeitprojekt. Aktuell ist nur ein Teil online zugänglich. Wöchentlich kommen neue Werke hinzu, mit Fokus auf aktuell ausgestellte Objekte und Neuzugänge.",
+      "description3": "Für gemeinfreie Kunstwerke stellen wir hochauflösende Bilder kostenfrei bereit. Stöbern Sie in der Sammlung, suchen Sie gezielt oder entdecken Sie unsere kuratierten Themengruppen. Vermissen Sie ein Werk? Schreiben Sie uns – möglicherweise erscheint es bald online.",
+      "credit": "Bildnachweis: Sammlung Kunsthaus Zürich",
+      "cta": "Kunstwerke entdecken"
+    },
+    "favorites": {
+      "title": "Ihre Favoriten",
+      "description": "Ihre gespeicherten Kunstwerke",
+      "empty": "Noch keine Favoriten hinzugefügt"
+    }
+  },
+  "artworks": {
+    "title": "Kunstwerke",
+    "search": "Kunstwerke durchsuchen",
+    "filters": {
+      "title": "Filter",
+      "category": "Kategorie",
+      "movement": "Stilrichtung",
+      "keyword": "Schlagwort",
+      "date": "Datum"
+    },
+    "list": {
+      "empty": "Keine Kunstwerke gefunden",
+      "loading": "Kunstwerke werden geladen..."
+    },
+    "detail": {
+      "artist": "Künstler",
+      "title": "Titel",
+      "date": "Datum",
+      "medium": "Technik",
+      "dimensions": "Maße",
+      "description": "Beschreibung",
+      "provenance": "Provenienz",
+      "exhibitions": "Ausstellungen",
+      "literature": "Literatur"
+    }
+  },
+  "persons": {
+    "title": "Personen",
+    "search": "Personen durchsuchen",
+    "list": {
+      "empty": "Keine Personen gefunden",
+      "loading": "Personen werden geladen..."
+    },
+    "detail": {
+      "biography": "Biografie",
+      "artworks": "Kunstwerke",
+      "exhibitions": "Ausstellungen",
+      "publications": "Publikationen"
+    }
+  },
+  "search": {
+    "placeholder": "Suchen...",
+    "results": "Suchergebnisse",
+    "noResults": "Keine Ergebnisse gefunden",
+    "suggestions": "Vorschläge"
+  },
+  "favorites": {
+    "title": "Favoriten",
+    "add": "Zu Favoriten hinzufügen",
+    "remove": "Aus Favoriten entfernen",
+    "empty": "Sie haben noch keine Favoriten hinzugefügt",
+    "emptyDescription": "Durchsuchen Sie die Sammlung und fügen Sie Kunstwerke zu Ihren Favoriten hinzu"
+  },
+  "sidebar": {
+    "library": "Bibliothek"
+  },
+  "footer": {
+    "copyright": "© 2025 Kunsthaus Zürich. Alle Rechte vorbehalten.",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "contact": "Kontakt"
+  }
+}

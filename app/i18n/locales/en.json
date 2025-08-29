@@ -1,0 +1,101 @@
+{
+  "navigation": {
+    "home": "Home",
+    "artworks": "Artworks",
+    "persons": "Persons",
+    "favorites": "Favorites",
+    "search": "Search"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "notFound": "Not Found",
+    "back": "Back",
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel",
+    "search": "Search",
+    "filter": "Filter",
+    "clear": "Clear",
+    "apply": "Apply"
+  },
+  "homepage": {
+    "title": "KUNSTHAUS - Online Collection",
+    "subtitle": "Discover the digital collection of Kunsthaus Zürich",
+    "hero": {
+      "title": "Online Collection",
+      "description": "Our continuously growing collection includes over 100,000 works – paintings, sculptures, installations, drawings, prints, photographs, videos, and media art – from eleven centuries, from the European Middle Ages to today.",
+      "description2": "Photographing, researching, and digitizing the holdings is a long-term project. Currently, only a portion is accessible online. New works are added weekly, with a focus on currently exhibited objects and new acquisitions.",
+      "description3": "For public domain artworks, we provide high-resolution images free of charge. Browse the collection, search specifically, or discover our curated theme groups. Missing a work? Write to us – it may appear online soon.",
+      "credit": "Image credit: Kunsthaus Zürich Collection",
+      "cta": "Discover Artworks"
+    },
+    "favorites": {
+      "title": "Your Favorites",
+      "description": "Your saved artworks",
+      "empty": "No favorites added yet"
+    }
+  },
+  "artworks": {
+    "title": "Artworks",
+    "search": "Search artworks",
+    "filters": {
+      "title": "Filters",
+      "category": "Category",
+      "movement": "Movement",
+      "keyword": "Keyword",
+      "date": "Date"
+    },
+    "list": {
+      "empty": "No artworks found",
+      "loading": "Loading artworks..."
+    },
+    "detail": {
+      "artist": "Artist",
+      "title": "Title",
+      "date": "Date",
+      "medium": "Medium",
+      "dimensions": "Dimensions",
+      "description": "Description",
+      "provenance": "Provenance",
+      "exhibitions": "Exhibitions",
+      "literature": "Literature"
+    }
+  },
+  "persons": {
+    "title": "Persons",
+    "search": "Search persons",
+    "list": {
+      "empty": "No persons found",
+      "loading": "Loading persons..."
+    },
+    "detail": {
+      "biography": "Biography",
+      "artworks": "Artworks",
+      "exhibitions": "Exhibitions",
+      "publications": "Publications"
+    }
+  },
+  "search": {
+    "placeholder": "Search...",
+    "results": "Search Results",
+    "noResults": "No results found",
+    "suggestions": "Suggestions"
+  },
+  "favorites": {
+    "title": "Favorites",
+    "add": "Add to favorites",
+    "remove": "Remove from favorites",
+    "empty": "You haven't added any favorites yet",
+    "emptyDescription": "Browse the collection and add artworks to your favorites"
+  },
+  "sidebar": {
+    "library": "Library"
+  },
+  "footer": {
+    "copyright": "© 2025 Kunsthaus Zürich. All rights reserved.",
+    "privacy": "Privacy",
+    "terms": "Terms of Use",
+    "contact": "Contact"
+  }
+}

@@ -1,0 +1,27 @@
+.trigger {
+  color: var(--mantine-color-text);
+  transition: all 0.2s ease;
+}
+
+.trigger:hover {
+  background-color: var(--mantine-color-gray-1);
+  color: var(--mantine-color-primary-6);
+}
+
+.currentLocale {
+  background-color: var(--mantine-color-primary-0);
+  color: var(--mantine-color-primary-7);
+}
+
+.localeOption {
+  transition: background-color 0.2s ease;
+}
+
+.localeOption:hover {
+  background-color: var(--mantine-color-gray-1);
+}
+
+.flag {
+  font-size: 1.2em;
+  line-height: 1;
+}
