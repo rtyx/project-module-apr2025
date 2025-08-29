@@ -96,13 +96,13 @@ function logOperation(
 ) {
   switch (level) {
     case 'info':
-      esLogger.info(operation, context);
+      esLogger.info(context || {}, operation);
       break;
     case 'warn':
-      esLogger.warn(operation, context);
+      esLogger.warn(context || {}, operation);
       break;
     case 'error':
-      esLogger.error(operation, context);
+      esLogger.error(context || {}, operation);
       break;
   }
 }
