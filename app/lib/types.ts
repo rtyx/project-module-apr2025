@@ -215,7 +215,6 @@ export interface RawRef<TItem> {
 }
 
 export interface Per extends MongoDocument {
-  _id?: { $oid: string };
   Id: number;
   __lastModified: string;
 
