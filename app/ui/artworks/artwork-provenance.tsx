@@ -26,11 +26,27 @@ export function ArtworkProvenance({ ownership }: ArtworkProvenanceProps) {
             key={index}
             style={{
               fontSize: '0.875rem',
-              color: 'var(--mantine-color-gray-7)',
               marginBottom: '0.25rem',
             }}
           >
-            {entry.provenance}
+            <Text
+              span
+              size="sm"
+              c="gray.7"
+              darkHidden
+              style={{ whiteSpace: 'break-spaces' }}
+            >
+              {entry.provenance}
+            </Text>
+            <Text
+              span
+              size="sm"
+              c="gray.3"
+              lightHidden
+              style={{ whiteSpace: 'break-spaces' }}
+            >
+              {entry.provenance}
+            </Text>
             {entry.source && (
               <Text
                 size="xs"
