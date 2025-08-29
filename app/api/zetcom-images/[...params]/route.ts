@@ -5,9 +5,11 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ params: string[] }> }
 ) {
+  let pathParams: string[] | undefined;
   try {
     // Reconstruct the Zetcom URL path
-    const { params: pathParams } = await params;
+    const resolvedParams = await params;
+    pathParams = resolvedParams.params;
     const zetcomPath = pathParams.join('/');
 
     // Get Zetcom credentials from environment

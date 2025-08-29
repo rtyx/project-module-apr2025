@@ -1,4 +1,5 @@
 import { Client } from '@elastic/elasticsearch';
+import { esLogger } from '@/app/lib/logger';
 import type { ChunkDoc } from './types';
 
 export const ES_INDEX = 'khz-chunks';
@@ -93,13 +94,16 @@ function logOperation(
   operation: string,
   context?: Record<string, any>
 ) {
-  const timestamp = new Date().toISOString();
-  const logEntry = { timestamp, level, operation, ...context };
-
-  if (process.env.NODE_ENV === 'production') {
-    console.log(JSON.stringify(logEntry));
-  } else {
-    console.log(`[${level.toUpperCase()}] ${operation}:`, context || '');
+  switch (level) {
+    case 'info':
+      esLogger.info(operation, context);
+      break;
+    case 'warn':
+      esLogger.warn(operation, context);
+      break;
+    case 'error':
+      esLogger.error(operation, context);
+      break;
   }
 }
 
@@ -573,6 +577,6 @@ export async function forceRecreateIndex(dims: number): Promise<void> {
 
 // Legacy RRF function for backward compatibility (deprecated)
 export function rrfMerge(knn: any, bm25: any, k = 10): SearchResult[] {
-  console.warn('rrfMerge is deprecated, use weightedMerge instead');
+  esLogger.warn('rrfMerge is deprecated, use weightedMerge instead');
   return weightedMerge(knn, bm25, { maxResults: k });
 }
