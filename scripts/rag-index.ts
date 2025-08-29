@@ -1,5 +1,4 @@
 #!/usr/bin/env tsx
-/* eslint-disable no-console */
 /**
  * RAG Indexing Script
  *
@@ -14,10 +13,11 @@
  *   - EMBED_MODEL: OpenAI embedding model name
  *   - EMBED_DIMS: Embedding dimensions
  */
-import { buildArtworkChunks, buildPersonChunks } from '@/app/lib/rag/build-doc';
+import { buildArtworkDoc, buildPersonDoc } from '@/app/lib/rag/build-doc';
 import { OpenAIEmbeddings } from '@/app/lib/rag/embed';
 import { bulkUpsert, ensureIndex, refreshIndex } from '@/app/lib/rag/es';
 import type { Lang } from '@/app/lib/rag/types';
+import { scriptLogger } from '@/app/lib/logger';
 import 'dotenv/config';
 import { promises as fs } from 'fs';
 import { MongoClient } from 'mongodb';
@@ -96,7 +96,7 @@ async function exponentialBackoff<T>(
       OPENAI_MAX_DELAY
     );
 
-    console.log(
+    scriptLogger.warn(
       `Rate limited, retrying in ${Math.round(delayMs)}ms (attempt ${attempt}/${maxAttempts})`
     );
     await delay(delayMs);
@@ -120,7 +120,7 @@ async function pAll<T>(
         const result = await tasks[taskIndex]();
         ret.push(result);
       } catch (error: any) {
-        console.error(`Task ${taskIndex + 1} failed:`, error.message);
+        scriptLogger.error(`Task ${taskIndex + 1} failed:`, error.message);
         errors.push(error);
       }
     }
@@ -130,7 +130,7 @@ async function pAll<T>(
   await Promise.all(workers);
 
   if (errors.length > 0) {
-    console.warn(
+    scriptLogger.warn(
       `${errors.length} tasks failed, but continuing with remaining work`
     );
   }
@@ -210,7 +210,7 @@ async function processBatch(
 
     return { processed: withVec.length, success: true };
   } catch (error: any) {
-    console.error(`Batch processing failed:`, error.message);
+    scriptLogger.error(`Batch processing failed:`, error.message);
     return { processed: 0, success: false };
   }
 }
@@ -226,7 +226,7 @@ async function main() {
   );
 
   if (forceRecreate) {
-    console.log('🔄 Force recreating Elasticsearch index...');
+    scriptLogger.info('🔄 Force recreating Elasticsearch index...');
     await ensureIndex(embeddings.dims, true);
   } else {
     await ensureIndex(embeddings.dims);
@@ -237,12 +237,12 @@ async function main() {
   const startTime = new Date().toISOString();
 
   if (checkpoint) {
-    console.log(`Found checkpoint from ${checkpoint.lastRun}`);
-    console.log(`Resuming from phase: ${checkpoint.phase}`);
-    console.log(
+    scriptLogger.info(`Found checkpoint from ${checkpoint.lastRun}`);
+    scriptLogger.info(`Resuming from phase: ${checkpoint.phase}`);
+    scriptLogger.info(
       `Progress: ${checkpoint.totalProcessed} total, ${checkpoint.artworksProcessed} artworks, ${checkpoint.personsProcessed} persons`
     );
-    console.log(`Current batch: ${checkpoint.currentBatchIndex + 1}`);
+    scriptLogger.info(`Current batch: ${checkpoint.currentBatchIndex + 1}`);
   }
 
   const client = new MongoClient(MONGO_URL);
@@ -252,7 +252,7 @@ async function main() {
   const artworks = await db.collection('artworks').find().toArray();
   const persons = await db.collection('persons').find().toArray();
 
-  console.log(
+  scriptLogger.info(
     `Found ${artworks.length} artworks and ${persons.length} persons`
   );
 
@@ -278,7 +278,7 @@ async function main() {
     const phase = PHASES[i];
     const [type, lang] = phase.split('-') as [string, string];
 
-    console.log(`\n=== Processing ${phase} ===`);
+    scriptLogger.info(`\n=== Processing ${phase} ===`);
 
     // Reset batch index for new phase
     if (phase !== currentCheckpoint.phase) {
@@ -288,13 +288,13 @@ async function main() {
 
     let docs: any[];
     if (type === 'artworks') {
-      docs = artworks.flatMap(a => buildArtworkChunks(a, lang as Lang));
+      docs = artworks.flatMap(a => buildArtworkDoc(a, lang as Lang));
     } else {
-      docs = persons.flatMap(p => buildPersonChunks(p, lang as Lang));
+      docs = persons.flatMap(p => buildPersonDoc(p, lang as Lang));
     }
 
     const batches = chunk(docs, EMBED_BATCH);
-    console.log(
+    scriptLogger.info(
       `${docs.length} chunks → ${batches.length} batches @ ${EMBED_BATCH}/batch`
     );
 
@@ -305,7 +305,7 @@ async function main() {
       bi++
     ) {
       const batch = batches[bi];
-      console.log(
+      scriptLogger.info(
         `Processing batch ${bi + 1}/${batches.length} (${batch.length} chunks)`
       );
 
@@ -329,11 +329,11 @@ async function main() {
         // Save checkpoint
         await saveCheckpoint(currentCheckpoint);
 
-        console.log(
+        scriptLogger.info(
           `✓ Batch ${bi + 1} completed (+${result.processed}) - Total: ${currentCheckpoint.totalProcessed}`
         );
       } else {
-        console.log(`✗ Batch ${bi + 1} failed, continuing with next batch`);
+        scriptLogger.warn(`✗ Batch ${bi + 1} failed, continuing with next batch`);
         // Don't update batch index, retry this batch next time
         break;
       }
@@ -358,7 +358,7 @@ async function main() {
   // Clear checkpoint on completion
   try {
     await fs.unlink(CHECKPOINT_FILE);
-    console.log('\n✓ Checkpoint file cleared');
+    scriptLogger.info('\n✓ Checkpoint file cleared');
   } catch {
     // File doesn't exist, that's fine
   }
@@ -367,13 +367,13 @@ async function main() {
   await refreshIndex();
 
   await client.close();
-  console.log(`\n🎉 RAG index build complete!`);
-  console.log(`Total chunks processed: ${currentCheckpoint.totalProcessed}`);
-  console.log(`Artworks: ${currentCheckpoint.artworksProcessed}`);
-  console.log(`Persons: ${currentCheckpoint.personsProcessed}`);
+  scriptLogger.info(`\n🎉 RAG index build complete!`);
+  scriptLogger.info(`Total chunks processed: ${currentCheckpoint.totalProcessed}`);
+  scriptLogger.info(`Artworks: ${currentCheckpoint.artworksProcessed}`);
+  scriptLogger.info(`Persons: ${currentCheckpoint.personsProcessed}`);
 }
 
 main().catch(err => {
-  console.error('\n❌ Script failed:', err);
+  scriptLogger.error('\n❌ Script failed:', err);
   process.exit(1);
 });
