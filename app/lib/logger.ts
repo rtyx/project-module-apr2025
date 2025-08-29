@@ -28,5 +28,4 @@ export const personLogger = createModuleLogger('PERSON_BUILDER');
 export const ragLogger = createModuleLogger('RAG');
 export const apiLogger = createModuleLogger('API');
 export const scriptLogger = createModuleLogger('SCRIPT');
-export const validationLogger = createModuleLogger('VALIDATION');
 export const esLogger = createModuleLogger('ELASTICSEARCH');
