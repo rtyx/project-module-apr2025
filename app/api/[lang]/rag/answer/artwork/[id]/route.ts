@@ -83,15 +83,29 @@ async function handleNonRAGQuery(query: string, category: string, lang: string):
   
   switch (category) {
     case 'greeting':
-      const responses = lang === 'de' ? [
-        'Hallo! Wie kann ich Ihnen bei diesem Kunstwerk helfen?',
-        'Guten Tag! Was möchten Sie über dieses Werk wissen?',
-        'Hi! Ich beantworte gerne Ihre Fragen zu diesem Kunstwerk.',
-      ] : [
-        'Hello! How can I help you explore this artwork?',
-        'Hi there! What would you like to know about this piece?',
-        'Hey! I\'m here to answer your questions about this artwork.',
-      ];
+      // Check if it's a gratitude expression vs initial greeting
+      const isGratitude = /^(thanks?|thank you|danke|vielen dank)!?$/i.test(query.trim());
+      
+      const responses = isGratitude 
+        ? (lang === 'de' ? [
+            'Gern geschehen! Lassen Sie mich wissen, wenn Sie weitere Fragen haben.',
+            'Bitte schön! Ich helfe gerne weiter.',
+            'Sehr gerne! Zögern Sie nicht, weitere Fragen zu stellen.',
+          ] : [
+            'You\'re welcome! Feel free to ask if you have any other questions.',
+            'My pleasure! Let me know if there\'s anything else you\'d like to know.',
+            'Happy to help! Don\'t hesitate to ask more questions.',
+          ])
+        : (lang === 'de' ? [
+            'Hallo! Wie kann ich Ihnen bei diesem Kunstwerk helfen?',
+            'Guten Tag! Was möchten Sie über dieses Werk wissen?',
+            'Hi! Ich beantworte gerne Ihre Fragen zu diesem Kunstwerk.',
+          ] : [
+            'Hello! How can I help you explore this artwork?',
+            'Hi there! What would you like to know about this piece?',
+            'Hey! I\'m here to answer your questions about this artwork.',
+          ]);
+      
       return {
         answer: responses[Math.floor(Math.random() * responses.length)],
         citations: [],
