@@ -36,7 +36,7 @@ export function LanguageSwitcher() {
       </Menu.Target>
 
       <Menu.Dropdown>
-        <Menu.Label>Language / Sprache / Langue / Lingua</Menu.Label>
+        <Menu.Label>Language / Sprache</Menu.Label>
         
         {/* Current locale */}
         <Menu.Item

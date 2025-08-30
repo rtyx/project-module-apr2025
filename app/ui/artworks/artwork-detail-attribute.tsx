@@ -1,3 +1,6 @@
+'use client';
+
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { ArtworkDetailAttributeValue } from '@/app/ui/artworks/artwork-detail-attribute-value';
 import { Box, Text } from '@mantine/core';
 import { isArray } from 'is-what';
@@ -25,6 +28,8 @@ export function ArtworkDetailAttribute({
   queryParam?: string;
   persons?: number[];
 }) {
+  const { locale } = useTranslations();
+
   if (
     !value ||
     (typeof value === 'string' && value.length === 0) ||
@@ -67,7 +72,7 @@ export function ArtworkDetailAttribute({
                 <span key={index}>
                   {index > 0 && ', '}
                   <Link
-                    href={`/persons/${personId}`}
+                    href={`/${locale}/persons/${personId}`}
                     style={{ color: 'inherit', textDecoration: 'underline' }}
                   >
                     {part}
@@ -95,7 +100,7 @@ export function ArtworkDetailAttribute({
                 <span key={index}>
                   {index > 0 && ', '}
                   <Link
-                    href={`/persons/${personId}`}
+                    href={`/${locale}/persons/${personId}`}
                     style={{ color: 'inherit', textDecoration: 'underline' }}
                   >
                     {part}

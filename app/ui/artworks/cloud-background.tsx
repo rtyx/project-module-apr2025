@@ -1,5 +1,7 @@
 'use client';
 
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
+import { buildApiUrl } from '@/app/lib/utils/api-url';
 import { useMantineColorScheme } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import styles from './cloud-background.module.css';
@@ -28,6 +30,7 @@ export function CloudBackground({
   children,
 }: CloudBackgroundProps) {
   const { colorScheme } = useMantineColorScheme();
+  const { locale } = useTranslations();
   const [cloudBackgroundUrl, setCloudBackgroundUrl] = useState<string | null>(
     null
   );
@@ -42,7 +45,7 @@ export function CloudBackground({
         setIsLoading(true);
         setError(null);
 
-        const response = await fetch(`/api/cloud-backgrounds/${artworkId}`);
+        const response = await fetch(buildApiUrl(`cloud-backgrounds/${artworkId}`, locale));
 
         if (!response.ok) {
           throw new Error(
@@ -74,7 +77,7 @@ export function CloudBackground({
     return () => {
       cancelled = true;
     };
-  }, [artworkId]);
+  }, [artworkId, locale]);
 
   const finalOpacity = colorScheme === 'dark' ? opacity * 0.6 : opacity;
 

@@ -5,10 +5,12 @@ import { ArtworkCardArtwork } from './artwork-card';
 import Link from 'next/link';
 import styles from './artwork-table.module.css';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 
 export function ArtworkTable({ artworks }: { artworks: ArtworkCardArtwork[] }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const { locale } = useTranslations();
   const currentUrl = encodeURIComponent(
     pathname + '?' + searchParams.toString()
   );
@@ -24,7 +26,7 @@ export function ArtworkTable({ artworks }: { artworks: ArtworkCardArtwork[] }) {
     <Table.Tr key={artwork.id}>
       <Table.Td>
         <Link
-          href={`/app/%5Blang%5D/artworks/${artwork.id}?backUrl=${currentUrl}`}
+          href={`/${locale}/artworks/${artwork.id}?backUrl=${currentUrl}`}
           className={styles.link}
         >
           <Image
@@ -42,7 +44,7 @@ export function ArtworkTable({ artworks }: { artworks: ArtworkCardArtwork[] }) {
       </Table.Td>
       <Table.Td>
         <Link
-          href={`/app/%5Blang%5D/artworks/${artwork.id}?backUrl=${currentUrl}`}
+          href={`/${locale}/artworks/${artwork.id}?backUrl=${currentUrl}`}
           className={styles.link}
         >
           <Text lineClamp={2} title={artwork.title || 'Kein Titel'} fw={700}>

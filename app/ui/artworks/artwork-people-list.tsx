@@ -1,5 +1,8 @@
+'use client';
+
 import { Text } from '@mantine/core';
 import Link from 'next/link';
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import styles from './artwork-people-list.module.css';
 
 interface PersonItem {
@@ -14,6 +17,8 @@ interface ArtworkPeopleListProps {
 }
 
 export function ArtworkPeopleList({ people }: ArtworkPeopleListProps) {
+  const { locale } = useTranslations();
+
   if (!people || people.length === 0) {
     return null;
   }
@@ -28,7 +33,7 @@ export function ArtworkPeopleList({ people }: ArtworkPeopleListProps) {
           <span key={index}>
             {index > 0 && ', '}
             <Link
-              href={`/persons/${personId}`}
+              href={`/${locale}/persons/${personId}`}
               style={{
                 color: 'inherit',
                 textDecoration: 'none',

@@ -1,3 +1,6 @@
+'use client';
+
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import type { ContentDescriptionItem, Vocab } from '@/app/types/artwork';
 import { Chip, Group, Space, Text } from '@mantine/core';
 import Link from 'next/link';
@@ -9,6 +12,8 @@ interface ArtworkContentDescriptionsProps {
 export function ArtworkContentDescriptions({
   contentDescription,
 }: ArtworkContentDescriptionsProps) {
+  const { locale } = useTranslations();
+
   if (!contentDescription || contentDescription.length === 0) {
     return null;
   }
@@ -37,7 +42,7 @@ export function ArtworkContentDescriptions({
         {keywordItems.map((item, index) => (
           <Link
             key={`${item.id}-${index}`}
-            href={`/artworks?keywords=${encodeURIComponent(item.label)}`}
+            href={`/${locale}/artworks?keywords=${encodeURIComponent(item.label)}`}
             style={{ textDecoration: 'none' }}
           >
             <Chip

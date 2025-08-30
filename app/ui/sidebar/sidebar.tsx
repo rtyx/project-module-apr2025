@@ -22,7 +22,7 @@ import styles from './sidebar.module.css';
 
 export function Sidebar() {
   const { colorScheme } = useMantineColorScheme();
-  const { t } = useTranslations();
+  const { t, locale } = useTranslations();
   const [mounted, setMounted] = useState(false);
   const [searchModalOpened, setSearchModalOpened] = useState(false);
 
@@ -48,14 +48,14 @@ export function Sidebar() {
   }, []);
 
   const navigationLinks = [
-    { label: t('navigation.artworks', 'Sammlung'), href: '/artworks', icon: <IconPalette size={18} /> },
-    { label: t('navigation.persons', 'Personen'), href: '/persons', icon: <IconUsers size={18} /> },
+    { label: t('navigation.artworks', 'Sammlung'), href: `/${locale}/artworks`, icon: <IconPalette size={18} /> },
+    { label: t('navigation.persons', 'Personen'), href: `/${locale}/persons`, icon: <IconUsers size={18} /> },
   ];
 
   const libraryLinks = [
     {
       label: t('navigation.favorites', 'Favoriten'),
-      href: '/artworks/favorites',
+      href: `/${locale}/artworks/favorites`,
       icon: <IconHeart size={18} />,
     },
   ];

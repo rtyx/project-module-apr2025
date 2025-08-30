@@ -1,3 +1,6 @@
+'use client';
+
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import type { Person } from '@/app/types/person';
 import { Stack, Table, Text } from '@mantine/core';
 import Link from 'next/link';
@@ -7,6 +10,8 @@ interface PersonsTableProps {
 }
 
 export function PersonsTable({ persons }: PersonsTableProps) {
+  const { locale } = useTranslations();
+
   return (
     <Table>
       <Table.Thead>
@@ -19,7 +24,7 @@ export function PersonsTable({ persons }: PersonsTableProps) {
           <Table.Tr key={person.id} style={{ cursor: 'pointer' }}>
             <Table.Td>
               <Link
-                href={`/app/%5Blang%5D/persons/${person.id}`}
+                href={`/${locale}/persons/${person.id}`}
                 style={{
                   textDecoration: 'none',
                   color: 'inherit',

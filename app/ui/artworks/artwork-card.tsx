@@ -3,6 +3,7 @@
 import { Box, Group, Image, Text } from '@mantine/core';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { ArtworkArtisticMovement } from './artwork-artistic-movement';
 import styles from './artwork-card.module.css';
 import { FavoriteButton } from './favorite-button';
@@ -25,6 +26,7 @@ export function ArtworkCard({
 }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const { locale } = useTranslations();
 
   // Preserve all current search parameters in the backUrl
   const currentUrl = searchParams.toString()
@@ -34,7 +36,7 @@ export function ArtworkCard({
   return (
     <Box className={styles.cardContainer}>
       <Link
-        href={`/artworks/${artwork.id}?backUrl=${encodeURIComponent(currentUrl)}`}
+        href={`/${locale}/artworks/${artwork.id}?backUrl=${encodeURIComponent(currentUrl)}`}
         className={styles.link}
       >
         <Box className={styles.imageContainer}>

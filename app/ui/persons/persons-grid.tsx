@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import type { Person } from '@/app/types/person';
 import { Card, SimpleGrid, Stack, Text } from '@mantine/core';
 import Link from 'next/link';
@@ -9,12 +10,14 @@ interface PersonsGridProps {
 }
 
 export function PersonsGrid({ persons }: PersonsGridProps) {
+  const { locale } = useTranslations();
+
   return (
     <SimpleGrid cols={{ base: 1, sm: 2, md: 3, lg: 4 }} spacing="md">
       {persons.map(person => (
         <Link
           key={person.id}
-          href={`/app/%5Blang%5D/persons/${person.id}`}
+          href={`/${locale}/persons/${person.id}`}
           style={{ textDecoration: 'none', display: 'block' }}
         >
           <Card

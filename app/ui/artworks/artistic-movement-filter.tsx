@@ -1,3 +1,4 @@
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { useMovements } from '@/app/lib/hooks/use-cached-data';
 import { MultiSelect } from '@mantine/core';
 import { IconBrush } from '@tabler/icons-react';
@@ -11,7 +12,8 @@ export function ArtisticMovementFilter({
   value,
   onChange,
 }: ArtisticMovementFilterProps) {
-  const { data: movements, isLoading } = useMovements();
+  const { locale } = useTranslations();
+  const { data: movements, isLoading } = useMovements(locale);
 
   const options =
     movements?.data?.map((movement: any) => movement?.name).filter(Boolean) ||
