@@ -1,4 +1,5 @@
 import { apiLogger } from '@/app/lib/logger';
+import { Lang } from '@/app/lib/rag/types';
 import { transformPerson } from '@/app/lib/transforms/person-transform';
 import type { RawPersonData } from '@/app/types/person';
 import { getCollection } from '@/mongodb/config';
@@ -6,9 +7,9 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string, lang: string }> }
 ) {
-  const { id } = await params;
+  const { id, lang } = await params;
 
   try {
     // Validate the ID parameter
@@ -39,11 +40,11 @@ export async function GET(
     }
 
     // Transform the data using the clean models system
-    const cleanPerson = transformPerson(personData as RawPersonData);
+    const data = transformPerson(personData as RawPersonData, lang as Lang);
 
     return NextResponse.json({
       success: true,
-      data: cleanPerson,
+      data,
     });
   } catch (error) {
     apiLogger.error({ error, personId: id }, 'Error fetching person from MongoDB');
