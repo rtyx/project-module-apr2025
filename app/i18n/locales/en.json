@@ -51,6 +51,7 @@
       "loading": "Loading artworks..."
     },
     "detail": {
+      "loading": "Loading artwork...",
       "artist": "Artist",
       "title": "Title",
       "date": "Date",
@@ -59,7 +60,21 @@
       "description": "Description",
       "provenance": "Provenance",
       "exhibitions": "Exhibitions",
-      "literature": "Literature"
+      "literature": "Literature",
+      "noImage": "No image available",
+      "noTitle": "No title",
+      "onDisplay": "On display",
+      "notOnDisplay": "Not on display",
+      "furtherTitles": "Further titles",
+      "duration": "Duration",
+      "inventoryNumber": "Inventory number",
+      "creditline": "Creditline",
+      "signatureInscription": "Signature/Inscription",
+      "acquisitionYear": "Acquisition year",
+      "provenanceLiterature": "Literature (Provenance)",
+      "aboutProvenance": "About Provenance",
+      "generalLiterature": "Literature (General)",
+      "highResolutionView": "High-resolution view"
     }
   },
   "persons": {

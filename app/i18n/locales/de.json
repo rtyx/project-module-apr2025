@@ -51,6 +51,7 @@
       "loading": "Kunstwerke werden geladen..."
     },
     "detail": {
+      "loading": "Kunstwerk wird geladen...",
       "artist": "Künstler",
       "title": "Titel",
       "date": "Datum",
@@ -59,7 +60,21 @@
       "description": "Beschreibung",
       "provenance": "Provenienz",
       "exhibitions": "Ausstellungen",
-      "literature": "Literatur"
+      "literature": "Literatur",
+      "noImage": "Kein Bild verfügbar",
+      "noTitle": "Kein Titel",
+      "onDisplay": "Ausgestellt",
+      "notOnDisplay": "Nicht ausgestellt",
+      "furtherTitles": "Weitere Titel",
+      "duration": "Dauer",
+      "inventoryNumber": "Inventarnummer",
+      "creditline": "Creditline",
+      "signatureInscription": "Signatur/Inschrift",
+      "acquisitionYear": "Zugangsjahr",
+      "provenanceLiterature": "Literatur (Provenienz)",
+      "aboutProvenance": "Zur Provenienz",
+      "generalLiterature": "Literatur (allgemein)",
+      "highResolutionView": "Hochauflösende Ansicht"
     }
   },
   "persons": {
