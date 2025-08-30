@@ -5,15 +5,6 @@ const isRagDebug = process.env.RAG_DEBUG === '1';
 
 export const logger = pino({
   level: isDevelopment || isRagDebug ? 'debug' : 'info',
-  transport: isDevelopment ? {
-    target: 'pino-pretty',
-    options: {
-      colorize: true,
-      translateTime: 'HH:MM:ss',
-      ignore: 'pid,hostname',
-      singleLine: true,
-    },
-  } : undefined,
   formatters: {
     level: (label) => ({ level: label }),
   },
