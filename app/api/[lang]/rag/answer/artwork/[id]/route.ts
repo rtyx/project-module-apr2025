@@ -9,7 +9,7 @@ import type { Lang } from '../../../../../../lib/rag/types';
 
 export const runtime = 'nodejs';
 
-async function classifyQuery(query: string, lang: string, history?: Array<{ role: string; content: string }>): Promise<'greeting' | 'general_knowledge' | 'artwork_specific' | 'creative' | 'math'> {
+async function classifyQuery(query: string, lang: string, history?: Array<{ role: string; content: string }>): Promise<'greeting' | 'gratitude' | 'general_knowledge' | 'artwork_specific'> {
   try {
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
@@ -43,7 +43,7 @@ async function classifyQuery(query: string, lang: string, history?: Array<{ role
               properties: {
                 category: {
                   type: 'string',
-                  enum: ['greeting', 'general_knowledge', 'artwork_specific', 'creative', 'math'],
+                  enum: ['greeting', 'gratitude', 'general_knowledge', 'artwork_specific'],
                   description: 'greeting: hello, hi, thanks, casual conversation; general_knowledge: general art history, techniques, movements the LLM knows; artwork_specific: questions about this specific artwork needing database info; creative: write a poem about art, creative writing; math: calculations, numbers'
                 },
                 confidence: {
@@ -80,23 +80,13 @@ async function classifyQuery(query: string, lang: string, history?: Array<{ role
 async function handleNonRAGQuery(query: string, category: string, lang: string): Promise<any> {
   let systemPrompt = '';
   let maxTokens = 100;
-  
+  let responses: string[] = [];
+
   switch (category) {
     case 'greeting':
       // Check if it's a gratitude expression vs initial greeting
-      const isGratitude = /^(thanks?|thank you|danke|vielen dank)!?$/i.test(query.trim());
-      
-      const responses = isGratitude 
-        ? (lang === 'de' ? [
-            'Gern geschehen! Lassen Sie mich wissen, wenn Sie weitere Fragen haben.',
-            'Bitte schön! Ich helfe gerne weiter.',
-            'Sehr gerne! Zögern Sie nicht, weitere Fragen zu stellen.',
-          ] : [
-            'You\'re welcome! Feel free to ask if you have any other questions.',
-            'My pleasure! Let me know if there\'s anything else you\'d like to know.',
-            'Happy to help! Don\'t hesitate to ask more questions.',
-          ])
-        : (lang === 'de' ? [
+    
+        responses = (lang === 'de' ? [
             'Hallo! Wie kann ich Ihnen bei diesem Kunstwerk helfen?',
             'Guten Tag! Was möchten Sie über dieses Werk wissen?',
             'Hi! Ich beantworte gerne Ihre Fragen zu diesem Kunstwerk.',
@@ -110,6 +100,23 @@ async function handleNonRAGQuery(query: string, category: string, lang: string):
         answer: responses[Math.floor(Math.random() * responses.length)],
         citations: [],
         used: { lang, k: 0, ctxBudget: 0, recall: 0, model: 'greeting-handler' }
+      };
+      
+    case 'gratitude':
+      responses = (lang === 'de' ? [
+        'Gern geschehen! Ich helfe gerne weiter.',
+        'Bitte schön! Ich helfe gerne weiter.',
+        'Sehr gerne! Zögern Sie nicht, weitere Fragen zu stellen.',
+      ] : [
+        'You\'re welcome! Feel free to ask if you have any other questions.',
+        'My pleasure! Let me know if there\'s anything else you\'d like to know.',
+        'Happy to help! Don\'t hesitate to ask more questions.',
+      ]);
+
+      return {
+        answer: responses[Math.floor(Math.random() * responses.length)],
+        citations: [],
+        used: { lang, k: 0, ctxBudget: 0, recall: 0, model: 'gratitude-handler' }
       };
       
     case 'general_knowledge':
