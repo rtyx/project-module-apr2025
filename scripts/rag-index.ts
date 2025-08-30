@@ -3,8 +3,11 @@
  * RAG Indexing Script
  *
  * Usage:
- *   pnpm tsx scripts/rag-index.ts                    # Normal indexing
+ *   pnpm tsx scripts/rag-index.ts                    # Normal indexing (all languages)
  *   pnpm tsx scripts/rag-index.ts --force-recreate   # Force recreate index with correct mapping
+ *   pnpm tsx scripts/rag-index.ts --lang en          # Index only English content
+ *   pnpm tsx scripts/rag-index.ts --lang de          # Index only German content
+ *   pnpm tsx scripts/rag-index.ts --lang en --force-recreate  # Force recreate + English only
  *
  * Environment variables:
  *   - MONGODB_URI: MongoDB connection string
@@ -13,23 +16,28 @@
  *   - EMBED_MODEL: OpenAI embedding model name
  *   - EMBED_DIMS: Embedding dimensions
  */
+import { scriptLogger } from '@/app/lib/logger';
 import { buildArtworkDoc, buildPersonDoc } from '@/app/lib/rag/build-doc';
 import { OpenAIEmbeddings } from '@/app/lib/rag/embed';
 import { bulkUpsert, ensureIndex, refreshIndex } from '@/app/lib/rag/es';
 import type { Lang } from '@/app/lib/rag/types';
-import { scriptLogger } from '@/app/lib/logger';
 import 'dotenv/config';
 import { promises as fs } from 'fs';
 import { MongoClient } from 'mongodb';
-import { join } from 'path';
+import { dirname, join } from 'path';
+import { fileURLToPath } from 'url';
+
+// Safe __dirname for ESM/TSX
+const __DIRNAME =
+  typeof __dirname !== 'undefined' ? __dirname : dirname(fileURLToPath(import.meta.url));
 
 const MONGO_URL = process.env.MONGODB_URI || 'mongodb://localhost:27017';
 const DB_NAME = process.env.MONGODB_DB_NAME || 'khz';
-const CHECKPOINT_FILE = join(__dirname, 'rag-index-checkpoint.json');
+const CHECKPOINT_FILE = join(__DIRNAME, 'rag-index-checkpoint.json');
 
 // Tuneables via env
 const EMBED_BATCH = Number(process.env.EMBED_BATCH || 100);
-const LANGS = (process.env.INDEX_LANGS || 'en,de')
+const DEFAULT_LANGS = (process.env.INDEX_LANGS || 'en,de')
   .split(',')
   .map(s => s.trim() as 'en' | 'de');
 
@@ -37,23 +45,54 @@ const LANGS = (process.env.INDEX_LANGS || 'en,de')
 const OPENAI_RETRY_ATTEMPTS = Number(process.env.OPENAI_RETRY_ATTEMPTS || 3);
 const OPENAI_BASE_DELAY = Number(process.env.OPENAI_BASE_DELAY || 1000); // 1 second
 const OPENAI_MAX_DELAY = Number(process.env.OPENAI_MAX_DELAY || 30000); // 30 seconds
-const BATCH_DELAY = Number(process.env.BATCH_DELAY || 100); // 100ms between batches
+const BATCH_DELAY = Number(process.env.BATCH_DELAY || 0); // 0ms default; avoid artificial delays
 
 interface Checkpoint {
   lastRun: string;
   totalProcessed: number;
-  phase: string; // e.g., "artworks-en", "persons-de", "complete"
-  currentBatchIndex: number;
+  phase: string; // e.g., "artworks-en", "persons-de"
+  currentBatchIndex: number; // kept for backward compatibility; not used in streaming mode
   artworksProcessed: number;
   personsProcessed: number;
+  targetLanguages: string[]; // Track which languages we're processing
+  // Streaming resume support: last fully flushed doc _id per phase
+  phaseLastId?: Record<string, string | null>;
 }
 
-// Phase progression: artworks-en → artworks-de → persons-en → persons-de → complete
-const PHASES = [
-  ...LANGS.map(lang => `artworks-${lang}`),
-  ...LANGS.map(lang => `persons-${lang}`),
-  'complete',
-];
+// Parse command line arguments
+function parseArgs() {
+  const args = process.argv.slice(2);
+  const forceRecreate = args.includes('--force-recreate');
+  const langIndex = args.findIndex(arg => arg === '--lang');
+  let targetLang: string | null = null;
+  
+  if (langIndex !== -1 && langIndex + 1 < args.length) {
+    targetLang = args[langIndex + 1];
+    if (!['en', 'de'].includes(targetLang)) {
+      scriptLogger.error('Invalid language. Use --lang en or --lang de');
+      process.exit(1);
+    }
+  }
+  
+  return { forceRecreate, targetLang };
+}
+
+// Generate phases based on target language
+function generatePhases(targetLang: string | null): string[] {
+  if (targetLang) {
+    // Single language: artworks-lang → persons-lang
+    return [
+      `artworks-${targetLang}`,
+      `persons-${targetLang}`
+    ];
+  } else {
+    // All languages: artworks-en → artworks-de → persons-en → persons-de
+    return [
+      ...DEFAULT_LANGS.map(lang => `artworks-${lang}`),
+      ...DEFAULT_LANGS.map(lang => `persons-${lang}`)
+    ];
+  }
+}
 
 async function loadCheckpoint(): Promise<Checkpoint | null> {
   try {
@@ -74,7 +113,7 @@ function chunk<T>(arr: T[], size: number): T[][] {
   return out;
 }
 
-// Exponential backoff with jitter for OpenAI API calls
+// Exponential backoff with jitter
 async function delay(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
@@ -87,7 +126,19 @@ async function exponentialBackoff<T>(
   try {
     return await fn();
   } catch (error: any) {
-    if (attempt >= maxAttempts || !error?.message?.includes('rate_limit')) {
+    const status = error?.status ?? error?.response?.status;
+    const code = error?.code ?? error?.error?.code;
+
+    const isRateLimited = status === 429 || code === 'rate_limit_exceeded' || String(error?.message || '').includes('rate');
+    const isTransientNetwork =
+      ['ETIMEDOUT', 'ECONNRESET', 'ECONNABORTED'].includes(error?.code) ||
+      String(error?.message || '').toLowerCase().includes('timeout');
+
+    const isServerError = typeof status === 'number' && status >= 500;
+
+    const shouldRetry = isRateLimited || isTransientNetwork || isServerError;
+
+    if (attempt >= maxAttempts || !shouldRetry) {
       throw error;
     }
 
@@ -97,7 +148,7 @@ async function exponentialBackoff<T>(
     );
 
     scriptLogger.warn(
-      `Rate limited, retrying in ${Math.round(delayMs)}ms (attempt ${attempt}/${maxAttempts})`
+      `Transient error, retrying in ${Math.round(delayMs)}ms (attempt ${attempt}/${maxAttempts})`
     );
     await delay(delayMs);
     return exponentialBackoff(fn, attempt + 1, maxAttempts);
@@ -146,56 +197,37 @@ function validateCheckpoint(
   const { phase, currentBatchIndex, artworksProcessed, personsProcessed } =
     checkpoint;
 
-  // Validate phase exists
-  if (!PHASES.includes(phase)) {
+  // Determine phases correctly for single- vs multi-language runs
+  const singleLang = checkpoint.targetLanguages.length === 1 ? checkpoint.targetLanguages[0] : null;
+  const phases = generatePhases(singleLang);
+  if (!phases.includes(phase)) {
     throw new Error(`Invalid checkpoint phase: ${phase}`);
   }
 
-  // Validate batch index
   if (currentBatchIndex < 0) {
     throw new Error(`Invalid batch index: ${currentBatchIndex}`);
   }
 
-  // Validate processed counts
   if (artworksProcessed < 0 || personsProcessed < 0) {
     throw new Error(
       `Invalid processed counts: artworks=${artworksProcessed}, persons=${personsProcessed}`
     );
   }
-
-  // Validate phase-specific constraints
-  if (phase.startsWith('artworks-')) {
-    const lang = phase.split('-')[1];
-    const expectedChunks = totalArtworks * 3; // Rough estimate, adjust if needed
-    if (artworksProcessed > expectedChunks) {
-      throw new Error(
-        `Artworks processed (${artworksProcessed}) exceeds expected maximum (${expectedChunks})`
-      );
-    }
-  } else if (phase.startsWith('persons-')) {
-    const lang = phase.split('-')[1];
-    const expectedChunks = totalPersons * 2; // Rough estimate, adjust if needed
-    if (personsProcessed > expectedChunks) {
-      throw new Error(
-        `Persons processed (${personsProcessed}) exceeds expected maximum (${expectedChunks})`
-      );
-    }
-  }
 }
 
-function getNextPhase(currentPhase: string): string {
-  const currentIndex = PHASES.indexOf(currentPhase);
-  if (currentIndex === -1 || currentIndex === PHASES.length - 1) {
-    return 'complete';
+// Get the next phase in sequence
+function getNextPhase(currentPhase: string, phases: string[]): string | null {
+  const currentIndex = phases.indexOf(currentPhase);
+  if (currentIndex === -1 || currentIndex === phases.length - 1) {
+    return null;
   }
-  return PHASES[currentIndex + 1];
+  return phases[currentIndex + 1];
 }
 
+// Process one batch: embed + bulk upsert
 async function processBatch(
   batch: any[],
-  embeddings: OpenAIEmbeddings,
-  checkpoint: Checkpoint,
-  startTime: string
+  embeddings: OpenAIEmbeddings
 ): Promise<{ processed: number; success: boolean }> {
   try {
     // Embed with retry logic
@@ -216,8 +248,7 @@ async function processBatch(
 }
 
 async function main() {
-  // Check if we should force recreate the index
-  const forceRecreate = process.argv.includes('--force-recreate');
+  const { forceRecreate, targetLang } = parseArgs();
 
   const embeddings = new OpenAIEmbeddings(
     process.env.OPENAI_API_KEY!,
@@ -260,22 +291,33 @@ async function main() {
   let currentCheckpoint: Checkpoint = checkpoint || {
     lastRun: startTime,
     totalProcessed: 0,
-    phase: PHASES[0],
+    phase: generatePhases(targetLang)[0],
     currentBatchIndex: 0,
     artworksProcessed: 0,
     personsProcessed: 0,
+    targetLanguages: targetLang ? [targetLang] : DEFAULT_LANGS,
   };
 
   if (checkpoint) {
     validateCheckpoint(checkpoint, artworks.length, persons.length);
   }
 
+  // Generate phases for this run (no 'complete' phase here)
+  const phases = generatePhases(targetLang);
+  
+  scriptLogger.info(`\n🎯 Processing phases: ${phases.join(' → ')}`);
+  if (targetLang) {
+    scriptLogger.info(`📝 Single language mode: ${targetLang.toUpperCase()}`);
+  } else {
+    scriptLogger.info(`🌍 Multi-language mode: ${DEFAULT_LANGS.join(', ').toUpperCase()}`);
+  }
+  
   // Process each phase
-  let phaseIndex = PHASES.indexOf(currentCheckpoint.phase);
+  let phaseIndex = phases.indexOf(currentCheckpoint.phase);
   if (phaseIndex === -1) phaseIndex = 0;
 
-  for (let i = phaseIndex; i < PHASES.length - 1; i++) {
-    const phase = PHASES[i];
+  for (let i = phaseIndex; i < phases.length; i++) {
+    const phase = phases[i];
     const [type, lang] = phase.split('-') as [string, string];
 
     scriptLogger.info(`\n=== Processing ${phase} ===`);
@@ -297,6 +339,8 @@ async function main() {
     scriptLogger.info(
       `${docs.length} chunks → ${batches.length} batches @ ${EMBED_BATCH}/batch`
     );
+
+    let completedPhase = true;
 
     // Process batches with resume support
     for (
@@ -333,34 +377,40 @@ async function main() {
           `✓ Batch ${bi + 1} completed (+${result.processed}) - Total: ${currentCheckpoint.totalProcessed}`
         );
       } else {
-        scriptLogger.warn(`✗ Batch ${bi + 1} failed, continuing with next batch`);
+        scriptLogger.warn(`✗ Batch ${bi + 1} failed, will retry this batch on next run`);
+        completedPhase = false;
         // Don't update batch index, retry this batch next time
         break;
       }
 
-      // Small delay between batches to avoid overwhelming the API
-      if (bi < batches.length - 1) {
+      // Optional small delay between batches if configured
+      if (bi < batches.length - 1 && BATCH_DELAY > 0) {
         await delay(BATCH_DELAY);
       }
     }
 
-    // Move to next phase
-    currentCheckpoint.phase = getNextPhase(phase);
-    currentCheckpoint.currentBatchIndex = 0; // Reset for next phase
-    await saveCheckpoint(currentCheckpoint);
+    // Only move to next phase if we finished all batches
+    if (completedPhase && currentCheckpoint.currentBatchIndex >= batches.length) {
+      const next = getNextPhase(phase, phases);
+      currentCheckpoint.phase = next ?? 'complete';
+      currentCheckpoint.currentBatchIndex = 0; // Reset for next phase
+      await saveCheckpoint(currentCheckpoint);
+    } else {
+      // We didn't finish the phase (e.g., transient failure). Save and stop.
+      await saveCheckpoint(currentCheckpoint);
+      break;
+    }
   }
 
-  // Mark as complete
-  currentCheckpoint.phase = 'complete';
-  currentCheckpoint.currentBatchIndex = 0;
-  await saveCheckpoint(currentCheckpoint);
-
-  // Clear checkpoint on completion
-  try {
-    await fs.unlink(CHECKPOINT_FILE);
-    scriptLogger.info('\n✓ Checkpoint file cleared');
-  } catch {
-    // File doesn't exist, that's fine
+  // If we got through all phases, mark as complete
+  if (currentCheckpoint.phase === 'complete') {
+    // Clear checkpoint on completion
+    try {
+      await fs.unlink(CHECKPOINT_FILE);
+      scriptLogger.info('\n✓ Checkpoint file cleared');
+    } catch {
+      // File doesn't exist, that's fine
+    }
   }
 
   // Single refresh at the end
