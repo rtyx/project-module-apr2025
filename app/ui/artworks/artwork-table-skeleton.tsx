@@ -1,31 +1,6 @@
 import { Skeleton, Table } from '@mantine/core';
 
 export function ArtworkTableSkeleton() {
-  const rows = Array.from({ length: 6 }).map((_, index) => (
-    <Table.Tr key={index}>
-      <Table.Td>
-        <Skeleton height={100} width={100} radius="md" />
-      </Table.Td>
-      <Table.Td>
-        <Skeleton height={20} width="80%" />
-        <Skeleton height={16} width="60%" mt={4} />
-      </Table.Td>
-      <Table.Td>
-        <Skeleton height={16} width="70%" />
-        <Skeleton height={16} width="50%" mt={4} />
-      </Table.Td>
-      <Table.Td>
-        <Skeleton height={16} width="40%" />
-      </Table.Td>
-      <Table.Td>
-        <Skeleton height={16} width="60%" />
-      </Table.Td>
-      <Table.Td>
-        <Skeleton height={20} width={80} />
-      </Table.Td>
-    </Table.Tr>
-  ));
-
   return (
     <Table>
       <Table.Thead>
@@ -38,7 +13,32 @@ export function ArtworkTableSkeleton() {
           <Table.Th>Inventarnummer</Table.Th>
         </Table.Tr>
       </Table.Thead>
-      <Table.Tbody>{rows}</Table.Tbody>
+      <Table.Tbody>
+        {Array.from({ length: 6 }).map((_, index) => (
+          <Table.Tr key={index}>
+            <Table.Td>
+              <Skeleton height={100} width={100} radius="md" />
+            </Table.Td>
+            <Table.Td>
+              <Skeleton height={20} width="80%" />
+              <Skeleton height={16} width="60%" mt={4} />
+            </Table.Td>
+            <Table.Td>
+              <Skeleton height={16} width="70%" />
+              <Skeleton height={16} width="50%" mt={4} />
+            </Table.Td>
+            <Table.Td>
+              <Skeleton height={16} width="40%" />
+            </Table.Td>
+            <Table.Td>
+              <Skeleton height={16} width="60%" />
+            </Table.Td>
+            <Table.Td>
+              <Skeleton height={20} width={80} />
+            </Table.Td>
+          </Table.Tr>
+        ))}
+      </Table.Tbody>
     </Table>
   );
 }
