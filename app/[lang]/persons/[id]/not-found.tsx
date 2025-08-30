@@ -12,7 +12,7 @@ export default function NotFound() {
           <Text size="lg" c="dimmed" ta="center" maw={400}>
             The person you're looking for doesn't exist or has been removed.
           </Text>
-          <Button component={Link} href="/persons" variant="filled">
+          <Button component={Link} href="../" variant="filled">
             Back to Persons
           </Button>
         </Stack>

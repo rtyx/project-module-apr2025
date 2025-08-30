@@ -18,6 +18,7 @@ import { notFound } from 'next/navigation';
 interface PersonPageProps {
   params: Promise<{
     id: string;
+    lang: string;
   }>;
 }
 
@@ -25,7 +26,7 @@ export async function generateMetadata({
   params,
 }: PersonPageProps): Promise<Metadata> {
   try {
-    const { id } = await params;
+    const { id, lang } = await params;
     const artistId = parseInt(id);
 
     if (isNaN(artistId)) {
@@ -34,7 +35,7 @@ export async function generateMetadata({
 
     // Fetch person data for metadata
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/persons/${artistId}`,
+      `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/${lang}/persons/${artistId}`,
       {
         cache: 'no-store',
       }
@@ -61,8 +62,8 @@ export async function generateMetadata({
 }
 
 export default async function PersonPage({ params }: PersonPageProps) {
+  const { id, lang } = await params;
   try {
-    const { id } = await params;
     const artistId = parseInt(id);
 
     if (isNaN(artistId)) {
@@ -71,7 +72,7 @@ export default async function PersonPage({ params }: PersonPageProps) {
 
     // Fetch data from the API endpoint
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/persons/${artistId}`,
+      `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/${lang}/persons/${artistId}`,
       {
         cache: 'no-store',
       }
@@ -95,7 +96,7 @@ export default async function PersonPage({ params }: PersonPageProps) {
       <Container size="xl">
         <Stack gap="lg">
           {/* Back button */}
-          <BackButton href="/persons" />
+          <BackButton href={`/${lang}/persons`} />
 
           {/* Person header */}
           <Group justify="space-between" align="flex-start">
