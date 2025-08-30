@@ -74,6 +74,14 @@ export interface ArtworkSections {
   provenance?: string;
   /** Entities extracted from provenance text */
   provEntities?: string[];
+  /** Literature and bibliography */
+  literature?: string;
+  /** Content description: artistic style, keywords, subjects */
+  contentDescription?: string;
+  /** Current location and exhibition information */
+  currentLocation?: string;
+  /** Object group and related artworks */
+  objectGroup?: string;
 }
 
 /**
@@ -173,3 +181,4 @@ export type { ChunkDoc, Lang } from '../types';
 /** Re-export raw data types from their canonical locations */
 export type { RawArtworkData } from '../../../types/artwork';
 export type { RawPersonData } from '../../../types/person';
+

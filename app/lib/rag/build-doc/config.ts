@@ -61,5 +61,13 @@ export const SECTION_BOOST_CONFIG = {
   bio: 1.3,
   /** Standard: associated works */
   works: 1.1,
+  /** Literature and bibliography */
+  literature: 1.4,
+  /** Content description and artistic analysis */
+  'content-description': 1.3,
+  /** Current location and exhibition info */
+  'current-location': 1.2,
+  /** Object group and related artworks */
+  'object-group': 1.1,
 } as const;
 

@@ -207,6 +207,46 @@ export function buildArtworkDocument(artwork: Artwork): InternalChunkDoc[] {
       }
     }
 
+    // Create literature chunks
+    if (sections.literature) {
+      const literatureChunks = createArtworkTextChunks({
+        section: 'literature',
+        text: sections.literature,
+        priority: DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
+      });
+      chunks.push(...literatureChunks);
+    }
+
+    // Create content description chunks
+    if (sections.contentDescription) {
+      const contentDescChunks = createArtworkTextChunks({
+        section: 'content-description',
+        text: sections.contentDescription,
+        priority: DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
+      });
+      chunks.push(...contentDescChunks);
+    }
+
+    // Create current location chunks
+    if (sections.currentLocation) {
+      const locationChunks = createArtworkTextChunks({
+        section: 'current-location',
+        text: sections.currentLocation,
+        priority: DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
+      });
+      chunks.push(...locationChunks);
+    }
+
+    // Create object group chunks
+    if (sections.objectGroup) {
+      const objectGroupChunks = createArtworkTextChunks({
+        section: 'object-group',
+        text: sections.objectGroup,
+        priority: DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
+      });
+      chunks.push(...objectGroupChunks);
+    }
+
     // Apply boost factors to all chunks
     chunks.forEach(chunk => {
       if (chunk.section && chunk.section in SECTION_BOOST_CONFIG) {
