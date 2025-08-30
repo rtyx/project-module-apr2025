@@ -1,12 +1,125 @@
 import 'dotenv/config';
 import { NextRequest } from 'next/server';
 import { getCollection } from '../../../../../../../mongodb/config';
+import { apiLogger } from '../../../../../../lib/logger';
 import { answerRag, rewriteQuery } from '../../../../../../lib/rag/answer-core';
 import { ES_INDEX, esClient } from '../../../../../../lib/rag/es';
+import { chatComplete } from '../../../../../../lib/rag/llm';
 import type { Lang } from '../../../../../../lib/rag/types';
-import { apiLogger } from '../../../../../../lib/logger';
 
 export const runtime = 'nodejs';
+
+async function classifyQuery(query: string, lang: string, history?: Array<{ role: string; content: string }>): Promise<'greeting' | 'general_knowledge' | 'artwork_specific' | 'creative' | 'math'> {
+  try {
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: 'gpt-4o-mini',
+        messages: [
+          {
+            role: 'system',
+            content: 'Classify the user query into one of these categories. The user is viewing a specific artwork page, so be conservative - when in doubt, choose artwork_specific to show information about this particular artwork.',
+          },
+          // Add conversation history for context
+          ...(history || []).slice(-2).map(turn => ({ 
+            role: turn.role as 'user' | 'assistant', 
+            content: turn.content.substring(0, 200) // Truncate to save tokens
+          })),
+          {
+            role: 'user',
+            content: query,
+          },
+        ],
+        functions: [
+          {
+            name: 'classify_query',
+            description: 'Classify the user query based on what type of response it needs',
+            parameters: {
+              type: 'object',
+              properties: {
+                category: {
+                  type: 'string',
+                  enum: ['greeting', 'general_knowledge', 'artwork_specific', 'creative', 'math'],
+                  description: 'greeting: hello, hi, thanks, casual conversation; general_knowledge: general art history, techniques, movements the LLM knows; artwork_specific: questions about this specific artwork needing database info; creative: write a poem about art, creative writing; math: calculations, numbers'
+                },
+                confidence: {
+                  type: 'number',
+                  description: 'Confidence score 0-1'
+                }
+              },
+              required: ['category', 'confidence']
+            }
+          }
+        ],
+        function_call: { name: 'classify_query' },
+        temperature: 0.1,
+      }),
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      const functionCall = data.choices[0]?.message?.function_call;
+      if (functionCall) {
+        const args = JSON.parse(functionCall.arguments);
+        return args.category;
+      }
+    }
+  } catch (error) {
+    console.warn('Query classification failed:', error);
+  }
+  
+  // Fallback to simple detection
+  const greetings = /^(hello|hi|hey|thanks|thank you|good morning|good afternoon|good evening)!?$/i;
+  return greetings.test(query.trim()) ? 'greeting' : 'artwork_specific';
+}
+
+async function handleNonRAGQuery(query: string, category: string, lang: string): Promise<any> {
+  let systemPrompt = '';
+  let maxTokens = 100;
+  
+  switch (category) {
+    case 'greeting':
+      const responses = lang === 'de' ? [
+        'Hallo! Wie kann ich Ihnen bei diesem Kunstwerk helfen?',
+        'Guten Tag! Was möchten Sie über dieses Werk wissen?',
+        'Hi! Ich beantworte gerne Ihre Fragen zu diesem Kunstwerk.',
+      ] : [
+        'Hello! How can I help you explore this artwork?',
+        'Hi there! What would you like to know about this piece?',
+        'Hey! I\'m here to answer your questions about this artwork.',
+      ];
+      return {
+        answer: responses[Math.floor(Math.random() * responses.length)],
+        citations: [],
+        used: { lang, k: 0, ctxBudget: 0, recall: 0, model: 'greeting-handler' }
+      };
+      
+    case 'general_knowledge':
+      systemPrompt = lang === 'de' 
+        ? 'Du bist ein Kunstexperte. Beantworte allgemeine Kunstfragen basierend auf deinem Wissen.'
+        : 'You are an art expert. Answer general art questions using your knowledge.';
+      maxTokens = 300;
+      break;
+  }
+  
+  const answer = await chatComplete([
+    { role: 'system', content: systemPrompt },
+    { role: 'user', content: query }
+  ], {
+    model: process.env.LLM_MODEL || 'gpt-4o-mini',
+    max_output_tokens: maxTokens,
+  });
+
+  return {
+    answer,
+    citations: [],
+    used: { lang, k: 0, ctxBudget: 0, recall: 0, model: `${category}-handler` }
+  };
+}
 
 function pickLang(req: NextRequest, bodyLang?: Lang): Lang {
   if (bodyLang === 'de' || bodyLang === 'en') return bodyLang;
@@ -89,11 +202,21 @@ export async function POST(
       });
 
     const lang = pickLang(req, body?.lang);
+    const history = body?.history || [];
+
+    // Classify query to determine if RAG is needed
+    const queryCategory = await classifyQuery(q, lang, history);
+    
+    // Handle non-RAG queries directly
+    if (queryCategory !== 'artwork_specific') {
+      const result = await handleNonRAGQuery(q, queryCategory, lang);
+      return Response.json(result);
+    }
+
     const k = Number.isFinite(body?.k) ? body.k : undefined;
     const maxContextTokens = Number.isFinite(body?.maxContextTokens)
       ? body.maxContextTokens
       : undefined;
-    const history = body?.history || [];
 
     // Look up the artwork to find linked person IDs
     const numId = Number(id);
