@@ -1,3 +1,4 @@
+import { buildApiUrl } from '@/app/lib/utils/api-url';
 import { useQuery } from '@tanstack/react-query';
 
 export type RagFilters = Partial<{
@@ -26,16 +27,18 @@ export function useRag(
     lang?: 'en' | 'de';
     filters?: RagFilters;
     enabled?: boolean;
+    locale?: string;
   }
 ) {
   const k = opts?.k ?? 8;
   const enabled = (opts?.enabled ?? true) && !!query?.trim();
+  const locale = opts?.locale ?? 'de';
 
   return useQuery({
-    queryKey: ['rag', query, k, opts?.lang, opts?.filters],
+    queryKey: ['rag', query, k, opts?.lang, opts?.filters, locale],
     enabled,
     queryFn: async () => {
-      const res = await fetch('/api/rag/query', {
+      const res = await fetch(buildApiUrl('rag/query', locale), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
