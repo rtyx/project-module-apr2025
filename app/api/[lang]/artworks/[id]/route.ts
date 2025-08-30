@@ -1,14 +1,15 @@
+import { apiLogger } from '@/app/lib/logger';
+import { Lang } from '@/app/lib/rag/types';
 import { transformArtwork } from '@/app/lib/transforms/artwork-transform';
 import type { Obj } from '@/app/lib/types';
 import { getCollection } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
-import { apiLogger } from '@/app/lib/logger';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string, lang: string }> }
 ) {
-  const { id } = await params;
+  const { id, lang } = await params;
 
   try {
     // Validate the ID parameter
@@ -39,10 +40,6 @@ export async function GET(
     }
 
     try {
-      // Extract preferred language from request headers or default to 'de'
-      const acceptLanguage = request.headers.get('accept-language');
-      const preferredLang = acceptLanguage?.toLowerCase().includes('en') ? 'en' : 'de';
-      
       // Convert MongoDB ObjectId to expected format for transformation
       const objData = {
         ...rawData,
@@ -50,11 +47,11 @@ export async function GET(
       } as any; // Cast to any to handle type compatibility between MongoDB and RawArtworkData
       
       // Transform the data using the artwork transformation system
-      const cleanArtwork = transformArtwork(objData, preferredLang);
+      const data = transformArtwork(objData, lang as Lang);
 
       return NextResponse.json({
         success: true,
-        data: cleanArtwork
+        data
       });
       
     } catch (transformError) {
