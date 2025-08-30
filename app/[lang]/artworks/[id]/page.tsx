@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Box,
   Code,
@@ -10,7 +12,9 @@ import {
 } from '@mantine/core';
 import { IconEye, IconEyeOff } from '@tabler/icons-react';
 import { notFound } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { ArtworkChatContainer } from '@/app/ui/artworks/artwork-chat-container';
 import { ArtworkContentDescriptions } from '@/app/ui/artworks/artwork-content-descriptions';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
@@ -24,33 +28,65 @@ import { BackButton } from '@/app/ui/button';
 import styles from './artwork-detail.module.css';
 
 interface PageProps {
-  params: Promise<{ id: string }>;
+  params: Promise<{ id: string, lang: string }>;
   searchParams: Promise<{ backUrl?: string }>;
 }
 
-export default async function ArtworkDetail({
+export default function ArtworkDetail({
   params,
   searchParams,
 }: PageProps) {
-  const { id } = await params;
-  const { backUrl = '/artworks' } = await searchParams;
+  const { t } = useTranslations();
+  const [artwork, setArtwork] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
-  // Fetch artwork data server-side
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/artworks/${id}`
-  );
+  useEffect(() => {
+    async function fetchArtwork() {
+      try {
+        const resolvedParams = await params;
+        const resolvedSearchParams = await searchParams;
+        const { id, lang } = resolvedParams;
+        const { backUrl = '/artworks' } = resolvedSearchParams;
 
-  if (!response.ok) {
+        // Fetch artwork data
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/${lang}/artworks/${id}`
+        );
+
+        if (!response.ok) {
+          setError(true);
+          return;
+        }
+
+        const data = await response.json();
+
+        if (!data.success || !data.data) {
+          setError(true);
+          return;
+        }
+
+        setArtwork(data.data);
+      } catch (err) {
+        setError(true);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchArtwork();
+  }, [params, searchParams]);
+
+  if (loading) {
+    return <div>{t('artworks.detail.loading')}</div>;
+  }
+
+  if (error || !artwork) {
     notFound();
   }
 
-  const data = await response.json();
-
-  if (!data.success || !data.data) {
-    notFound();
-  }
-
-  const artwork = data.data;
+  const { id } = params as any;
+  const { backUrl = '/artworks' } = searchParams as any;
 
   return (
     <IIIFViewerProvider currentArtworkId={id}>
@@ -61,7 +97,7 @@ export default async function ArtworkDetail({
             {artwork.multimediaMainImageRef?.items && artwork.multimediaMainImageRef.items.length > 0 ? (
               <Image
                 src={`/api/zetcom-images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.extraLargeUri}`}
-                alt={artwork.title || 'Artwork'}
+                alt={artwork.title || t('artworks.detail.noTitle')}
                 style={{
                   width: '100%',
                   height: 'auto',
@@ -78,7 +114,7 @@ export default async function ArtworkDetail({
                   borderRadius: 'var(--mantine-radius-md)',
                 }}
               >
-                <Text c="dimmed">Kein Bild verfügbar</Text>
+                <Text c="dimmed">{t('artworks.detail.noImage')}</Text>
               </Box>
             )}
           </Box>
@@ -104,7 +140,7 @@ export default async function ArtworkDetail({
                       variant="default"
                       className={styles.glassButton}
                       showTooltip={true}
-                      tooltipLabel="Hochauflösende Ansicht"
+                      tooltipLabel={t('artworks.detail.highResolutionView')}
                     />
                   )}
               </Group>
@@ -121,10 +157,10 @@ export default async function ArtworkDetail({
             </Group>
             <Space h={16}></Space>
             <Title c="gray.8" darkHidden fw={600}>
-              {artwork.title || 'Kein Titel'}
+              {artwork.title || t('artworks.detail.noTitle')}
             </Title>
             <Title c="gray.2" lightHidden fw={600}>
-              {artwork.title || 'Kein Titel'}
+              {artwork.title || t('artworks.detail.noTitle')}
             </Title>
             {/* Date */}
             {artwork.date}
@@ -147,7 +183,7 @@ export default async function ArtworkDetail({
                     <>
                       <IconEye size={16} color="var(--mantine-color-gray-5)" />
                       <Text size="xs" c="gray.5" fw={500}>
-                        Ausgestellt
+                        {t('artworks.detail.onDisplay')}
                       </Text>
                     </>
                   ) : (
@@ -157,7 +193,7 @@ export default async function ArtworkDetail({
                         color="var(--mantine-color-gray-5)"
                       />
                       <Text size="xs" c="gray.5" fw={500}>
-                        Nicht ausgestellt
+                        {t('artworks.detail.notOnDisplay')}
                       </Text>
                     </>
                   )}
@@ -201,7 +237,7 @@ export default async function ArtworkDetail({
             {/* Further Titles */}
             {artwork.titleFurther && (
               <ArtworkDetailAttribute
-                label="Weitere Titel"
+                label={t('artworks.detail.furtherTitles')}
                 value={artwork.titleFurther}
               ></ArtworkDetailAttribute>
             )}
@@ -209,7 +245,7 @@ export default async function ArtworkDetail({
             {/* Medium */}
             {artwork.materialTechnique && (
               <ArtworkDetailAttribute
-                label="Medium"
+                label={t('artworks.detail.medium')}
                 value={artwork.materialTechnique}
               ></ArtworkDetailAttribute>
             )}
@@ -217,7 +253,7 @@ export default async function ArtworkDetail({
             {/* Dimensions */}
             {artwork.dimensions && (
               <ArtworkDetailAttribute
-                label="Dimensionen"
+                label={t('artworks.detail.dimensions')}
                 value={artwork.dimensions}
               ></ArtworkDetailAttribute>
             )}
@@ -225,7 +261,7 @@ export default async function ArtworkDetail({
             {/* Duration (if applicable) */}
             {artwork.duration && (
               <ArtworkDetailAttribute
-                label="Dauer"
+                label={t('artworks.detail.duration')}
                 value={artwork.duration}
               ></ArtworkDetailAttribute>
             )}
@@ -233,7 +269,7 @@ export default async function ArtworkDetail({
             {/* Inventory Number */}
             {artwork.inventoryNumber && (
               <ArtworkDetailAttribute
-                label="Inventarnummer"
+                label={t('artworks.detail.inventoryNumber')}
                 value={artwork.inventoryNumber}
               ></ArtworkDetailAttribute>
             )}
@@ -241,7 +277,7 @@ export default async function ArtworkDetail({
             {/* Creditline */}
             {artwork.creditline && (
               <ArtworkDetailAttribute
-                label="Creditline"
+                label={t('artworks.detail.creditline')}
                 value={artwork.creditline}
               ></ArtworkDetailAttribute>
             )}
@@ -252,7 +288,7 @@ export default async function ArtworkDetail({
             {/* Signature/Inscription */}
             {artwork.inscription && (
               <ArtworkDetailAttribute
-                label="Signatur/Inschrift"
+                label={t('artworks.detail.signatureInscription')}
                 value={artwork.inscription}
               ></ArtworkDetailAttribute>
             )}
@@ -260,7 +296,7 @@ export default async function ArtworkDetail({
             {/* Acquisition Year */}
             {artwork.acquisitionYear && (
               <ArtworkDetailAttribute
-                label="Zugangsjahr"
+                label={t('artworks.detail.acquisitionYear')}
                 value={artwork.acquisitionYear}
               ></ArtworkDetailAttribute>
             )}
@@ -273,7 +309,7 @@ export default async function ArtworkDetail({
             {/* Provenance Literature */}
             {artwork.provenanceLit && (
               <ArtworkDetailAttribute
-                label="Literatur (Provenienz)"
+                label={t('artworks.detail.provenanceLiterature')}
                 value={artwork.provenanceLit}
               ></ArtworkDetailAttribute>
             )}
@@ -281,7 +317,7 @@ export default async function ArtworkDetail({
             {/* About Provenience */}
             {artwork.aboutProvenance && (
               <ArtworkDetailAttribute
-                label="Zur Provenienz"
+                label={t('artworks.detail.aboutProvenance')}
                 value={artwork.aboutProvenance}
               ></ArtworkDetailAttribute>
             )}
@@ -292,7 +328,7 @@ export default async function ArtworkDetail({
             {/* Literature */}
             {artwork.literature && (
               <ArtworkDetailAttribute
-                label="Literatur (allgemein)"
+                label={t('artworks.detail.generalLiterature')}
                 value={artwork.literature}
               ></ArtworkDetailAttribute>
             )}
