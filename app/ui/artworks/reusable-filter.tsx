@@ -1,18 +1,19 @@
-import { ReactNode } from 'react';
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import {
-  ActionIcon,
-  Autocomplete,
-  CloseButton,
-  MultiSelect,
-  Popover,
-  Tooltip,
-} from '@mantine/core';
-import {
-  useCategories,
-  useKeywords,
-  useMovements,
-  usePersons,
+    useCategories,
+    useKeywords,
+    useMovements,
+    usePersons,
 } from '@/app/lib/hooks/use-cached-data';
+import {
+    ActionIcon,
+    Autocomplete,
+    CloseButton,
+    MultiSelect,
+    Popover,
+    Tooltip,
+} from '@mantine/core';
+import { ReactNode } from 'react';
 
 interface BaseFilterProps {
   placeholder: string;
@@ -38,13 +39,15 @@ interface AutocompleteFilterProps extends BaseFilterProps {
 type ReusableFilterProps = PopoverFilterProps | AutocompleteFilterProps;
 
 export function ReusableFilter(props: ReusableFilterProps) {
+  const { locale } = useTranslations();
+  
   // Use React Query hooks for caching based on the API endpoint
   let queryResult;
   let options: string[] = [];
   let loading = false;
 
   if (props.apiEndpoint.includes('/api/categories')) {
-    queryResult = useCategories();
+    queryResult = useCategories(locale);
     if (props.dataExtractor && queryResult.data) {
       options = props.dataExtractor(queryResult.data) || [];
     } else {
@@ -54,7 +57,7 @@ export function ReusableFilter(props: ReusableFilterProps) {
     }
     loading = queryResult.isLoading;
   } else if (props.apiEndpoint.includes('/api/keywords')) {
-    queryResult = useKeywords();
+    queryResult = useKeywords(locale);
     if (props.dataExtractor && queryResult.data) {
       options = props.dataExtractor(queryResult.data) || [];
     } else {
@@ -64,7 +67,7 @@ export function ReusableFilter(props: ReusableFilterProps) {
     }
     loading = queryResult.isLoading;
   } else if (props.apiEndpoint.includes('/api/movements')) {
-    queryResult = useMovements();
+    queryResult = useMovements(locale);
     if (props.dataExtractor && queryResult.data) {
       options = props.dataExtractor(queryResult.data) || [];
     } else {
@@ -74,7 +77,7 @@ export function ReusableFilter(props: ReusableFilterProps) {
     }
     loading = queryResult.isLoading;
   } else if (props.apiEndpoint.includes('/api/persons')) {
-    queryResult = usePersons();
+    queryResult = usePersons('', 1, locale);
 
     // Use dataExtractor if provided, otherwise use default mapping
     if (props.dataExtractor && queryResult.data) {

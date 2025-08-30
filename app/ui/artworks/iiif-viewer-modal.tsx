@@ -1,15 +1,17 @@
 'use client';
 
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
+import { buildApiUrl } from '@/app/lib/utils/api-url';
 import type { Artwork } from '@/app/types/artwork';
 import {
-  ActionIcon,
-  Alert,
-  Box,
-  Group,
-  LoadingOverlay,
-  Modal,
-  Stack,
-  Text,
+    ActionIcon,
+    Alert,
+    Box,
+    Group,
+    LoadingOverlay,
+    Modal,
+    Stack,
+    Text,
 } from '@mantine/core';
 import { IconX } from '@tabler/icons-react';
 import { useEffect, useState } from 'react';
@@ -27,6 +29,7 @@ export function IIIFViewerModal({
   onClose,
   artworkId,
 }: IIIFViewerModalProps) {
+  const { locale } = useTranslations();
   const [artwork, setArtwork] = useState<Artwork | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +43,7 @@ export function IIIFViewerModal({
         setLoading(true);
         setError(null);
 
-        const response = await fetch(`/api/artworks/${artworkId}`);
+        const response = await fetch(buildApiUrl(`artworks/${artworkId}`, locale));
         if (!response.ok) {
           throw new Error('Failed to fetch artwork');
         }
@@ -62,7 +65,7 @@ export function IIIFViewerModal({
     };
 
     fetchArtwork();
-  }, [opened, artworkId]);
+  }, [opened, artworkId, locale]);
 
   // Set viewer height to full viewport
   useEffect(() => {

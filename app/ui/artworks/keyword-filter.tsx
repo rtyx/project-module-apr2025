@@ -1,3 +1,4 @@
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { useKeywords } from '@/app/lib/hooks/use-cached-data';
 import { MultiSelect } from '@mantine/core';
 import { IconTag } from '@tabler/icons-react';
@@ -8,7 +9,8 @@ interface KeywordFilterProps {
 }
 
 export function KeywordFilter({ value, onChange }: KeywordFilterProps) {
-  const { data: keywords, isLoading } = useKeywords();
+  const { locale } = useTranslations();
+  const { data: keywords, isLoading } = useKeywords(locale);
 
   const options =
     keywords?.data?.map((keyword: any) => keyword?.name).filter(Boolean) || [];

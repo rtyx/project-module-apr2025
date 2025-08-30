@@ -1,11 +1,13 @@
 'use client';
 
-import { Container, SimpleGrid, Stack, Text, Title } from '@mantine/core';
-import { useEffect, useState } from 'react';
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { useFavorites } from '@/app/lib/hooks/use-favorites';
-import { ArtworkCard } from '@/app/ui/artworks/artwork-card';
+import { buildApiUrl } from '@/app/lib/utils/api-url';
 import type { Artwork } from '@/app/types/artwork';
 import type { ArtworkCardArtwork } from '@/app/ui/artworks/artwork-card';
+import { ArtworkCard } from '@/app/ui/artworks/artwork-card';
+import { Container, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { useEffect, useState } from 'react';
 import classes from './favorites-section.module.css';
 
 interface FavoriteArtwork extends Artwork {
@@ -14,6 +16,7 @@ interface FavoriteArtwork extends Artwork {
 
 export function FavoritesSection() {
   const { getFavoriteIds, isLoaded } = useFavorites();
+  const { locale } = useTranslations();
   const [favoriteArtworks, setFavoriteArtworks] = useState<ArtworkCardArtwork[]>(
     []
   );
@@ -34,7 +37,7 @@ export function FavoritesSection() {
       try {
         // Fetch artworks for all favorite IDs with 514px thumbnails
         const artworkPromises = favoriteIds.map(id =>
-          fetch(`/api/artworks/${id}?imgSize=514`)
+          fetch(buildApiUrl(`artworks/${id}?imgSize=514`, locale))
             .then(response => response.json())
             .then(data => (data.success ? data.data : null))
             .catch(error => {

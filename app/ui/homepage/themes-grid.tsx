@@ -1,14 +1,16 @@
 'use client';
 
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
+import { buildApiUrl } from '@/app/lib/utils/api-url';
 import {
-  Anchor,
-  Card,
-  Container,
-  Image,
-  SimpleGrid,
-  Stack,
-  Text,
-  Title,
+    Anchor,
+    Card,
+    Container,
+    Image,
+    SimpleGrid,
+    Stack,
+    Text,
+    Title,
 } from '@mantine/core';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -28,13 +30,14 @@ interface ThemeCardProps {
 }
 
 function ThemeCard({ theme }: ThemeCardProps) {
+  const { locale } = useTranslations();
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (theme.artworkId) {
       setLoading(true);
-      fetch(`/api/artworks/${theme.artworkId}?imgSize=514`)
+      fetch(buildApiUrl(`artworks/${theme.artworkId}?imgSize=514`, locale))
         .then(response => response.json())
         .then(data => {
           if (data.success && data.data?.imageUrl) {
@@ -50,7 +53,7 @@ function ThemeCard({ theme }: ThemeCardProps) {
           setLoading(false);
         });
     }
-  }, [theme.artworkId, theme.title]);
+  }, [theme.artworkId, theme.title, locale]);
 
   const finalImageUrl = theme.artworkId ? imageUrl : theme.imageUrl;
 
@@ -75,7 +78,7 @@ function ThemeCard({ theme }: ThemeCardProps) {
       <Stack gap="sm" mt="md">
         <Anchor
           component={Link}
-          href={theme.href}
+          href={`/${locale}${theme.href}`}
           fw={600}
           size="lg"
           className={classes.themeTitle}
