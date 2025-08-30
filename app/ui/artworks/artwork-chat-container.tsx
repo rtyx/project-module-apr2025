@@ -1,6 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { buildApiUrl } from '@/app/lib/utils/api-url';
 import { ArtworkComposer } from './artwork-composer';
 import { CitationsFootnotes } from './citations-footnotes';
 import { MessageBubble } from './message-bubble';
@@ -13,18 +15,20 @@ interface ArtworkChatContainerProps {
   artworkTitle?: string;
 }
 
-function detectLang(): 'en' | 'de' {
-  if (typeof navigator === 'undefined') return 'en';
-  return /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
-}
-
 export function ArtworkChatContainer({
   artworkId,
   artworkTitle,
 }: ArtworkChatContainerProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isChatLoading, setIsChatLoading] = useState(false);
-  const lang = useMemo(detectLang, []);
+  const pathname = usePathname();
+  
+  const lang = useMemo(() => {
+    // Extract locale from pathname like /de/artworks/123 or /en/artworks/123
+    const pathSegments = pathname?.split('/').filter(Boolean) || [];
+    const locale = pathSegments[0];
+    return locale === 'de' || locale === 'en' ? locale : 'de';
+  }, [pathname]);
 
   const turns: Turn[] = [
     ...messages.map(msg => ({
@@ -66,7 +70,7 @@ export function ArtworkChatContainer({
       }));
 
       const res = await fetch(
-        `/api/rag/answer/artwork/${encodeURIComponent(artworkId)}`,
+        buildApiUrl(`rag/answer/artwork/${encodeURIComponent(artworkId)}`, lang),
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
