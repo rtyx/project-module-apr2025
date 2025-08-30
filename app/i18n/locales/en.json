@@ -74,7 +74,8 @@
       "provenanceLiterature": "Literature (Provenance)",
       "aboutProvenance": "About Provenance",
       "generalLiterature": "Literature (General)",
-      "highResolutionView": "High-resolution view"
+      "highResolutionView": "High-resolution view",
+      "provenanceStatus": "Provenance status"
     }
   },
   "persons": {

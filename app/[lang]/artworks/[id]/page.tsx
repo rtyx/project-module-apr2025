@@ -311,6 +311,14 @@ export default function ArtworkDetail({
               <ArtworkProvenance ownership={artwork.ownership} />
             )}
 
+            {/* Provenance Status */}
+            {artwork.provenanceCategory && (
+              <ArtworkDetailAttribute
+                label={t('artworks.detail.provenanceStatus')}
+                value={artwork.provenanceCategory}
+              ></ArtworkDetailAttribute>
+            )}
+
             {/* Provenance Literature */}
             {artwork.provenanceLit && (
               <ArtworkDetailAttribute
