@@ -40,14 +40,19 @@ export default function ArtworkDetail({
   const [artwork, setArtwork] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [resolvedParams, setResolvedParams] = useState<{ id: string, lang: string } | null>(null);
+  const [resolvedSearchParams, setResolvedSearchParams] = useState<{ backUrl?: string } | null>(null);
 
   useEffect(() => {
     async function fetchArtwork() {
       try {
-        const resolvedParams = await params;
-        const resolvedSearchParams = await searchParams;
-        const { id, lang } = resolvedParams;
-        const { backUrl = '/artworks' } = resolvedSearchParams;
+        const resolvedParamsValue = await params;
+        const resolvedSearchParamsValue = await searchParams;
+        const { id, lang } = resolvedParamsValue;
+        const { backUrl = '/artworks' } = resolvedSearchParamsValue;
+
+        setResolvedParams(resolvedParamsValue);
+        setResolvedSearchParams(resolvedSearchParamsValue);
 
         // Fetch artwork data
         const response = await fetch(
@@ -77,7 +82,7 @@ export default function ArtworkDetail({
     fetchArtwork();
   }, [params, searchParams]);
 
-  if (loading) {
+  if (loading || !resolvedParams || !resolvedSearchParams) {
     return <div>{t('artworks.detail.loading')}</div>;
   }
 
@@ -85,8 +90,8 @@ export default function ArtworkDetail({
     notFound();
   }
 
-  const { id } = params as any;
-  const { backUrl = '/artworks' } = searchParams as any;
+  const { id } = resolvedParams;
+  const { backUrl = '/artworks' } = resolvedSearchParams;
 
   return (
     <IIIFViewerProvider currentArtworkId={id}>

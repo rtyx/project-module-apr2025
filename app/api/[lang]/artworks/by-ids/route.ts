@@ -1,6 +1,7 @@
 import { apiLogger } from '@/app/lib/logger';
 
-export async function GET(request: Request) {
+export async function GET(request: Request, { params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
   const { searchParams } = new URL(request.url);
   const idsParam = searchParams.get('ids');
   const imgSize = searchParams.get('imgSize');
