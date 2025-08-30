@@ -10,7 +10,7 @@ import {
   Text,
   Title,
 } from '@mantine/core';
-import { IconEye, IconEyeOff } from '@tabler/icons-react';
+import { IconChevronDown, IconEye, IconEyeOff } from '@tabler/icons-react';
 import { notFound } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
@@ -24,6 +24,7 @@ import { FavoriteButton } from '@/app/ui/artworks/favorite-button';
 import { IIIFViewerButton } from '@/app/ui/artworks/iiif-viewer-button';
 import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
 import { BackButton } from '@/app/ui/button';
+import { useMantineColorScheme } from '@mantine/core';
 
 import styles from './artwork-detail.module.css';
 
@@ -37,9 +38,11 @@ export default function ArtworkDetail({
   searchParams,
 }: PageProps) {
   const { t } = useTranslations();
+  const { colorScheme } = useMantineColorScheme();
   const [artwork, setArtwork] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [showMoreDetails, setShowMoreDetails] = useState(false);
   const [resolvedParams, setResolvedParams] = useState<{ id: string, lang: string } | null>(null);
   const [resolvedSearchParams, setResolvedSearchParams] = useState<{ backUrl?: string } | null>(null);
 
@@ -286,76 +289,125 @@ export default function ArtworkDetail({
                 value={artwork.creditline}
               ></ArtworkDetailAttribute>
             )}
-
-            {/* Divider */}
-            <Divider my="md" />
-
-            {/* Signature/Inscription */}
-            {artwork.inscription && (
-              <ArtworkDetailAttribute
-                label={t('artworks.detail.signatureInscription')}
-                value={artwork.inscription}
-              ></ArtworkDetailAttribute>
+            
+            {/* Show More Details Link */}
+            {(artwork.inscription || artwork.otherNumber || artwork.acquisitionYear || 
+              (artwork.ownership && artwork.ownership.length > 0) || artwork.provenanceCategory || 
+              artwork.provenanceLit || artwork.aboutProvenance || artwork.literature || 
+              artwork.contentDescription) && (
+              <Box mt="md" mb="xs">
+                <Text
+                  onClick={() => setShowMoreDetails(!showMoreDetails)}
+                  style={{
+                    cursor: 'pointer',
+                    color: colorScheme === 'dark' ? '#C1C2C5' : '#5C5F66',
+                    fontSize: '14px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    userSelect: 'none'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.color = colorScheme === 'dark' ? '#E9ECEF' : '#373A40';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.color = colorScheme === 'dark' ? '#C1C2C5' : '#5C5F66';
+                  }}
+                >
+                  {showMoreDetails ? t('common.showLess') : t('common.showMore')}
+                  <IconChevronDown 
+                    size={16}
+                    style={{ 
+                      transform: showMoreDetails ? 'rotate(180deg)' : 'rotate(0deg)',
+                      transition: 'transform 0.2s ease'
+                    }}
+                  />
+                </Text>
+              </Box>
             )}
 
-            {/* Acquisition Year */}
-            {artwork.acquisitionYear && (
-              <ArtworkDetailAttribute
-                label={t('artworks.detail.acquisitionYear')}
-                value={artwork.acquisitionYear}
-              ></ArtworkDetailAttribute>
-            )}
+            {/* Additional Details Section */}
+            {showMoreDetails && (
+              <>
+                {/* Signature/Inscription */}
+                {artwork.inscription && (
+                  <ArtworkDetailAttribute
+                    label={t('artworks.detail.signatureInscription')}
+                    value={artwork.inscription}
+                  ></ArtworkDetailAttribute>
+                )}
 
-            {/* Provenance */}
-            {artwork.ownership && artwork.ownership.length > 0 && (
-              <ArtworkProvenance ownership={artwork.ownership} />
-            )}
+                {/* Divider */}
+                <Divider my="md" />
 
-            {/* Provenance Status */}
-            {artwork.provenanceCategory && (
-              <ArtworkDetailAttribute
-                label={t('artworks.detail.provenanceStatus')}
-                value={artwork.provenanceCategory}
-              ></ArtworkDetailAttribute>
-            )}
+                {/* Other Number */}
+                {artwork.otherNumber && (
+                  <ArtworkDetailAttribute
+                    label={t('artworks.detail.otherNumber')}
+                    value={artwork.otherNumber}
+                  ></ArtworkDetailAttribute>
+                )}
 
-            {/* Provenance Literature */}
-            {artwork.provenanceLit && (
-              <ArtworkDetailAttribute
-                label={t('artworks.detail.provenanceLiterature')}
-                value={artwork.provenanceLit}
-              ></ArtworkDetailAttribute>
-            )}
+                {/* Acquisition Year */}
+                {artwork.acquisitionYear && (
+                  <ArtworkDetailAttribute
+                    label={t('artworks.detail.acquisitionYear')}
+                    value={artwork.acquisitionYear}
+                  ></ArtworkDetailAttribute>
+                )}
 
-            {/* About Provenience */}
-            {artwork.aboutProvenance && (
-              <ArtworkDetailAttribute
-                label={t('artworks.detail.aboutProvenance')}
-                value={artwork.aboutProvenance}
-              ></ArtworkDetailAttribute>
-            )}
+                {/* Provenance */}
+                {artwork.ownership && artwork.ownership.length > 0 && (
+                  <ArtworkProvenance ownership={artwork.ownership} />
+                )}
 
-            {/* Divider */}
-            <Divider my="md" />
+                {/* Provenance Status */}
+                {artwork.provenanceCategory && (
+                  <ArtworkDetailAttribute
+                    label={t('artworks.detail.provenanceStatus')}
+                    value={artwork.provenanceCategory}
+                  ></ArtworkDetailAttribute>
+                )}
 
-            {/* Literature */}
-            {artwork.literature && (
-              <ArtworkDetailAttribute
-                label={t('artworks.detail.generalLiterature')}
-                value={artwork.literature}
-              ></ArtworkDetailAttribute>
-            )}
+                {/* Provenance Literature */}
+                {artwork.provenanceLit && (
+                  <ArtworkDetailAttribute
+                    label={t('artworks.detail.provenanceLiterature')}
+                    value={artwork.provenanceLit}
+                  ></ArtworkDetailAttribute>
+                )}
 
-            {/* Divider */}
-            <Divider my="md" />
+                {/* About Provenience */}
+                {artwork.aboutProvenance && (
+                  <ArtworkDetailAttribute
+                    label={t('artworks.detail.aboutProvenance')}
+                    value={artwork.aboutProvenance}
+                  ></ArtworkDetailAttribute>
+                )}
 
-            {/* Note: Category and Systematics fields are not available in the new interface */}
+                {/* Divider */}
+                <Divider my="md" />
 
-            {/* Content Descriptions */}
-            {artwork.contentDescription && (
-              <ArtworkContentDescriptions
-                contentDescription={artwork.contentDescription}
-              />
+                {/* Literature */}
+                {artwork.literature && (
+                  <ArtworkDetailAttribute
+                    label={t('artworks.detail.generalLiterature')}
+                    value={artwork.literature}
+                  ></ArtworkDetailAttribute>
+                )}
+
+                {/* Divider */}
+                <Divider my="md" />
+
+                {/* Note: Category and Systematics fields are not available in the new interface */}
+
+                {/* Content Descriptions */}
+                {artwork.contentDescription && (
+                  <ArtworkContentDescriptions
+                    contentDescription={artwork.contentDescription}
+                  />
+                )}
+              </>
             )}
 
             {/* Chat Container */}
