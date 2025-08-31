@@ -10,7 +10,7 @@ import {
   createLangField,
   getFallbackLanguage,
   SHARED_MODULE_NAMES,
-  SHARED_FIELD_NAMES
+  SHARED_FIELD_NAMES,
 } from './shared-constants';
 
 export const FIELD_NAMES = {
@@ -114,7 +114,7 @@ export const FIELD_NAMES = {
   LOCATION_ROOM_VOC: 'LocationRoomVoc',
 
   // Ownership status
-  CATEGORY_VOC: 'CategoryVoc'
+  CATEGORY_VOC: 'CategoryVoc',
 } as const;
 
 export const MAGIC_VALUES = {
@@ -131,7 +131,7 @@ export const MAGIC_VALUES = {
 
   // Language codes (using shared constants)
   LANGUAGE_GERMAN: LANGUAGE_CODES.GERMAN,
-  LANGUAGE_ENGLISH: LANGUAGE_CODES.ENGLISH
+  LANGUAGE_ENGLISH: LANGUAGE_CODES.ENGLISH,
 } as const;
 
 // Re-export shared types and functions with consistent naming

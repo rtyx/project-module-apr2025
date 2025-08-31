@@ -376,7 +376,11 @@ export interface Artwork {
 
   ownershipStatus: Array<{ categoryVoc?: Vocab | null }>;
 
-  onlineCollectionRef: { module: string; totalSizeLnu: number; items: unknown[] };
+  onlineCollectionRef: {
+    module: string;
+    totalSizeLnu: number;
+    items: unknown[];
+  };
   objectAMulRef: unknown[];
   objectBMulRef: unknown[];
 

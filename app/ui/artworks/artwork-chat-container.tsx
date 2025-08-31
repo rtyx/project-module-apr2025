@@ -16,22 +16,24 @@ interface ArtworkChatContainerProps {
 
 async function detectLanguage(text: string): Promise<'en' | 'de' | null> {
   if (text.trim().length < 3) return null;
-  
+
   try {
     const response = await fetch('/api/detect-language', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text }),
     });
-    
+
     if (response.ok) {
       const result = await response.json();
-      return result.language === 'de' || result.language === 'en' ? result.language : null;
+      return result.language === 'de' || result.language === 'en'
+        ? result.language
+        : null;
     }
   } catch (error) {
     console.warn('Language detection API failed');
   }
-  
+
   return null;
 }
 
@@ -44,7 +46,8 @@ export function ArtworkChatContainer({
   const [conversationLang, setConversationLang] = useState<'en' | 'de'>(() => {
     // Extract initial locale from pathname like /de/artworks/123 or /en/artworks/123
     if (typeof window !== 'undefined') {
-      const pathSegments = window.location.pathname?.split('/').filter(Boolean) || [];
+      const pathSegments =
+        window.location.pathname?.split('/').filter(Boolean) || [];
       const locale = pathSegments[0];
       return locale === 'de' || locale === 'en' ? locale : 'de';
     }
@@ -77,12 +80,12 @@ export function ArtworkChatContainer({
     // Detect language from user input
     const detectedLang = await detectLanguage(content);
     const currentLang = detectedLang || conversationLang;
-    
+
     // Update conversation language if needed
     if (detectedLang && detectedLang !== conversationLang) {
       setConversationLang(detectedLang);
     }
-    
+
     const userMessage: ChatMessage = {
       id: crypto.randomUUID(),
       content,
@@ -100,11 +103,18 @@ export function ArtworkChatContainer({
       }));
 
       const res = await fetch(
-        buildApiUrl(`rag/answer/artwork/${encodeURIComponent(artworkId)}`, currentLang),
+        buildApiUrl(
+          `rag/answer/artwork/${encodeURIComponent(artworkId)}`,
+          currentLang
+        ),
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ q: content, lang: currentLang, history: turns }),
+          body: JSON.stringify({
+            q: content,
+            lang: currentLang,
+            history: turns,
+          }),
         }
       );
       if (!res.ok) throw new Error(await res.text());

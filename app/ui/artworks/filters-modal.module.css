@@ -3,7 +3,9 @@
   background: var(--mantine-color-white) !important;
   border-radius: 12px !important;
   border: none !important;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
 }
 
 .modalHeader {
@@ -18,7 +20,9 @@
 /* Dark theme adjustments */
 [data-mantine-color-scheme='dark'] .modalContent {
   background: var(--mantine-color-dark-6) !important;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2) !important;
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.3),
+    0 4px 6px -2px rgba(0, 0, 0, 0.2) !important;
 }
 
 [data-mantine-color-scheme='dark'] .modalHeader {

@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 export function ThemeSwitcher() {
   const { colorScheme, toggleColorScheme } = useMantineColorScheme();
   const [mounted, setMounted] = useState(false);
-  
+
   // Prevent hydration mismatch by only rendering after mount
   useEffect(() => {
     setMounted(true);

@@ -5,12 +5,15 @@
 
 export const LANGUAGE_CODES = {
   GERMAN: 'de',
-  ENGLISH: 'en'
+  ENGLISH: 'en',
 } as const;
 
-export const LANGUAGES = [LANGUAGE_CODES.GERMAN, LANGUAGE_CODES.ENGLISH] as const;
+export const LANGUAGES = [
+  LANGUAGE_CODES.GERMAN,
+  LANGUAGE_CODES.ENGLISH,
+] as const;
 
-export type Lang = typeof LANGUAGES[number];
+export type Lang = (typeof LANGUAGES)[number];
 
 /**
  * Creates a language-specific field name
@@ -23,8 +26,8 @@ export function createLangField(fieldName: string, lang: Lang): string {
  * Gets the fallback language for a given language
  */
 export function getFallbackLanguage(lang: Lang): Lang {
-  return lang === LANGUAGE_CODES.GERMAN 
-    ? LANGUAGE_CODES.ENGLISH 
+  return lang === LANGUAGE_CODES.GERMAN
+    ? LANGUAGE_CODES.ENGLISH
     : LANGUAGE_CODES.GERMAN;
 }
 
@@ -33,7 +36,7 @@ export const SHARED_MODULE_NAMES = {
   PERSON: 'Person',
   OBJECT: 'Object',
   OBJECT_GROUP: 'ObjectGroup',
-  ONLINE_COLLECTION: 'OnlineCollection'
+  ONLINE_COLLECTION: 'OnlineCollection',
 } as const;
 
 export const SHARED_FIELD_NAMES = {
@@ -61,5 +64,5 @@ export const SHARED_FIELD_NAMES = {
   SMALL_URI: 'SmallUri',
   MEDIUM_URI: 'MediumUri',
   LARGE_URI: 'LargeUri',
-  EXTRA_LARGE_URI: 'ExtraLargeUri'
+  EXTRA_LARGE_URI: 'ExtraLargeUri',
 } as const;

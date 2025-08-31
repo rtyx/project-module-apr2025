@@ -7,7 +7,7 @@
 export type SupportedLocale = 'de' | 'en';
 
 // API path type for better intellisense
-export type ApiPath = 
+export type ApiPath =
   | `artworks/${string}`
   | 'artworks'
   | 'artworks/count'
@@ -25,17 +25,17 @@ export function buildApiUrl(
 ): string {
   // Remove leading slash if present
   const cleanPath = path.startsWith('/') ? path.slice(1) : path;
-  
+
   // If the path already includes the locale, return as is
   if (cleanPath.startsWith(`api/${locale}/`)) {
     return `/${cleanPath}`;
   }
-  
+
   // If it's an API path without locale, add the locale
   if (cleanPath.startsWith('api/')) {
     return `/api/${locale}/${cleanPath.slice(4)}`; // Remove 'api/' prefix and add localized version
   }
-  
+
   // Build the localized API URL
   return `/api/${locale}/${cleanPath}`;
 }
@@ -49,17 +49,17 @@ export function localizeApiPath(
 ): string {
   // Remove leading slash if present
   const cleanPath = apiPath.startsWith('/') ? apiPath.slice(1) : apiPath;
-  
+
   // If it's already a localized path, return as is
   if (cleanPath.startsWith(`api/${locale}/`)) {
     return `/${cleanPath}`;
   }
-  
+
   // If it's just an API path without locale, add the locale
   if (cleanPath.startsWith('api/')) {
     return `/${cleanPath}`;
   }
-  
+
   // Otherwise, assume it's a relative path and add the api prefix and locale
   return `/api/${locale}/${cleanPath}`;
 }
@@ -74,13 +74,13 @@ export function buildApiUrlWithParams(
 ): string {
   const baseUrl = buildApiUrl(path, locale);
   const searchParams = new URLSearchParams();
-  
+
   Object.entries(params).forEach(([key, value]) => {
     if (value !== undefined && value !== null) {
       searchParams.append(key, String(value));
     }
   });
-  
+
   const queryString = searchParams.toString();
   return queryString ? `${baseUrl}?${queryString}` : baseUrl;
 }

@@ -63,7 +63,9 @@ export function ArtworkTable({ artworks }: { artworks: ArtworkCardArtwork[] }) {
       </Table.Td>
       <Table.Td>{/* Date not available in ArtworkCardArtwork */}</Table.Td>
       <Table.Td>
-        <Text lineClamp={2}>{/* Technique not available in ArtworkCardArtwork */}</Text>
+        <Text lineClamp={2}>
+          {/* Technique not available in ArtworkCardArtwork */}
+        </Text>
       </Table.Td>
       <Table.Td ta="right">
         {/* Inventory key not available in ArtworkCardArtwork */}

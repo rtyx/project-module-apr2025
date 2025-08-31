@@ -8,7 +8,7 @@ import { Sidebar } from './sidebar';
 export function AppShellWrapper({ children }: { children: React.ReactNode }) {
   const { colorScheme } = useMantineColorScheme();
   const [mounted, setMounted] = useState(false);
-  
+
   // Prevent hydration mismatch by only rendering after mount
   useEffect(() => {
     setMounted(true);

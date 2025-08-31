@@ -41,4 +41,4 @@ export const ArtworkTableSkeleton = () => {
       </Table.Tbody>
     </Table>
   );
-}
+};

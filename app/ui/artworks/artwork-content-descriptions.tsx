@@ -22,11 +22,15 @@ export function ArtworkContentDescriptions({
   const keywordItems = contentDescription
     .flatMap(item => [
       ...(item.keyWordVoc ? [item.keyWordVoc] : []),
-      ...(item.artisticCurrencVoc ? [item.artisticCurrencVoc] : [])
+      ...(item.artisticCurrencVoc ? [item.artisticCurrencVoc] : []),
     ])
-    .filter((item): item is Vocab => item !== null && item !== undefined && item.label !== undefined)
-    .filter((item, index, self) => 
-      index === self.findIndex(t => t.label === item.label)
+    .filter(
+      (item): item is Vocab =>
+        item !== null && item !== undefined && item.label !== undefined
+    )
+    .filter(
+      (item, index, self) =>
+        index === self.findIndex(t => t.label === item.label)
     );
 
   if (keywordItems.length === 0) {
