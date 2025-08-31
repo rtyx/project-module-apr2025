@@ -8,6 +8,8 @@
  *   pnpm tsx scripts/rag-index.ts --lang en          # Index only English content
  *   pnpm tsx scripts/rag-index.ts --lang de          # Index only German content
  *   pnpm tsx scripts/rag-index.ts --lang en --force-recreate  # Force recreate + English only
+ *   pnpm tsx scripts/rag-index.ts --person-id 347    # Reindex only person 347 (all types)
+ *   pnpm tsx scripts/rag-index.ts --artwork-id 123   # Reindex only artwork 123 (all types)
  *
  * Environment variables:
  *   - MONGODB_URI: MongoDB connection string
@@ -17,7 +19,7 @@
  *   - EMBED_DIMS: Embedding dimensions
  */
 import { scriptLogger } from '@/app/lib/logger';
-import { buildArtworkDoc, buildPersonDoc } from '@/app/lib/rag/build-doc';
+import { buildArtworkDoc, buildExternalPersonDoc, buildPersonDoc } from '@/app/lib/rag/build-doc';
 import { OpenAIEmbeddings } from '@/app/lib/rag/embed';
 import { bulkUpsert, ensureIndex, refreshIndex } from '@/app/lib/rag/es';
 import type { Lang } from '@/app/lib/rag/types';
@@ -65,6 +67,7 @@ interface Checkpoint {
 function parseArgs() {
   const args = process.argv.slice(2);
   const forceRecreate = args.includes('--force-recreate');
+  
   const langIndex = args.findIndex(arg => arg === '--lang');
   let targetLang: string | null = null;
 
@@ -76,19 +79,40 @@ function parseArgs() {
     }
   }
 
-  return { forceRecreate, targetLang };
+  const personIdIndex = args.findIndex(arg => arg === '--person-id');
+  let personId: number | undefined = undefined;
+  if (personIdIndex !== -1 && personIdIndex + 1 < args.length) {
+    personId = parseInt(args[personIdIndex + 1]);
+    if (isNaN(personId)) {
+      scriptLogger.error('Invalid person ID. Must be a number');
+      process.exit(1);
+    }
+  }
+
+  const artworkIdIndex = args.findIndex(arg => arg === '--artwork-id');
+  let artworkId: number | undefined = undefined;
+  if (artworkIdIndex !== -1 && artworkIdIndex + 1 < args.length) {
+    artworkId = parseInt(args[artworkIdIndex + 1]);
+    if (isNaN(artworkId)) {
+      scriptLogger.error('Invalid artwork ID. Must be a number');
+      process.exit(1);
+    }
+  }
+
+  return { forceRecreate, targetLang, personId, artworkId };
 }
 
 // Generate phases based on target language
 function generatePhases(targetLang: string | null): string[] {
   if (targetLang) {
-    // Single language: artworks-lang → persons-lang
-    return [`artworks-${targetLang}`, `persons-${targetLang}`];
+    // Single language: artworks-lang → persons-lang → external-lang
+    return [`artworks-${targetLang}`, `persons-${targetLang}`, `external-${targetLang}`];
   } else {
-    // All languages: artworks-en → artworks-de → persons-en → persons-de
+    // All languages: artworks-en → artworks-de → persons-en → persons-de → external-en → external-de
     return [
       ...DEFAULT_LANGS.map(lang => `artworks-${lang}`),
       ...DEFAULT_LANGS.map(lang => `persons-${lang}`),
+      ...DEFAULT_LANGS.map(lang => `external-${lang}`),
     ];
   }
 }
@@ -254,8 +278,105 @@ async function processBatch(
   }
 }
 
+// Reindex a single person or artwork
+async function reindexSingleItem(
+  embeddings: OpenAIEmbeddings,
+  client: MongoClient,
+  db: any,
+  options: {
+    personId?: number;
+    artworkId?: number;
+    targetLang?: string | null;
+  }
+): Promise<void> {
+  const { personId, artworkId, targetLang } = options;
+  
+  if (personId) {
+    scriptLogger.info(`🔄 Reindexing person ${personId}...`);
+    
+    // Find the person
+    const person = await db.collection('persons').findOne({ Id: personId });
+    if (!person) {
+      scriptLogger.error(`Person with ID ${personId} not found`);
+      return;
+    }
+    
+    const langs = targetLang ? [targetLang as 'en' | 'de'] : DEFAULT_LANGS;
+    let totalProcessed = 0;
+    
+    for (const lang of langs) {
+      let docs = [];
+      
+      // Regular person content
+      docs.push(...buildPersonDoc(person, lang as Lang));
+      scriptLogger.info(`Generated ${docs.length} regular person chunks for ${lang}`);
+      
+      // External content (automatically included when processing a person)
+      try {
+        const externalDocs = await buildExternalPersonDoc(person, lang as Lang);
+        docs.push(...externalDocs);
+        scriptLogger.info(`Generated ${externalDocs.length} external chunks for ${lang}`);
+      } catch (error) {
+        scriptLogger.warn(`Failed to build external content for person ${personId}: ${(error as Error).message}`);
+      }
+      
+      if (docs.length > 0) {
+        const batches = chunk(docs, EMBED_BATCH);
+        scriptLogger.info(`Processing ${docs.length} chunks in ${batches.length} batches for ${lang}`);
+        
+        for (const batch of batches) {
+          const result = await processBatch(batch, embeddings);
+          if (result.success) {
+            totalProcessed += result.processed;
+            scriptLogger.info(`✓ Processed batch of ${result.processed} chunks`);
+          } else {
+            scriptLogger.error(`✗ Failed to process batch`);
+          }
+        }
+      }
+    }
+    
+    scriptLogger.info(`✅ Completed reindexing person ${personId}: ${totalProcessed} chunks processed`);
+  }
+  
+  if (artworkId) {
+    scriptLogger.info(`🔄 Reindexing artwork ${artworkId}...`);
+    
+    // Find the artwork
+    const artwork = await db.collection('artworks').findOne({ Id: artworkId });
+    if (!artwork) {
+      scriptLogger.error(`Artwork with ID ${artworkId} not found`);
+      return;
+    }
+    
+    const langs = targetLang ? [targetLang as 'en' | 'de'] : DEFAULT_LANGS;
+    let totalProcessed = 0;
+    
+    for (const lang of langs) {
+      const docs = buildArtworkDoc(artwork, lang as Lang);
+      
+      if (docs.length > 0) {
+        const batches = chunk(docs, EMBED_BATCH);
+        scriptLogger.info(`Processing ${docs.length} chunks in ${batches.length} batches for ${lang}`);
+        
+        for (const batch of batches) {
+          const result = await processBatch(batch, embeddings);
+          if (result.success) {
+            totalProcessed += result.processed;
+            scriptLogger.info(`✓ Processed batch of ${result.processed} chunks`);
+          } else {
+            scriptLogger.error(`✗ Failed to process batch`);
+          }
+        }
+      }
+    }
+    
+    scriptLogger.info(`✅ Completed reindexing artwork ${artworkId}: ${totalProcessed} chunks processed`);
+  }
+}
+
 async function main() {
-  const { forceRecreate, targetLang } = parseArgs();
+  const { forceRecreate, targetLang, personId, artworkId } = parseArgs();
 
   const embeddings = new OpenAIEmbeddings(
     process.env.OPENAI_API_KEY!,
@@ -286,6 +407,22 @@ async function main() {
   const client = new MongoClient(MONGO_URL);
   await client.connect();
   const db = client.db(DB_NAME);
+
+  // Handle single item reindexing
+  if (personId || artworkId) {
+    await reindexSingleItem(embeddings, client, db, {
+      personId,
+      artworkId,
+      targetLang,
+    });
+    
+    // Refresh the index
+    await refreshIndex();
+    await client.close();
+    
+    scriptLogger.info(`🎉 Single item reindexing complete!`);
+    return;
+  }
 
   const artworks = await db.collection('artworks').find().toArray();
   const persons = await db.collection('persons').find().toArray();
@@ -340,8 +477,26 @@ async function main() {
     let docs: any[];
     if (type === 'artworks') {
       docs = artworks.flatMap(a => buildArtworkDoc(a, lang as Lang));
-    } else {
+    } else if (type === 'persons') {
       docs = persons.flatMap(p => buildPersonDoc(p, lang as Lang));
+    } else if (type === 'external') {
+      // Process external content for persons only (for now)
+      scriptLogger.info(`Processing external content for ${persons.length} persons...`);
+      const externalDocs = [];
+      
+      for (const person of persons) {
+        try {
+          const externalChunks = await buildExternalPersonDoc(person, lang as Lang);
+          externalDocs.push(...externalChunks);
+        } catch (error) {
+          scriptLogger.warn(`Failed to build external content for person ${(person as any).id}: ${(error as Error).message}`);
+        }
+      }
+      
+      docs = externalDocs;
+      scriptLogger.info(`Generated ${docs.length} external content chunks`);
+    } else {
+      docs = [];
     }
 
     const batches = chunk(docs, EMBED_BATCH);

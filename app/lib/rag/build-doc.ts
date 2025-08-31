@@ -1,19 +1,19 @@
 /**
  * @fileoverview Main orchestrator for RAG document building.
- *
+ * 
  * This module serves as the primary entry point for building searchable document
  * chunks from raw data. It coordinates all the specialized modules to provide
  * a clean, simple API for the RAG system while maintaining all the sophisticated
  * functionality that was previously in this monolithic file.
- *
+ * 
  * All heavy lifting is now delegated to specialized modules:
  * - types.ts: TypeScript interfaces and types
  * - config.ts: Configuration constants and patterns
- * - artwork-document-builder.ts: Artwork document building functions
- * - artwork-section-builder.ts: Artwork section extraction
- * - person-document-builder.ts: Person document building functions
- * - person-section-builder.ts: Person section extraction
- * - document-builders.ts: Shared document optimization utilities
+ * - validation.ts: Input validation utilities
+ * - string-collection.ts: String extraction utilities
+ * - entity-extraction.ts: Entity extraction utilities
+ * - section-builders.ts: Section building functions
+ * - document-builders.ts: Main document building functions
  */
 
 import { ragLogger } from '@/app/lib/logger';
@@ -24,6 +24,7 @@ import type { ChunkDoc, Lang } from './types';
 // Import the specialized document builders
 import { buildArtworkDocument } from './build-doc/artwork-document-builder';
 import { optimizeChunks } from './build-doc/document-builders';
+import { buildExternalPersonChunks } from './build-doc/external-document-builder';
 import { buildPersonDocument } from './build-doc/person-document-builder';
 import type { InternalChunkDoc } from './build-doc/types';
 
@@ -38,7 +39,7 @@ import type { InternalChunkDoc } from './build-doc/types';
  * Converts internal chunk documents to the final ChunkDoc format.
  * This function bridges the gap between our internal chunk format and
  * the format expected by the RAG system.
- *
+ * 
  * @param internalChunks - Array of internal chunks
  * @param sourceData - Source data for metadata
  * @param type - Type of source data
@@ -46,9 +47,9 @@ import type { InternalChunkDoc } from './build-doc/types';
  * @returns Array of properly formatted ChunkDoc objects
  */
 function convertToChunkDocs(
-  internalChunks: InternalChunkDoc[],
-  sourceData: { id?: number },
-  type: 'artwork' | 'person',
+  internalChunks: InternalChunkDoc[], 
+  sourceData: { id?: number }, 
+  type: 'artwork' | 'person', 
   lang: Lang
 ): ChunkDoc[] {
   return internalChunks.map((internalChunk, index) => {
@@ -75,14 +76,14 @@ function convertToChunkDocs(
 
 /**
  * Builds document chunks for an artwork.
- *
+ * 
  * This is the main public API function for artwork document building.
  * It transforms the raw data and delegates to the specialized document builder.
- *
+ * 
  * @param raw - Raw artwork data from the database
  * @param lang - Language code for content extraction
  * @returns Array of ChunkDoc objects ready for indexing
- *
+ * 
  * @example
  * ```typescript
  * const chunks = buildArtworkDoc(artworkData, 'en');
@@ -93,20 +94,16 @@ export function buildArtworkDoc(raw: unknown, lang: Lang): ChunkDoc[] {
   try {
     // Transform raw data to clean Artwork interface
     const artwork = transformArtwork(raw as any, lang);
-
+    
     // Build document chunks using the modular system
     const internalChunks = buildArtworkDocument(artwork);
-
+    
     // Optimize chunks for indexing
     const optimizedInternalChunks = optimizeChunks(internalChunks);
-
+    
     // Convert to final ChunkDoc format
-    return convertToChunkDocs(
-      optimizedInternalChunks,
-      artwork,
-      'artwork',
-      lang
-    );
+    return convertToChunkDocs(optimizedInternalChunks, artwork, 'artwork', lang);
+    
   } catch (error) {
     ragLogger.error({ error }, 'Error building artwork document');
     return [];
@@ -115,14 +112,14 @@ export function buildArtworkDoc(raw: unknown, lang: Lang): ChunkDoc[] {
 
 /**
  * Builds document chunks for a person.
- *
+ * 
  * This is the main public API function for person document building.
  * It transforms the raw data and delegates to the specialized document builder.
- *
+ * 
  * @param raw - Raw person data from the database
  * @param lang - Language code for content extraction
  * @returns Array of ChunkDoc objects ready for indexing
- *
+ * 
  * @example
  * ```typescript
  * const chunks = buildPersonDoc(personData, 'en');
@@ -133,22 +130,53 @@ export function buildPersonDoc(raw: unknown, lang: Lang): ChunkDoc[] {
   try {
     // Transform raw data to expected format
     const personData = transformPerson(raw as any, lang);
-
+    
     // Build document chunks using the modular system
     const internalChunks = buildPersonDocument(personData, lang);
-
+    
     // Optimize chunks for indexing
     const optimizedInternalChunks = optimizeChunks(internalChunks);
-
+    
     // Convert to final ChunkDoc format
-    return convertToChunkDocs(
-      optimizedInternalChunks,
-      personData,
-      'person',
-      lang
-    );
+    return convertToChunkDocs(optimizedInternalChunks, personData, 'person', lang);
+    
   } catch (error) {
     ragLogger.error({ error }, 'Error building person document');
+    return [];
+  }
+}
+
+/**
+ * Builds document chunks for an external person.
+ * 
+ * This function is a wrapper around the internal person document builder
+ * to provide a consistent API for external data sources.
+ * 
+ * @param raw - Raw external person data
+ * @param lang - Language code for content extraction
+ * @returns Array of ChunkDoc objects ready for indexing
+ */
+export async function buildExternalPersonDoc(raw: unknown, lang: Lang): Promise<ChunkDoc[]> {
+  try {
+    // Transform raw data to expected format
+    const personData = transformPerson(raw as any, lang);
+    
+    // Extract external URLs from person data (assuming they exist)
+    const externalUrls = (personData as any).externalUrls || [];
+    const personName = (personData as any).name || 'Unknown Person';
+    const personId = (personData as any).id || 0;
+    
+    // Build external document chunks using the modular system
+    const internalChunks = await buildExternalPersonChunks(personId, personName, externalUrls, lang);
+    
+    // Optimize chunks for indexing
+    const optimizedInternalChunks = optimizeChunks(internalChunks);
+    
+    // Convert to final ChunkDoc format
+    return convertToChunkDocs(optimizedInternalChunks, personData, 'person', lang);
+    
+  } catch (error) {
+    ragLogger.error({ error }, 'Error building external person document');
     return [];
   }
 }
@@ -160,15 +188,15 @@ export function buildPersonDoc(raw: unknown, lang: Lang): ChunkDoc[] {
 /**
  * Development utility to analyze a document building operation.
  * Only available in non-production environments.
- *
+ * 
  * @param raw - Raw data to analyze
  * @param lang - Language code
  * @param type - Data type ('artwork' or 'person')
  * @returns Analysis information
  */
 export function analyzeDocumentBuilding(
-  raw: unknown,
-  lang: Lang,
+  raw: unknown, 
+  lang: Lang, 
   type: 'artwork' | 'person'
 ): Record<string, unknown> | null {
   if (process.env.NODE_ENV === 'production') {
@@ -177,33 +205,27 @@ export function analyzeDocumentBuilding(
 
   try {
     const startTime = Date.now();
-
-    const chunks =
-      type === 'artwork'
-        ? buildArtworkDoc(raw, lang)
-        : buildPersonDoc(raw, lang);
-
+    
+    const chunks = type === 'artwork' 
+      ? buildArtworkDoc(raw, lang)
+      : buildPersonDoc(raw, lang);
+    
     const processingTime = Date.now() - startTime;
-
+    
     return {
       processingTime,
       chunksCreated: chunks.length,
       chunkSections: [...new Set(chunks.map(c => c.section))],
-      averageChunkSize:
-        chunks.reduce((sum, c) => sum + c.chunk.length, 0) / chunks.length || 0,
+      averageChunkSize: chunks.reduce((sum, c) => sum + c.chunk.length, 0) / chunks.length || 0,
       totalContentLength: chunks.reduce((sum, c) => sum + c.chunk.length, 0),
-      chunksWithEntities: chunks.filter(
-        c => c.entities && c.entities.length > 0
-      ).length,
-      priorityDistribution: chunks.reduce(
-        (dist, c) => {
-          const priority = c.priority || 0;
-          dist[priority] = (dist[priority] || 0) + 1;
-          return dist;
-        },
-        {} as Record<number, number>
-      ),
+      chunksWithEntities: chunks.filter(c => c.entities && c.entities.length > 0).length,
+      priorityDistribution: chunks.reduce((dist, c) => {
+        const priority = c.priority || 0;
+        dist[priority] = (dist[priority] || 0) + 1;
+        return dist;
+      }, {} as Record<number, number>),
     };
+    
   } catch (error) {
     return {
       error: (error as Error).message,
