@@ -17,16 +17,16 @@ export interface ChunkDoc {
   section?:
     | 'facts'
     | 'description'
-    | 'exhibition'
     | 'provenance'
     | 'literature'
     | 'identifiers'
     | 'people'
     | 'bio'
     | 'works'
-    | 'raw-lite'
-    | 'full'
     | 'provenance-actors'
+    | 'content-description'
+    | 'current-location'
+    | 'object-group'
     | 'overview';
   entities?: string[];
   currentLocation?: string;
