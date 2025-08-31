@@ -169,6 +169,10 @@ export interface InternalChunkDoc {
   priority?: number;
   /** Boost factor for search relevance */
   boost?: number;
+  // External content specific fields
+  sourceType?: 'wikipedia' | 'gnd' | 'ulan' | 'other';
+  sourceUrl?: string;
+  extractedAt?: Date;
 }
 
 // ============================================================================
@@ -176,8 +180,9 @@ export interface InternalChunkDoc {
 // ============================================================================
 
 /** Re-export common types from the main types module */
-export type { ChunkDoc, Lang } from '../types';
+export type { ChunkDoc, Lang, SourceType } from '../types';
 
 /** Re-export raw data types from their canonical locations */
 export type { RawArtworkData } from '../../../types/artwork';
 export type { RawPersonData } from '../../../types/person';
+
