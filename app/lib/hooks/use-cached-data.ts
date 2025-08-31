@@ -1,4 +1,4 @@
-import { buildApiUrl } from '@/app/lib/utils/api-url';
+import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
 import { useQuery } from '@tanstack/react-query';
 
 // Hook for categories
@@ -6,7 +6,7 @@ export function useCategories(locale: string = 'de') {
   return useQuery({
     queryKey: ['categories', locale],
     queryFn: async () => {
-      const response = await fetch(buildApiUrl('categories', locale));
+      const response = await fetch(buildApiUrl('categories', getSafeLocale(locale)));
       if (!response.ok) {
         throw new Error('Failed to fetch categories');
       }
@@ -23,7 +23,7 @@ export function useKeywords(locale: string = 'de') {
   return useQuery({
     queryKey: ['keywords', locale],
     queryFn: async () => {
-      const response = await fetch(buildApiUrl('keywords', locale));
+      const response = await fetch(buildApiUrl('keywords', getSafeLocale(locale)));
       if (!response.ok) {
         throw new Error('Failed to fetch keywords');
       }
@@ -40,7 +40,7 @@ export function useMovements(locale: string = 'de') {
   return useQuery({
     queryKey: ['movements', locale],
     queryFn: async () => {
-      const response = await fetch(buildApiUrl('movements', locale));
+      const response = await fetch(buildApiUrl('movements', getSafeLocale(locale)));
       if (!response.ok) {
         throw new Error('Failed to fetch movements');
       }
@@ -76,7 +76,7 @@ export function usePerson(id: number | null, locale: string = 'de') {
     queryKey: ['person', id, locale],
     queryFn: async () => {
       if (!id) return null;
-      const response = await fetch(buildApiUrl(`persons/${id}`, locale));
+      const response = await fetch(buildApiUrl(`persons/${id}`, getSafeLocale(locale)));
       if (!response.ok) {
         throw new Error('Failed to fetch person');
       }
