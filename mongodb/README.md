@@ -20,11 +20,13 @@ mongodb/
 ## Quick Start
 
 ### 1. Start MongoDB
+
 ```bash
 pnpm mongodb:start
 ```
 
 ### 2. Fetch Data from Zetcom API
+
 ```bash
 # Fetch both artworks and persons (takes ~2 hours)
 pnpm fetch
@@ -37,6 +39,7 @@ pnpm fetch:persons
 ```
 
 ### 3. Seed MongoDB from JSON Files
+
 ```bash
 # Seed both artworks and persons (takes seconds)
 pnpm seed
@@ -62,6 +65,7 @@ const db = await getDb();
 ## Environment Variables
 
 Make sure these are set in your `.env` file:
+
 ```env
 MONGODB_URI=mongodb://admin:password123@localhost:27017/gazing_head?authSource=admin
 MONGODB_DB_NAME=gazing_head
@@ -83,5 +87,6 @@ pnpm mongodb:shell      # Open MongoDB shell
 ## Web Interface
 
 Access Mongo Express at: http://localhost:8081
+
 - Username: `admin`
 - Password: `password123`
