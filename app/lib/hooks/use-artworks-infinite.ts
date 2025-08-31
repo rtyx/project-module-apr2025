@@ -1,4 +1,4 @@
-import { buildApiUrl } from '@/app/lib/utils/api-url';
+import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
 import { useInfiniteQuery } from '@tanstack/react-query';
 
 export interface ArtworksInfiniteParams {
@@ -75,7 +75,7 @@ export function useArtworksInfinite(params: ArtworksInfiniteParams, locale: stri
         searchParams.set('imgSize', '514');
       }
 
-      const response = await fetch(buildApiUrl(`artworks?${searchParams.toString()}`, locale));
+      const response = await fetch(buildApiUrl(`artworks?${searchParams.toString()}`, getSafeLocale(locale)));
       if (!response.ok) {
         throw new Error('Failed to fetch artworks');
       }
