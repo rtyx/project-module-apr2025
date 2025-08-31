@@ -1,17 +1,19 @@
 'use client';
 
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
-import { buildApiUrl } from '@/app/lib/utils/api-url';
+import { apiLogger } from '@/app/lib/logger';
+import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
 import type { Artwork } from '@/app/types/artwork';
+import type { ArtworkResponse, ErrorResponse } from '@/app/types/api-responses';
 import {
-    ActionIcon,
-    Alert,
-    Box,
-    Group,
-    LoadingOverlay,
-    Modal,
-    Stack,
-    Text,
+  ActionIcon,
+  Alert,
+  Box,
+  Group,
+  LoadingOverlay,
+  Modal,
+  Stack,
+  Text,
 } from '@mantine/core';
 import { IconX } from '@tabler/icons-react';
 import { useEffect, useState } from 'react';
@@ -22,6 +24,15 @@ interface IIIFViewerModalProps {
   opened: boolean;
   onClose: () => void;
   artworkId: string | number;
+}
+
+// Type guard for checking if artwork has high resolution image
+function hasHighResolutionImage(artwork: Artwork): boolean {
+  return Boolean(
+    artwork.multimediaMainImageRef &&
+    artwork.multimediaMainImageRef.items &&
+    artwork.multimediaMainImageRef.items.length > 0
+  );
 }
 
 export function IIIFViewerModal({
@@ -43,21 +54,31 @@ export function IIIFViewerModal({
         setLoading(true);
         setError(null);
 
-        const response = await fetch(buildApiUrl(`artworks/${artworkId}`, locale));
+        const response = await fetch(
+          buildApiUrl(`artworks/${artworkId}`, getSafeLocale(locale))
+        );
         if (!response.ok) {
           throw new Error('Failed to fetch artwork');
         }
 
-        const data = await response.json();
+        const data = await response.json() as ArtworkResponse | ErrorResponse;
 
-        if (data.data) {
+        // Type guard to check if it's an error response
+        if ('error' in data) {
+          setError(data.error);
+        } else if (data.data) {
           // API returns data in data.data structure
           setArtwork(data.data);
         } else {
           setError('Artwork not found');
         }
       } catch (err) {
-        console.error('Failed to fetch artwork:', err);
+        const errorMessage = err instanceof Error ? err.message : 'Unknown error';
+        apiLogger.error({ 
+          error: errorMessage, 
+          artworkId, 
+          locale 
+        }, 'Failed to fetch artwork for IIIF viewer');
         setError('Failed to load artwork');
       } finally {
         setLoading(false);
@@ -85,6 +106,9 @@ export function IIIFViewerModal({
       window.addEventListener('resize', updateHeight);
       return () => window.removeEventListener('resize', updateHeight);
     }
+    
+    // Return undefined explicitly for SSR case
+    return undefined;
   }, [opened]);
 
   const handleClose = () => {
@@ -173,10 +197,7 @@ export function IIIFViewerModal({
   }
 
   // Check if we have multimedia items with high-resolution images
-  const hasHighResImage =
-    artwork.multimediaMainImageRef &&
-    artwork.multimediaMainImageRef.items &&
-    artwork.multimediaMainImageRef.items.length > 0;
+  const hasHighResImage = hasHighResolutionImage(artwork);
 
   if (!hasHighResImage) {
     return (
@@ -276,10 +297,8 @@ export function IIIFViewerModal({
           showControls={true}
           showFullscreenButton={false} // Already fullscreen
           fallbackImageUrl={
-                    artwork.multimediaMainImageRef &&
-        artwork.multimediaMainImageRef.items &&
-        artwork.multimediaMainImageRef.items.length > 0
-      ? `/api/zetcom-images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.extraLargeUri}`
+            artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes?.extraLargeUri
+              ? `/api/zetcom-images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.extraLargeUri}`
               : undefined
           }
           forceFullscreenStyle={true}
