@@ -1,27 +1,48 @@
-export function chunkText(
+import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
+
+/**
+ * Intelligent text chunking using LangChain's RecursiveCharacterTextSplitter
+ * This respects natural boundaries like paragraphs, sentences, and words
+ */
+export async function chunkText(
   text: string,
   opts: { size?: number; overlap?: number } = {}
-): string[] {
-  const size = opts.size ?? 1400;
+): Promise<string[]> {
+  const size = opts.size ?? 800;
   const overlap = opts.overlap ?? 100;
-  const clean = (text || '')
-    .replace(/\r/g, '')
-    .replace(/\s+\n/g, '\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
-  if (!clean) return [];
-  if (clean.length <= size) return [clean];
-  const chunks: string[] = [];
-  let i = 0;
-  while (i < clean.length) {
-    const end = Math.min(i + size, clean.length);
-    chunks.push(clean.slice(i, end));
-    if (end === clean.length) break;
-    i = end - overlap;
-  }
-  return chunks;
+  
+  if (!text || text.trim().length === 0) return [];
+  
+  // If text is smaller than chunk size, return as single chunk
+  if (text.length <= size) return [text.trim()];
+  
+  // Use LangChain's intelligent text splitter
+  const splitter = new RecursiveCharacterTextSplitter({
+    chunkSize: size,
+    chunkOverlap: overlap,
+    // Respect these separators in order of preference
+    separators: [
+      '\n\n',  // Paragraph breaks first
+      '\n',    // Line breaks
+      '. ',    // Sentences
+      '! ',    // Exclamations
+      '? ',    // Questions
+      '; ',    // Semi-colons
+      ', ',    // Commas
+      ' ',     // Words
+      ''        // Characters (fallback)
+    ],
+    // Keep separators in the chunks for better context
+    keepSeparator: true,
+  });
+  
+  const chunks = await splitter.splitText(text);
+  return chunks.map((chunk: string) => chunk.trim()).filter((chunk: string) => chunk.length > 0);
 }
 
+/**
+ * Estimate token count (rough approximation)
+ */
 export function roughTokens(s: string): number {
   return Math.ceil((s || '').length / 4);
 }
