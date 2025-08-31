@@ -11,7 +11,9 @@ function transformToArtworkCard(artwork: Artwork): ArtworkCardArtwork {
   return {
     id: artwork.id,
     title: artwork.title,
-    imageUrl: artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes?.mediumUri || null,
+    imageUrl:
+      artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes
+        ?.mediumUri || null,
     personsDisplay: artwork.personList,
     movements: [], // Movements not available in full Artwork type
   };
@@ -121,14 +123,20 @@ export function RelatedMultimediaObjects({
         <Box className={styles.column}>
           {column1.map(artwork => (
             <Box key={artwork.id} className={styles.item}>
-              <ArtworkCard artwork={transformToArtworkCard(artwork)} showArtistName={false} />
+              <ArtworkCard
+                artwork={transformToArtworkCard(artwork)}
+                showArtistName={false}
+              />
             </Box>
           ))}
         </Box>
         <Box className={styles.column}>
           {column2.map(artwork => (
             <Box key={artwork.id} className={styles.item}>
-              <ArtworkCard artwork={transformToArtworkCard(artwork)} showArtistName={false} />
+              <ArtworkCard
+                artwork={transformToArtworkCard(artwork)}
+                showArtistName={false}
+              />
             </Box>
           ))}
         </Box>

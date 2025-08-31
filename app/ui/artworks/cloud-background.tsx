@@ -45,7 +45,9 @@ export function CloudBackground({
         setIsLoading(true);
         setError(null);
 
-        const response = await fetch(buildApiUrl(`cloud-backgrounds/${artworkId}`, getSafeLocale(locale)));
+        const response = await fetch(
+          buildApiUrl(`cloud-backgrounds/${artworkId}`, getSafeLocale(locale))
+        );
 
         if (!response.ok) {
           throw new Error(

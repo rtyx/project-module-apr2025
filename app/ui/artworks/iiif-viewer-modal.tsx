@@ -30,8 +30,8 @@ interface IIIFViewerModalProps {
 function hasHighResolutionImage(artwork: Artwork): boolean {
   return Boolean(
     artwork.multimediaMainImageRef &&
-    artwork.multimediaMainImageRef.items &&
-    artwork.multimediaMainImageRef.items.length > 0
+      artwork.multimediaMainImageRef.items &&
+      artwork.multimediaMainImageRef.items.length > 0
   );
 }
 
@@ -61,7 +61,7 @@ export function IIIFViewerModal({
           throw new Error('Failed to fetch artwork');
         }
 
-        const data = await response.json() as ArtworkResponse | ErrorResponse;
+        const data = (await response.json()) as ArtworkResponse | ErrorResponse;
 
         // Type guard to check if it's an error response
         if ('error' in data) {
@@ -73,12 +73,16 @@ export function IIIFViewerModal({
           setError('Artwork not found');
         }
       } catch (err) {
-        const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-        apiLogger.error({ 
-          error: errorMessage, 
-          artworkId, 
-          locale 
-        }, 'Failed to fetch artwork for IIIF viewer');
+        const errorMessage =
+          err instanceof Error ? err.message : 'Unknown error';
+        apiLogger.error(
+          {
+            error: errorMessage,
+            artworkId,
+            locale,
+          },
+          'Failed to fetch artwork for IIIF viewer'
+        );
         setError('Failed to load artwork');
       } finally {
         setLoading(false);
@@ -106,7 +110,7 @@ export function IIIFViewerModal({
       window.addEventListener('resize', updateHeight);
       return () => window.removeEventListener('resize', updateHeight);
     }
-    
+
     // Return undefined explicitly for SSR case
     return undefined;
   }, [opened]);
@@ -282,7 +286,9 @@ export function IIIFViewerModal({
               </Text>
               {artwork.personRef && (
                 <Text size="xs" className={styles.artistText}>
-                  {artwork.personRef.items?.map(person => person.linkLabel).join(', ')}
+                  {artwork.personRef.items
+                    ?.map(person => person.linkLabel)
+                    .join(', ')}
                 </Text>
               )}
             </Stack>
@@ -297,7 +303,8 @@ export function IIIFViewerModal({
           showControls={true}
           showFullscreenButton={false} // Already fullscreen
           fallbackImageUrl={
-            artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes?.extraLargeUri
+            artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes
+              ?.extraLargeUri
               ? `/api/zetcom-images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.extraLargeUri}`
               : undefined
           }

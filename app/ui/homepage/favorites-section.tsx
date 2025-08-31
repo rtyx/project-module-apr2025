@@ -17,9 +17,9 @@ interface FavoriteArtwork extends Artwork {
 export function FavoritesSection() {
   const { getFavoriteIds, isLoaded } = useFavorites();
   const { locale } = useTranslations();
-  const [favoriteArtworks, setFavoriteArtworks] = useState<ArtworkCardArtwork[]>(
-    []
-  );
+  const [favoriteArtworks, setFavoriteArtworks] = useState<
+    ArtworkCardArtwork[]
+  >([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -37,7 +37,9 @@ export function FavoritesSection() {
       try {
         // Fetch artworks for all favorite IDs with 514px thumbnails
         const artworkPromises = favoriteIds.map(id =>
-          fetch(buildApiUrl(`artworks/${id}?imgSize=514`, getSafeLocale(locale)))
+          fetch(
+            buildApiUrl(`artworks/${id}?imgSize=514`, getSafeLocale(locale))
+          )
             .then(response => response.json())
             .then(data => (data.success ? data.data : null))
             .catch(error => {
@@ -51,16 +53,18 @@ export function FavoritesSection() {
         const validArtworks = artworks.filter(
           artwork => artwork !== null && artwork.id
         );
-        
+
         // Transform Artwork objects to ArtworkCardArtwork for the ArtworkCard component
         const transformedArtworks = validArtworks.map(artwork => ({
           id: artwork.id,
           title: artwork.title,
-          imageUrl: artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes?.mediumUri || null,
+          imageUrl:
+            artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes
+              ?.mediumUri || null,
           personsDisplay: artwork.personList,
           movements: [], // Movements not available in full Artwork type
         }));
-        
+
         setFavoriteArtworks(transformedArtworks);
       } catch (error) {
         console.error('Failed to fetch favorite artworks:', error);

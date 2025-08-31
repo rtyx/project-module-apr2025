@@ -37,11 +37,13 @@ export function LanguageSwitcher() {
 
       <Menu.Dropdown>
         <Menu.Label>Language / Sprache</Menu.Label>
-        
+
         {/* Current locale */}
         <Menu.Item
           className={styles.currentLocale}
-          leftSection={<span className={styles.flag}>{localeFlags[locale]}</span>}
+          leftSection={
+            <span className={styles.flag}>{localeFlags[locale]}</span>
+          }
           disabled
         >
           <Group justify="space-between" w="100%">
@@ -57,10 +59,12 @@ export function LanguageSwitcher() {
         <Menu.Divider />
 
         {/* Other locales */}
-        {otherLocales.map((otherLocale) => (
+        {otherLocales.map(otherLocale => (
           <Menu.Item
             key={otherLocale}
-            leftSection={<span className={styles.flag}>{localeFlags[otherLocale]}</span>}
+            leftSection={
+              <span className={styles.flag}>{localeFlags[otherLocale]}</span>
+            }
             onClick={() => handleLocaleChange(otherLocale)}
             className={styles.localeOption}
           >

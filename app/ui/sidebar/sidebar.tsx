@@ -48,8 +48,16 @@ export function Sidebar() {
   }, []);
 
   const navigationLinks = [
-    { label: t('navigation.artworks', 'Sammlung'), href: `/${locale}/artworks`, icon: <IconPalette size={18} /> },
-    { label: t('navigation.persons', 'Personen'), href: `/${locale}/persons`, icon: <IconUsers size={18} /> },
+    {
+      label: t('navigation.artworks', 'Sammlung'),
+      href: `/${locale}/artworks`,
+      icon: <IconPalette size={18} />,
+    },
+    {
+      label: t('navigation.persons', 'Personen'),
+      href: `/${locale}/persons`,
+      icon: <IconUsers size={18} />,
+    },
   ];
 
   const libraryLinks = [

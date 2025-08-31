@@ -1,17 +1,17 @@
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import {
-    useCategories,
-    useKeywords,
-    useMovements,
-    usePersons,
+  useCategories,
+  useKeywords,
+  useMovements,
+  usePersons,
 } from '@/app/lib/hooks/use-cached-data';
 import {
-    ActionIcon,
-    Autocomplete,
-    CloseButton,
-    MultiSelect,
-    Popover,
-    Tooltip,
+  ActionIcon,
+  Autocomplete,
+  CloseButton,
+  MultiSelect,
+  Popover,
+  Tooltip,
 } from '@mantine/core';
 import { ReactNode } from 'react';
 
@@ -40,7 +40,7 @@ type ReusableFilterProps = PopoverFilterProps | AutocompleteFilterProps;
 
 export function ReusableFilter(props: ReusableFilterProps) {
   const { locale } = useTranslations();
-  
+
   // Use React Query hooks for caching based on the API endpoint
   let queryResult;
   let options: string[] = [];

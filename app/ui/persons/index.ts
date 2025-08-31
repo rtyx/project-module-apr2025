@@ -7,4 +7,3 @@ export { PersonsMasonrySkeleton } from './persons-masonry-skeleton';
 export { PersonsTableSkeleton } from './persons-table-skeleton';
 export { PersonsTable } from './table';
 export { usePersonsInfiniteSearch } from './use-persons-infinite-search';
-
