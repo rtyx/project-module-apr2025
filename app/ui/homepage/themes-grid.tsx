@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
-import { buildApiUrl } from '@/app/lib/utils/api-url';
+import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
 import {
     Anchor,
     Card,
@@ -37,7 +37,7 @@ function ThemeCard({ theme }: ThemeCardProps) {
   useEffect(() => {
     if (theme.artworkId) {
       setLoading(true);
-      fetch(buildApiUrl(`artworks/${theme.artworkId}?imgSize=514`, locale))
+      fetch(buildApiUrl(`artworks/${theme.artworkId}?imgSize=514`, getSafeLocale(locale)))
         .then(response => response.json())
         .then(data => {
           if (data.success && data.data?.imageUrl) {
