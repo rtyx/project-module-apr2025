@@ -1,5 +1,5 @@
-import { Client } from '@elastic/elasticsearch';
 import { esLogger } from '@/app/lib/logger';
+import { Client } from '@elastic/elasticsearch';
 import type { ChunkDoc } from './types';
 
 export const ES_INDEX = 'khz-chunks';
@@ -7,9 +7,10 @@ export const ES_INDEX = 'khz-chunks';
 // TypeScript interfaces
 export interface ESFilters {
   type?: string | string[];
-  sourceId?: number | number[];
+  sourceId?: number | number[] | string | string[];
   lang?: string | string[];
   section?: string | string[];
+  sourceType?: string | string[];
 }
 
 export interface SearchHit {
@@ -49,7 +50,9 @@ const getIndexMappings = (dims: number) => ({
   properties: {
     id: { type: 'keyword' },
     type: { type: 'keyword' },
-    sourceId: { type: 'long' },
+    sourceId: { 
+      type: 'keyword',
+    },
     lang: { type: 'keyword' },
     chunk: { type: 'text', analyzer: 'khz_text' },
     tokens: { type: 'integer' },
@@ -73,6 +76,9 @@ const getIndexMappings = (dims: number) => ({
       index: true,
       similarity: 'cosine',
     },
+    sourceType: { type: 'keyword' },
+    sourceUrl: { type: 'keyword' },
+    extractedAt: { type: 'date' },
   },
 });
 
@@ -208,6 +214,7 @@ export function buildFilterClauses(filters?: ESFilters) {
   addTerms('sourceId', filters.sourceId);
   addTerms('lang', filters.lang);
   if (filters.section) addTerms('section', filters.section);
+  if (filters.sourceType) addTerms('sourceType', filters.sourceType);
 
   return must;
 }
