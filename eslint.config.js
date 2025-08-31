@@ -113,7 +113,12 @@ export default [
     },
   },
   {
-    files: ['app/api/**/*.ts', 'app/api/**/*.tsx', 'app/lib/**/*.ts', 'app/lib/**/*.tsx'],
+    files: [
+      'app/api/**/*.ts',
+      'app/api/**/*.tsx',
+      'app/lib/**/*.ts',
+      'app/lib/**/*.tsx',
+    ],
     languageOptions: {
       globals: {
         console: 'readonly',
@@ -147,7 +152,13 @@ export default [
     },
   },
   {
-    files: ['**/*.test.ts', '**/*.test.tsx', '**/*.spec.ts', '**/*.spec.tsx', '__tests__/**/*'],
+    files: [
+      '**/*.test.ts',
+      '**/*.test.tsx',
+      '**/*.spec.ts',
+      '**/*.spec.tsx',
+      '__tests__/**/*',
+    ],
     languageOptions: {
       globals: {
         console: 'readonly',
