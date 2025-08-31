@@ -361,8 +361,18 @@ export async function bulkUpsert(
         const errorItems = resp.items.filter((it: any) => it.index?.error);
         const errorSummary = errorItems
           .slice(0, 3)
-          .map(it => it.index?.error)
+          .map(it => {
+            const error = it.index?.error;
+            return `${error?.type}: ${error?.reason} (caused by: ${error?.caused_by?.reason || 'unknown'})`;
+          })
           .join('; ');
+        
+        // Log detailed errors for debugging
+        esLogger.error(`Detailed bulk upsert errors - Total: ${errorItems.length}, Sample errors: ${JSON.stringify(errorItems.slice(0, 5).map(it => ({
+          docId: it.index?._id,
+          error: it.index?.error
+        })), null, 2)}`);
+        
         throw new ESError(
           `Bulk upsert failed: ${errorItems.length}/${docs.length} items had errors. First errors: ${errorSummary}`,
           'bulkUpsert'
