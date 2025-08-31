@@ -1,9 +1,9 @@
 /**
  * @fileoverview TypeScript interfaces and types for RAG document building.
- * 
+ *
  * This module contains all the type definitions used throughout the document
  * building pipeline, providing type safety and clear contracts between modules.
- * 
+ *
  * @module types
  */
 
@@ -32,7 +32,7 @@ export interface RawOwnershipGroup {
 /**
  * Generic result type for operations that can succeed or fail.
  * Provides consistent error handling and optional warnings across the system.
- * 
+ *
  * @template T The type of data returned on success
  */
 export interface ProcessingResult<T> {
@@ -181,4 +181,3 @@ export type { ChunkDoc, Lang } from '../types';
 /** Re-export raw data types from their canonical locations */
 export type { RawArtworkData } from '../../../types/artwork';
 export type { RawPersonData } from '../../../types/person';
-
