@@ -205,7 +205,7 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
     
     // For artwork-specific queries, ensure we don't mix up artwork and person IDs
     // If we have both artwork and person in allowed types, be more restrictive
-    if (allowedTypes && allowedIds && allowedTypes.has('artwork') && allowedTypes.has('person')) {
+    if (allowedTypes && allowedIds && allowedTypes.has('artwork') && allowedTypes.has('person') && params.filters?.sourceId) {
       // Assuming the first ID in the sourceId array is the primary artwork ID
       const sourceIdArray = Array.isArray(params.filters.sourceId) ? params.filters.sourceId : [params.filters.sourceId];
       const primaryArtworkId = sourceIdArray[0];
