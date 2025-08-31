@@ -1,10 +1,10 @@
 export type Lang = 'en' | 'de';
-export type SourceType = 'artwork' | 'person';
+export type SourceType = 'artwork' | 'person' | 'external';
 
 export interface ChunkDoc {
   id: string;
   type: SourceType;
-  sourceId: number;
+  sourceId: number | string;
   lang: Lang;
   chunk: string;
   tokens?: number;
@@ -37,6 +37,10 @@ export interface ChunkDoc {
   titleDate?: string;
   embedding?: number[];
   priority: number;
+  // External content specific fields
+  sourceType?: 'wikipedia' | 'gnd' | 'ulan' | 'other';
+  sourceUrl?: string;
+  extractedAt?: Date;
 }
 
 export interface QueryRequest {
