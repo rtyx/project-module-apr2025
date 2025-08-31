@@ -1,17 +1,36 @@
 import { apiLogger } from '@/app/lib/logger';
 import { Lang } from '@/app/lib/rag/types';
 import { transformArtwork } from '@/app/lib/transforms/artwork-transform';
-import type { Obj } from '@/app/lib/types';
+import type { Artwork, RawArtworkData } from '@/app/types/artwork';
+import type { ArtworksResponse, ErrorResponse } from '@/app/types/api-responses';
 import { getCollection } from '@/mongodb/config';
 
-export async function GET(request: Request, { params }: { params: Promise<{ lang: string }> }) {
+export async function GET(
+  request: Request,
+  { params }: { params: Promise<{ lang: string }> }
+): Promise<Response> {
   const { lang } = await params;
+  
+  // Validate and type-cast the lang parameter
+  if (lang !== 'de' && lang !== 'en') {
+    const errorResponse: ErrorResponse = {
+      error: 'Invalid language parameter',
+      message: 'Language must be "de" or "en"'
+    };
+    return Response.json(errorResponse, { status: 400 });
+  }
+  
+  const typedLang = lang as Lang;
   const { searchParams } = new URL(request.url);
   const idsParam = searchParams.get('ids');
   
 
   if (!idsParam) {
-    return Response.json({ error: 'No artwork IDs provided' }, { status: 400 });
+    const errorResponse: ErrorResponse = {
+      error: 'No artwork IDs provided',
+      message: 'The ids parameter is required'
+    };
+    return Response.json(errorResponse, { status: 400 });
   }
 
   try {
@@ -23,10 +42,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ lang
       .filter(id => !isNaN(id));
 
     if (ids.length === 0) {
-      return Response.json({
+      const response: ArtworksResponse = {
         artworks: [],
         total: 0,
-      });
+      };
+      return Response.json(response);
     }
 
     // Fetch artworks from MongoDB using the $in operator for efficient querying
@@ -34,20 +54,20 @@ export async function GET(request: Request, { params }: { params: Promise<{ lang
     
     const rawArtworks = await collection
       .find({ Id: { $in: ids } })
-      .toArray() as unknown as Obj[];
+      .toArray() as unknown as RawArtworkData[];
 
     // Transform the artworks using the existing transformation system
-    const artworks = rawArtworks
-      .map(rawArtwork => {
+    const artworks: Artwork[] = rawArtworks
+      .map((rawArtwork): Artwork | null => {
         try {
           // Convert MongoDB ObjectId to expected format for transformation
-          const objData = {
+          const objData: RawArtworkData = {
             ...rawArtwork,
             _id: rawArtwork._id ? { $oid: rawArtwork._id.toString() } : undefined
-          } as any;
+          };
           
           // Transform the data using the artwork transformation system
-          return transformArtwork(objData, lang as Lang);
+          return transformArtwork(objData, typedLang);
         } catch (transformError) {
           apiLogger.warn({ 
             error: transformError instanceof Error ? transformError.message : 'Unknown error',
@@ -56,12 +76,13 @@ export async function GET(request: Request, { params }: { params: Promise<{ lang
           return null; // Return null for failed transformations
         }
       })
-      .filter(artwork => artwork !== null); // Filter out failed transformations
+      .filter((artwork): artwork is Artwork => artwork !== null); // Type-safe filter
 
-    return Response.json({
+    const response: ArtworksResponse = {
       artworks,
       total: artworks.length,
-    });
+    };
+    return Response.json(response);
   } catch (error) {
     apiLogger.error({ 
       error: error instanceof Error ? error.message : 'Unknown error',
@@ -69,9 +90,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ lang
       stack: error instanceof Error ? error.stack : undefined
     }, 'Error fetching artworks by IDs from MongoDB');
     
-    return Response.json(
-      { error: 'Failed to fetch artworks' },
-      { status: 500 }
-    );
+    const errorResponse: ErrorResponse = {
+      error: 'Failed to fetch artworks',
+      message: 'An internal server error occurred while fetching artworks',
+      details: { idsParam }
+    };
+    return Response.json(errorResponse, { status: 500 });
   }
 }
