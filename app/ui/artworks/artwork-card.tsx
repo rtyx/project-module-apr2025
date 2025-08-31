@@ -1,9 +1,9 @@
 'use client';
 
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { Box, Group, Image, Text } from '@mantine/core';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { ArtworkArtisticMovement } from './artwork-artistic-movement';
 import styles from './artwork-card.module.css';
 import { FavoriteButton } from './favorite-button';

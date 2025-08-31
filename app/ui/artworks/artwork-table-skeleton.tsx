@@ -1,6 +1,6 @@
 import { Skeleton, Table } from '@mantine/core';
 
-export function ArtworkTableSkeleton() {
+export const ArtworkTableSkeleton = () => {
   return (
     <Table>
       <Table.Thead>
