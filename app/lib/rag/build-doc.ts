@@ -86,17 +86,17 @@ function convertToChunkDocs(
  * 
  * @example
  * ```typescript
- * const chunks = buildArtworkDoc(artworkData, 'en');
+ * const chunks = await buildArtworkDoc(artworkData, 'en');
  * // Returns optimized array of searchable chunks
  * ```
  */
-export function buildArtworkDoc(raw: unknown, lang: Lang): ChunkDoc[] {
+export async function buildArtworkDoc(raw: unknown, lang: Lang): Promise<ChunkDoc[]> {
   try {
     // Transform raw data to clean Artwork interface
     const artwork = transformArtwork(raw as any, lang);
     
-    // Build document chunks using the modular system
-    const internalChunks = buildArtworkDocument(artwork);
+    // Build document chunks using the modular system with LangChain
+    const internalChunks = await buildArtworkDocument(artwork);
     
     // Optimize chunks for indexing
     const optimizedInternalChunks = optimizeChunks(internalChunks);
@@ -122,17 +122,17 @@ export function buildArtworkDoc(raw: unknown, lang: Lang): ChunkDoc[] {
  * 
  * @example
  * ```typescript
- * const chunks = buildPersonDoc(personData, 'en');
+ * const chunks = await buildPersonDoc(personData, 'en');
  * // Returns optimized array of searchable chunks
  * ```
  */
-export function buildPersonDoc(raw: unknown, lang: Lang): ChunkDoc[] {
+export async function buildPersonDoc(raw: unknown, lang: Lang): Promise<ChunkDoc[]> {
   try {
     // Transform raw data to expected format
     const personData = transformPerson(raw as any, lang);
     
-    // Build document chunks using the modular system
-    const internalChunks = buildPersonDocument(personData, lang);
+    // Build document chunks using the modular system with LangChain
+    const internalChunks = await buildPersonDocument(personData, lang);
     
     // Optimize chunks for indexing
     const optimizedInternalChunks = optimizeChunks(internalChunks);
@@ -194,11 +194,11 @@ export async function buildExternalPersonDoc(raw: unknown, lang: Lang): Promise<
  * @param type - Data type ('artwork' or 'person')
  * @returns Analysis information
  */
-export function analyzeDocumentBuilding(
+export async function analyzeDocumentBuilding(
   raw: unknown, 
   lang: Lang, 
   type: 'artwork' | 'person'
-): Record<string, unknown> | null {
+): Promise<Record<string, unknown> | null> {
   if (process.env.NODE_ENV === 'production') {
     return null;
   }
@@ -207,8 +207,8 @@ export function analyzeDocumentBuilding(
     const startTime = Date.now();
     
     const chunks = type === 'artwork' 
-      ? buildArtworkDoc(raw, lang)
-      : buildPersonDoc(raw, lang);
+      ? await buildArtworkDoc(raw, lang)
+      : await buildPersonDoc(raw, lang);
     
     const processingTime = Date.now() - startTime;
     
