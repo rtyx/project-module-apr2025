@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
-import { buildApiUrl } from '@/app/lib/utils/api-url';
+import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
 import { useMantineColorScheme } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import styles from './cloud-background.module.css';
@@ -45,7 +45,7 @@ export function CloudBackground({
         setIsLoading(true);
         setError(null);
 
-        const response = await fetch(buildApiUrl(`cloud-backgrounds/${artworkId}`, locale));
+        const response = await fetch(buildApiUrl(`cloud-backgrounds/${artworkId}`, getSafeLocale(locale)));
 
         if (!response.ok) {
           throw new Error(

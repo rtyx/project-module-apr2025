@@ -1,4 +1,4 @@
-import { buildApiUrl } from '@/app/lib/utils/api-url';
+import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
 import { useQuery } from '@tanstack/react-query';
 
 export type RagFilters = Partial<{
@@ -38,7 +38,7 @@ export function useRag(
     queryKey: ['rag', query, k, opts?.lang, opts?.filters, locale],
     enabled,
     queryFn: async () => {
-      const res = await fetch(buildApiUrl('rag/query', locale), {
+      const res = await fetch(buildApiUrl('rag/query', getSafeLocale(locale)), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
