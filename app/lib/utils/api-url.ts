@@ -3,7 +3,26 @@
  * Since the API routes are now under app/api/[lang]/, we need to include the locale
  */
 
-export function buildApiUrl(path: string, locale: string = 'de'): string {
+// Supported locales type
+export type SupportedLocale = 'de' | 'en';
+
+// API path type for better intellisense
+export type ApiPath = 
+  | `artworks/${string}`
+  | 'artworks'
+  | 'artworks/count'
+  | 'persons'
+  | `persons/${string}`
+  | 'movements'
+  | 'rag/query'
+  | 'rag/answer'
+  | `rag/answer/artwork/${string}`
+  | string; // fallback for dynamic paths
+
+export function buildApiUrl(
+  path: ApiPath,
+  locale: SupportedLocale = 'de'
+): string {
   // Remove leading slash if present
   const cleanPath = path.startsWith('/') ? path.slice(1) : path;
   
@@ -12,9 +31,9 @@ export function buildApiUrl(path: string, locale: string = 'de'): string {
     return `/${cleanPath}`;
   }
   
-  // If it's already an API path without locale, add the locale
+  // If it's an API path without locale, add the locale
   if (cleanPath.startsWith('api/')) {
-    return `/${cleanPath}`;
+    return `/api/${locale}/${cleanPath.slice(4)}`; // Remove 'api/' prefix and add localized version
   }
   
   // Build the localized API URL
@@ -24,7 +43,10 @@ export function buildApiUrl(path: string, locale: string = 'de'): string {
 /**
  * Alternative function that takes a full API path and localizes it
  */
-export function localizeApiPath(apiPath: string, locale: string = 'de'): string {
+export function localizeApiPath(
+  apiPath: string,
+  locale: SupportedLocale = 'de'
+): string {
   // Remove leading slash if present
   const cleanPath = apiPath.startsWith('/') ? apiPath.slice(1) : apiPath;
   
@@ -40,4 +62,39 @@ export function localizeApiPath(apiPath: string, locale: string = 'de'): string 
   
   // Otherwise, assume it's a relative path and add the api prefix and locale
   return `/api/${locale}/${cleanPath}`;
+}
+
+/**
+ * Type-safe API URL builder with query parameters
+ */
+export function buildApiUrlWithParams(
+  path: ApiPath,
+  params: Record<string, string | number | boolean | undefined>,
+  locale: SupportedLocale = 'de'
+): string {
+  const baseUrl = buildApiUrl(path, locale);
+  const searchParams = new URLSearchParams();
+  
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null) {
+      searchParams.append(key, String(value));
+    }
+  });
+  
+  const queryString = searchParams.toString();
+  return queryString ? `${baseUrl}?${queryString}` : baseUrl;
+}
+
+/**
+ * Validate if a locale is supported
+ */
+export function isSupportedLocale(locale: string): locale is SupportedLocale {
+  return locale === 'de' || locale === 'en';
+}
+
+/**
+ * Get the default locale if provided locale is not supported
+ */
+export function getSafeLocale(locale?: string): SupportedLocale {
+  return locale && isSupportedLocale(locale) ? locale : 'de';
 }
