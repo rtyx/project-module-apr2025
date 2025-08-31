@@ -10,6 +10,7 @@
  *   pnpm tsx scripts/rag-index.ts --lang en --force-recreate  # Force recreate + English only
  *   pnpm tsx scripts/rag-index.ts --person-id 347    # Reindex only person 347 (all types)
  *   pnpm tsx scripts/rag-index.ts --artwork-id 123   # Reindex only artwork 123 (all types)
+ *   pnpm tsx scripts/rag-index.ts --test-mode        # Test mode: index only Giacometti and Picasso with their artworks
  *
  * Environment variables:
  *   - MONGODB_URI: MongoDB connection string
@@ -67,6 +68,7 @@ interface Checkpoint {
 function parseArgs() {
   const args = process.argv.slice(2);
   const forceRecreate = args.includes('--force-recreate');
+  const testMode = args.includes('--test-mode');
   
   const langIndex = args.findIndex(arg => arg === '--lang');
   let targetLang: string | null = null;
@@ -99,7 +101,7 @@ function parseArgs() {
     }
   }
 
-  return { forceRecreate, targetLang, personId, artworkId };
+  return { forceRecreate, targetLang, personId, artworkId, testMode };
 }
 
 // Generate phases based on target language
@@ -278,6 +280,43 @@ async function processBatch(
   }
 }
 
+// Filter data for test mode (Giacometti and Picasso subset)
+async function getTestModeData(db: any): Promise<{
+  artworks: any[];
+  persons: any[];
+}> {
+  // Find Giacometti and Picasso persons
+  const testPersons = await db
+    .collection('persons')
+    .find({
+      name: {
+        $regex: /(giacometti|picasso)/i
+      }
+    })
+    .toArray();
+
+  const testPersonIds = testPersons.map((p: any) => p.Id);
+  scriptLogger.info(`Found ${testPersons.length} test persons: ${testPersons.map((p: any) => p.name).join(', ')}`);
+
+  // Find all artworks by these artists
+  const testArtworks = await db
+    .collection('artworks')
+    .find({
+      $or: [
+        { 'artist.Id': { $in: testPersonIds } },
+        { 'artist.name': { $regex: /(giacometti|picasso)/i } }
+      ]
+    })
+    .toArray();
+
+  scriptLogger.info(`Found ${testArtworks.length} artworks by test artists`);
+
+  return {
+    artworks: testArtworks,
+    persons: testPersons
+  };
+}
+
 // Reindex a single person or artwork
 async function reindexSingleItem(
   embeddings: OpenAIEmbeddings,
@@ -308,7 +347,8 @@ async function reindexSingleItem(
       let docs = [];
       
       // Regular person content
-      docs.push(...buildPersonDoc(person, lang as Lang));
+      const personDocs = await buildPersonDoc(person, lang as Lang);
+      docs.push(...personDocs);
       scriptLogger.info(`Generated ${docs.length} regular person chunks for ${lang}`);
       
       // External content (automatically included when processing a person)
@@ -353,7 +393,7 @@ async function reindexSingleItem(
     let totalProcessed = 0;
     
     for (const lang of langs) {
-      const docs = buildArtworkDoc(artwork, lang as Lang);
+      const docs = await buildArtworkDoc(artwork, lang as Lang);
       
       if (docs.length > 0) {
         const batches = chunk(docs, EMBED_BATCH);
@@ -376,7 +416,7 @@ async function reindexSingleItem(
 }
 
 async function main() {
-  const { forceRecreate, targetLang, personId, artworkId } = parseArgs();
+  const { forceRecreate, targetLang, personId, artworkId, testMode } = parseArgs();
 
   const embeddings = new OpenAIEmbeddings(
     process.env.OPENAI_API_KEY!,
@@ -424,11 +464,21 @@ async function main() {
     return;
   }
 
-  const artworks = await db.collection('artworks').find().toArray();
-  const persons = await db.collection('persons').find().toArray();
+  // Load data based on mode
+  let artworks: any[], persons: any[];
+  
+  if (testMode) {
+    scriptLogger.info('🧪 Test mode enabled: Loading Giacometti and Picasso subset...');
+    const testData = await getTestModeData(db);
+    artworks = testData.artworks;
+    persons = testData.persons;
+  } else {
+    artworks = await db.collection('artworks').find().toArray();
+    persons = await db.collection('persons').find().toArray();
+  }
 
   scriptLogger.info(
-    `Found ${artworks.length} artworks and ${persons.length} persons`
+    `Found ${artworks.length} artworks and ${persons.length} persons${testMode ? ' (test mode)' : ''}`
   );
 
   // Initialize or validate checkpoint
@@ -450,6 +500,9 @@ async function main() {
   const phases = generatePhases(targetLang);
 
   scriptLogger.info(`\n🎯 Processing phases: ${phases.join(' → ')}`);
+  if (testMode) {
+    scriptLogger.info(`🧪 TEST MODE: Processing only Giacometti and Picasso data`);
+  }
   if (targetLang) {
     scriptLogger.info(`📝 Single language mode: ${targetLang.toUpperCase()}`);
   } else {
@@ -476,9 +529,15 @@ async function main() {
 
     let docs: any[];
     if (type === 'artworks') {
-      docs = artworks.flatMap(a => buildArtworkDoc(a, lang as Lang));
+      const artworkDocs = await Promise.all(
+        artworks.map(a => buildArtworkDoc(a, lang as Lang))
+      );
+      docs = artworkDocs.flat();
     } else if (type === 'persons') {
-      docs = persons.flatMap(p => buildPersonDoc(p, lang as Lang));
+      const personDocs = await Promise.all(
+        persons.map(p => buildPersonDoc(p, lang as Lang))
+      );
+      docs = personDocs.flat();
     } else if (type === 'external') {
       // Process external content for persons only (for now)
       scriptLogger.info(`Processing external content for ${persons.length} persons...`);
