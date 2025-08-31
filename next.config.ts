@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
     'pino-file',
     'pino-pretty',
   ],
-  webpack: (config) => {
+  webpack: config => {
     config.resolve.fallback = {
       fs: false,
       net: false,
