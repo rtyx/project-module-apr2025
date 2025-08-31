@@ -1,4 +1,4 @@
-import { buildApiUrl } from '@/app/lib/utils/api-url';
+import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
 import { useInfiniteQuery } from '@tanstack/react-query';
 
 export interface PersonsInfiniteParams {
@@ -34,7 +34,7 @@ export function usePersonsInfinite(params: PersonsInfiniteParams, locale: string
       searchParams.set('page', String(pageParam));
       searchParams.set('limit', String(params.pageSize));
 
-      const response = await fetch(buildApiUrl(`persons?${searchParams.toString()}`, locale));
+      const response = await fetch(buildApiUrl(`persons?${searchParams.toString()}`, getSafeLocale(locale)));
       if (!response.ok) {
         throw new Error('Failed to fetch persons');
       }
