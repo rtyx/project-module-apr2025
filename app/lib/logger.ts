@@ -1,22 +1,73 @@
 import pino from 'pino';
 
-const isDevelopment = process.env.NODE_ENV !== 'production';
+// Environment type definitions for better type safety
+type NodeEnv = 'development' | 'production' | 'test';
+type LogLevel = 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace';
+
+const NODE_ENV = (process.env.NODE_ENV as NodeEnv) || 'development';
+const isDevelopment = NODE_ENV !== 'production';
 const isRagDebug = process.env.RAG_DEBUG === '1';
+const isBrowser = typeof window !== 'undefined';
 
-export const logger = pino({
-  level: isDevelopment || isRagDebug ? 'debug' : 'info',
-  formatters: {
-    level: (label) => ({ level: label }),
-  },
-});
+// Logger configuration interface
+interface LoggerConfig {
+  level: LogLevel;
+  transport?: {
+    target: string;
+    options: {
+      colorize: boolean;
+      translateTime: string;
+      ignore: string;
+      singleLine: boolean;
+    };
+  };
+}
 
-export const createModuleLogger = (module: string) => {
+// Backend: Pino with pretty printing for readability
+// Frontend: Regular Pino (structured JSON for browser console)
+const loggerConfig: LoggerConfig = {
+  level: (isDevelopment || isRagDebug) ? 'debug' : 'info',
+  transport: !isBrowser && isDevelopment ? {
+    target: 'pino-pretty',
+    options: {
+      colorize: true,
+      translateTime: 'HH:MM:ss',
+      ignore: 'pid,hostname',
+      singleLine: true,
+    },
+  } : undefined,
+};
+
+export const logger = pino(loggerConfig);
+
+// Type-safe module logger creator
+export const createModuleLogger = (module: string): pino.Logger => {
   return logger.child({ module });
 };
 
-export const artworkLogger = createModuleLogger('ARTWORK_BUILDER');
-export const personLogger = createModuleLogger('PERSON_BUILDER');
-export const ragLogger = createModuleLogger('RAG');
-export const apiLogger = createModuleLogger('API');
-export const scriptLogger = createModuleLogger('SCRIPT');
-export const esLogger = createModuleLogger('ELASTICSEARCH');
+// Pre-configured module loggers with typed modules
+type ModuleName = 
+  | 'ARTWORK_BUILDER' 
+  | 'PERSON_BUILDER' 
+  | 'RAG' 
+  | 'API' 
+  | 'SCRIPT' 
+  | 'ELASTICSEARCH'
+  | 'FAVORITES'
+  | 'UI';
+
+function createTypedModuleLogger(module: ModuleName): pino.Logger {
+  return logger.child({ module });
+}
+
+export const artworkLogger = createTypedModuleLogger('ARTWORK_BUILDER');
+export const personLogger = createTypedModuleLogger('PERSON_BUILDER');
+export const ragLogger = createTypedModuleLogger('RAG');
+export const apiLogger = createTypedModuleLogger('API');
+export const scriptLogger = createTypedModuleLogger('SCRIPT');
+export const esLogger = createTypedModuleLogger('ELASTICSEARCH');
+export const favoritesLogger = createTypedModuleLogger('FAVORITES');
+export const uiLogger = createTypedModuleLogger('UI');
+
+// Export types for external use
+export type { LogLevel, ModuleName };
