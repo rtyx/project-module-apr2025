@@ -58,14 +58,43 @@ Online collection platform for Kunsthaus Zürich's digitized collection. Gazing 
 - `EMBED_MODEL` - OpenAI embedding model name (e.g., text-embedding-3-small)
 - `EMBED_DIMS` - Embedding dimensions (e.g., 1536)
 
+#### Performance Tuning
+
+- `EMBED_BATCH` - Embedding batch size (default: 256, was 64)
+- `INDEX_CONCURRENCY` - Number of concurrent batches (default: 4)
+- `INDEX_LANGS` - Languages to index, comma-separated (default: "en,de")
+
+#### Debugging
+
+- `RAG_DEBUG=1` - Enable debug logging for retrieval diagnostics in server logs
+
+### RAG Reindexing
+
+After changing build-doc types, mappings, or chunk structure, reindex the RAG data:
+
+```bash
+pnpm rag:index
+```
+
+**Test the reindex:**
+
+```bash
+curl -s http://localhost:3000/api/rag/answer/artwork/2114 \
+  -X POST \
+  -H 'content-type: application/json' \
+  -d '{"q":"Wo ist es ausgestellt?"}' | jq .
+```
+
 ### Running the App
 
 1. **Start MongoDB:**
+
    ```bash
    pnpm mongodb:start
    ```
 
 2. **Start the development server:**
+
    ```bash
    pnpm dev
    ```
