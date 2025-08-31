@@ -6,7 +6,10 @@ export interface PersonsInfiniteParams {
   search?: string;
 }
 
-export function usePersonsInfinite(params: PersonsInfiniteParams, locale: string = 'de') {
+export function usePersonsInfinite(
+  params: PersonsInfiniteParams,
+  locale: string = 'de'
+) {
   // Create a more stable query key by normalizing parameters
   const normalizedParams = {
     ...params,
@@ -34,7 +37,9 @@ export function usePersonsInfinite(params: PersonsInfiniteParams, locale: string
       searchParams.set('page', String(pageParam));
       searchParams.set('limit', String(params.pageSize));
 
-      const response = await fetch(buildApiUrl(`persons?${searchParams.toString()}`, getSafeLocale(locale)));
+      const response = await fetch(
+        buildApiUrl(`persons?${searchParams.toString()}`, getSafeLocale(locale))
+      );
       if (!response.ok) {
         throw new Error('Failed to fetch persons');
       }

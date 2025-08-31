@@ -7,7 +7,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string, lang: string }> }
+  { params }: { params: Promise<{ id: string; lang: string }> }
 ) {
   const { id, lang } = await params;
 
@@ -43,35 +43,40 @@ export async function GET(
       // Convert MongoDB ObjectId to expected format for transformation
       const objData = {
         ...rawData,
-        _id: rawData._id ? { $oid: rawData._id.toString() } : undefined
+        _id: rawData._id ? { $oid: rawData._id.toString() } : undefined,
       } as any; // Cast to any to handle type compatibility between MongoDB and RawArtworkData
-      
+
       // Transform the data using the artwork transformation system
       const data = transformArtwork(objData, lang as Lang);
 
       return NextResponse.json({
         success: true,
-        data
+        data,
       });
-      
     } catch (transformError) {
-      apiLogger.error({ error: transformError, artworkId: id }, 'Error transforming artwork data');
-      
+      apiLogger.error(
+        { error: transformError, artworkId: id },
+        'Error transforming artwork data'
+      );
+
       return NextResponse.json(
         {
           success: false,
           error: 'Data transformation failed',
-          message: transformError instanceof Error 
-            ? transformError.message 
-            : 'Unknown transformation error',
-          artworkId: id
+          message:
+            transformError instanceof Error
+              ? transformError.message
+              : 'Unknown transformation error',
+          artworkId: id,
         },
         { status: 500 }
       );
     }
-
   } catch (error) {
-    apiLogger.error({ error, artworkId: id }, 'Error fetching artwork from MongoDB');
+    apiLogger.error(
+      { error, artworkId: id },
+      'Error fetching artwork from MongoDB'
+    );
 
     // Handle specific error cases
     if (error instanceof Error) {
@@ -80,7 +85,8 @@ export async function GET(
           {
             success: false,
             error: 'Database connection error',
-            message: 'Unable to connect to the database. Please try again later.',
+            message:
+              'Unable to connect to the database. Please try again later.',
           },
           { status: 503 }
         );

@@ -29,22 +29,24 @@ import { useMantineColorScheme } from '@mantine/core';
 import styles from './artwork-detail.module.css';
 
 interface PageProps {
-  params: Promise<{ id: string, lang: string }>;
+  params: Promise<{ id: string; lang: string }>;
   searchParams: Promise<{ backUrl?: string }>;
 }
 
-export default function ArtworkDetail({
-  params,
-  searchParams,
-}: PageProps) {
+export default function ArtworkDetail({ params, searchParams }: PageProps) {
   const { t } = useTranslations();
   const { colorScheme } = useMantineColorScheme();
   const [artwork, setArtwork] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [showMoreDetails, setShowMoreDetails] = useState(false);
-  const [resolvedParams, setResolvedParams] = useState<{ id: string, lang: string } | null>(null);
-  const [resolvedSearchParams, setResolvedSearchParams] = useState<{ backUrl?: string } | null>(null);
+  const [resolvedParams, setResolvedParams] = useState<{
+    id: string;
+    lang: string;
+  } | null>(null);
+  const [resolvedSearchParams, setResolvedSearchParams] = useState<{
+    backUrl?: string;
+  } | null>(null);
 
   useEffect(() => {
     async function fetchArtwork() {
@@ -102,7 +104,8 @@ export default function ArtworkDetail({
         {/* Left Column - Image */}
         <div className={styles.imageColumn}>
           <Box style={{ width: '100%', overflow: 'hidden' }}>
-            {artwork.multimediaMainImageRef?.items && artwork.multimediaMainImageRef.items.length > 0 ? (
+            {artwork.multimediaMainImageRef?.items &&
+            artwork.multimediaMainImageRef.items.length > 0 ? (
               <Image
                 src={`/api/zetcom-images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.extraLargeUri}`}
                 alt={artwork.title || t('artworks.detail.noTitle')}
@@ -178,9 +181,10 @@ export default function ArtworkDetail({
             <Group gap="xl" align="flex-start">
               {/* Left Column - People */}
               <Box style={{ flex: 1 }}>
-                {artwork.personRef?.items && artwork.personRef.items.length > 0 && (
-                  <ArtworkPeopleList people={artwork.personRef.items} />
-                )}
+                {artwork.personRef?.items &&
+                  artwork.personRef.items.length > 0 && (
+                    <ArtworkPeopleList people={artwork.personRef.items} />
+                  )}
               </Box>
 
               {/* Right Column - Display Status and Location */}
@@ -289,11 +293,16 @@ export default function ArtworkDetail({
                 value={artwork.creditline}
               ></ArtworkDetailAttribute>
             )}
-            
+
             {/* Show More Details Link */}
-            {(artwork.inscription || artwork.otherNumber || artwork.acquisitionYear || 
-              (artwork.ownership && artwork.ownership.length > 0) || artwork.provenanceCategory || 
-              artwork.provenanceLit || artwork.aboutProvenance || artwork.literature || 
+            {(artwork.inscription ||
+              artwork.otherNumber ||
+              artwork.acquisitionYear ||
+              (artwork.ownership && artwork.ownership.length > 0) ||
+              artwork.provenanceCategory ||
+              artwork.provenanceLit ||
+              artwork.aboutProvenance ||
+              artwork.literature ||
               artwork.contentDescription) && (
               <Box mt="md" mb="xs">
                 <Text
@@ -305,21 +314,27 @@ export default function ArtworkDetail({
                     display: 'flex',
                     alignItems: 'center',
                     gap: '6px',
-                    userSelect: 'none'
+                    userSelect: 'none',
                   }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.color = colorScheme === 'dark' ? '#E9ECEF' : '#373A40';
+                  onMouseEnter={e => {
+                    e.currentTarget.style.color =
+                      colorScheme === 'dark' ? '#E9ECEF' : '#373A40';
                   }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.color = colorScheme === 'dark' ? '#C1C2C5' : '#5C5F66';
+                  onMouseLeave={e => {
+                    e.currentTarget.style.color =
+                      colorScheme === 'dark' ? '#C1C2C5' : '#5C5F66';
                   }}
                 >
-                  {showMoreDetails ? t('common.showLess') : t('common.showMore')}
-                  <IconChevronDown 
+                  {showMoreDetails
+                    ? t('common.showLess')
+                    : t('common.showMore')}
+                  <IconChevronDown
                     size={16}
-                    style={{ 
-                      transform: showMoreDetails ? 'rotate(180deg)' : 'rotate(0deg)',
-                      transition: 'transform 0.2s ease'
+                    style={{
+                      transform: showMoreDetails
+                        ? 'rotate(180deg)'
+                        : 'rotate(0deg)',
+                      transition: 'transform 0.2s ease',
                     }}
                   />
                 </Text>

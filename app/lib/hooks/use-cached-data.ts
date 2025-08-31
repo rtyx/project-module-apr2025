@@ -6,7 +6,9 @@ export function useCategories(locale: string = 'de') {
   return useQuery({
     queryKey: ['categories', locale],
     queryFn: async () => {
-      const response = await fetch(buildApiUrl('categories', getSafeLocale(locale)));
+      const response = await fetch(
+        buildApiUrl('categories', getSafeLocale(locale))
+      );
       if (!response.ok) {
         throw new Error('Failed to fetch categories');
       }
@@ -23,7 +25,9 @@ export function useKeywords(locale: string = 'de') {
   return useQuery({
     queryKey: ['keywords', locale],
     queryFn: async () => {
-      const response = await fetch(buildApiUrl('keywords', getSafeLocale(locale)));
+      const response = await fetch(
+        buildApiUrl('keywords', getSafeLocale(locale))
+      );
       if (!response.ok) {
         throw new Error('Failed to fetch keywords');
       }
@@ -40,7 +44,9 @@ export function useMovements(locale: string = 'de') {
   return useQuery({
     queryKey: ['movements', locale],
     queryFn: async () => {
-      const response = await fetch(buildApiUrl('movements', getSafeLocale(locale)));
+      const response = await fetch(
+        buildApiUrl('movements', getSafeLocale(locale))
+      );
       if (!response.ok) {
         throw new Error('Failed to fetch movements');
       }
@@ -53,7 +59,11 @@ export function useMovements(locale: string = 'de') {
 }
 
 // Hook for persons with search
-export function usePersons(search: string = '', page: number = 1, locale: string = 'de') {
+export function usePersons(
+  search: string = '',
+  page: number = 1,
+  locale: string = 'de'
+) {
   return useQuery({
     queryKey: ['persons', search, page, locale],
     queryFn: async () => {
@@ -76,7 +86,9 @@ export function usePerson(id: number | null, locale: string = 'de') {
     queryKey: ['person', id, locale],
     queryFn: async () => {
       if (!id) return null;
-      const response = await fetch(buildApiUrl(`persons/${id}`, getSafeLocale(locale)));
+      const response = await fetch(
+        buildApiUrl(`persons/${id}`, getSafeLocale(locale))
+      );
       if (!response.ok) {
         throw new Error('Failed to fetch person');
       }

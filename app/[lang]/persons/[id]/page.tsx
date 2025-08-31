@@ -131,7 +131,10 @@ export default async function PersonPage({ params }: PersonPageProps) {
                           href={url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          style={{ color: 'inherit', textDecoration: 'underline' }}
+                          style={{
+                            color: 'inherit',
+                            textDecoration: 'underline',
+                          }}
                         >
                           {text || 'GND Link'}
                         </a>

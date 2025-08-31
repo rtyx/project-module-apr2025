@@ -1,9 +1,9 @@
 /**
  * @fileoverview Configuration constants for document building.
- * 
+ *
  * This module centralizes configuration values used throughout the document building
  * pipeline, including chunk sizes, priorities, and boost factors for search ranking.
- * 
+ *
  * @module config
  */
 
@@ -23,24 +23,23 @@ export const DOC_BUILD_CONFIG = {
     /** Default overlap between chunks in characters */
     DEFAULT_OVERLAP: 80,
   },
-  
+
   /** Various text processing limits */
   LIMITS: {
     /** Maximum characters for collected text operations */
     MAX_COLLECTED_TEXT: 8000,
   },
-  
+
   /** Priority levels for search ranking (higher = more important) */
   PRIORITIES: {
     /** Overview sections - most important for search */
     OVERVIEW: 3,
     /** Standard content sections */
-    CONTENT: 2, 
+    CONTENT: 2,
     /** Provenance and specialized sections */
     PROVENANCE: 1,
   },
 } as const;
-
 
 /**
  * Configuration for section-specific boosting in search results.
@@ -70,4 +69,3 @@ export const SECTION_BOOST_CONFIG = {
   /** Object group and related artworks */
   'object-group': 1.1,
 } as const;
-

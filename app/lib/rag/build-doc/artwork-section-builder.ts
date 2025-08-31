@@ -1,9 +1,9 @@
 /**
  * @fileoverview Artwork section building utilities.
- * 
+ *
  * This module provides functions for building document sections specifically
  * from clean, transformed Artwork data. Much simpler than the old raw data approach.
- * 
+ *
  * @module artwork-section-builder
  */
 
@@ -12,7 +12,7 @@ import type { ArtworkSections, ProcessingResult } from './types';
 
 /**
  * Builds all sections from transformed artwork data.
- * 
+ *
  * @param artwork - Transformed artwork object
  * @returns Processing result with all sections
  */
@@ -28,17 +28,17 @@ export function buildArtworkSections(
     }
 
     const description = buildDescription(artwork);
-    
+
     const facts = buildFacts(artwork);
-    
+
     const { provenance, entities } = buildProvenance(artwork);
 
     const literature = buildLiterature(artwork);
-    
+
     const contentDescription = buildContentDescription(artwork);
-    
+
     const currentLocation = buildCurrentLocation(artwork);
-    
+
     const objectGroup = buildObjectGroup(artwork);
 
     const sections: ArtworkSections = {
@@ -73,7 +73,7 @@ function buildDescription(artwork: Artwork): string {
   if (artwork.title) {
     parts.push(artwork.title);
   }
-  
+
   if (artwork.titleFurther) {
     parts.push(artwork.titleFurther);
   }
@@ -154,7 +154,10 @@ function buildFacts(artwork: Artwork): string {
 /**
  * Builds provenance section and extracts entities.
  */
-function buildProvenance(artwork: Artwork): { provenance?: string; entities?: string[] } {
+function buildProvenance(artwork: Artwork): {
+  provenance?: string;
+  entities?: string[];
+} {
   const provenanceParts: string[] = [];
   const entities: string[] = [];
 
@@ -162,8 +165,10 @@ function buildProvenance(artwork: Artwork): { provenance?: string; entities?: st
     artwork.ownership.forEach(owner => {
       if (owner.provenance) {
         provenanceParts.push(owner.provenance);
-        
-        const nameMatches = owner.provenance.match(/\b[A-Z][a-z]+\s+[A-Z][a-z]+\b/g);
+
+        const nameMatches = owner.provenance.match(
+          /\b[A-Z][a-z]+\s+[A-Z][a-z]+\b/g
+        );
         if (nameMatches) {
           entities.push(...nameMatches);
         }
@@ -179,8 +184,10 @@ function buildProvenance(artwork: Artwork): { provenance?: string; entities?: st
     provenanceParts.push(artwork.aboutProvenance);
   }
 
-  const provenance = provenanceParts.length > 0 ? provenanceParts.join('. ') : undefined;
-  const uniqueEntities = entities.length > 0 ? [...new Set(entities)] : undefined;
+  const provenance =
+    provenanceParts.length > 0 ? provenanceParts.join('. ') : undefined;
+  const uniqueEntities =
+    entities.length > 0 ? [...new Set(entities)] : undefined;
 
   return { provenance, entities: uniqueEntities };
 }
@@ -192,7 +199,7 @@ function buildLiterature(artwork: Artwork): string | undefined {
   if (!artwork.literature) {
     return undefined;
   }
-  
+
   return artwork.literature.trim();
 }
 
@@ -203,9 +210,9 @@ function buildContentDescription(artwork: Artwork): string | undefined {
   if (!artwork.contentDescription || artwork.contentDescription.length === 0) {
     return undefined;
   }
-  
+
   const parts: string[] = [];
-  
+
   artwork.contentDescription.forEach(desc => {
     if (desc.artisticCurrencVoc?.label) {
       parts.push(`Style: ${desc.artisticCurrencVoc.label}`);
@@ -223,7 +230,7 @@ function buildContentDescription(artwork: Artwork): string | undefined {
       parts.push(`Type: ${desc.typeVoc.label}`);
     }
   });
-  
+
   return parts.length > 0 ? parts.join('. ') : undefined;
 }
 
@@ -232,19 +239,19 @@ function buildContentDescription(artwork: Artwork): string | undefined {
  */
 function buildCurrentLocation(artwork: Artwork): string | undefined {
   const parts: string[] = [];
-  
+
   if (artwork.currentLocationLabel) {
     parts.push(artwork.currentLocationLabel);
   }
-  
+
   if (artwork.currentLocation?.location) {
     parts.push(artwork.currentLocation.location);
   }
-  
+
   if (artwork.currentLocation?.text) {
     parts.push(artwork.currentLocation.text);
   }
-  
+
   return parts.length > 0 ? parts.join('. ') : undefined;
 }
 
@@ -255,7 +262,7 @@ function buildObjectGroup(artwork: Artwork): string | undefined {
   if (!artwork.objectGroupRef || artwork.objectGroupRef.items.length === 0) {
     return undefined;
   }
-  
+
   const count = artwork.objectGroupRef.items.length;
   return `Related artworks: ${count} items in object group`;
 }

@@ -8,7 +8,7 @@ export default async function LocalePage({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  
+
   // If no locale is specified, redirect to default locale
   if (!lang) {
     redirect(`/${defaultLocale}`);

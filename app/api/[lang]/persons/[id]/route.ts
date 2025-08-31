@@ -7,7 +7,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string, lang: string }> }
+  { params }: { params: Promise<{ id: string; lang: string }> }
 ) {
   const { id, lang } = await params;
 
@@ -24,9 +24,9 @@ export async function GET(
     const collection = await getCollection('persons');
 
     // Find the person by ID
-    const personData = await collection.findOne({
+    const personData = (await collection.findOne({
       Id: parseInt(id),
-    }) as any; // TODO: type as RawPersonDoc when person-transform is created
+    })) as any; // TODO: type as RawPersonDoc when person-transform is created
 
     if (!personData) {
       return NextResponse.json(
@@ -47,7 +47,10 @@ export async function GET(
       data,
     });
   } catch (error) {
-    apiLogger.error({ error, personId: id }, 'Error fetching person from MongoDB');
+    apiLogger.error(
+      { error, personId: id },
+      'Error fetching person from MongoDB'
+    );
 
     // Handle specific error cases
     if (error instanceof Error) {

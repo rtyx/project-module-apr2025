@@ -62,7 +62,10 @@ export async function GET(
       },
     });
   } catch (error) {
-    apiLogger.error({ error, zetcomPath: pathParams?.join('/') }, 'Error proxying Zetcom image');
+    apiLogger.error(
+      { error, zetcomPath: pathParams?.join('/') },
+      'Error proxying Zetcom image'
+    );
     return NextResponse.json(
       { error: 'Internal server error' },
       { status: 500 }

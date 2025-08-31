@@ -14,7 +14,10 @@ export interface ArtworksInfiniteParams {
   imgSize?: string;
 }
 
-export function useArtworksInfinite(params: ArtworksInfiniteParams, locale: string = 'de') {
+export function useArtworksInfinite(
+  params: ArtworksInfiniteParams,
+  locale: string = 'de'
+) {
   // Create a more stable query key by normalizing parameters
   const normalizedParams = {
     ...params,
@@ -75,7 +78,12 @@ export function useArtworksInfinite(params: ArtworksInfiniteParams, locale: stri
         searchParams.set('imgSize', '514');
       }
 
-      const response = await fetch(buildApiUrl(`artworks?${searchParams.toString()}`, getSafeLocale(locale)));
+      const response = await fetch(
+        buildApiUrl(
+          `artworks?${searchParams.toString()}`,
+          getSafeLocale(locale)
+        )
+      );
       if (!response.ok) {
         throw new Error('Failed to fetch artworks');
       }

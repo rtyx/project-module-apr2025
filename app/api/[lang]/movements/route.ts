@@ -58,7 +58,10 @@ export async function GET(request: NextRequest) {
 
     return response;
   } catch (error) {
-    apiLogger.error({ error }, 'Error fetching artistic movements from MongoDB');
+    apiLogger.error(
+      { error },
+      'Error fetching artistic movements from MongoDB'
+    );
     return NextResponse.json(
       { error: 'Failed to fetch artistic movements' },
       { status: 500 }

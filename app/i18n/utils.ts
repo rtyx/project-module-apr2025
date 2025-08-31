@@ -19,7 +19,7 @@ export function getNestedTranslation(
 ): string {
   const keys = key.split('.');
   let value = translations;
-  
+
   for (const k of keys) {
     if (value && typeof value === 'object' && k in value) {
       value = value[k];
@@ -27,6 +27,6 @@ export function getNestedTranslation(
       return defaultValue;
     }
   }
-  
+
   return typeof value === 'string' ? value : defaultValue;
 }

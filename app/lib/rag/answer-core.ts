@@ -202,15 +202,23 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
   const scoped = fused.filter(d => {
     const okType = allowedTypes ? allowedTypes.has(d.type) : true;
     const okId = allowedIds ? allowedIds.has(Number(d.sourceId)) : true;
-    
+
     // For artwork-specific queries, ensure we don't mix up artwork and person IDs
     // If we have both artwork and person in allowed types, be more restrictive
-    if (allowedTypes && allowedIds && allowedTypes.has('artwork') && allowedTypes.has('person') && params.filters?.sourceId) {
+    if (
+      allowedTypes &&
+      allowedIds &&
+      allowedTypes.has('artwork') &&
+      allowedTypes.has('person') &&
+      params.filters?.sourceId
+    ) {
       // Assuming the first ID in the sourceId array is the primary artwork ID
-      const sourceIdArray = Array.isArray(params.filters.sourceId) ? params.filters.sourceId : [params.filters.sourceId];
+      const sourceIdArray = Array.isArray(params.filters.sourceId)
+        ? params.filters.sourceId
+        : [params.filters.sourceId];
       const primaryArtworkId = sourceIdArray[0];
       const personIds = sourceIdArray.slice(1);
-      
+
       if (d.type === 'artwork') {
         // Only allow the specific artwork
         return Number(d.sourceId) === Number(primaryArtworkId);
@@ -219,7 +227,7 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
         return personIds.includes(Number(d.sourceId));
       }
     }
-    
+
     return okType && okId;
   });
 
@@ -229,7 +237,7 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
         scopedPool: scoped
           .map(d => `${d.type}:${d.sourceId}:${(d as any).section}`)
           .slice(0, 10)
-          .join(' | ')
+          .join(' | '),
       },
       'scoped pool'
     );
@@ -259,7 +267,9 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
   if (RAG_DEBUG && pinned.length > 0) {
     ragLogger.debug(
       {
-        pinnedDocs: pinned.map(d => `${d.type}:${d.sourceId}:${d.section}`).join(' | ')
+        pinnedDocs: pinned
+          .map(d => `${d.type}:${d.sourceId}:${d.section}`)
+          .join(' | '),
       },
       'pinned docs'
     );

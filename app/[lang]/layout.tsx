@@ -10,7 +10,7 @@ import { AppShellWrapper } from '../ui/app-shell-wrapper';
 import { LocaleProvider } from './locale-provider';
 
 export async function generateStaticParams() {
-  return locales.map((locale) => ({ lang: locale }));
+  return locales.map(locale => ({ lang: locale }));
 }
 
 export default async function LocaleLayout({
@@ -21,12 +21,16 @@ export default async function LocaleLayout({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  const locale = locales.includes(lang as Locale) 
-    ? (lang as Locale) 
+  const locale = locales.includes(lang as Locale)
+    ? (lang as Locale)
     : defaultLocale;
 
   return (
-    <html lang={locale} className={kunsthausDin.className} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={kunsthausDin.className}
+      suppressHydrationWarning
+    >
       <head>
         <ColorSchemeScript defaultColorScheme="auto" />
         <link rel="icon" type="image/png" href="/favicon.png" />

@@ -26,16 +26,19 @@ interface LoggerConfig {
 // Backend: Pino with pretty printing for readability
 // Frontend: Regular Pino (structured JSON for browser console)
 const loggerConfig: LoggerConfig = {
-  level: (isDevelopment || isRagDebug) ? 'debug' : 'info',
-  transport: !isBrowser && isDevelopment ? {
-    target: 'pino-pretty',
-    options: {
-      colorize: true,
-      translateTime: 'HH:MM:ss',
-      ignore: 'pid,hostname',
-      singleLine: true,
-    },
-  } : undefined,
+  level: isDevelopment || isRagDebug ? 'debug' : 'info',
+  transport:
+    !isBrowser && isDevelopment
+      ? {
+          target: 'pino-pretty',
+          options: {
+            colorize: true,
+            translateTime: 'HH:MM:ss',
+            ignore: 'pid,hostname',
+            singleLine: true,
+          },
+        }
+      : undefined,
 };
 
 export const logger = pino(loggerConfig);
@@ -46,12 +49,12 @@ export const createModuleLogger = (module: string): pino.Logger => {
 };
 
 // Pre-configured module loggers with typed modules
-type ModuleName = 
-  | 'ARTWORK_BUILDER' 
-  | 'PERSON_BUILDER' 
-  | 'RAG' 
-  | 'API' 
-  | 'SCRIPT' 
+type ModuleName =
+  | 'ARTWORK_BUILDER'
+  | 'PERSON_BUILDER'
+  | 'RAG'
+  | 'API'
+  | 'SCRIPT'
   | 'ELASTICSEARCH'
   | 'FAVORITES'
   | 'UI';
