@@ -5,12 +5,14 @@ This document explains how to use the internationalization system in the Kunstha
 ## Overview
 
 The application supports four languages:
+
 - **German (de)** - Default language
 - **English (en)** - International audience
 
 ## Architecture
 
 ### File Structure
+
 ```
 app/
 ├── [lang]/                    # Locale-based routing
@@ -31,6 +33,7 @@ app/
 ```
 
 ### URL Structure
+
 - `/de` - German version
 - `/en` - English version
 - `/` - Redirects to `/de` (default)
@@ -49,9 +52,7 @@ export function MyComponent() {
     <div>
       <h1>{t('homepage.title', 'Fallback Text')}</h1>
       <p>Current language: {locale}</p>
-      <button onClick={() => changeLocale('en')}>
-        Switch to English
-      </button>
+      <button onClick={() => changeLocale('en')}>Switch to English</button>
     </div>
   );
 }
@@ -60,24 +61,27 @@ export function MyComponent() {
 ### 2. Translation Function
 
 The `t()` function takes two parameters:
+
 - `key`: The translation key (e.g., 'navigation.home')
 - `fallback`: Fallback text if translation is missing
 
 ```tsx
 // Simple key
-t('navigation.home') // Returns "Startseite" in German
+t('navigation.home'); // Returns "Startseite" in German
 
 // Nested key
-t('homepage.hero.title') // Returns "Sammlung Online" in German
+t('homepage.hero.title'); // Returns "Sammlung Online" in German
 
 // With fallback
-t('unknown.key', 'Default Text') // Returns "Default Text" if key doesn't exist
+t('unknown.key', 'Default Text'); // Returns "Default Text" if key doesn't exist
 ```
 
 ### 3. Available Hooks and Functions
 
 #### `useTranslations()`
+
 Returns an object with:
+
 - `t`: Translation function
 - `locale`: Current locale
 - `otherLocales`: Array of other available locales
@@ -86,6 +90,7 @@ Returns an object with:
 - `changeLocale`: Function to change locale
 
 #### `useLocale()`
+
 Returns the current locale from context.
 
 ### 4. Adding New Translations
@@ -95,6 +100,7 @@ Returns the current locale from context.
 3. **Provide fallbacks** in the `t()` function
 
 Example:
+
 ```json
 // de.json
 {
@@ -114,6 +120,7 @@ Example:
 ```
 
 Usage:
+
 ```tsx
 <h1>{t('newSection.title', 'New Title')}</h1>
 <p>{t('newSection.description', 'New Description')}</p>
@@ -140,6 +147,7 @@ import { LanguageSwitcher } from '@/app/ui/language-switcher';
 ### Adding New Locales
 
 1. **Update `app/i18n/settings.ts`**:
+
 ```ts
 export const locales = ['de', 'en'] as const;
 export const localeNames: Record<Locale, string> = {
@@ -159,6 +167,7 @@ export const localeFlags: Record<Locale, string> = {
 ### Changing Default Locale
 
 Update `app/i18n/settings.ts`:
+
 ```ts
 export const defaultLocale: Locale = 'en'; // Change from 'de' to 'en'
 ```
@@ -183,6 +192,7 @@ export const defaultLocale: Locale = 'en'; // Change from 'de' to 'en'
 ### Debug Mode
 
 Add logging to see what's happening:
+
 ```tsx
 const { t, locale, translations } = useTranslations();
 console.log('Current locale:', locale);
