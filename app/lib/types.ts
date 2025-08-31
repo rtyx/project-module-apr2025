@@ -22,45 +22,75 @@ export interface ObjSystematicsVoc {
 export interface ObjMultimediaRef {
   ModuleTxt: string;
   TotalSizeLnu: number;
-  Items?: object[];
+  Items?: MultimediaItem[];
+}
+
+export interface MultimediaItem {
+  ReferencedId?: number;
+  Thumbnails?: Thumbnail[];
+  MulPhotocreditTxt?: string;
+  MulUsageBoo?: boolean;
+  MulInternetVoc?: VocabularyNode;
 }
 
 export interface ObjPersonRef {
   ModuleTxt: string;
   TotalSizeLnu: number;
-  Items?: object[];
+  Items?: PersonRefItem[];
+}
+
+export interface PersonRefItem {
+  PerDateTxt_de?: string;
+  PerDateTxt_en?: string;
+  LinkLabelTxt_de?: string;
+  LinkLabelTxt_en?: string;
+  ReferencedId?: number;
+  SortLnu?: number | null;
 }
 
 export interface ObjPersonMultipleRef {
   ModuleTxt: string;
   TotalSizeLnu: number;
-  Items?: object[];
+  Items?: PersonRefItem[];
 }
 
 export interface ObjContentDescriptionGrp {
-  ObjArtisticCurrencVoc?: object;
-  ObjKeyWordVoc?: null;
-  ObjPlaceGNDVoc?: null;
-  ObjPersonTxt: string;
-  ObjTypeVoc?: object;
+  ObjArtisticCurrencVoc?: VocabularyNode;
+  ObjKeyWordVoc?: VocabularyNode | null;
+  ObjPlaceGNDVoc?: VocabularyNode | null;
+  ObjPersonTxt_de?: string;
+  ObjPersonTxt_en?: string;
+  ObjTypeVoc?: VocabularyNode;
+}
+
+export interface VocabularyNode {
+  NodeId: number;
+  LabelTxt_de?: string;
+  LabelTxt_en?: string;
 }
 
 export interface ObjMultimediaMainImageRef {
   ModuleTxt: string;
   TotalSizeLnu: number;
-  Items?: object[];
+  Items?: MultimediaItem[];
 }
 
 export interface ObjObjectARef {
   ModuleTxt: string;
   TotalSizeLnu: number;
-  Items?: any[];
+  Items?: ObjectRefItem[];
+}
+
+export interface ObjectRefItem {
+  ReferencedId?: number;
+  LinkLabelTxt_de?: string;
+  LinkLabelTxt_en?: string;
 }
 
 export interface ObjObjectBRef {
   ModuleTxt: string;
   TotalSizeLnu: number;
-  Items?: any[];
+  Items?: ObjectRefItem[];
 }
 
 export interface ObjOwnershipGrp {
@@ -72,24 +102,28 @@ export interface ObjOwnershipGrp {
 export interface ObjObjectGroupRef {
   ModuleTxt: string;
   TotalSizeLnu: number;
-  Items?: object[];
+  Items?: ObjectGroupRefItem[];
+}
+
+export interface ObjectGroupRefItem {
+  ReferencedId?: number;
 }
 
 export interface ObjCurrentLocationGrp {
-  LocationVoc: string;
-  LocationRoomVoc?: object;
+  LocationVoc: string | VocabularyNode;
+  LocationRoomVoc?: VocabularyNode;
   LocationTxt_de: string;
   LocationTxt_en: string;
 }
 
 export interface ObjOwnershipStatusGrp {
-  CategoryVoc?: object;
+  CategoryVoc?: VocabularyNode;
 }
 
 export interface ObjOnlineCollectionRef {
   ModuleTxt: string;
   TotalSizeLnu: number;
-  Items?: any[];
+  Items?: ObjectRefItem[];
 }
 
 export interface Obj extends MongoDocument {
@@ -168,8 +202,8 @@ export interface Obj extends MongoDocument {
   ObjCurrentLocationGrp?: ObjCurrentLocationGrp;
   ObjOwnershipStatusGrp?: ObjOwnershipStatusGrp;
   ObjOnlineCollectionRef?: ObjOnlineCollectionRef;
-  ObjObjectAMulRef?: any[];
-  ObjObjectBMulRef?: any[];
+  ObjObjectAMulRef?: ObjectRefItem[];
+  ObjObjectBMulRef?: ObjectRefItem[];
 }
 
 export interface PerURLGrp {
@@ -181,7 +215,7 @@ export interface PerURLGrp {
 export interface PerObjectRef {
   ModuleTxt: string;
   TotalSizeLnu: number;
-  Items?: object[];
+  Items?: RawObjectRefItem[];
 }
 
 export interface ThumbSizes {
