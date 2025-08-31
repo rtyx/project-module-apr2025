@@ -29,7 +29,9 @@ import { fileURLToPath } from 'url';
 
 // Safe __dirname for ESM/TSX
 const __DIRNAME =
-  typeof __dirname !== 'undefined' ? __dirname : dirname(fileURLToPath(import.meta.url));
+  typeof __dirname !== 'undefined'
+    ? __dirname
+    : dirname(fileURLToPath(import.meta.url));
 
 const MONGO_URL = process.env.MONGODB_URI || 'mongodb://localhost:27017';
 const DB_NAME = process.env.MONGODB_DB_NAME || 'khz';
@@ -65,7 +67,7 @@ function parseArgs() {
   const forceRecreate = args.includes('--force-recreate');
   const langIndex = args.findIndex(arg => arg === '--lang');
   let targetLang: string | null = null;
-  
+
   if (langIndex !== -1 && langIndex + 1 < args.length) {
     targetLang = args[langIndex + 1];
     if (!['en', 'de'].includes(targetLang)) {
@@ -73,7 +75,7 @@ function parseArgs() {
       process.exit(1);
     }
   }
-  
+
   return { forceRecreate, targetLang };
 }
 
@@ -81,15 +83,12 @@ function parseArgs() {
 function generatePhases(targetLang: string | null): string[] {
   if (targetLang) {
     // Single language: artworks-lang → persons-lang
-    return [
-      `artworks-${targetLang}`,
-      `persons-${targetLang}`
-    ];
+    return [`artworks-${targetLang}`, `persons-${targetLang}`];
   } else {
     // All languages: artworks-en → artworks-de → persons-en → persons-de
     return [
       ...DEFAULT_LANGS.map(lang => `artworks-${lang}`),
-      ...DEFAULT_LANGS.map(lang => `persons-${lang}`)
+      ...DEFAULT_LANGS.map(lang => `persons-${lang}`),
     ];
   }
 }
@@ -129,10 +128,15 @@ async function exponentialBackoff<T>(
     const status = error?.status ?? error?.response?.status;
     const code = error?.code ?? error?.error?.code;
 
-    const isRateLimited = status === 429 || code === 'rate_limit_exceeded' || String(error?.message || '').includes('rate');
+    const isRateLimited =
+      status === 429 ||
+      code === 'rate_limit_exceeded' ||
+      String(error?.message || '').includes('rate');
     const isTransientNetwork =
       ['ETIMEDOUT', 'ECONNRESET', 'ECONNABORTED'].includes(error?.code) ||
-      String(error?.message || '').toLowerCase().includes('timeout');
+      String(error?.message || '')
+        .toLowerCase()
+        .includes('timeout');
 
     const isServerError = typeof status === 'number' && status >= 500;
 
@@ -198,7 +202,10 @@ function validateCheckpoint(
     checkpoint;
 
   // Determine phases correctly for single- vs multi-language runs
-  const singleLang = checkpoint.targetLanguages.length === 1 ? checkpoint.targetLanguages[0] : null;
+  const singleLang =
+    checkpoint.targetLanguages.length === 1
+      ? checkpoint.targetLanguages[0]
+      : null;
   const phases = generatePhases(singleLang);
   if (!phases.includes(phase)) {
     throw new Error(`Invalid checkpoint phase: ${phase}`);
@@ -304,14 +311,16 @@ async function main() {
 
   // Generate phases for this run (no 'complete' phase here)
   const phases = generatePhases(targetLang);
-  
+
   scriptLogger.info(`\n🎯 Processing phases: ${phases.join(' → ')}`);
   if (targetLang) {
     scriptLogger.info(`📝 Single language mode: ${targetLang.toUpperCase()}`);
   } else {
-    scriptLogger.info(`🌍 Multi-language mode: ${DEFAULT_LANGS.join(', ').toUpperCase()}`);
+    scriptLogger.info(
+      `🌍 Multi-language mode: ${DEFAULT_LANGS.join(', ').toUpperCase()}`
+    );
   }
-  
+
   // Process each phase
   let phaseIndex = phases.indexOf(currentCheckpoint.phase);
   if (phaseIndex === -1) phaseIndex = 0;
@@ -353,12 +362,7 @@ async function main() {
         `Processing batch ${bi + 1}/${batches.length} (${batch.length} chunks)`
       );
 
-      const result = await processBatch(
-        batch,
-        embeddings,
-        currentCheckpoint,
-        startTime
-      );
+      const result = await processBatch(batch, embeddings);
 
       if (result.success) {
         // Update progress
@@ -377,7 +381,9 @@ async function main() {
           `✓ Batch ${bi + 1} completed (+${result.processed}) - Total: ${currentCheckpoint.totalProcessed}`
         );
       } else {
-        scriptLogger.warn(`✗ Batch ${bi + 1} failed, will retry this batch on next run`);
+        scriptLogger.warn(
+          `✗ Batch ${bi + 1} failed, will retry this batch on next run`
+        );
         completedPhase = false;
         // Don't update batch index, retry this batch next time
         break;
@@ -390,7 +396,10 @@ async function main() {
     }
 
     // Only move to next phase if we finished all batches
-    if (completedPhase && currentCheckpoint.currentBatchIndex >= batches.length) {
+    if (
+      completedPhase &&
+      currentCheckpoint.currentBatchIndex >= batches.length
+    ) {
       const next = getNextPhase(phase, phases);
       currentCheckpoint.phase = next ?? 'complete';
       currentCheckpoint.currentBatchIndex = 0; // Reset for next phase
@@ -418,7 +427,9 @@ async function main() {
 
   await client.close();
   scriptLogger.info(`\n🎉 RAG index build complete!`);
-  scriptLogger.info(`Total chunks processed: ${currentCheckpoint.totalProcessed}`);
+  scriptLogger.info(
+    `Total chunks processed: ${currentCheckpoint.totalProcessed}`
+  );
   scriptLogger.info(`Artworks: ${currentCheckpoint.artworksProcessed}`);
   scriptLogger.info(`Persons: ${currentCheckpoint.personsProcessed}`);
 }
