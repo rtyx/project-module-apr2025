@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
-import { buildApiUrl } from '@/app/lib/utils/api-url';
+import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
 import type { Artwork } from '@/app/types/artwork';
 import { Box, Container, Image, Text } from '@mantine/core';
 import { useEffect, useState } from 'react';
@@ -18,7 +18,7 @@ export function HeroImage({ artworkId }: HeroImageProps) {
 
   useEffect(() => {
     // Fetch the artwork to get the current signed URL and metadata
-    fetch(buildApiUrl(`artworks/${artworkId}`, locale))
+    fetch(buildApiUrl(`artworks/${artworkId}`, getSafeLocale(locale)))
       .then(response => response.json())
       .then(data => {
         if (data.success && data.data) {
