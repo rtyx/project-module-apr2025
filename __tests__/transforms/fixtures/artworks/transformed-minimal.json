@@ -63,7 +63,7 @@
         "linkLabel": "Alberto Giacometti",
         "referencedId": 942,
         "sort": null
-      }  
+      }
     ]
   },
   "contentDescription": [
@@ -113,11 +113,11 @@
           }
         ],
         "photocredit": "© Succession Alberto Giacometti / 2024, ProLitteris, Zurich",
-    "usage": true,
-    "internet": {
-      "nodeId": 101175589,
-      "label": "ONLINE (600 px)"
-    }
+        "usage": true,
+        "internet": {
+          "nodeId": 101175589,
+          "label": "ONLINE (600 px)"
+        }
       }
     ]
   },

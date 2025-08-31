@@ -31,12 +31,23 @@
   "ObjObjectNumberTxt": "GS 012",
   "ObjAcquisitionYearTxt": "1965",
   "ObjLiteratureTxt": "- One\n- Two",
-  "ObjCategoryVoc": { "NodeId": 100102357, "LabelTxt_de": "Skulptur/Plastik", "LabelTxt_en": "sculpture" },
-  "ObjSystematicsVoc": { "NodeId": 100102450, "LabelTxt_de": "D 1[1] Kunst 20. Jh. CHE", "LabelTxt_en": "D 1[1] art 20th century CHE" },
+  "ObjCategoryVoc": {
+    "NodeId": 100102357,
+    "LabelTxt_de": "Skulptur/Plastik",
+    "LabelTxt_en": "sculpture"
+  },
+  "ObjSystematicsVoc": {
+    "NodeId": 100102450,
+    "LabelTxt_de": "D 1[1] Kunst 20. Jh. CHE",
+    "LabelTxt_en": "D 1[1] art 20th century CHE"
+  },
   "ObjCurrentLocationTxt": "Extern/Dauerleihgabe, Winterthur, Kunst Museum Winterthur",
   "ObjCurrentLocationGrp": [
     {
-      "LocationVoc": { "LabelTxt_de": "Dauerleihgabe", "LabelTxt_en": "Permanent loan" },
+      "LocationVoc": {
+        "LabelTxt_de": "Dauerleihgabe",
+        "LabelTxt_en": "Permanent loan"
+      },
       "LocationRoomVoc": { "LabelTxt_de": "Raum 5", "LabelTxt_en": "Room 5" },
       "LocationTxt_de": "Dauerleihgabe",
       "LocationTxt_en": "Permanent loan"
@@ -76,7 +87,11 @@
         ],
         "MulPhotocreditTxt": "© Succession Alberto Giacometti / 2024, ProLitteris, Zurich",
         "MulUsageBoo": true,
-        "MulInternetVoc": { "NodeId": 101175589, "LabelTxt_de": "ONLINE (600 px)", "LabelTxt_en": "ONLINE (600 px)" }
+        "MulInternetVoc": {
+          "NodeId": 101175589,
+          "LabelTxt_de": "ONLINE (600 px)",
+          "LabelTxt_en": "ONLINE (600 px)"
+        }
       }
     ]
   },
@@ -84,19 +99,34 @@
     "ModuleTxt": "Person",
     "TotalSizeLnu": 1,
     "Items": [
-      { "ReferencedId": 942, "LinkLabelTxt_de": "Alberto Giacometti", "LinkLabelTxt_en": "Alberto Giacometti", "PerDateTxt_de": "1901–1966", "PerDateTxt_en": "1901–1966" }
+      {
+        "ReferencedId": 942,
+        "LinkLabelTxt_de": "Alberto Giacometti",
+        "LinkLabelTxt_en": "Alberto Giacometti",
+        "PerDateTxt_de": "1901–1966",
+        "PerDateTxt_en": "1901–1966"
+      }
     ]
   },
   "ObjPersonMultipleRef": {
     "ModuleTxt": "Person",
     "TotalSizeLnu": 1,
     "Items": [
-      { "ReferencedId": 942, "LinkLabelTxt_de": "Alberto Giacometti", "LinkLabelTxt_en": "Alberto Giacometti", "PerDateTxt_de": "1901–1966", "PerDateTxt_en": "1901–1966" }
+      {
+        "ReferencedId": 942,
+        "LinkLabelTxt_de": "Alberto Giacometti",
+        "LinkLabelTxt_en": "Alberto Giacometti",
+        "PerDateTxt_de": "1901–1966",
+        "PerDateTxt_en": "1901–1966"
+      }
     ]
   },
   "ObjOwnershipGrp": [
     { "ObjProvenanceTxt": " Galerie Beyeler, Kauf, 1963 ", "ObjSortLnu": 5 },
-    { "ObjProvenanceTxt": "Alberto Giacometti-Stiftung, Zürich, 16.12.1965, Übernahme\n", "ObjSortLnu": 7 },
+    {
+      "ObjProvenanceTxt": "Alberto Giacometti-Stiftung, Zürich, 16.12.1965, Übernahme\n",
+      "ObjSortLnu": 7
+    },
     { "ObjProvenanceTxt": "Galerie Maeght, Paris, Kauf", "ObjSortLnu": 2 }
   ],
   "ObjContentDescriptionGrp": [
