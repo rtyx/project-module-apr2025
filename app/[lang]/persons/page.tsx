@@ -1,13 +1,13 @@
 'use client';
 
-import { Box, Button, Center, Group, Space, Stack, Title } from '@mantine/core';
+import { SearchChip } from '@/app/ui/artworks/search-chip';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
-import { PersonsTableSkeleton } from '@/app/ui/persons/persons-table-skeleton';
-import { PersonsMasonrySkeleton } from '@/app/ui/persons/persons-masonry-skeleton';
-import { PersonsFilters } from '@/app/ui/persons/persons-filters';
 import { PersonsFiltersModal } from '@/app/ui/persons/persons-filters-modal';
 import { PersonsInfiniteList } from '@/app/ui/persons/persons-infinite-list';
+import { PersonsMasonrySkeleton } from '@/app/ui/persons/persons-masonry-skeleton';
+import { PersonsTableSkeleton } from '@/app/ui/persons/persons-table-skeleton';
 import { usePersonsInfiniteSearch } from '@/app/ui/persons/use-persons-infinite-search';
+import { Box, Button, Center, Group, Space, Stack, Title } from '@mantine/core';
 
 export default function Page() {
   const {
@@ -32,9 +32,27 @@ export default function Page() {
 
   return (
     <Box>
-      <Box>
-        <Group justify="space-between" mb="xl">
-          <Box>{!search ? null : <Title>{total} Resultate</Title>}</Box>
+      {/* Sticky Header with Search Chip and View Selector */}
+      <Box
+        style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 100,
+          padding: '8px 8px',
+        }}
+      >
+        <Group justify="space-between">
+          <Box>
+            <Group gap="xs">
+              {search && (
+                <SearchChip
+                  searchTerm={search}
+                  resultCount={total}
+                  onClear={() => setSearch('')}
+                />
+              )}
+            </Group>
+          </Box>
           <Group>
             <PersonsFiltersModal />
             <ViewSelector
@@ -43,11 +61,12 @@ export default function Page() {
             />
           </Group>
         </Group>
-        <PersonsFilters
-          search={search}
-          onSearchChange={setSearch}
-          isExploratoryMode={!search}
-        />
+      </Box>
+
+      <Box>
+        <Group justify="space-between" mb="xl">
+          <Box>{!search ? null : <Title>{total} Resultate</Title>}</Box>
+        </Group>
       </Box>
       <Space h={12} />
       {(!persons || persons.length === 0) && !loading && (

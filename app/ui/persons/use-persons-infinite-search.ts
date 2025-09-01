@@ -1,21 +1,25 @@
 'use client';
 
-import { useCallback, useState } from 'react';
 import { usePersonsInfinite } from '@/app/lib/hooks/use-persons-infinite';
-
-interface PersonsSearchParams {
-  search?: string;
-}
+import { parseAsString, useQueryState } from 'next-usequerystate';
 
 export function usePersonsInfiniteSearch() {
-  const [viewType, setViewType] = useState<'table' | 'grid'>('table');
-  const [pageSize, setPageSize] = useState(20);
+  const [viewType, setViewType] = useQueryState(
+    'view',
+    parseAsString.withDefault('table')
+  );
+  const [pageSize, setPageSize] = useQueryState(
+    'pageSize',
+    parseAsString.withDefault('20')
+  );
 
-  // Filter states
-  const [search, setSearch] = useState('');
-
-  const searchParams: PersonsSearchParams = {};
-  if (search) searchParams.search = search;
+  // Filter states - use URL state management like artworks page
+  const [search, setSearch] = useQueryState(
+    'search',
+    parseAsString.withDefault('').withOptions({
+      throttleMs: 800,
+    })
+  );
 
   const {
     data,
@@ -25,16 +29,18 @@ export function usePersonsInfiniteSearch() {
     isLoading,
     error,
   } = usePersonsInfinite({
-    pageSize,
-    search: searchParams.search,
+    pageSize: parseInt(pageSize || '20'),
+    search: search || undefined,
   });
 
   const persons = data?.pages.flatMap(page => page.data) || [];
   const total = data?.pages[0]?.pagination?.total || 0;
 
-  const handleFilterReset = useCallback(() => {
-    setSearch('');
-  }, []);
+  const handleFilterReset = () => {
+    setSearch(null);
+    setViewType(null);
+    setPageSize(null);
+  };
 
   return {
     // Data
@@ -43,19 +49,19 @@ export function usePersonsInfiniteSearch() {
     total,
     hasNextPage,
     isFetchingNextPage,
-    pageSize,
-    viewType,
+    pageSize: parseInt(pageSize || '20'),
+    viewType: viewType as 'table' | 'grid',
 
     // Filter states
-    search,
+    search: search || '',
 
     // Actions
-    setPageSize,
-    setViewType,
+    setPageSize: (value: number) => setPageSize(value.toString()),
+    setViewType: (value: 'table' | 'grid') => setViewType(value),
     handleFilterReset,
     fetchNextPage,
 
     // Filter actions
-    setSearch,
+    setSearch: (value: string) => setSearch(value === '' ? null : value),
   };
 }
