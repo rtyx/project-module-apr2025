@@ -3,6 +3,7 @@
 import { SIDEBAR_GAP, SIDEBAR_WIDTH } from '@/app/const';
 import { AppShell, useMantineColorScheme } from '@mantine/core';
 import { useEffect, useState } from 'react';
+import { IIIFViewerProvider } from './artworks/iiif-viewer-provider';
 import { Sidebar } from './sidebar';
 
 export function AppShellWrapper({ children }: { children: React.ReactNode }) {
@@ -18,37 +19,39 @@ export function AppShellWrapper({ children }: { children: React.ReactNode }) {
   const isLight = mounted ? colorScheme === 'light' : true;
 
   return (
-    <AppShell
-      navbar={{
-        width: SIDEBAR_WIDTH,
-        breakpoint: 'md',
-        collapsed: { mobile: true },
-      }}
-      padding="xs"
-      style={
-        {
-          background: 'transparent',
-          '--sidebar-width': `${SIDEBAR_WIDTH}px`,
-          '--sidebar-gap': `${SIDEBAR_GAP}px`,
-        } as React.CSSProperties
-      }
-    >
-      <AppShell.Navbar
-        style={{
-          background: isLight
-            ? 'rgba(255, 255, 255, 0.6)'
-            : 'rgba(26, 27, 30, 0.6)',
-          backdropFilter: 'blur(8px) saturate(120%)',
-          WebkitBackdropFilter: 'blur(8px) saturate(120%)',
-          border: 'none',
+    <IIIFViewerProvider>
+      <AppShell
+        navbar={{
+          width: SIDEBAR_WIDTH,
+          breakpoint: 'md',
+          collapsed: { mobile: true },
         }}
+        padding="xs"
+        style={
+          {
+            background: 'transparent',
+            '--sidebar-width': `${SIDEBAR_WIDTH}px`,
+            '--sidebar-gap': `${SIDEBAR_GAP}px`,
+          } as React.CSSProperties
+        }
       >
-        <Sidebar />
-      </AppShell.Navbar>
+        <AppShell.Navbar
+          style={{
+            background: isLight
+              ? 'rgba(255, 255, 255, 0.6)'
+              : 'rgba(26, 27, 30, 0.6)',
+            backdropFilter: 'blur(8px) saturate(120%)',
+            WebkitBackdropFilter: 'blur(8px) saturate(120%)',
+            border: 'none',
+          }}
+        >
+          <Sidebar />
+        </AppShell.Navbar>
 
-      <AppShell.Main style={{ background: 'transparent' }}>
-        {children}
-      </AppShell.Main>
-    </AppShell>
+        <AppShell.Main style={{ background: 'transparent' }}>
+          {children}
+        </AppShell.Main>
+      </AppShell>
+    </IIIFViewerProvider>
   );
 }

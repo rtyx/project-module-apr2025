@@ -1,7 +1,6 @@
 'use client';
 
 import { CloudBackground } from '@/app/ui/artworks/cloud-background';
-import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
 import {
   FavoritesSection,
   Footer,
@@ -13,15 +12,13 @@ import {
 export function HomePage() {
   return (
     <CloudBackground artworkId="569" opacity={0.3} blur={true}>
-      <IIIFViewerProvider>
-        <HeroImage artworkId={569} />
-        <HeroSection />
-        <main>
-          <FavoritesSection />
-          <ThemesGrid />
-        </main>
-        <Footer />
-      </IIIFViewerProvider>
+      <HeroImage artworkId={569} />
+      <HeroSection />
+      <main>
+        <FavoritesSection />
+        <ThemesGrid />
+      </main>
+      <Footer />
     </CloudBackground>
   );
 }

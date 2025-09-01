@@ -4,11 +4,11 @@ import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { useFavorites } from '@/app/lib/hooks/use-favorites';
 import { apiLogger } from '@/app/lib/logger';
 import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
-import type { Artwork } from '@/app/types/artwork';
 import type {
   ArtworksResponse,
   ErrorResponse,
 } from '@/app/types/api-responses';
+import type { Artwork } from '@/app/types/artwork';
 import type { ArtworkCardArtwork } from '@/app/ui/artworks/artwork-card';
 import { ArtworkMasonry } from '@/app/ui/artworks/artwork-masonry';
 import { ArtworkMasonrySkeleton } from '@/app/ui/artworks/artwork-masonry-skeleton';
