@@ -285,29 +285,37 @@ async function getTestModeData(db: any): Promise<{
   artworks: any[];
   persons: any[];
 }> {
-  // Find Giacometti and Picasso persons
+  // Find Giacometti (942) and Picasso (1492) by specific IDs
+  const testPersonIds = [942, 1492];
   const testPersons = await db
     .collection('persons')
     .find({
-      name: {
-        $regex: /(giacometti|picasso)/i
-      }
+      Id: { $in: testPersonIds }
     })
     .toArray();
 
-  const testPersonIds = testPersons.map((p: any) => p.Id);
-  scriptLogger.info(`Found ${testPersons.length} test persons: ${testPersons.map((p: any) => p.name).join(', ')}`);
+  scriptLogger.info(`Found ${testPersons.length} test persons: ${testPersons.map((p: any) => `${p.name || p.NameTxt} (ID: ${p.Id})`).join(', ')}`);
 
-  // Find all artworks by these artists
-  const testArtworks = await db
-    .collection('artworks')
-    .find({
-      $or: [
-        { 'artist.Id': { $in: testPersonIds } },
-        { 'artist.name': { $regex: /(giacometti|picasso)/i } }
-      ]
-    })
-    .toArray();
+  // Extract artwork IDs from the person records
+  const artworkIds: number[] = [];
+  testPersons.forEach((person: any) => {
+    // Extract artwork IDs from PerObjectRef.Items
+    if (person.PerObjectRef && person.PerObjectRef.Items) {
+      const ids = person.PerObjectRef.Items
+        .map((item: any) => item.ReferencedId)
+        .filter((id: any) => id != null);
+      artworkIds.push(...ids);
+      scriptLogger.info(`Found ${ids.length} artwork IDs for person ${person.Id}: ${ids.slice(0, 5).join(', ')}${ids.length > 5 ? '...' : ''}`);
+    }
+  });
+
+  const uniqueArtworkIds = [...new Set(artworkIds.filter(id => id != null))];
+  scriptLogger.info(`Extracted ${uniqueArtworkIds.length} artwork IDs from person records: ${uniqueArtworkIds.slice(0, 5).join(', ')}${uniqueArtworkIds.length > 5 ? '...' : ''}`);
+
+  // Find artworks by their IDs
+  const testArtworks = uniqueArtworkIds.length > 0 
+    ? await db.collection('artworks').find({ Id: { $in: uniqueArtworkIds } }).toArray()
+    : [];
 
   scriptLogger.info(`Found ${testArtworks.length} artworks by test artists`);
 
