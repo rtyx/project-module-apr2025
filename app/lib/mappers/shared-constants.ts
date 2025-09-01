@@ -1,5 +1,5 @@
 /**
- * Shared constants for all transforms
+ * Shared constants for all mappers
  * Provides unified language handling and common field mappings
  */
 
@@ -46,7 +46,7 @@ export const SHARED_FIELD_NAMES = {
   OBJECT_ID_PATH: '_id.$oid',
   LAST_MODIFIED: '__lastModified',
 
-  // Nested structure fields (common to all transforms)
+  // Nested structure fields (common to all mappers)
   MODULE: 'ModuleTxt',
   TOTAL_SIZE: 'TotalSizeLnu',
   ITEMS: 'Items',

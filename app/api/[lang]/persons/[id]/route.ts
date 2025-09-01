@@ -1,6 +1,6 @@
 import { apiLogger } from '@/app/lib/logger';
 import { Lang } from '@/src/rag/types';
-import { transformPerson } from '@/app/lib/transforms/person-transform';
+import { transformPerson } from '@/app/lib/mappers/person-mapper';
 import { getCollection } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
 import { RawPersonData } from "@/mongodb/types/person";

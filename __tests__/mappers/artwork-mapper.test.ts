@@ -1,7 +1,7 @@
 /**
  * Test to validate transformation against fixtures
  */
-import { transformArtwork } from '../../app/lib/transforms/artwork-transform';
+import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
 import rawMinimal from './fixtures/artworks/raw-minimal.json';
 import transformedMinimal from './fixtures/artworks/transformed-minimal.json';
 import rawMinimal2 from './fixtures/artworks/raw-minimal-2.json';

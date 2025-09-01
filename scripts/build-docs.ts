@@ -17,8 +17,8 @@
  */
 
 import { ragLogger } from '@/app/lib/logger';
-import { transformArtwork } from '../app/lib/transforms/artwork-transform';
-import { transformPerson } from '../app/lib/transforms/person-transform';
+import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
+import { transformPerson } from '@/app/lib/mappers/person-mapper';
 import type { ChunkDoc, Lang } from '../src/rag/types';
 
 // Import the specialized document builders
@@ -78,7 +78,7 @@ function convertToChunkDocs(
  * Builds document chunks for an artwork.
  * 
  * This is the main public API function for artwork document building.
- * It transforms the raw data and delegates to the specialized document builder.
+ * It mappers the raw data and delegates to the specialized document builder.
  * 
  * @param raw - Raw artwork data from the database
  * @param lang - Language code for content extraction
@@ -114,7 +114,7 @@ export async function buildArtworkDoc(raw: unknown, lang: Lang): Promise<ChunkDo
  * Builds document chunks for a person.
  * 
  * This is the main public API function for person document building.
- * It transforms the raw data and delegates to the specialized document builder.
+ * It mappers the raw data and delegates to the specialized document builder.
  * 
  * @param raw - Raw person data from the database
  * @param lang - Language code for content extraction

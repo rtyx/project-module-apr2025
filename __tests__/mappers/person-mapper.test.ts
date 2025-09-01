@@ -2,8 +2,8 @@
  * Tests for person transformation functionality
  */
 
-import { transformPerson } from '@/app/lib/transforms/person-transform';
-import { MAGIC_VALUES } from '@/app/lib/transforms/person-transform-constants';
+import { transformPerson } from '@/app/lib/mappers/person-mapper';
+import { MAGIC_VALUES } from '@/app/lib/mappers/person-mapper-constants';
 import type { Person } from '@/app/types/person';
 
 // Import test fixtures

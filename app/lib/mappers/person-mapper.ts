@@ -14,7 +14,7 @@ import {
   Lang,
   createLangField,
   getFallbackLanguage,
-} from './person-transform-constants';
+} from './person-mapper-constants';
 import { RawObjectItem, RawPersonData, RawPersonRelationItem, RawThumbnail } from "@/mongodb/types/person";
 
 /**

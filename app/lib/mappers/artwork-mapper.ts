@@ -9,7 +9,7 @@ import {
   MAGIC_VALUES,
   createLangField,
   getFallbackLanguage,
-} from './artwork-transform-constants';
+} from './artwork-mapper-constants';
 import {
   RawArtworkData,
   RawContentDescription,
