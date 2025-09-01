@@ -47,13 +47,13 @@ const DEFAULT_LANGS = (process.env.INDEX_LANGS || 'en,de')
 const OPENAI_RETRY_ATTEMPTS = Number(process.env.OPENAI_RETRY_ATTEMPTS || 3);
 const OPENAI_BASE_DELAY = Number(process.env.OPENAI_BASE_DELAY || 1000); // 1 second
 const OPENAI_MAX_DELAY = Number(process.env.OPENAI_MAX_DELAY || 30000); // 30 seconds
-const BATCH_DELAY = Number(process.env.BATCH_DELAY || 0); // 0ms default; avoid artificial delays
+const BATCH_DELAY = Number(process.env.BATCH_DELAY || 0); // 0ms
 
 interface Checkpoint {
   lastRun: string;
   totalProcessed: number;
   phase: string; // e.g., "artworks-en", "persons-de"
-  currentBatchIndex: number; // kept for backward compatibility; not used in streaming mode
+  currentBatchIndex: number; // tracks batch progress within each phase for resumability
   artworksProcessed: number;
   personsProcessed: number;
   targetLanguages: string[]; // Track which languages we're processing
@@ -202,8 +202,6 @@ async function pAll<T>(
 
 function validateCheckpoint(
   checkpoint: Checkpoint,
-  totalArtworks: number,
-  totalPersons: number
 ): void {
   const { phase, currentBatchIndex, artworksProcessed, personsProcessed } =
     checkpoint;
@@ -476,7 +474,7 @@ async function main() {
   };
 
   if (checkpoint) {
-    validateCheckpoint(checkpoint, artworks.length, persons.length);
+    validateCheckpoint(checkpoint);
   }
 
   // Generate phases for this run (no 'complete' phase here)
