@@ -1,9 +1,9 @@
 import { apiLogger } from '@/app/lib/logger';
 import { Lang } from '@/src/rag/types';
 import { transformPerson } from '@/app/lib/transforms/person-transform';
-import type { RawPersonData } from '@/app/types/person';
 import { getCollection } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
+import { RawPersonData } from "@/mongodb/types/person";
 
 export async function GET(
   request: NextRequest,

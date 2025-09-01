@@ -4,10 +4,9 @@
 import * as _ from 'lodash';
 import {
   Person,
-  RawPersonData,
-  RawObjectItem,
-  RawPersonRelationItem,
-  RawThumbnail,
+
+
+
 } from '@/app/types/person';
 import {
   FIELD_NAMES,
@@ -16,6 +15,7 @@ import {
   createLangField,
   getFallbackLanguage,
 } from './person-transform-constants';
+import { RawObjectItem, RawPersonData, RawPersonRelationItem, RawThumbnail } from "@/mongodb/types/person";
 
 /**
  * Transform raw person data into structured Person format

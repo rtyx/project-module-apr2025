@@ -1,12 +1,13 @@
 import { apiLogger } from '@/app/lib/logger';
 import { Lang } from '@/src/rag/types';
 import { transformArtwork } from '@/app/lib/transforms/artwork-transform';
-import type { Artwork, RawArtworkData } from '@/app/types/artwork';
+import type { Artwork } from '@/app/types/artwork';
 import type {
   ArtworksResponse,
   ErrorResponse,
 } from '@/app/types/api-responses';
 import { getCollection } from '@/mongodb/config';
+import { RawArtworkData } from "@/mongodb/types/artwork";
 
 export async function GET(
   request: Request,

@@ -22,7 +22,8 @@ import rawMinimal9 from './fixtures/artworks/raw-minimal-9.json';
 import transformedMinimal9 from './fixtures/artworks/transformed-minimal-9.json';
 import rawMinimal10 from './fixtures/artworks/raw-minimal-10.json';
 import transformedMinimal10 from './fixtures/artworks/transformed-minimal-10.json';
-import type { RawArtworkData } from '../../app/types/artwork';
+
+import { RawArtworkData } from "@/mongodb/types/artwork";
 
 describe('Artwork Transformation', () => {
   test('should transform the first artwork correctly (English)', () => {

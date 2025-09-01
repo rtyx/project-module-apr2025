@@ -183,6 +183,6 @@ export interface InternalChunkDoc {
 export type { ChunkDoc, Lang, SourceType } from '../rag/types';
 
 /** Re-export raw data types from their canonical locations */
-export type { RawArtworkData } from '../../app/types/artwork';
-export type { RawPersonData } from '../../app/types/person';
 
+export { RawArtworkData } from "@/mongodb/types/artwork";
+export { RawPersonData } from "@/mongodb/types/person";

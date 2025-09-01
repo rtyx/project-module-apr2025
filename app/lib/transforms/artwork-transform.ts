@@ -1,13 +1,6 @@
 import * as _ from 'lodash';
 import {
   Artwork,
-  RawArtworkData,
-  RawContentDescription,
-  RawCurrentLocation,
-  RawMultimediaItem,
-  RawOwnership,
-  RawOwnershipStatus,
-  RawPersonItem,
   Vocab,
 } from '../../types/artwork';
 import {
@@ -17,6 +10,13 @@ import {
   createLangField,
   getFallbackLanguage,
 } from './artwork-transform-constants';
+import {
+  RawArtworkData,
+  RawContentDescription,
+  RawCurrentLocation, RawMultimediaItem,
+  RawOwnership,
+  RawOwnershipStatus, RawPersonItem
+} from "@/mongodb/types/artwork";
 
 /**
  * Transform raw artwork data into structured Artwork format

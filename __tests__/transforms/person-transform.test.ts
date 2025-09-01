@@ -4,7 +4,7 @@
 
 import { transformPerson } from '@/app/lib/transforms/person-transform';
 import { MAGIC_VALUES } from '@/app/lib/transforms/person-transform-constants';
-import type { RawPersonData, Person } from '@/app/types/person';
+import type { Person } from '@/app/types/person';
 
 // Import test fixtures
 import person1Fixture from './fixtures/persons/raw-minimal-person-1.json';
@@ -22,6 +22,7 @@ import person10Fixture from './fixtures/persons/raw-minimal-person-10.json';
 import transformedPerson1 from './fixtures/persons/transformed-minimal-person-1.json';
 import transformedPerson2 from './fixtures/persons/transformed-minimal-person-2.json';
 import transformedPerson6 from './fixtures/persons/transformed-minimal-person-6.json';
+import { RawPersonData } from "@/mongodb/types/person";
 
 const personFixtures = [
   person1Fixture,
