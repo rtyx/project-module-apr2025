@@ -1,16 +1,16 @@
 import { apiLogger } from '@/app/lib/logger';
 import type { Person } from '@/app/types/person';
 import { BackButton } from '@/app/ui/button';
-import { PersonArtworksSection } from '@/app/ui/persons';
+import { PersonArtworksSection, PersonChatContainer } from '@/app/ui/persons';
 import {
-  Box,
-  Container,
-  Divider,
-  Group,
-  Space,
-  Stack,
-  Text,
-  Title,
+    Box,
+    Container,
+    Divider,
+    Group,
+    Space,
+    Stack,
+    Text,
+    Title,
 } from '@mantine/core';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -170,6 +170,11 @@ export default async function PersonPage({ params }: PersonPageProps) {
 
           {/* Artworks section */}
           <PersonArtworksSection objects={person.artworksRef} />
+
+          <Divider />
+
+          {/* Chat Container */}
+          <PersonChatContainer personId={id} personName={person.name} />
         </Stack>
         <Space h="xl" />
       </Container>

@@ -1,7 +1,6 @@
-import 'dotenv/config';
 import { ragLogger } from '@/app/lib/logger';
-import { OpenAIEmbeddings } from './embeddings';
 import { knnSearch, lexicalSearch, rrfMerge } from '@/src/rag/stores/es';
+import 'dotenv/config';
 import { chatComplete } from '../llm/client';
 import {
   formatContext,
@@ -9,6 +8,7 @@ import {
   systemPrompt,
   userPrompt,
 } from '../prompts';
+import { OpenAIEmbeddings } from './embeddings';
 import { selectContext } from './synthesize/select';
 import type { Lang } from './types';
 
@@ -341,6 +341,9 @@ export async function rewriteQuery(
     artworkId?: number;
     title?: string;
     artist?: string;
+    personId?: number;
+    name?: string;
+    dates?: string;
     lang?: string;
   } = {}
 ): Promise<string> {
@@ -356,12 +359,20 @@ export async function rewriteQuery(
     content: `${turn.role}: ${turn.content}`,
   }));
 
+  // Build context string based on whether we're dealing with artwork or person
+  let contextString = '';
+  if (meta.artworkId) {
+    contextString = `Artwork: ${meta.title || ''}\nArtist: ${meta.artist || ''}`;
+  } else if (meta.personId) {
+    contextString = `Person: ${meta.name || ''}\nDates: ${meta.dates || ''}`;
+  }
+
   const msgs = [
     { role: 'system' as const, content: sys },
     ...historyMsgs,
     {
       role: 'user' as const,
-      content: `Latest question: ${q}\nArtwork: ${meta.title || ''}\nArtist: ${meta.artist || ''}`,
+      content: `Latest question: ${q}\n${contextString}`,
     },
   ];
   const out = await chatComplete(msgs, {

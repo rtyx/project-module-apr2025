@@ -17,6 +17,7 @@ export type ApiPath =
   | 'rag/query'
   | 'rag/answer'
   | `rag/answer/artwork/${string}`
+  | `rag/answer/person/${string}`
   | string; // fallback for dynamic paths
 
 export function buildApiUrl(
