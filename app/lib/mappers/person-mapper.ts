@@ -1,21 +1,18 @@
 /**
  * Person transformation with strong typing and modular design
  */
-import * as _ from 'lodash';
 import {
   Person,
-
-
-
 } from '@/app/types/person';
+import { RawObjectItem, RawPersonData, RawPersonRelationItem, RawThumbnail } from "@/mongodb/types/person";
+import * as _ from 'lodash';
 import {
   FIELD_NAMES,
-  MAGIC_VALUES,
   Lang,
+  MAGIC_VALUES,
   createLangField,
   getFallbackLanguage,
 } from './person-mapper-constants';
-import { RawObjectItem, RawPersonData, RawPersonRelationItem, RawThumbnail } from "@/mongodb/types/person";
 
 /**
  * Transform raw person data into structured Person format

@@ -3,16 +3,16 @@ import type { Person } from '@/app/types/person';
 import { BackButton } from '@/app/ui/button';
 import { PersonArtworksSection, PersonChatContainer } from '@/app/ui/persons';
 import {
-    Box,
-    Container,
-    Divider,
-    Grid,
-    GridCol,
-    Group,
-    Space,
-    Stack,
-    Text,
-    Title,
+  Box,
+  Container,
+  Divider,
+  Grid,
+  GridCol,
+  Group,
+  Space,
+  Stack,
+  Text,
+  Title,
 } from '@mantine/core';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
