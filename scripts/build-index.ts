@@ -5,11 +5,8 @@
  * Usage:
  *   pnpm tsx scripts/build-index.ts                    # Normal indexing (all languages)
  *   pnpm tsx scripts/build-index.ts --force-recreate   # Force recreate index with correct mapping
- *   pnpm tsx scripts/build-index.ts --lang en          # Index only English content
- *   pnpm tsx scripts/build-index.ts --lang de          # Index only German content
- *   pnpm tsx scripts/build-index.ts --lang en --force-recreate  # Force recreate + English only
- *   pnpm tsx scripts/build-index.ts --person-id 347    # Reindex only person 347 (all types)
- *   pnpm tsx scripts/build-index.ts --artwork-id 123   # Reindex only artwork 123 (all types)
+ *   pnpm tsx scripts/build-index.ts --person-id 347    # Reindex only person 347 (all languages)
+ *   pnpm tsx scripts/build-index.ts --artwork-id 123   # Reindex only artwork 123 (all languages)
  *   pnpm tsx scripts/build-index.ts --test-mode        # Test mode: index only Giacometti and Picasso with their artworks
  *
  * Environment variables:
@@ -69,17 +66,6 @@ function parseArgs() {
   const args = process.argv.slice(2);
   const forceRecreate = args.includes('--force-recreate');
   const testMode = args.includes('--test-mode');
-  
-  const langIndex = args.findIndex(arg => arg === '--lang');
-  let targetLang: string | null = null;
-
-  if (langIndex !== -1 && langIndex + 1 < args.length) {
-    targetLang = args[langIndex + 1];
-    if (!['en', 'de'].includes(targetLang)) {
-      scriptLogger.error('Invalid language. Use --lang en or --lang de');
-      process.exit(1);
-    }
-  }
 
   const personIdIndex = args.findIndex(arg => arg === '--person-id');
   let personId: number | undefined = undefined;
@@ -101,22 +87,17 @@ function parseArgs() {
     }
   }
 
-  return { forceRecreate, targetLang, personId, artworkId, testMode };
+  return { forceRecreate, personId, artworkId, testMode };
 }
 
-// Generate phases based on target language
-function generatePhases(targetLang: string | null): string[] {
-  if (targetLang) {
-    // Single language: artworks-lang → persons-lang → external-lang
-    return [`artworks-${targetLang}`, `persons-${targetLang}`, `external-${targetLang}`];
-  } else {
-    // All languages: artworks-en → artworks-de → persons-en → persons-de → external-en → external-de
-    return [
-      ...DEFAULT_LANGS.map(lang => `artworks-${lang}`),
-      ...DEFAULT_LANGS.map(lang => `persons-${lang}`),
-      ...DEFAULT_LANGS.map(lang => `external-${lang}`),
-    ];
-  }
+// Generate phases for all languages
+function generatePhases(): string[] {
+  // All languages: artworks-en → artworks-de → persons-en → persons-de → external-en → external-de
+  return [
+    ...DEFAULT_LANGS.map(lang => `artworks-${lang}`),
+    ...DEFAULT_LANGS.map(lang => `persons-${lang}`),
+    ...DEFAULT_LANGS.map(lang => `external-${lang}`),
+  ];
 }
 
 async function loadCheckpoint(): Promise<Checkpoint | null> {
@@ -227,12 +208,8 @@ function validateCheckpoint(
   const { phase, currentBatchIndex, artworksProcessed, personsProcessed } =
     checkpoint;
 
-  // Determine phases correctly for single- vs multi-language runs
-  const singleLang =
-    checkpoint.targetLanguages.length === 1
-      ? checkpoint.targetLanguages[0]
-      : null;
-  const phases = generatePhases(singleLang);
+  // Determine phases correctly for multi-language runs
+  const phases = generatePhases();
   if (!phases.includes(phase)) {
     throw new Error(`Invalid checkpoint phase: ${phase}`);
   }
@@ -333,10 +310,9 @@ async function reindexSingleItem(
   options: {
     personId?: number;
     artworkId?: number;
-    targetLang?: string | null;
   }
 ): Promise<void> {
-  const { personId, artworkId, targetLang } = options;
+  const { personId, artworkId } = options;
   
   if (personId) {
     scriptLogger.info(`🔄 Reindexing person ${personId}...`);
@@ -348,7 +324,7 @@ async function reindexSingleItem(
       return;
     }
     
-    const langs = targetLang ? [targetLang as 'en' | 'de'] : DEFAULT_LANGS;
+    const langs = DEFAULT_LANGS;
     let totalProcessed = 0;
     
     for (const lang of langs) {
@@ -397,7 +373,7 @@ async function reindexSingleItem(
       return;
     }
     
-    const langs = targetLang ? [targetLang as 'en' | 'de'] : DEFAULT_LANGS;
+    const langs = DEFAULT_LANGS;
     let totalProcessed = 0;
     
     for (const lang of langs) {
@@ -424,7 +400,7 @@ async function reindexSingleItem(
 }
 
 async function main() {
-  const { forceRecreate, targetLang, personId, artworkId, testMode } = parseArgs();
+  const { forceRecreate, personId, artworkId, testMode } = parseArgs();
 
   const embeddings = new OpenAIEmbeddings(
     process.env.OPENAI_API_KEY!,
@@ -461,7 +437,6 @@ async function main() {
     await reindexSingleItem(embeddings, client, db, {
       personId,
       artworkId,
-      targetLang,
     });
     
     // Refresh the index
@@ -493,11 +468,11 @@ async function main() {
   let currentCheckpoint: Checkpoint = checkpoint || {
     lastRun: startTime,
     totalProcessed: 0,
-    phase: generatePhases(targetLang)[0],
+    phase: generatePhases()[0],
     currentBatchIndex: 0,
     artworksProcessed: 0,
     personsProcessed: 0,
-    targetLanguages: targetLang ? [targetLang] : DEFAULT_LANGS,
+    targetLanguages: DEFAULT_LANGS,
   };
 
   if (checkpoint) {
@@ -505,19 +480,15 @@ async function main() {
   }
 
   // Generate phases for this run (no 'complete' phase here)
-  const phases = generatePhases(targetLang);
+  const phases = generatePhases();
 
   scriptLogger.info(`\n🎯 Processing phases: ${phases.join(' → ')}`);
   if (testMode) {
     scriptLogger.info(`🧪 TEST MODE: Processing only Giacometti and Picasso data`);
   }
-  if (targetLang) {
-    scriptLogger.info(`📝 Single language mode: ${targetLang.toUpperCase()}`);
-  } else {
-    scriptLogger.info(
-      `🌍 Multi-language mode: ${DEFAULT_LANGS.join(', ').toUpperCase()}`
-    );
-  }
+  scriptLogger.info(
+    `🌍 Multi-language mode: ${DEFAULT_LANGS.join(', ').toUpperCase()}`
+  );
 
   // Process each phase
   let phaseIndex = phases.indexOf(currentCheckpoint.phase);
