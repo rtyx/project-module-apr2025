@@ -6,7 +6,8 @@ import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
 import type { Artwork } from '@/app/types/artwork';
 import type { ArtworkCardArtwork } from '@/app/ui/artworks/artwork-card';
 import { ArtworkMasonry } from '@/app/ui/artworks/artwork-masonry';
-import { Container, Stack, Text, Title } from '@mantine/core';
+import { Anchor, Container, Stack, Text, Title } from '@mantine/core';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import classes from './favorites-section.module.css';
 
@@ -91,9 +92,14 @@ export function FavoritesSection() {
     <section className={classes.favoritesSection}>
       <Container size="lg">
         <Stack gap="xl" py="xl">
-          <Title order={2} size="h2" fw={600} ta="left">
-            Ihre Favoriten
-          </Title>
+          <Stack gap="xs">
+            <Title order={2} size="h2" fw={600} ta="left">
+              Ihre Favoriten
+            </Title>
+            <Anchor component={Link} href={`/${locale}/artworks/favorites`} size="sm" c="dimmed">
+              Alle Favoriten anzeigen
+            </Anchor>
+          </Stack>
 
           {loading ? (
             <Text size="md" c="dimmed">
