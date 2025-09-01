@@ -9,16 +9,3 @@
   border-top: 1px solid var(--mantine-color-dark-4);
   border-bottom: 1px solid var(--mantine-color-dark-4);
 }
-
-/* Responsive grid adjustments for favorites */
-@media (max-width: 768px) {
-  .favoritesSection .mantine-SimpleGrid-root {
-    gap: 1rem;
-  }
-}
-
-@media (min-width: 1200px) {
-  .favoritesSection .mantine-SimpleGrid-root {
-    gap: 1.5rem;
-  }
-}

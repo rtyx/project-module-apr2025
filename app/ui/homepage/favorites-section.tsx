@@ -5,8 +5,8 @@ import { useFavorites } from '@/app/lib/hooks/use-favorites';
 import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
 import type { Artwork } from '@/app/types/artwork';
 import type { ArtworkCardArtwork } from '@/app/ui/artworks/artwork-card';
-import { ArtworkCard } from '@/app/ui/artworks/artwork-card';
-import { Container, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { ArtworkMasonry } from '@/app/ui/artworks/artwork-masonry';
+import { Container, Stack, Text, Title } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import classes from './favorites-section.module.css';
 
@@ -15,7 +15,7 @@ interface FavoriteArtwork extends Artwork {
 }
 
 export function FavoritesSection() {
-  const { getFavoriteIds, isLoaded } = useFavorites();
+  const { getFavoriteIds, isLoaded, removeFavorite } = useFavorites();
   const { locale } = useTranslations();
   const [favoriteArtworks, setFavoriteArtworks] = useState<
     ArtworkCardArtwork[]
@@ -35,13 +35,16 @@ export function FavoritesSection() {
     const fetchFavorites = async () => {
       setLoading(true);
       try {
-        // Fetch artworks for all favorite IDs with 514px thumbnails
-        const artworkPromises = favoriteIds.map(id =>
+        // Limit to 6 favorites for the homepage
+        const limitedFavoriteIds = favoriteIds.slice(0, 6);
+        
+        // Fetch artworks for limited favorite IDs with 514px thumbnails
+        const artworkPromises = limitedFavoriteIds.map(id =>
           fetch(
             buildApiUrl(`artworks/${id}?imgSize=514`, getSafeLocale(locale))
           )
             .then(response => response.json())
-            .then(data => (data.success ? data.data : null))
+            .then(data => data.success ? data.data : null)
             .catch(error => {
               console.error(`Failed to fetch artwork ${id}:`, error);
               return null;
@@ -49,6 +52,7 @@ export function FavoritesSection() {
         );
 
         const artworks = await Promise.all(artworkPromises);
+        
         // Filter out any null results (failed requests) and ensure artwork has required properties
         const validArtworks = artworks.filter(
           artwork => artwork !== null && artwork.id
@@ -58,9 +62,10 @@ export function FavoritesSection() {
         const transformedArtworks = validArtworks.map(artwork => ({
           id: artwork.id,
           title: artwork.title,
-          imageUrl:
-            artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes
-              ?.mediumUri || null,
+          imageUrl: artwork.multimediaMainImageRef?.items?.[0]
+            ?.thumbnails?.[0]?.sizes?.largeUri
+            ? `/api/zetcom-images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.largeUri}`
+            : null,
           personsDisplay: artwork.personList,
           movements: [], // Movements not available in full Artwork type
         }));
@@ -75,7 +80,7 @@ export function FavoritesSection() {
     };
 
     fetchFavorites();
-  }, [isLoaded, getFavoriteIds]);
+  }, [isLoaded, getFavoriteIds, removeFavorite]);
 
   // Don't render anything if not loaded or no favorites
   if (!isLoaded || getFavoriteIds().length === 0) {
@@ -99,16 +104,7 @@ export function FavoritesSection() {
               Keine Favoriten gefunden.
             </Text>
           ) : (
-            <SimpleGrid
-              cols={{ base: 1, xs: 2, sm: 3, md: 4, lg: 5 }}
-              spacing={{ base: 'md', sm: 'lg' }}
-            >
-              {favoriteArtworks
-                .filter(artwork => artwork && artwork.id)
-                .map(artwork => (
-                  <ArtworkCard key={artwork.id} artwork={artwork} />
-                ))}
-            </SimpleGrid>
+            <ArtworkMasonry artworks={favoriteArtworks} showArtistName={true} />
           )}
         </Stack>
       </Container>
