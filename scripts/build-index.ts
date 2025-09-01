@@ -3,14 +3,14 @@
  * RAG Indexing Script
  *
  * Usage:
- *   pnpm tsx scripts/rag-index.ts                    # Normal indexing (all languages)
- *   pnpm tsx scripts/rag-index.ts --force-recreate   # Force recreate index with correct mapping
- *   pnpm tsx scripts/rag-index.ts --lang en          # Index only English content
- *   pnpm tsx scripts/rag-index.ts --lang de          # Index only German content
- *   pnpm tsx scripts/rag-index.ts --lang en --force-recreate  # Force recreate + English only
- *   pnpm tsx scripts/rag-index.ts --person-id 347    # Reindex only person 347 (all types)
- *   pnpm tsx scripts/rag-index.ts --artwork-id 123   # Reindex only artwork 123 (all types)
- *   pnpm tsx scripts/rag-index.ts --test-mode        # Test mode: index only Giacometti and Picasso with their artworks
+ *   pnpm tsx scripts/build-index.ts                    # Normal indexing (all languages)
+ *   pnpm tsx scripts/build-index.ts --force-recreate   # Force recreate index with correct mapping
+ *   pnpm tsx scripts/build-index.ts --lang en          # Index only English content
+ *   pnpm tsx scripts/build-index.ts --lang de          # Index only German content
+ *   pnpm tsx scripts/build-index.ts --lang en --force-recreate  # Force recreate + English only
+ *   pnpm tsx scripts/build-index.ts --person-id 347    # Reindex only person 347 (all types)
+ *   pnpm tsx scripts/build-index.ts --artwork-id 123   # Reindex only artwork 123 (all types)
+ *   pnpm tsx scripts/build-index.ts --test-mode        # Test mode: index only Giacometti and Picasso with their artworks
  *
  * Environment variables:
  *   - MONGODB_URI: MongoDB connection string
@@ -20,10 +20,10 @@
  *   - EMBED_DIMS: Embedding dimensions
  */
 import { scriptLogger } from '@/app/lib/logger';
-import { buildArtworkDoc, buildExternalPersonDoc, buildPersonDoc } from '@/app/lib/rag/build-doc';
-import { OpenAIEmbeddings } from '@/app/lib/rag/embed';
-import { bulkUpsert, ensureIndex, refreshIndex } from '@/app/lib/rag/es';
-import type { Lang } from '@/app/lib/rag/types';
+import { buildArtworkDoc, buildExternalPersonDoc, buildPersonDoc } from '@/scripts/build-docs';
+import { OpenAIEmbeddings } from '@/src/rag/embeddings';
+import { bulkUpsert, ensureIndex, refreshIndex } from '@/src/rag/stores/es';
+import type { Lang } from '@/src/rag/types';
 import 'dotenv/config';
 import { promises as fs } from 'fs';
 import { MongoClient } from 'mongodb';

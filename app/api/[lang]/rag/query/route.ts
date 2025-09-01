@@ -1,8 +1,8 @@
 import 'dotenv/config';
 import { NextRequest } from 'next/server';
-import { OpenAIEmbeddings } from '../../../../lib/rag/embed';
-import { knnSearch, lexicalSearch, rrfMerge } from '../../../../lib/rag/es';
-import type { QueryRequest } from '../../../../lib/rag/types';
+import { OpenAIEmbeddings } from '@/src/rag/embeddings';
+import { knnSearch, lexicalSearch, rrfMerge } from '@/src/rag/stores/es';
+import type { QueryRequest } from '@/src/rag/types';
 
 export const runtime = 'nodejs';
 

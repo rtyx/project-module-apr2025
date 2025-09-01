@@ -1,15 +1,15 @@
 import 'dotenv/config';
 import { ragLogger } from '@/app/lib/logger';
-import { OpenAIEmbeddings } from './embed';
-import { knnSearch, lexicalSearch, rrfMerge } from './es';
-import { chatComplete } from './llm';
+import { OpenAIEmbeddings } from './embeddings';
+import { knnSearch, lexicalSearch, rrfMerge } from '@/src/rag/stores/es';
+import { chatComplete } from '../llm/client';
 import {
   formatContext,
   sanitizeQuestion,
   systemPrompt,
   userPrompt,
-} from './prompt';
-import { selectContext } from './select';
+} from '../prompts';
+import { selectContext } from './synthesize/select';
 import type { Lang } from './types';
 
 const RAG_DEBUG = process.env.RAG_DEBUG === '1';

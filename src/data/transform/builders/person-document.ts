@@ -8,10 +8,10 @@
  * @module person-document-builder
  */
 
-import type { Lang, InternalChunkDoc, ChunkCreationOptions } from './types';
-import type { Person } from '../../../types/person';
-import { DOC_BUILD_CONFIG, SECTION_BOOST_CONFIG } from './config';
-import { buildPersonSections } from './person-section-builder';
+import type { Lang, InternalChunkDoc, ChunkCreationOptions } from '../../types';
+import type { Person } from '../../../../app/types/person';
+import { DOC_BUILD_CONFIG, SECTION_BOOST_CONFIG } from '../../config';
+import { buildPersonSections } from './person-section';
 import { personLogger } from '@/app/lib/logger';
 
 // ============================================================================

@@ -1,5 +1,5 @@
 import { apiLogger } from '@/app/lib/logger';
-import { Lang } from '@/app/lib/rag/types';
+import { Lang } from '@/src/rag/types';
 import { transformArtwork } from '@/app/lib/transforms/artwork-transform';
 import type { Obj } from '@/app/lib/types';
 import { getCollection } from '@/mongodb/config';

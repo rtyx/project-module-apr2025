@@ -37,7 +37,7 @@
     "seed": "node --env-file=.env -r tsx/cjs mongodb/scripts/seed.ts",
     "seed:artworks": "node --env-file=.env -r tsx/cjs mongodb/scripts/seed.ts --artworks-only",
     "seed:persons": "node --env-file=.env -r tsx/cjs mongodb/scripts/seed.ts --persons-only",
-    "rag:index": "tsx scripts/rag-index.ts",
+    "rag:index": "tsx scripts/build-index.ts",
     "rag:test": "tsx scripts/test-doc-builder.ts"
   },
   "dependencies": {

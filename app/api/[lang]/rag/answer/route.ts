@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { NextRequest } from 'next/server';
-import { answerRag } from '../../../../lib/rag/answer-core';
-import type { Lang } from '../../../../lib/rag/types';
+import { answerRag } from '@/src/rag';
+import type { Lang } from '@/src/rag/types';
 
 export const runtime = 'nodejs';
 

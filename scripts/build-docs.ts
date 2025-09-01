@@ -7,26 +7,26 @@
  * functionality that was previously in this monolithic file.
  * 
  * All heavy lifting is now delegated to specialized modules:
- * - types.ts: TypeScript interfaces and types
+ * - index.ts: TypeScript interfaces and types
  * - config.ts: Configuration constants and patterns
  * - validation.ts: Input validation utilities
  * - string-collection.ts: String extraction utilities
  * - entity-extraction.ts: Entity extraction utilities
  * - section-builders.ts: Section building functions
- * - document-builders.ts: Main document building functions
+ * - index.ts: Main document building functions
  */
 
 import { ragLogger } from '@/app/lib/logger';
-import { transformArtwork } from '../transforms/artwork-transform';
-import { transformPerson } from '../transforms/person-transform';
-import type { ChunkDoc, Lang } from './types';
+import { transformArtwork } from '../app/lib/transforms/artwork-transform';
+import { transformPerson } from '../app/lib/transforms/person-transform';
+import type { ChunkDoc, Lang } from '../src/rag/types';
 
 // Import the specialized document builders
-import { buildArtworkDocument } from './build-doc/artwork-document-builder';
-import { optimizeChunks } from './build-doc/document-builders';
-import { buildExternalPersonChunks } from './build-doc/external-document-builder';
-import { buildPersonDocument } from './build-doc/person-document-builder';
-import type { InternalChunkDoc } from './build-doc/types';
+import { buildArtworkDocument } from '../src/data/transform/builders/artwork-document';
+import { optimizeChunks } from '../src/data/transform/builders';
+import { buildExternalPersonChunks } from '../src/data/transform/builders/external-document';
+import { buildPersonDocument } from '../src/data/transform/builders/person-document';
+import type { InternalChunkDoc } from '../src/data/types';
 
 // ============================================================================
 // Utility Functions

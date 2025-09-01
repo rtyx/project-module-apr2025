@@ -7,7 +7,7 @@
  * @module document-builders
  */
 
-import type { InternalChunkDoc } from './types';
+import type { InternalChunkDoc } from '../../types';
 
 // ============================================================================
 // Chunk Optimization Functions

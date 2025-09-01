@@ -9,10 +9,10 @@
  */
 
 import { artworkLogger } from '@/app/lib/logger';
-import type { Artwork } from '../../../types/artwork';
-import { buildArtworkSections } from './artwork-section-builder';
-import { DOC_BUILD_CONFIG, SECTION_BOOST_CONFIG } from './config';
-import type { ChunkCreationOptions, InternalChunkDoc } from './types';
+import type { Artwork } from '../../../../app/types/artwork';
+import { buildArtworkSections } from './artwork-section';
+import { DOC_BUILD_CONFIG, SECTION_BOOST_CONFIG } from '../../config';
+import type { ChunkCreationOptions, InternalChunkDoc } from '../../types';
 
 // ============================================================================
 // Chunk Creation Utilities

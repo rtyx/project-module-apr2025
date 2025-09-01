@@ -1,6 +1,6 @@
 import { esLogger } from '@/app/lib/logger';
 import { Client } from '@elastic/elasticsearch';
-import type { ChunkDoc } from './types';
+import type { ChunkDoc } from '../types';
 
 export const ES_INDEX = 'khz-chunks';
 

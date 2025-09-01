@@ -3,9 +3,9 @@
  */
 
 import { scriptLogger } from '@/app/lib/logger';
-import type { Lang } from '@/app/lib/rag/types';
+import type { Lang } from '@/src/rag/types';
 import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
-import type { InternalChunkDoc } from './types';
+import type { InternalChunkDoc } from '../../types';
 
 export interface ExternalUrl {
   url: string;
