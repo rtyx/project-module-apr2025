@@ -4,8 +4,24 @@
 
 import { scriptLogger } from '@/app/lib/logger';
 import type { Lang } from '@/src/rag/types';
+import { Document } from 'langchain/document';
 import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
+import { DOC_BUILD_CONFIG } from '../../config';
 import type { InternalChunkDoc } from '../../types';
+
+// ============================================================================
+// Global Text Splitter Configuration (for external content)
+// ============================================================================
+
+/**
+ * Text splitter specifically configured for external content with smaller chunks
+ * to handle potentially noisy web content better.
+ */
+const externalTextSplitter = new RecursiveCharacterTextSplitter({
+  chunkSize: 800,
+  chunkOverlap: 100,
+  separators: DOC_BUILD_CONFIG.TEXT_SPLITTER.SEPARATORS,
+});
 
 export interface ExternalUrl {
   url: string;
@@ -264,38 +280,34 @@ export async function buildExternalPersonChunks(
       // Create context-rich content for better RAG performance
       const contextualContent = `${personName} - ${label}: ${content}`;
       
-      // Use LangChain's text splitter for better chunking
-      const splitter = new RecursiveCharacterTextSplitter({
-        chunkSize: 800,
-        chunkOverlap: 100,
-        separators: [
-          '\n\n',  // Paragraph breaks first
-          '\n',    // Line breaks
-          '. ',    // Sentences
-          '! ',    // Exclamations
-          '? ',    // Questions
-          '; ',    // Semi-colons
-          ', ',    // Commas
-          ' ',     // Words
-          ''        // Characters (fallback)
-        ],
-        keepSeparator: true,
-      });
-
-      const textChunks = await splitter.splitText(contextualContent);
-
-      scriptLogger.debug(`Generated ${textChunks.length} chunks from ${url} (content length: ${content.length})`);
-      
-      // Convert to InternalChunkDoc format
-      textChunks.forEach((chunkText: string, index: number) => {
-        chunks.push({
-          content: chunkText,
-          section: 'bio',
-          priority: 3, // Lower priority than internal content
+      // Create LangChain Document with metadata
+      const document = new Document({
+        pageContent: contextualContent,
+        metadata: {
+          personId: personId.toString(),
+          personName,
           sourceType: determineSourceType(url),
           sourceUrl: url,
-          extractedAt: new Date(),
-          entities: [personName],
+          extractedAt: new Date().toISOString(),
+          label,
+        },
+      });
+
+      // Use global external text splitter for consistency
+      const splitDocs = await externalTextSplitter.splitDocuments([document]);
+
+      scriptLogger.debug(`Generated ${splitDocs.length} chunks from ${url} (content length: ${content.length})`);
+      
+      // Convert to InternalChunkDoc format
+      splitDocs.forEach((doc, index) => {
+        chunks.push({
+          content: doc.pageContent,
+          section: 'bio',
+          priority: 3, // Lower priority than internal content
+          sourceType: doc.metadata.sourceType,
+          sourceUrl: doc.metadata.sourceUrl,
+          extractedAt: new Date(doc.metadata.extractedAt),
+          entities: [doc.metadata.personName],
         });
       });
     } catch (error) {
