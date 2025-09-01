@@ -9,24 +9,89 @@
  */
 
 import { artworkLogger } from '@/app/lib/logger';
+import { Document } from 'langchain/document';
+import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
 import type { Artwork } from '../../../../app/types/artwork';
 import { buildArtworkSections } from './artwork-section';
 import { DOC_BUILD_CONFIG, SECTION_BOOST_CONFIG } from '../../config';
-import type { ChunkCreationOptions, InternalChunkDoc } from '../../types';
+import type { InternalChunkDoc } from '../../types';
+
+// ============================================================================
+// Global Text Splitter Configuration
+// ============================================================================
+
+/**
+ * Global RecursiveCharacterTextSplitter instance for consistent chunking.
+ * Uses configuration values from DOC_BUILD_CONFIG for standardized splitting.
+ */
+const textSplitter = new RecursiveCharacterTextSplitter({
+  chunkSize: DOC_BUILD_CONFIG.TEXT_SPLITTER.CHUNK_SIZE,
+  chunkOverlap: DOC_BUILD_CONFIG.TEXT_SPLITTER.CHUNK_OVERLAP,
+  separators: DOC_BUILD_CONFIG.TEXT_SPLITTER.SEPARATORS,
+});
 
 // ============================================================================
 // Chunk Creation Utilities
 // ============================================================================
 
 /**
+ * Creates chunks from text using LangChain Document wrapper and splitter.
+ * Handles text splitting, metadata preservation, and chunk optimization.
+ *
+ * @param text - Text content to chunk
+ * @param section - Section type for metadata
+ * @param artworkId - Artwork ID for metadata
+ * @param objectNumber - Object number for metadata
+ * @param entities - Extracted entities to include in chunks
+ * @param priority - Priority level for search ranking
+ * @returns Array of InternalChunkDoc objects
+ */
+async function createTextChunks(
+  text: string,
+  section: InternalChunkDoc['section'],
+  artworkId: string,
+  objectNumber?: string,
+  entities?: string[],
+  priority?: number
+): Promise<InternalChunkDoc[]> {
+  if (!text || text.trim().length === 0) {
+    return [];
+  }
+
+  // Create LangChain Document with metadata
+  const document = new Document({
+    pageContent: text.trim(),
+    metadata: {
+      section,
+      artworkId,
+      objectNumber,
+      entities: entities || [],
+      priority: priority || DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
+    },
+  });
+
+  // Split using LangChain's RecursiveCharacterTextSplitter
+  const splitDocs = await textSplitter.splitDocuments([document]);
+
+  // Convert split documents back to InternalChunkDoc format
+  return splitDocs.map(doc => ({
+    section: doc.metadata.section,
+    content: doc.pageContent,
+    entities: doc.metadata.entities,
+    priority: doc.metadata.priority,
+  }));
+}
+
+/**
  * Creates an overview chunk for an artwork with high priority and boost.
  * This serves as the primary search entry point for the artwork.
  *
  * @param text - Description text for the overview
- * @param metadata - Additional metadata for context
  * @returns Overview chunk or null if creation fails
  */
-function createArtworkOverviewChunk(text: string): InternalChunkDoc | null {
+async function createArtworkOverviewChunk(
+  text: string
+): Promise<InternalChunkDoc | null> {
   if (!text || text.trim().length === 0) {
     return null;
   }
@@ -37,69 +102,6 @@ function createArtworkOverviewChunk(text: string): InternalChunkDoc | null {
     priority: DOC_BUILD_CONFIG.PRIORITIES.OVERVIEW,
     boost: SECTION_BOOST_CONFIG.overview || 1.8,
   };
-}
-
-/**
- * Creates text chunks with specified configuration.
- * Handles text splitting and chunk optimization for search.
- *
- * @param options - Chunk creation options
- * @returns Array of text chunks
- */
-function createArtworkTextChunks({
-  text,
-  section,
-  entities,
-  priority,
-  chunkSize,
-}: ChunkCreationOptions): InternalChunkDoc[] {
-  const chunks: InternalChunkDoc[] = [];
-
-  if (!text || text.trim().length === 0) {
-    return chunks;
-  }
-
-  text = text.trim();
-  chunkSize = chunkSize || DOC_BUILD_CONFIG.CHUNK.DEFAULT_SIZE;
-
-  // For now, create single chunks - could be enhanced with text splitting
-  if (text.length <= chunkSize * 1.5) {
-    chunks.push({
-      section,
-      content: text,
-      entities: entities || [],
-      priority: priority || DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
-    });
-  } else {
-    // Split large text into smaller chunks
-    const words = text.split(/\s+/);
-    let currentChunk = '';
-
-    for (const word of words) {
-      if (`${currentChunk} ${word}`.length > chunkSize && currentChunk) {
-        chunks.push({
-          section,
-          content: currentChunk.trim(),
-          entities: entities || [],
-          priority: priority || DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
-        });
-        currentChunk = word;
-      } else {
-        currentChunk = currentChunk ? `${currentChunk} ${word}` : word;
-      }
-    }
-
-    if (currentChunk) {
-      chunks.push({
-        section,
-        content: currentChunk.trim(),
-        entities: entities || [],
-        priority: priority || DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
-      });
-    }
-  }
-
-  return chunks;
 }
 
 /**
@@ -135,13 +137,14 @@ function createArtworkEntitiesChunk(
  *
  * This is the primary function for converting artwork data into searchable chunks.
  * It coordinates section building, chunk creation, and optimization for the RAG system.
+ * Now uses LangChain's Document and RecursiveCharacterTextSplitter for consistent chunking.
  *
  * @param artwork - Transformed artwork data
- * @returns Array of InternalChunkDoc objects ready for processing
+ * @returns Promise resolving to array of InternalChunkDoc objects ready for processing
  *
  * @example
  * ```typescript
- * const chunks = buildArtworkDocument(artworkData, 'en');
+ * const chunks = await buildArtworkDocument(artworkData);
  * // Returns array of chunks like:
  * // [
  * //   { section: 'overview', content: '...', priority: 3, boost: 1.8 },
@@ -149,7 +152,7 @@ function createArtworkEntitiesChunk(
  * // ]
  * ```
  */
-export function buildArtworkDocument(artwork: Artwork): InternalChunkDoc[] {
+export async function buildArtworkDocument(artwork: Artwork): Promise<InternalChunkDoc[]> {
   try {
     // Basic validation
     if (!artwork || !artwork.id) {
@@ -175,39 +178,50 @@ export function buildArtworkDocument(artwork: Artwork): InternalChunkDoc[] {
 
     // Create overview chunk (highest priority)
     if (sections.description) {
-      const overviewChunk = createArtworkOverviewChunk(sections.description);
+      const overviewChunk = await createArtworkOverviewChunk(
+        sections.description
+      );
       if (overviewChunk) {
         chunks.push(overviewChunk);
       }
     }
 
-    // Create description chunks
+    // Create description chunks using LangChain splitter
     if (sections.description) {
-      const descriptionChunks = createArtworkTextChunks({
-        section: 'description',
-        text: sections.description,
-        priority: DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
-      });
+      const descriptionChunks = await createTextChunks(
+        sections.description,
+        'description',
+        artwork.id.toString(),
+        artwork.objectNumber,
+        undefined,
+        DOC_BUILD_CONFIG.PRIORITIES.CONTENT
+      );
       chunks.push(...descriptionChunks);
     }
 
-    // Create facts chunks
+    // Create facts chunks using LangChain splitter
     if (sections.facts) {
-      const factsChunks = createArtworkTextChunks({
-        section: 'facts',
-        text: sections.facts,
-        priority: DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
-      });
+      const factsChunks = await createTextChunks(
+        sections.facts,
+        'facts',
+        artwork.id.toString(),
+        artwork.objectNumber,
+        undefined,
+        DOC_BUILD_CONFIG.PRIORITIES.CONTENT
+      );
       chunks.push(...factsChunks);
     }
 
-    // Create provenance chunks
+    // Create provenance chunks using LangChain splitter
     if (sections.provenance) {
-      const provenanceChunks = createArtworkTextChunks({
-        section: 'provenance',
-        text: sections.provenance,
-        priority: DOC_BUILD_CONFIG.PRIORITIES.PROVENANCE,
-      });
+      const provenanceChunks = await createTextChunks(
+        sections.provenance,
+        'provenance',
+        artwork.id.toString(),
+        artwork.objectNumber,
+        sections.provEntities,
+        DOC_BUILD_CONFIG.PRIORITIES.PROVENANCE
+      );
       chunks.push(...provenanceChunks);
     }
 
@@ -222,43 +236,55 @@ export function buildArtworkDocument(artwork: Artwork): InternalChunkDoc[] {
       }
     }
 
-    // Create literature chunks
+    // Create literature chunks using LangChain splitter
     if (sections.literature) {
-      const literatureChunks = createArtworkTextChunks({
-        section: 'literature',
-        text: sections.literature,
-        priority: DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
-      });
+      const literatureChunks = await createTextChunks(
+        sections.literature,
+        'literature',
+        artwork.id.toString(),
+        artwork.objectNumber,
+        undefined,
+        DOC_BUILD_CONFIG.PRIORITIES.CONTENT
+      );
       chunks.push(...literatureChunks);
     }
 
-    // Create content description chunks
+    // Create content description chunks using LangChain splitter
     if (sections.contentDescription) {
-      const contentDescChunks = createArtworkTextChunks({
-        section: 'content-description',
-        text: sections.contentDescription,
-        priority: DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
-      });
+      const contentDescChunks = await createTextChunks(
+        sections.contentDescription,
+        'content-description',
+        artwork.id.toString(),
+        artwork.objectNumber,
+        undefined,
+        DOC_BUILD_CONFIG.PRIORITIES.CONTENT
+      );
       chunks.push(...contentDescChunks);
     }
 
-    // Create current location chunks
+    // Create current location chunks using LangChain splitter
     if (sections.currentLocation) {
-      const locationChunks = createArtworkTextChunks({
-        section: 'current-location',
-        text: sections.currentLocation,
-        priority: DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
-      });
+      const locationChunks = await createTextChunks(
+        sections.currentLocation,
+        'current-location',
+        artwork.id.toString(),
+        artwork.objectNumber,
+        undefined,
+        DOC_BUILD_CONFIG.PRIORITIES.CONTENT
+      );
       chunks.push(...locationChunks);
     }
 
-    // Create object group chunks
+    // Create object group chunks using LangChain splitter
     if (sections.objectGroup) {
-      const objectGroupChunks = createArtworkTextChunks({
-        section: 'object-group',
-        text: sections.objectGroup,
-        priority: DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
-      });
+      const objectGroupChunks = await createTextChunks(
+        sections.objectGroup,
+        'object-group',
+        artwork.id.toString(),
+        artwork.objectNumber,
+        undefined,
+        DOC_BUILD_CONFIG.PRIORITIES.CONTENT
+      );
       chunks.push(...objectGroupChunks);
     }
 
