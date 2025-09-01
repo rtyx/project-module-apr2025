@@ -1,0 +1,10 @@
+.homePage {
+  /* Remove AppShell padding for homepage */
+  margin: calc(-1 * var(--mantine-spacing-xs));
+  padding: 0;
+}
+
+/* Ensure the content takes full width */
+.homePage > * {
+  width: 100%;
+}

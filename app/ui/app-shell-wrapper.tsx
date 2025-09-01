@@ -20,21 +20,21 @@ export function AppShellWrapper({ children }: { children: React.ReactNode }) {
 
   return (
     <IIIFViewerProvider>
-      <AppShell
-        navbar={{
-          width: SIDEBAR_WIDTH,
-          breakpoint: 'md',
-          collapsed: { mobile: true },
-        }}
-        padding="xs"
-        style={
-          {
-            background: 'transparent',
-            '--sidebar-width': `${SIDEBAR_WIDTH}px`,
-            '--sidebar-gap': `${SIDEBAR_GAP}px`,
-          } as React.CSSProperties
-        }
-      >
+              <AppShell
+          navbar={{
+            width: SIDEBAR_WIDTH,
+            breakpoint: 'md',
+            collapsed: { mobile: true },
+          }}
+          padding="xs"
+          style={
+            {
+              background: 'transparent',
+              '--sidebar-width': `${SIDEBAR_WIDTH}px`,
+              '--sidebar-gap': `${SIDEBAR_GAP}px`,
+            } as React.CSSProperties
+          }
+        >
         <AppShell.Navbar
           style={{
             background: isLight

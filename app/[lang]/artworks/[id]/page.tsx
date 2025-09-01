@@ -1,14 +1,14 @@
 'use client';
 
 import {
-  Box,
-  Code,
-  Divider,
-  Group,
-  Image,
-  Space,
-  Text,
-  Title,
+    Box,
+    Code,
+    Divider,
+    Group,
+    Image,
+    Space,
+    Text,
+    Title,
 } from '@mantine/core';
 import { IconChevronDown, IconEye, IconEyeOff } from '@tabler/icons-react';
 import { notFound } from 'next/navigation';
@@ -18,6 +18,7 @@ import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { ArtworkChatContainer } from '@/app/ui/artworks/artwork-chat-container';
 import { ArtworkContentDescriptions } from '@/app/ui/artworks/artwork-content-descriptions';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
+import { ArtworkDetailSkeleton } from '@/app/ui/artworks/artwork-detail-skeleton';
 import { ArtworkPeopleList } from '@/app/ui/artworks/artwork-people-list';
 import { ArtworkProvenance } from '@/app/ui/artworks/artwork-provenance';
 import { FavoriteButton } from '@/app/ui/artworks/favorite-button';
@@ -88,7 +89,7 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
   }, [params, searchParams]);
 
   if (loading || !resolvedParams || !resolvedSearchParams) {
-    return <div>{t('artworks.detail.loading')}</div>;
+    return <ArtworkDetailSkeleton />;
   }
 
   if (error || !artwork) {

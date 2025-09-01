@@ -8,17 +8,20 @@ import {
   HeroSection,
   ThemesGrid,
 } from '@/app/ui/homepage';
+import classes from './home-page.module.css';
 
 export function HomePage() {
   return (
-    <CloudBackground artworkId="569" opacity={0.3} blur={true}>
-      <HeroImage artworkId={569} />
-      <HeroSection />
-      <main>
-        <FavoritesSection />
-        <ThemesGrid />
-      </main>
-      <Footer />
-    </CloudBackground>
+    <div className={classes.homePage}>
+      <CloudBackground artworkId="569" opacity={0.3} blur={true}>
+        <HeroImage artworkId={569} />
+        <HeroSection />
+        <main>
+          <FavoritesSection />
+          <ThemesGrid />
+        </main>
+        <Footer />
+      </CloudBackground>
+    </div>
   );
 }
