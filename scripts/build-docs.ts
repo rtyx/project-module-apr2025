@@ -54,7 +54,7 @@ function convertToChunkDocs(
 ): ChunkDoc[] {
   return internalChunks.map((internalChunk, index) => {
     const chunkDoc: ChunkDoc = {
-      id: `${type}-${sourceData.id || 'unknown'}-${internalChunk.section || 'content'}-${index}`,
+      id: `${type}-${sourceData.id || 'unknown'}-${lang}-${internalChunk.section || 'content'}-${index}`,
       type: type as 'artwork' | 'person',
       sourceId: sourceData.id || 0,
       lang,
@@ -124,7 +124,17 @@ export async function buildArtworkDoc(raw: unknown, lang: Lang): Promise<ChunkDo
     const optimizedInternalChunks = optimizeChunks(internalChunks);
     
     // Convert to final ChunkDoc format
-    return convertToChunkDocs(optimizedInternalChunks, artwork, 'artwork', lang);
+    const finalChunks = convertToChunkDocs(optimizedInternalChunks, artwork, 'artwork', lang);
+    
+    ragLogger.debug({
+      artworkId: artwork.id,
+      lang,
+      chunksGenerated: finalChunks.length,
+      chunkIds: finalChunks.map(c => c.id),
+      sections: [...new Set(finalChunks.map(c => c.section))]
+    }, 'Artwork chunks generated with language-specific IDs');
+    
+    return finalChunks;
     
   } catch (error) {
     ragLogger.error({ error }, 'Error building artwork document');
@@ -160,7 +170,17 @@ export async function buildPersonDoc(raw: unknown, lang: Lang): Promise<ChunkDoc
     const optimizedInternalChunks = optimizeChunks(internalChunks);
     
     // Convert to final ChunkDoc format
-    return convertToChunkDocs(optimizedInternalChunks, personData, 'person', lang);
+    const finalChunks = convertToChunkDocs(optimizedInternalChunks, personData, 'person', lang);
+    
+    ragLogger.debug({
+      personId: personData.id,
+      lang,
+      chunksGenerated: finalChunks.length,
+      chunkIds: finalChunks.map(c => c.id),
+      sections: [...new Set(finalChunks.map(c => c.section))]
+    }, 'Person chunks generated with language-specific IDs');
+    
+    return finalChunks;
     
   } catch (error) {
     ragLogger.error({ error }, 'Error building person document');
