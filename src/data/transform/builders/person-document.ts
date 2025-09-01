@@ -8,25 +8,85 @@
  * @module person-document-builder
  */
 
-import type { Lang, InternalChunkDoc, ChunkCreationOptions } from '../../types';
+import { Document } from 'langchain/document';
+import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
+import type { Lang, InternalChunkDoc } from '../../types';
 import type { Person } from '../../../../app/types/person';
 import { DOC_BUILD_CONFIG, SECTION_BOOST_CONFIG } from '../../config';
 import { buildPersonSections } from './person-section';
 import { personLogger } from '@/app/lib/logger';
 
 // ============================================================================
+// Global Text Splitter Configuration
+// ============================================================================
+
+/**
+ * Global RecursiveCharacterTextSplitter instance for consistent chunking.
+ * Uses configuration values from DOC_BUILD_CONFIG for standardized splitting.
+ */
+const textSplitter = new RecursiveCharacterTextSplitter({
+  chunkSize: DOC_BUILD_CONFIG.TEXT_SPLITTER.CHUNK_SIZE,
+  chunkOverlap: DOC_BUILD_CONFIG.TEXT_SPLITTER.CHUNK_OVERLAP,
+  separators: DOC_BUILD_CONFIG.TEXT_SPLITTER.SEPARATORS,
+});
+
+// ============================================================================
 // Chunk Creation Utilities
 // ============================================================================
+
+/**
+ * Creates chunks from text using LangChain Document wrapper and splitter.
+ * Handles text splitting, metadata preservation, and chunk optimization.
+ *
+ * @param text - Text content to chunk
+ * @param section - Section type for metadata
+ * @param personId - Person ID for metadata
+ * @param entities - Extracted entities to include in chunks
+ * @param priority - Priority level for search ranking
+ * @returns Array of InternalChunkDoc objects
+ */
+async function createTextChunks(
+  text: string,
+  section: InternalChunkDoc['section'],
+  personId: string,
+  entities?: string[],
+  priority?: number
+): Promise<InternalChunkDoc[]> {
+  if (!text || text.trim().length === 0) {
+    return [];
+  }
+
+  // Create LangChain Document with metadata
+  const document = new Document({
+    pageContent: text.trim(),
+    metadata: {
+      section,
+      personId,
+      entities: entities || [],
+      priority: priority || DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
+    },
+  });
+
+  // Split using LangChain's RecursiveCharacterTextSplitter
+  const splitDocs = await textSplitter.splitDocuments([document]);
+
+  // Convert split documents back to InternalChunkDoc format
+  return splitDocs.map(doc => ({
+    section: doc.metadata.section,
+    content: doc.pageContent,
+    entities: doc.metadata.entities,
+    priority: doc.metadata.priority,
+  }));
+}
 
 /**
  * Creates an overview chunk for a person with high priority and boost.
  * This serves as the primary search entry point for the person.
  *
  * @param text - Biographical text for the overview
- * @param metadata - Additional metadata for context
  * @returns Overview chunk or null if creation fails
  */
-function createPersonOverviewChunk(text: string): InternalChunkDoc | null {
+async function createPersonOverviewChunk(text: string): Promise<InternalChunkDoc | null> {
   if (!text || text.trim().length < 50) {
     return null;
   }
@@ -44,92 +104,37 @@ function createPersonOverviewChunk(text: string): InternalChunkDoc | null {
 }
 
 /**
- * Creates text chunks with specified configuration for person data.
- * Handles text splitting and chunk optimization for biographical content.
- *
- * @param options - Chunk creation options
- * @returns Array of text chunks
- */
-function createPersonTextChunks(
-  options: ChunkCreationOptions
-): InternalChunkDoc[] {
-  const chunks: InternalChunkDoc[] = [];
-
-  if (!options.text || options.text.trim().length === 0) {
-    return chunks;
-  }
-
-  const text = options.text.trim();
-  const chunkSize = options.chunkSize || DOC_BUILD_CONFIG.CHUNK.DEFAULT_SIZE;
-
-  // For biographical content, we often want to preserve paragraph structure
-  if (text.length <= chunkSize * 1.5) {
-    chunks.push({
-      section: options.section,
-      content: text,
-      entities: options.entities || [],
-      priority: options.priority || DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
-    });
-  } else {
-    // Split on paragraphs first, then words if needed
-    const paragraphs = text.split(/\n\s*\n/);
-    let currentChunk = '';
-
-    for (const paragraph of paragraphs) {
-      if (
-        (currentChunk + '\n\n' + paragraph).length > chunkSize &&
-        currentChunk
-      ) {
-        chunks.push({
-          section: options.section,
-          content: currentChunk.trim(),
-          entities: options.entities || [],
-          priority: options.priority || DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
-        });
-        currentChunk = paragraph;
-      } else {
-        currentChunk = currentChunk
-          ? currentChunk + '\n\n' + paragraph
-          : paragraph;
-      }
-    }
-
-    if (currentChunk) {
-      chunks.push({
-        section: options.section,
-        content: currentChunk.trim(),
-        entities: options.entities || [],
-        priority: options.priority || DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
-      });
-    }
-  }
-
-  return chunks;
-}
-
-/**
  * Creates a chunk from works information with special formatting.
+ * Now uses LangChain splitter for consistency.
  *
  * @param text - Works text content
  * @param section - Section type for the chunk
- * @returns Works chunk optimized for search
+ * @param personId - Person ID for metadata
+ * @returns Works chunks optimized for search
  */
-function createPersonWorksChunk(
+async function createPersonWorksChunk(
   text: string,
-  section: InternalChunkDoc['section']
-): InternalChunkDoc[] {
+  section: InternalChunkDoc['section'],
+  personId: string
+): Promise<InternalChunkDoc[]> {
   if (!text || text.trim().length === 0) {
     return [];
   }
 
-  return [
-    {
-      section,
-      content: text.trim(),
-      priority: DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
-      boost: SECTION_BOOST_CONFIG.works || 1.2,
-    },
-  ];
+  const chunks = await createTextChunks(
+    text,
+    section,
+    personId,
+    undefined,
+    DOC_BUILD_CONFIG.PRIORITIES.CONTENT
+  );
+
+  // Apply works-specific boost
+  chunks.forEach(chunk => {
+    chunk.boost = SECTION_BOOST_CONFIG.works || 1.2;
+  });
+
+  return chunks;
 }
 
 // ============================================================================
@@ -141,14 +146,15 @@ function createPersonWorksChunk(
  *
  * This is the primary function for converting person data into searchable chunks.
  * It coordinates biographical section building and work associations.
+ * Now uses LangChain's Document and RecursiveCharacterTextSplitter for consistent chunking.
  *
  * @param person - Transformed person data
  * @param lang - Language code for content extraction
- * @returns Array of InternalChunkDoc objects ready for processing
+ * @returns Promise resolving to array of InternalChunkDoc objects ready for processing
  *
  * @example
  * ```typescript
- * const chunks = buildPersonDocument(personData, 'en');
+ * const chunks = await buildPersonDocument(personData, 'en');
  * // Returns array of chunks like:
  * // [
  * //   { section: 'overview', content: '...', priority: 3, boost: 1.8 },
@@ -156,10 +162,10 @@ function createPersonWorksChunk(
  * // ]
  * ```
  */
-export function buildPersonDocument(
+export async function buildPersonDocument(
   person: Person,
   lang: Lang
-): InternalChunkDoc[] {
+): Promise<InternalChunkDoc[]> {
   try {
     // Basic validation
     if (!person || !person.id) {
@@ -185,25 +191,31 @@ export function buildPersonDocument(
 
     // Create overview chunk from biography (highest priority)
     if (sections.bio) {
-      const overviewChunk = createPersonOverviewChunk(sections.bio);
+      const overviewChunk = await createPersonOverviewChunk(sections.bio);
       if (overviewChunk) {
         chunks.push(overviewChunk);
       }
     }
 
-    // Create biographical chunks
+    // Create biographical chunks using LangChain splitter
     if (sections.bio) {
-      const bioChunks = createPersonTextChunks({
-        section: 'bio',
-        text: sections.bio,
-        priority: DOC_BUILD_CONFIG.PRIORITIES.CONTENT,
-      });
+      const bioChunks = await createTextChunks(
+        sections.bio,
+        'bio',
+        person.id.toString(),
+        undefined,
+        DOC_BUILD_CONFIG.PRIORITIES.CONTENT
+      );
       chunks.push(...bioChunks);
     }
 
-    // Create works chunks
+    // Create works chunks using LangChain splitter
     if (sections.works) {
-      const worksChunks = createPersonWorksChunk(sections.works, 'works');
+      const worksChunks = await createPersonWorksChunk(
+        sections.works, 
+        'works', 
+        person.id.toString()
+      );
       chunks.push(...worksChunks);
     }
 
