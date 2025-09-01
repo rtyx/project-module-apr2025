@@ -24,6 +24,16 @@ export const DOC_BUILD_CONFIG = {
     DEFAULT_OVERLAP: 80,
   },
 
+  /** Text splitter configuration for LangChain */
+  TEXT_SPLITTER: {
+    /** Chunk size for RecursiveCharacterTextSplitter */
+    CHUNK_SIZE: 1200,
+    /** Overlap size for RecursiveCharacterTextSplitter */
+    CHUNK_OVERLAP: 80,
+    /** Separators for text splitting */
+    SEPARATORS: ['\n\n', '\n', '. ', ' ', ''] as string[],
+  },
+
   /** Various text processing limits */
   LIMITS: {
     /** Maximum characters for collected text operations */
