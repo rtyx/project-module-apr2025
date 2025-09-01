@@ -112,24 +112,6 @@ export interface StringCollectionOptions {
   deduplicate?: boolean;
 }
 
-/**
- * Options for configuring chunk creation.
- * Controls how text content is broken into search-optimized chunks.
- */
-export interface ChunkCreationOptions {
-  /** The section type for the chunks */
-  section: InternalChunkDoc['section'];
-  /** Text content to be chunked */
-  text?: string;
-  /** Extracted entities to include in chunks */
-  entities?: string[];
-  /** Priority level for search ranking */
-  priority?: number;
-  /** Custom chunk size (overrides default) */
-  chunkSize?: number;
-  /** Custom overlap size (overrides default) */
-  overlap?: number;
-}
 
 // ============================================================================
 // Error Types
@@ -184,5 +166,5 @@ export type { ChunkDoc, Lang, SourceType } from '../rag/types';
 
 /** Re-export raw data types from their canonical locations */
 
-export { RawArtworkData } from "@/mongodb/types/artwork";
-export { RawPersonData } from "@/mongodb/types/person";
+export type { RawArtworkData } from "@/mongodb/types/artwork";
+export type { RawPersonData } from "@/mongodb/types/person";
