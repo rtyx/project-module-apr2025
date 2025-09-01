@@ -48,7 +48,7 @@ import type { InternalChunkDoc } from '../src/data/types';
  */
 function convertToChunkDocs(
   internalChunks: InternalChunkDoc[], 
-  sourceData: { id?: number }, 
+  sourceData: any, 
   type: 'artwork' | 'person', 
   lang: Lang
 ): ChunkDoc[] {
@@ -65,6 +65,28 @@ function convertToChunkDocs(
       // Optional: add boost as a custom property if needed
       ...(internalChunk.boost ? { boost: internalChunk.boost } : {}),
     };
+
+    // Add artwork-specific fields when type is artwork
+    if (type === 'artwork') {
+      Object.assign(chunkDoc, {
+        ...(sourceData.title ? { title: sourceData.title } : {}),
+        ...(sourceData.date ? { yearFrom: sourceData.date } : {}),
+        ...(typeof sourceData.onView === 'boolean' ? { onView: sourceData.onView } : {}),
+        ...(sourceData.materialTechnique ? { materialTechnique: sourceData.materialTechnique } : {}),
+        ...(sourceData.dimensions ? { dimensions: sourceData.dimensions } : {}),
+        ...(sourceData.date ? { date: sourceData.date } : {}),
+        ...(sourceData.titleDate ? { titleDate: sourceData.titleDate } : {}),
+        ...(sourceData.currentLocation?.location ? { currentLocation: sourceData.currentLocation.location } : {}),
+        ...(sourceData.creditline ? { creditline: sourceData.creditline } : {}),
+      });
+    }
+
+    // Add person-specific fields when type is person
+    if (type === 'person') {
+      Object.assign(chunkDoc, {
+        ...(sourceData.nameSort ? { personSort: sourceData.nameSort } : {}),
+      });
+    }
 
     return chunkDoc;
   });
