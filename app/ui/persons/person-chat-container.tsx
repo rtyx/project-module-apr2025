@@ -8,6 +8,7 @@ import { ThreadViewport } from '../artworks/thread-viewport';
 import { TurnArticle } from '../artworks/turn-article';
 import type { ChatMessage, Citation, Turn } from '../artworks/types';
 import { PersonComposer } from './person-composer';
+import styles from './person-composer.module.css';
 
 interface PersonChatContainerProps {
   personId: string;
@@ -145,7 +146,7 @@ export function PersonChatContainer({
   }
 
   return (
-    <>
+    <div className={styles.composerContainer} style={{ height: '100%' }}>
       {/* Chat Thread */}
       {turns.length > 0 && (
         <ThreadViewport>
@@ -169,6 +170,6 @@ export function PersonChatContainer({
         }}
         isLoading={isChatLoading}
       />
-    </>
+    </div>
   );
 }

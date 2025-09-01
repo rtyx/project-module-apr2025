@@ -1,14 +1,16 @@
 .composerContainer {
   width: 100%;
-  margin-top: 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box;
 }
 
 .threadViewport {
-  margin-bottom: 16px;
+  flex: 1;
   padding: 8px 0;
-  max-height: 400px;
   overflow-y: auto;
+  min-height: 200px;
 }
 
 .turnArticle {
@@ -54,7 +56,7 @@
 .chatInputContainer {
   width: 100%;
   padding: 16px;
-  margin-top: auto;
+  flex-shrink: 0;
 }
 
 .chatInputWrapper {

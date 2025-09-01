@@ -173,7 +173,7 @@ export default async function PersonPage({ params }: PersonPageProps) {
             </GridCol>
 
             {/* Right column - Chat Container */}
-            <GridCol span={{ base: 12, md: 6 }}>
+            <GridCol span={{ base: 12, md: 6 }} style={{ minHeight: '400px' }}>
               <PersonChatContainer personId={id} personName={person.name} />
             </GridCol>
           </Grid>
