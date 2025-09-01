@@ -1,14 +1,4 @@
 .composerContainer {
-  position: sticky;
-  bottom: -120px;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  background: linear-gradient(
-    to top,
-    var(--mantine-color-body) 0%,
-    transparent 100%
-  );
   width: 100%;
   margin-top: 16px;
   box-sizing: border-box;
@@ -17,6 +7,8 @@
 .threadViewport {
   margin-bottom: 16px;
   padding: 8px 0;
+  max-height: 400px;
+  overflow-y: auto;
 }
 
 .turnArticle {
@@ -60,10 +52,7 @@
 }
 
 .chatInputContainer {
-  position: sticky;
-  bottom: 0;
   width: 100%;
-  z-index: 100;
   padding: 16px;
   margin-top: auto;
 }

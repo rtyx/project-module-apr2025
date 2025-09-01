@@ -6,6 +6,8 @@ import {
     Box,
     Container,
     Divider,
+    Grid,
+    GridCol,
     Group,
     Space,
     Stack,
@@ -112,23 +114,48 @@ export default async function PersonPage({ params }: PersonPageProps) {
 
           <Space h="md" />
 
-          {/* Person details */}
-          <Stack gap="md">
-            <Text>Weiterführende Informationen</Text>
-            {person.gndLink && (
-              <Box>
-                <Text>
-                  {(() => {
-                    // Extract URL and text from HTML if present
-                    const urlMatch = person.gndLink.match(/href="([^"]+)"/);
-                    const url = urlMatch?.[1];
-                    const textMatch = person.gndLink.match(/>([^<]+)</);
-                    const text = textMatch?.[1];
+          {/* Person details and Chat in two columns */}
+          <Grid gutter="lg">
+            {/* Left column - Person details */}
+            <GridCol span={{ base: 12, md: 6 }}>
+              <Stack gap="md">
+                <Text>Weiterführende Informationen</Text>
+                {person.gndLink && (
+                  <Box>
+                    <Text>
+                      {(() => {
+                        // Extract URL and text from HTML if present
+                        const urlMatch = person.gndLink.match(/href="([^"]+)"/);
+                        const url = urlMatch?.[1];
+                        const textMatch = person.gndLink.match(/>([^<]+)</);
+                        const text = textMatch?.[1];
 
-                    if (url) {
-                      return (
+                        if (url) {
+                          return (
+                            <a
+                              href={url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{
+                                color: 'inherit',
+                                textDecoration: 'underline',
+                              }}
+                            >
+                              {text || 'GND Link'}
+                            </a>
+                          );
+                        }
+                        return person.gndLink;
+                      })()}
+                    </Text>
+                  </Box>
+                )}
+                {person.externalUrls && person.externalUrls.length > 0 && (
+                  <Box>
+                    {person.externalUrls.map((externalUrl, index) => (
+                      <Text key={index}>
                         <a
-                          href={url}
+                          href={externalUrl.url}
                           target="_blank"
                           rel="noopener noreferrer"
                           style={{
@@ -136,45 +163,25 @@ export default async function PersonPage({ params }: PersonPageProps) {
                             textDecoration: 'underline',
                           }}
                         >
-                          {text || 'GND Link'}
+                          {externalUrl.label || 'External Link'}
                         </a>
-                      );
-                    }
-                    return person.gndLink;
-                  })()}
-                </Text>
-              </Box>
-            )}
-            {person.externalUrls && person.externalUrls.length > 0 && (
-              <Box>
-                {person.externalUrls.map((externalUrl, index) => (
-                  <Text key={index}>
-                    <a
-                      href={externalUrl.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        color: 'inherit',
-                        textDecoration: 'underline',
-                      }}
-                    >
-                      {externalUrl.label || 'External Link'}
-                    </a>
-                  </Text>
-                ))}
-              </Box>
-            )}
-          </Stack>
+                      </Text>
+                    ))}
+                  </Box>
+                )}
+              </Stack>
+            </GridCol>
+
+            {/* Right column - Chat Container */}
+            <GridCol span={{ base: 12, md: 6 }}>
+              <PersonChatContainer personId={id} personName={person.name} />
+            </GridCol>
+          </Grid>
 
           <Divider />
 
           {/* Artworks section */}
           <PersonArtworksSection objects={person.artworksRef} />
-
-          <Divider />
-
-          {/* Chat Container */}
-          <PersonChatContainer personId={id} personName={person.name} />
         </Stack>
         <Space h="xl" />
       </Container>
