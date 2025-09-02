@@ -127,6 +127,14 @@ function buildFacts(artwork: Artwork): string {
     facts.push(`Location: ${artwork.currentLocation.location}`);
   }
 
+  if (artwork.personWorksCount) {
+    facts.push(`Collection info: ${artwork.personWorksCount}`);
+  }
+
+  if (artwork.objectWorksCount) {
+    facts.push(`Object works: ${artwork.objectWorksCount}`);
+  }
+
   // Add all content description data
   if (artwork.contentDescription && artwork.contentDescription.length > 0) {
     artwork.contentDescription.forEach(desc => {
