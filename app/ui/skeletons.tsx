@@ -1,4 +1,4 @@
-import { Box, Container, Grid, GridCol, Group, Skeleton, SimpleGrid, Stack, Table } from '@mantine/core';
+import { Box, Container, Grid, GridCol, Group, SimpleGrid, Skeleton, Stack, Table } from '@mantine/core';
 import styles from './artworks/artwork-masonry.module.css';
 
 // Loading animation
@@ -124,18 +124,27 @@ export const ArtworkTableSkeleton = () => {
 };
 
 export function ArtworkMasonrySkeleton() {
-  const generateSkeletonCards = (count: number, baseHeight: number) => {
-    return Array.from({ length: count }).map((_, index) => (
-      <Box key={index} className={styles.item}>
-        <Skeleton height={baseHeight + index * 20} />
-      </Box>
-    ));
+  // Predefined realistic height variations that mimic actual artwork cards
+  // These heights include dramatic variations from portrait artworks and varying text content
+  const heightVariations = [
+    180, 450, 160, 420, 240, 190, 170, 480, 250, 185, 400, 195, 175, 520, 235, 160, 380, 200, 460, 220
+  ];
+
+  const generateSkeletonCards = (count: number, startIndex: number) => {
+    return Array.from({ length: count }).map((_, index) => {
+      const heightIndex = (startIndex + index) % heightVariations.length;
+      return (
+        <Box key={index} className={styles.item}>
+          <Skeleton height={heightVariations[heightIndex]} />
+        </Box>
+      );
+    });
   };
 
-  // Generate different numbers of cards for each column with deterministic heights
-  const column1Cards = generateSkeletonCards(4, 150);
-  const column2Cards = generateSkeletonCards(5, 160);
-  const column3Cards = generateSkeletonCards(4, 170);
+  // Generate different numbers of cards for each column with varied heights
+  const column1Cards = generateSkeletonCards(4, 0);
+  const column2Cards = generateSkeletonCards(5, 4);
+  const column3Cards = generateSkeletonCards(4, 9);
 
   return (
     <Box className={styles.masonry}>
