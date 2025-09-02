@@ -49,6 +49,20 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
   const [resolvedSearchParams, setResolvedSearchParams] = useState<{
     backUrl?: string;
   } | null>(null);
+  
+  const getPageTitle = () => {
+    if (!artwork) return `${t('navigation.artworks', 'Sammlung')} - KUNSTHAUS Zürich`;
+    
+    const title = artwork.title || t('artworks.detail.noTitle', 'Unbekannter Titel');
+    const artist = artwork.personRef?.items?.[0]?.name || '';
+    
+    if (artist) {
+      return `${title} ${t('common.by', 'von')} ${artist} - KUNSTHAUS Zürich`;
+    }
+    return `${title} - KUNSTHAUS Zürich`;
+  };
+
+  usePageTitle(getPageTitle());
 
   useEffect(() => {
     async function fetchArtwork() {
@@ -99,21 +113,6 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
 
   const { id } = resolvedParams;
   const { backUrl = '/artworks' } = resolvedSearchParams;
-
-  // Generate dynamic title
-  const getPageTitle = () => {
-    if (!artwork) return `${t('navigation.artworks', 'Sammlung')} - KUNSTHAUS Zürich`;
-    
-    const title = artwork.title || t('artworks.detail.noTitle', 'Unbekannter Titel');
-    const artist = artwork.personRef?.items?.[0]?.name || '';
-    
-    if (artist) {
-      return `${title} ${t('common.by', 'von')} ${artist} - KUNSTHAUS Zürich`;
-    }
-    return `${title} - KUNSTHAUS Zürich`;
-  };
-
-  usePageTitle(getPageTitle());
 
   return (
     <IIIFViewerProvider currentArtworkId={id}>
