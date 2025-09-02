@@ -3,6 +3,7 @@ export async function chatComplete(
   opts?: {
     model?: string;
     max_output_tokens?: number;
+    temperature?: number;
   }
 ): Promise<string> {
   const apiKey = process.env.OPENAI_API_KEY;
@@ -10,6 +11,7 @@ export async function chatComplete(
   const model = opts?.model || process.env.LLM_MODEL || 'gpt-4o-mini';
   const maxTokens =
     opts?.max_output_tokens ?? Number(process.env.LLM_MAX_OUTPUT_TOKENS || 512);
+  const temperature = opts?.temperature ?? 0.2;
 
   const res = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
@@ -20,7 +22,7 @@ export async function chatComplete(
     body: JSON.stringify({
       model,
       messages,
-      temperature: 0.2,
+      temperature,
       max_tokens: maxTokens,
     }),
   });
