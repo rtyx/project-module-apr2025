@@ -1,6 +1,34 @@
 import { Client } from '@elastic/elasticsearch';
-import 'dotenv/config';
 import { MongoClient } from 'mongodb';
+
+// Mock MongoDB
+jest.mock('mongodb', () => ({
+  MongoClient: jest.fn().mockImplementation(() => ({
+    connect: jest.fn().mockResolvedValue(undefined),
+    close: jest.fn().mockResolvedValue(undefined),
+    db: jest.fn().mockReturnValue({
+      collection: jest.fn().mockReturnValue({
+        countDocuments: jest.fn().mockResolvedValue(10),
+        findOne: jest.fn().mockResolvedValue({ _id: '123', name: 'Test' }),
+        find: jest.fn().mockReturnValue({
+          toArray: jest.fn().mockResolvedValue([
+            { Id: 942, name: 'Giacometti' },
+            { Id: 1492, name: 'Picasso' }
+          ])
+        })
+      })
+    })
+  }))
+}));
+
+// Mock Elasticsearch
+jest.mock('@elastic/elasticsearch', () => ({
+  Client: jest.fn().mockImplementation(() => ({
+    ping: jest.fn().mockResolvedValue({}),
+    index: jest.fn().mockResolvedValue({}),
+    bulk: jest.fn().mockResolvedValue({ errors: false, items: [] })
+  }))
+}));
 
 // Mock the build-docs functions to avoid external dependencies
 jest.mock('../../scripts/build-docs', () => ({
