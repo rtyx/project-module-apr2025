@@ -5,6 +5,9 @@ import { NextRequest } from 'next/server';
 
 export type QueryCategory = 'greeting' | 'gratitude' | 'general_knowledge' | 'artwork_specific' | 'person_specific';
 
+// Cache for query classification to avoid repeated API calls
+const classificationCache = new Map<string, QueryCategory>();
+
 export async function classifyQuery(
   query: string,
   lang: string,
@@ -13,77 +16,55 @@ export async function classifyQuery(
 ): Promise<QueryCategory> {
   const specificCategory = contextType === 'artwork' ? 'artwork_specific' : 'person_specific';
   
-  try {
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        messages: [
-          {
-            role: 'system',
-            content: `Classify the user query into one of these categories. The user is viewing a specific ${contextType} page, so be conservative - when in doubt, choose ${specificCategory} to show information about this particular ${contextType}.`,
-          },
-          // Add conversation history for context
-          ...(history || []).slice(-2).map(turn => ({
-            role: turn.role as 'user' | 'assistant',
-            content: turn.content.substring(0, 200), // Truncate to save tokens
-          })),
-          {
-            role: 'user',
-            content: query,
-          },
-        ],
-        functions: [
-          {
-            name: 'classify_query',
-            description: 'Classify the user query based on what type of response it needs',
-            parameters: {
-              type: 'object',
-              properties: {
-                category: {
-                  type: 'string',
-                  enum: [
-                    'greeting',
-                    'gratitude',
-                    'general_knowledge',
-                    specificCategory,
-                  ],
-                  description: `greeting: hello, hi, thanks, casual conversation; general_knowledge: general art history, techniques, movements the LLM knows that are NOT specific to the current ${contextType}; ${specificCategory}: questions about this specific ${contextType} needing database info, including questions about people mentioned in connection with this ${contextType} (collectors, dealers, previous owners, etc.); creative: write a poem about art, creative writing; math: calculations, numbers`,
-                },
-                confidence: {
-                  type: 'number',
-                  description: 'Confidence score 0-1',
-                },
-              },
-              required: ['category', 'confidence'],
-            },
-          },
-        ],
-        function_call: { name: 'classify_query' },
-        temperature: 0.1,
-      }),
-    });
-
-    if (response.ok) {
-      const data = await response.json();
-      const functionCall = data.choices[0]?.message?.function_call;
-      if (functionCall) {
-        const args = JSON.parse(functionCall.arguments);
-        return args.category;
-      }
-    }
-  } catch (error) {
-    console.warn('Query classification failed:', error);
+  // Check cache first
+  const cacheKey = `${query.trim().toLowerCase()}_${contextType}`;
+  if (classificationCache.has(cacheKey)) {
+    return classificationCache.get(cacheKey)!;
   }
 
-  // Fallback to simple detection
-  const greetings =
-    /^(hello|hi|hey|thanks|thank you|good morning|good afternoon|good evening)!?$/i;
-  return greetings.test(query.trim()) ? 'greeting' : specificCategory;
+  // Enhanced fallback detection with more patterns
+  const trimmedQuery = query.trim().toLowerCase();
+  
+  // Greeting patterns
+  const greetingPatterns = [
+    /^(hello|hi|hey|hallo|guten tag|guten morgen|guten abend)!?$/i,
+    /^(thanks|thank you|danke|danke schön)!?$/i,
+    /^(good morning|good afternoon|good evening)!?$/i,
+  ];
+  
+  if (greetingPatterns.some(pattern => pattern.test(trimmedQuery))) {
+    classificationCache.set(cacheKey, 'greeting');
+    return 'greeting';
+  }
+
+  // Gratitude patterns
+  const gratitudePatterns = [
+    /^(thanks|thank you|danke|danke schön|vielen dank)!?$/i,
+    /^(appreciate|appreciated|schätze|geschätzt)/i,
+  ];
+  
+  if (gratitudePatterns.some(pattern => pattern.test(trimmedQuery))) {
+    classificationCache.set(cacheKey, 'gratitude');
+    return 'gratitude';
+  }
+
+  // General knowledge patterns (art history, techniques, movements)
+  const generalKnowledgePatterns = [
+    /^(what is|was ist|what are|was sind).*(art|kunst|painting|malerei|sculpture|skulptur|movement|bewegung|technique|technik)/i,
+    /^(explain|erkläre|describe|beschreibe).*(impressionism|expressionism|renaissance|baroque|modern|contemporary)/i,
+    /^(how to|wie man|how does|wie funktioniert).*(paint|malen|sculpt|bildhauen|create|erschaffen)/i,
+    /^(history of|geschichte von|evolution of|entwicklung von).*(art|kunst)/i,
+  ];
+  
+  if (generalKnowledgePatterns.some(pattern => pattern.test(trimmedQuery))) {
+    classificationCache.set(cacheKey, 'general_knowledge');
+    return 'general_knowledge';
+  }
+
+  // For most other queries, assume they're specific to the current context
+  // This reduces API calls and improves performance
+  classificationCache.set(cacheKey, specificCategory);
+  return specificCategory;
 }
 
 export async function handleNonRAGQuery(
