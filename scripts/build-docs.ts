@@ -143,8 +143,8 @@ export async function buildArtworkDoc(raw: unknown, lang: Lang): Promise<ChunkDo
       artworkId: artwork.id,
       lang,
       chunksGenerated: finalChunks.length,
-      chunkIds: finalChunks.map(c => c.id),
-      sections: [...new Set(finalChunks.map(c => c.section))]
+      sections: [...new Set(finalChunks.map(c => c.section))],
+      sampleChunkIds: finalChunks.slice(0, 3).map(c => c.id) // Show first 3 chunk IDs
     }, 'Artwork chunks generated with language-specific IDs');
     
     return finalChunks;
@@ -189,8 +189,8 @@ export async function buildPersonDoc(raw: unknown, lang: Lang): Promise<ChunkDoc
       personId: personData.id,
       lang,
       chunksGenerated: finalChunks.length,
-      chunkIds: finalChunks.map(c => c.id),
-      sections: [...new Set(finalChunks.map(c => c.section))]
+      sections: [...new Set(finalChunks.map(c => c.section))],
+      sampleChunkIds: finalChunks.slice(0, 3).map(c => c.id) // Show first 3 chunk IDs
     }, 'Person chunks generated with language-specific IDs');
     
     return finalChunks;
@@ -243,12 +243,21 @@ export async function buildExternalPersonDoc(raw: unknown, lang: Lang): Promise<
     // Convert to final ChunkDoc format with external type
     const finalChunks = convertToChunkDocs(optimizedInternalChunks, personData, 'external', lang);
     
+    // Create a useful summary instead of massive arrays
+    const chunkTypeCounts = finalChunks.reduce((acc, chunk) => {
+      acc[chunk.type] = (acc[chunk.type] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+    
+    const uniqueSourceIds = [...new Set(finalChunks.map(c => c.sourceId))];
+    
     ragLogger.debug({
       personId,
       personName,
       finalChunksCount: finalChunks.length,
-      chunkTypes: finalChunks.map(c => c.type),
-      chunkSourceIds: finalChunks.map(c => c.sourceId)
+      chunkTypeCounts,
+      uniqueSourceIds: uniqueSourceIds.length,
+      sourceIds: uniqueSourceIds.slice(0, 5) // Show first 5 source IDs
     }, 'Generated final external chunks');
     
     return finalChunks;
