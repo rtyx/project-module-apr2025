@@ -184,7 +184,7 @@ export interface InternalChunkDoc {
   /** Boost factor for search relevance */
   boost?: number;
   // External content specific fields
-  sourceType?: 'wikipedia' | 'gnd' | 'ulan' | 'other';
+  sourceType?: 'wikipedia' | 'gnd' | 'ulan' | 'other' | 'sikart';
   sourceUrl?: string;
   extractedAt?: Date;
 }

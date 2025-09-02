@@ -1,247 +1,163 @@
 /**
- * External content document builder using LangChain document loaders
+ * External content document builder - simplified extraction system
  */
 
 import { scriptLogger } from '@/app/lib/logger';
 import type { Lang } from '@/src/rag/types';
 import { CheerioWebBaseLoader } from '@langchain/community/document_loaders/web/cheerio';
 import { HtmlToTextTransformer } from '@langchain/community/document_transformers/html_to_text';
-import { Document } from 'langchain/document';
 import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
-import { DOC_BUILD_CONFIG } from '../../config';
+import * as _ from 'lodash';
 import type { InternalChunkDoc } from '../../types';
 
 // ============================================================================
-// Global Text Splitter Configuration (for external content)
+// Types
 // ============================================================================
 
-/**
- * Text splitter specifically configured for external content with smaller chunks
- * to handle potentially noisy web content better.
- */
-const externalTextSplitter = new RecursiveCharacterTextSplitter({
-  chunkSize: 800,
-  chunkOverlap: 100,
-  separators: DOC_BUILD_CONFIG.TEXT_SPLITTER.SEPARATORS,
-});
+type ExtractionResult = 
+  | { ok: true; text: string; meta?: Record<string, any> }
+  | { ok: false; reason: string; meta?: Record<string, any> };
 
 export interface ExternalUrl {
   url: string;
   label: string;
 }
 
-export interface DocumentExtractor {
-  canHandle(url: string): boolean;
-  extract(url: string, lang: Lang): Promise<string | null>;
+// ============================================================================
+// Configuration
+// ============================================================================
+
+const htmlToText = new HtmlToTextTransformer();
+const splitter = new RecursiveCharacterTextSplitter({
+  chunkSize: 800,
+  chunkOverlap: 100,
+  separators: ['\n\n', '\n', '. ', ' ', ''],
+});
+const MIN_CONTENT_LENGTH = 100;
+
+const getHeaders = _.memoize((lang: Lang) => ({
+  'User-Agent': 'KHZ-RAG/1.0',
+  'Accept': 'text/html,application/xhtml+xml,application/ld+json,*/*;q=0.8',
+  'Accept-Language': lang === 'de' ? 'de-CH,de;q=0.9,en;q=0.8' : 'en-US,en;q=0.9',
+}));
+
+// ============================================================================
+// Core Functions
+// ============================================================================
+
+export function normalizeUrl(raw: string): string {
+  try {
+    const trimmed = raw.trim();
+    const hasScheme = /^https?:\/\//i.test(trimmed);
+    const u = new URL(hasScheme ? trimmed : `https://${trimmed}`);
+    if (u.protocol === 'http:') u.protocol = 'https:';
+    u.hash = '';
+    return u.toString();
+  } catch { 
+    return raw; 
+  }
 }
 
-/**
- * Wikipedia extractor using LangChain's CheerioWebBaseLoader for robust HTML parsing
- */
-export class WikipediaExtractor implements DocumentExtractor {
-  private readonly rateLimiter = new Map<string, number>();
-  private readonly RATE_LIMIT_MS = 1000; // 1 second between requests
-  private readonly htmlToTextTransformer = new HtmlToTextTransformer();
+function getSelector(url: string): string {
+  const u = new URL(url);
+  if (u.hostname.includes('wikipedia.org')) return 'main, .mw-content-ltr, .mw-parser-output';
+  if (u.hostname.includes('vocab.getty.edu')) return 'main, .content, .article, #content, .record, .record-body';
+  if (u.hostname.includes('sikart.ch') || u.hostname.includes('sik-isea.ch')) return 'main, .content, .biography, .person-info, .artist-info, .kuenstler-info';
+  return 'main, article, .content, .entry-content, .biography, .person-info';
+}
 
-  canHandle(url: string): boolean {
-    try {
-      const urlObj = new URL(url);
-      return urlObj.hostname.includes('wikipedia.org');
-    } catch {
-      return false;
-    }
-  }
+async function extractHtml(url: string, headers: Record<string, string>): Promise<string> {
+  const selector = getSelector(url);
+  const loader = new CheerioWebBaseLoader(url, { selector: selector as any, timeout: 12000, headers });
+  const docs = await loader.load();
+  const textDocs = await htmlToText.transformDocuments(docs);
+  return textDocs.map((d: any) => d.pageContent).join('\n\n').trim();
+}
 
-  async extract(url: string, lang: Lang): Promise<string | null> {
-    try {
-      // Rate limiting
-      await this.enforceRateLimit(url);
+async function extractJsonLd(url: string, headers: Record<string, string>): Promise<string> {
+  const res = await fetch(url, { headers, redirect: 'follow' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  
+  const data = await res.json();
+  const graph = _.isArray(data['@graph']) ? data['@graph'] : [data];
+  const node = graph.find((n: any) => n._label || n.prefLabel || n.name) ?? graph[0];
+  
+  if (!node) throw new Error('No content found');
+  
+  const firstOf = (...vals: any[]) => vals.find(v => _.isString(v) && v.trim());
+  const name = firstOf(node._label, node.prefLabel, node.name);
+  const bio = firstOf(node.biographyNote, node.scopeNote, node.description);
+  const aka = _.chain(node.identified_by || [])
+    .filter((x: any) => x?.type === 'Name' && x.content && x.content !== name)
+    .map('content')
+    .take(5)
+    .value();
+  
+  return _.chain([name, bio, aka.length ? `Also known as: ${aka.join(', ')}` : ''])
+    .filter(Boolean)
+    .join('\n\n')
+    .trim()
+    .value();
+}
 
-      scriptLogger.debug(`Extracting Wikipedia content from: ${url}`);
+function stripWikiNoise(text: string): string {
+  const noise = ['Navigation', 'Search', 'Tools', 'Print', 'Export', 'Cite', 'Jump to navigation', 'Jump to search'];
+  const regex = new RegExp(`\\b(${noise.map(_.escapeRegExp).join('|')})\\b`);
+  return text.split('\n').filter(l => l.trim() && !regex.test(l)).join('\n').trim();
+}
 
-      // Use LangChain's CheerioWebBaseLoader for robust HTML parsing
-      const loader = new CheerioWebBaseLoader(url, {
-        selector: 'main, .mw-content-ltr, .mw-parser-output', // Focus on main content
-        timeout: 10000, // 10 second timeout
-        headers: {
-          'User-Agent': 'RAG-Pipeline/1.0 (educational use)',
-          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-          'Accept-Language': lang === 'de' ? 'de-DE,de;q=0.9,en;q=0.8' : 'en-US,en;q=0.9',
-        },
-      });
-
-      // Load the document
-      const docs = await loader.load();
-      
-      if (!docs || docs.length === 0) {
-        scriptLogger.warn(`No content loaded from Wikipedia URL: ${url}`);
-        return null;
+async function extractContent(url: string, lang: Lang): Promise<ExtractionResult> {
+  const norm = normalizeUrl(url);
+  const headers = getHeaders(lang);
+  
+  try {
+    // Try JSON-LD for Getty URLs
+    if (norm.includes('vocab.getty.edu') && norm.includes('/ulan/')) {
+      const jsonldUrl = norm.replace('/page/ulan/', '/ulan/').replace(/\/?$/, '') + '.jsonld';
+      const text = await extractJsonLd(jsonldUrl, headers);
+      if (text.length >= MIN_CONTENT_LENGTH) {
+        return { ok: true, text, meta: { strategy: 'jsonld', url: norm, bytes: text.length } };
       }
-
-      // Convert HTML to clean text using LangChain's transformer
-      const textDocs = await this.htmlToTextTransformer.transformDocuments(docs);
-      
-      if (!textDocs || textDocs.length === 0) {
-        scriptLogger.warn(`No text extracted from Wikipedia HTML: ${url}`);
-        return null;
-      }
-
-      // Combine all text content
-      const extractedText = textDocs.map(doc => doc.pageContent).join('\n\n');
-      
-      // Clean up Wikipedia-specific navigation elements
-      const cleanedText = this.cleanWikipediaText(extractedText);
-      
-      scriptLogger.debug(`Wikipedia extraction result for ${url}: extracted length=${cleanedText.length}`);
-      
-      return cleanedText;
-    } catch (error) {
-      scriptLogger.error(`Wikipedia extraction failed for ${url}: ${String(error)}`);
-      return null;
     }
-  }
-
-  private async enforceRateLimit(url: string): Promise<void> {
-    const domain = new URL(url).hostname;
-    const lastRequest = this.rateLimiter.get(domain) || 0;
-    const now = Date.now();
     
-    if (now - lastRequest < this.RATE_LIMIT_MS) {
-      const delay = this.RATE_LIMIT_MS - (now - lastRequest);
-      await new Promise(resolve => setTimeout(resolve, delay));
+    // Try HTML extraction
+    const text = await extractHtml(norm, headers);
+    const cleanText = norm.includes('wikipedia.org') ? stripWikiNoise(text) : text;
+    
+    if (cleanText.length >= MIN_CONTENT_LENGTH) {
+      return { ok: true, text: cleanText, meta: { strategy: 'html', url: norm, bytes: cleanText.length } };
     }
     
-    this.rateLimiter.set(domain, Date.now());
-  }
-
-  private cleanWikipediaText(text: string): string {
-    // Remove common Wikipedia navigation elements and metadata
-    const lines = text.split('\n').filter(line => {
-      const trimmed = line.trim();
-      // Skip empty lines, navigation text, and metadata
-      return trimmed.length > 0 && 
-             !trimmed.includes('Navigation') &&
-             !trimmed.includes('Suche') &&
-             !trimmed.includes('Search') &&
-             !trimmed.includes('Tools') &&
-             !trimmed.includes('Werkzeuge') &&
-             !trimmed.includes('Print') &&
-             !trimmed.includes('Drucken') &&
-             !trimmed.includes('Export') &&
-             !trimmed.includes('Exportieren') &&
-             !trimmed.includes('Cite') &&
-             !trimmed.includes('Zitieren') &&
-             !trimmed.includes('Permanent link') &&
-             !trimmed.includes('Permanenter Link') &&
-             !trimmed.includes('Page information') &&
-             !trimmed.includes('Seiteninformationen') &&
-             !trimmed.includes('Wikidata item') &&
-             !trimmed.includes('Wikidata-Element') &&
-             !trimmed.includes('Cite this page') &&
-             !trimmed.includes('Diese Seite zitieren') &&
-             !trimmed.includes('Jump to navigation') &&
-             !trimmed.includes('Jump to search') &&
-             !trimmed.includes('Zur Navigation springen') &&
-             !trimmed.includes('Zur Suche springen');
-    });
-
-    return lines.join('\n').trim();
+    return { ok: false, reason: 'content-too-short', meta: { url: norm, bytes: cleanText.length } };
+  } catch (e: any) {
+    return { ok: false, reason: `extraction-failed: ${String(e).slice(0, 100)}`, meta: { url: norm } };
   }
 }
 
-/**
- * General web page extractor using LangChain's CheerioWebBaseLoader
- */
-export class WebPageExtractor implements DocumentExtractor {
-  private readonly htmlToTextTransformer = new HtmlToTextTransformer();
-
-  canHandle(url: string): boolean {
-    try {
-      const urlObj = new URL(url);
-      // Handle most HTTP/HTTPS URLs, excluding Wikipedia (handled separately)
-      return (urlObj.protocol === 'http:' || urlObj.protocol === 'https:') && 
-             !urlObj.hostname.includes('wikipedia.org');
-    } catch {
-      return false;
-    }
+function convertWikipediaUrl(url: string, lang: Lang): string {
+  if (lang === 'en' && url.includes('de.wikipedia.org')) {
+    return url.replace('de.wikipedia.org', 'en.wikipedia.org');
   }
+  return url;
+}
 
-  async extract(url: string, lang: Lang): Promise<string | null> {
-    try {
-      scriptLogger.debug(`Extracting web page content from: ${url}`);
-
-      // Use LangChain's CheerioWebBaseLoader for robust HTML parsing
-      const loader = new CheerioWebBaseLoader(url, {
-        selector: 'main, article, .content, .post-content, .entry-content', // Focus on main content
-        timeout: 10000, // 10 second timeout
-        headers: {
-          'User-Agent': 'RAG-Pipeline/1.0 (educational use)',
-          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-          'Accept-Language': lang === 'de' ? 'de-DE,de;q=0.9,en;q=0.8' : 'en-US,en;q=0.9',
-        },
-      });
-
-      // Load the document
-      const docs = await loader.load();
-      
-      if (!docs || docs.length === 0) {
-        scriptLogger.warn(`No content loaded from URL: ${url}`);
-        return null;
-      }
-
-      // Convert HTML to clean text using LangChain's transformer
-      const textDocs = await this.htmlToTextTransformer.transformDocuments(docs);
-      
-      if (!textDocs || textDocs.length === 0) {
-        scriptLogger.warn(`No text extracted from HTML: ${url}`);
-        return null;
-      }
-
-      // Combine all text content
-      const extractedText = textDocs.map(doc => doc.pageContent).join('\n\n');
-      
-      scriptLogger.debug(`Web page extraction result for ${url}: extracted length=${extractedText.length}`);
-      
-      return extractedText.trim();
-    } catch (error) {
-      scriptLogger.error(`Web page extraction failed for ${url}: ${String(error)}`);
-      return null;
-    }
+function getSourceType(url: string): 'wikipedia' | 'gnd' | 'ulan' | 'sikart' | 'other' {
+  try {
+    const u = new URL(url);
+    if (u.hostname.includes('wikipedia.org')) return 'wikipedia';
+    if (u.hostname.includes('gnd.net')) return 'gnd';
+    if (u.hostname.includes('getty.edu') && u.pathname.includes('/ulan/')) return 'ulan';
+    if (u.hostname.includes('sikart.ch') || u.hostname.includes('sik-isea.ch')) return 'sikart';
+    return 'other';
+  } catch {
+    return 'other';
   }
 }
 
-/**
- * Document extraction manager that routes URLs to appropriate extractors
- */
-export class DocumentExtractionManager {
-  private extractors: DocumentExtractor[];
+// ============================================================================
+// Main Function
+// ============================================================================
 
-  constructor() {
-    this.extractors = [
-      new WikipediaExtractor(),
-      new WebPageExtractor(),
-    ];
-  }
-
-  async extractContent(url: string, lang: Lang): Promise<string | null> {
-    const extractor = this.extractors.find(ext => ext.canHandle(url));
-    
-    if (!extractor) {
-      scriptLogger.warn(`No extractor found for URL: ${url}`);
-      return null;
-    }
-
-    return await extractor.extract(url, lang);
-  }
-
-  addExtractor(extractor: DocumentExtractor): void {
-    this.extractors.unshift(extractor); // Add to beginning for priority
-  }
-}
-
-/**
- * Build external content chunks for a person using LangChain document loaders
- */
 export async function buildExternalPersonChunks(
   personId: number,
   personName: string,
@@ -249,71 +165,76 @@ export async function buildExternalPersonChunks(
   lang: Lang
 ): Promise<InternalChunkDoc[]> {
   const chunks: InternalChunkDoc[] = [];
-  const extractionManager = new DocumentExtractionManager();
 
   for (const { url, label } of externalUrls) {
     try {
-      scriptLogger.debug(`Processing external URL: ${url} (${label})`);
+      let result = await extractContent(url, lang);
       
-      const content = await extractionManager.extractContent(url, lang);
-      if (!content) {
-        scriptLogger.debug(`No content extracted from: ${url}`);
-        continue;
+      // Try English Wikipedia if original failed and targeting English
+      if (!result.ok && lang === 'en' && url.includes('de.wikipedia.org')) {
+        const enUrl = convertWikipediaUrl(url, lang);
+        result = await extractContent(enUrl, lang);
       }
-
-      // Create context-rich content for better RAG performance
-      const contextualContent = `${personName} - ${label}: ${content}`;
       
-      // Create LangChain Document with metadata
-      const document = new Document({
-        pageContent: contextualContent,
-        metadata: {
-          personId: personId.toString(),
+      if (result.ok && result.text) {
+        // Successful extraction
+        const content = `${personName} - ${label}: ${result.text}`;
+        const meta = {
+          personId: String(personId),
           personName,
-          sourceType: determineSourceType(url),
-          sourceUrl: url,
+          sourceType: getSourceType(result.meta?.url || url),
+          sourceUrl: result.meta?.url || url,
           extractedAt: new Date().toISOString(),
           label,
-        },
-      });
-
-      // Use global external text splitter for consistency
-      const splitDocs = await externalTextSplitter.splitDocuments([document]);
-
-      scriptLogger.debug(`Generated ${splitDocs.length} chunks from ${url} (content length: ${content.length})`);
-      
-      // Convert to InternalChunkDoc format
-      splitDocs.forEach((doc, index) => {
-        chunks.push({
-          content: doc.pageContent,
-          section: 'bio',
-          priority: 3, // Lower priority than internal content
-          sourceType: doc.metadata.sourceType,
-          sourceUrl: doc.metadata.sourceUrl,
-          extractedAt: new Date(doc.metadata.extractedAt),
-          entities: [doc.metadata.personName],
+          strategy: result.meta?.strategy,
+          bytes: result.meta?.bytes,
+        };
+        
+        const docs = await splitter.createDocuments([content], [meta]);
+        
+        docs.forEach(doc => {
+          chunks.push({
+            content: doc.pageContent,
+            section: 'bio',
+            priority: 3,
+            sourceType: doc.metadata.sourceType,
+            sourceUrl: doc.metadata.sourceUrl,
+            extractedAt: new Date(doc.metadata.extractedAt),
+            entities: [doc.metadata.personName],
+          });
         });
-      });
+        
+        scriptLogger.info(`Extracted ${result.text.length} chars from ${url} → ${docs.length} chunks`);
+      } else {
+        // Failed extraction - create minimal link chunk
+        chunks.push({
+          content: `${personName} – ${label}: External reference at ${url}`,
+          section: 'bio',
+          priority: 1,
+          sourceType: getSourceType(url),
+          sourceUrl: url,
+          extractedAt: new Date(),
+          entities: [personName],
+        });
+        
+        scriptLogger.warn(`Failed to extract from ${url}: ${result.ok ? 'Unknown error' : result.reason}`);
+      }
     } catch (error) {
-      scriptLogger.error(`Failed to process external URL ${url}: ${String(error)}`);
+      // Processing error - create minimal link chunk
+      chunks.push({
+        content: `${personName} – ${label}: External reference at ${url}`,
+        section: 'bio',
+        priority: 1,
+        sourceType: getSourceType(url),
+        sourceUrl: url,
+        extractedAt: new Date(),
+        entities: [personName],
+      });
+      
+      scriptLogger.error(`Error processing ${url}: ${String(error)}`);
     }
   }
 
-  scriptLogger.info(`Generated ${chunks.length} total external chunks for ${personName}`);
+  scriptLogger.info(`Generated ${chunks.length} external chunks for ${personName}`);
   return chunks;
-}
-
-/**
- * Determine the source type based on the URL
- */
-function determineSourceType(url: string): 'wikipedia' | 'gnd' | 'ulan' | 'other' {
-  try {
-    const urlObj = new URL(url);
-    if (urlObj.hostname.includes('wikipedia.org')) return 'wikipedia';
-    if (urlObj.hostname.includes('gnd.net')) return 'gnd';
-    if (urlObj.hostname.includes('ulan')) return 'ulan';
-    return 'other';
-  } catch {
-    return 'other';
-  }
 }

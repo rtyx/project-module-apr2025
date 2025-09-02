@@ -1,7 +1,7 @@
 import { apiLogger } from '@/app/lib/logger';
 import { getCollection } from '@/mongodb/config';
-import type { Lang } from '@/src/rag/types';
 import { answerRag, rewriteQuery } from '@/src/rag';
+import type { Lang } from '@/src/rag/types';
 import { NextRequest } from 'next/server';
 import {
     classifyQuery,
