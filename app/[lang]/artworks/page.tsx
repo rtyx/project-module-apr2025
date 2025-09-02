@@ -13,8 +13,13 @@ import { CategoriesChip } from '@/app/ui/artworks/categories-chip';
 import { KeywordsChip } from '@/app/ui/artworks/keywords-chip';
 import { ArtisticMovementsChip } from '@/app/ui/artworks/artistic-movements-chip';
 import { useArtworksInfiniteSearch } from '@/app/ui/artworks/use-artworks-infinite-search';
+import { usePageTitle } from '@/app/lib/hooks/use-page-title';
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 
 export default function Page() {
+  const { t } = useTranslations();
+  usePageTitle(`${t('navigation.artworks', 'Sammlung')} - KUNSTHAUS Zürich`);
+  
   const {
     loading,
     artworks,

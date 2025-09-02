@@ -1,30 +1,31 @@
 'use client';
 
 import {
-    Box,
-    Code,
-    Divider,
-    Group,
-    Image,
-    Space,
-    Text,
-    Title,
+  Box,
+  Code,
+  Divider,
+  Group,
+  Image,
+  Space,
+  Text,
+  Title,
 } from '@mantine/core';
 import { IconChevronDown, IconEye, IconEyeOff } from '@tabler/icons-react';
 import { notFound } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
+import { usePageTitle } from '@/app/lib/hooks/use-page-title';
 import { ArtworkChatContainer } from '@/app/ui/artworks/artwork-chat-container';
 import { ArtworkContentDescriptions } from '@/app/ui/artworks/artwork-content-descriptions';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
-import { ArtworkDetailSkeleton } from '@/app/ui/skeletons';
 import { ArtworkPeopleList } from '@/app/ui/artworks/artwork-people-list';
 import { ArtworkProvenance } from '@/app/ui/artworks/artwork-provenance';
 import { FavoriteButton } from '@/app/ui/artworks/favorite-button';
 import { IIIFViewerButton } from '@/app/ui/artworks/iiif-viewer-button';
 import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
 import { BackButton } from '@/app/ui/button';
+import { ArtworkDetailSkeleton } from '@/app/ui/skeletons';
 import { useMantineColorScheme } from '@mantine/core';
 
 import styles from './artwork-detail.module.css';
@@ -98,6 +99,21 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
 
   const { id } = resolvedParams;
   const { backUrl = '/artworks' } = resolvedSearchParams;
+
+  // Generate dynamic title
+  const getPageTitle = () => {
+    if (!artwork) return `${t('navigation.artworks', 'Sammlung')} - KUNSTHAUS Zürich`;
+    
+    const title = artwork.title || t('artworks.detail.noTitle', 'Unbekannter Titel');
+    const artist = artwork.personRef?.items?.[0]?.name || '';
+    
+    if (artist) {
+      return `${title} ${t('common.by', 'von')} ${artist} - KUNSTHAUS Zürich`;
+    }
+    return `${title} - KUNSTHAUS Zürich`;
+  };
+
+  usePageTitle(getPageTitle());
 
   return (
     <IIIFViewerProvider currentArtworkId={id}>
@@ -431,6 +447,6 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
           </Box>
         </div>
       </div>
-    </IIIFViewerProvider>
+      </IIIFViewerProvider>
   );
 }

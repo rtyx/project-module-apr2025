@@ -6,9 +6,13 @@ import { PersonsFiltersModal } from '@/app/ui/persons/persons-filters-modal';
 import { PersonsInfiniteList } from '@/app/ui/persons/persons-infinite-list';
 import { PersonsMasonrySkeleton, PersonsTableSkeleton } from '@/app/ui/skeletons';
 import { usePersonsInfiniteSearch } from '@/app/ui/persons/use-persons-infinite-search';
+import { usePageTitle } from '@/app/lib/hooks/use-page-title';
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { Box, Button, Center, Group, Space, Stack, Title } from '@mantine/core';
 
 export default function Page() {
+  const { t } = useTranslations();
+  usePageTitle(`${t('navigation.persons', 'Personen')} - KUNSTHAUS Zürich`);
   const {
     loading,
     persons,
