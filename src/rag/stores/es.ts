@@ -60,6 +60,7 @@ const getIndexMappings = (dims: number) => ({
     yearFrom: { type: 'keyword' },
     onView: { type: 'boolean' },
     personSort: { type: 'keyword' },
+    personIds: { type: 'keyword' },
     categories: { type: 'keyword' },
     systematics: { type: 'keyword' },
     section: {
