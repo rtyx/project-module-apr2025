@@ -5,9 +5,6 @@ import type { Lang } from '@/src/rag/types';
 import { NextRequest } from 'next/server';
 import {
     classifyQuery,
-    fetchPinnedArtworks,
-    fetchPinnedMany,
-    fetchPinnedPerson,
     handleNonRAGQuery,
     pickLang
 } from './shared';
@@ -88,11 +85,8 @@ async function handleArtworkRAG(
   const { artwork, personIds } = context;
 
   // Extract artwork metadata for query rewrite
-  const artworkTitle = artwork?.ObjTitleTxt;
-  const primaryArtist =
-    artwork?.ObjPersonRef?.Items?.[0]?.LinkLabelTxt ||
-    artwork?.ObjPersonRef?.Items?.[0]?.LinkLabelTxt_en ||
-    artwork?.ObjPersonRef?.Items?.[0]?.LinkLabelTxt_de;
+  const artworkTitle = artwork?.title;
+  const primaryArtist = artwork?.personListLabel;
 
   // Rewrite query to be self-contained with context
   const standalone = await rewriteQuery(q, history, {
@@ -114,7 +108,7 @@ async function handleArtworkRAG(
   };
 
   // Build metadata note
-  const onView = artwork?.ObjOnViewBoo;
+  const onView = artwork?.onView;
   const metaBits: string[] = [];
   if (typeof onView === 'boolean')
     metaBits.push(
@@ -126,12 +120,11 @@ async function handleArtworkRAG(
           ? 'Ausgestellt: Nein'
           : 'On view: No'
     );
-  if (artwork?.ObjDimensionsTxt_de || artwork?.ObjDimensionsTxt_en)
+  if (artwork?.dimensions)
     metaBits.push(
-      (lang === 'de' ? 'Masse: ' : 'Dimensions: ') +
-        (lang === 'de' ? artwork?.ObjDimensionsTxt_de : artwork?.ObjDimensionsTxt_en)
+      (lang === 'de' ? 'Masse: ' : 'Dimensions: ') + artwork.dimensions
     );
-  const hasImage = !!artwork?.ObjMultimediaMainImageRef?.Items?.length;
+  const hasImage = !!artwork?.multimediaMainImageRef?.items?.length;
   if (hasImage)
     metaBits.push(
       lang === 'de'
@@ -175,8 +168,8 @@ async function handlePersonRAG(
   const { person } = context;
 
   // Extract person metadata for query rewrite
-  const personName = person.PersonNameTxt;
-  const personDates = person.PersonDateTxt;
+  const personName = person.name;
+  const personDates = person.dates;
 
   // Rewrite query to be self-contained with context
   const standalone = await rewriteQuery(q, history, {
@@ -204,7 +197,7 @@ async function handlePersonRAG(
     id: context.id,
     name: personName,
     dates: personDates,
-    metadata: person.PersonGndLink ? 'GND Link: Available\n' : ''
+    metadata: person.gndLink ? 'GND Link: Available\n' : ''
   };
 
   const result = await answerRag({
@@ -221,16 +214,28 @@ async function handlePersonRAG(
   return Response.json(result);
 }
 
-export async function createArtworkContext(id: string): Promise<ArtworkContext> {
+export async function createArtworkContext(id: string, lang: string = 'en'): Promise<ArtworkContext> {
   const numId = Number(id);
   const artworksCollection = await getCollection('artworks');
-  const art = (await artworksCollection.findOne({ Id: numId })) as any;
+  const rawData = (await artworksCollection.findOne({ Id: numId })) as any;
   
-  if (!art) {
+  if (!rawData) {
     throw new Error('Artwork not found');
   }
 
-  const personIds = (art?.ObjPersonRef?.Items || [])
+  // Transform the raw data using the same transformation system as the artwork API
+  const { transformArtwork } = await import('@/app/lib/mappers/artwork-mapper');
+  
+  // Convert MongoDB ObjectId to expected format for transformation
+  const objData = {
+    ...rawData,
+    _id: rawData._id ? { $oid: rawData._id.toString() } : undefined,
+  } as any;
+
+  // Transform the data to get the processed artwork with personWorksCount
+  const artwork = transformArtwork(objData, lang as 'de' | 'en');
+
+  const personIds = (rawData?.ObjPersonRef?.Items || [])
     .map((it: any) => it?.ReferencedId)
     .filter((x: any) => Number.isFinite(Number(x)))
     .map((x: any) => Number(x));
@@ -238,26 +243,32 @@ export async function createArtworkContext(id: string): Promise<ArtworkContext> 
   return {
     type: 'artwork',
     id: numId,
-    lang: 'en', // Will be overridden by pickLang
+    lang: lang as 'de' | 'en',
     history: [],
-    artwork: art,
+    artwork,
     personIds,
   };
 }
 
-export async function createPersonContext(id: string): Promise<PersonContext> {
+export async function createPersonContext(id: string, lang: string = 'en'): Promise<PersonContext> {
   const numId = Number(id);
   const personsCollection = await getCollection('persons');
-  const person = (await personsCollection.findOne({ Id: numId })) as any;
+  const rawData = (await personsCollection.findOne({ Id: numId })) as any;
   
-  if (!person) {
+  if (!rawData) {
     throw new Error('Person not found');
   }
+
+  // Transform the raw data using the same transformation system as the person API
+  const { transformPerson } = await import('@/app/lib/mappers/person-mapper');
+  
+  // Transform the data to get the processed person data
+  const person = transformPerson(rawData, lang as 'de' | 'en');
 
   return {
     type: 'person',
     id: numId,
-    lang: 'en', // Will be overridden by pickLang
+    lang: lang as 'de' | 'en',
     history: [],
     person,
   };
