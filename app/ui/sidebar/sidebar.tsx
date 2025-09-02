@@ -8,10 +8,13 @@ import {
   Group,
   Stack,
   Text,
+  Tooltip,
   useMantineColorScheme,
 } from '@mantine/core';
 import {
   IconHeart,
+  IconLayoutSidebarLeftCollapse,
+  IconLayoutSidebarLeftExpand,
   IconPalette,
   IconSearch,
   IconUsers,
@@ -20,16 +23,26 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import styles from './sidebar.module.css';
 
-export function Sidebar() {
+interface SidebarProps {
+  onCollapsedChange?: (collapsed: boolean) => void;
+}
+
+export function Sidebar({ onCollapsedChange }: SidebarProps = {}) {
   const { colorScheme } = useMantineColorScheme();
   const { t, locale } = useTranslations();
   const [mounted, setMounted] = useState(false);
   const [searchModalOpened, setSearchModalOpened] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
 
   // Prevent hydration mismatch by only rendering after mount
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Notify parent of collapsed state changes
+  useEffect(() => {
+    onCollapsedChange?.(collapsed);
+  }, [collapsed, onCollapsedChange]);
 
   // Use a default light theme until mounted to prevent hydration mismatch
   const light = mounted ? colorScheme === 'light' : true;
@@ -69,7 +82,21 @@ export function Sidebar() {
   ];
 
   return (
-    <Box className={styles.sidebar}>
+    <Box className={`${styles.sidebar} ${collapsed ? styles.collapsed : ''}`}>
+      {/* Collapse toggle button */}
+              <Box className={styles.collapseToggle}>
+          <Tooltip label={collapsed ? t('sidebar.expand', 'Expand sidebar') : t('sidebar.collapse', 'Collapse sidebar')} position="left">
+            <Button
+              variant="subtle"
+              size="xs"
+              onClick={() => setCollapsed(!collapsed)}
+              className={styles.collapseButton}
+            >
+              {collapsed ? <IconLayoutSidebarLeftExpand size={16} /> : <IconLayoutSidebarLeftCollapse size={16} />}
+            </Button>
+          </Tooltip>
+        </Box>
+      
       <Stack gap="xl" className={styles.sidebarContent}>
         {/* Logo section */}
         <Box className={styles.logoSection}>
@@ -77,8 +104,8 @@ export function Sidebar() {
             <img
               src="/k.png"
               alt="K"
-              width={36}
-              height={36}
+              width={collapsed ? 24 : 36}
+              height={collapsed ? 24 : 36}
               className={light ? styles.inverted : undefined}
               style={{ display: 'block' }}
             />
@@ -87,27 +114,42 @@ export function Sidebar() {
 
         {/* Search button */}
         <Box className={styles.searchSection}>
-          <Button
-            variant="filled"
-            size="sm"
-            radius="xl"
-            leftSection={<IconSearch size={18} />}
-            rightSection={
-              <Group gap={2} className={styles.shortcut}>
-                <Text size="xs" c="dimmed">
-                  ⌘
-                </Text>
-                <Text size="xs" c="dimmed">
-                  K
-                </Text>
-              </Group>
-            }
-            className={styles.searchButton}
-            onClick={() => setSearchModalOpened(true)}
-            fullWidth
-          >
-            {t('search.placeholder', 'Suchen...')}
-          </Button>
+          {collapsed ? (
+            <Tooltip label={t('search.placeholder', 'Suchen...')} position="right">
+              <Button
+                variant="filled"
+                size="sm"
+                radius="xl"
+                className={styles.searchButton}
+                onClick={() => setSearchModalOpened(true)}
+                style={{ width: '100%', padding: '6px' }}
+              >
+                <IconSearch size={18} />
+              </Button>
+            </Tooltip>
+          ) : (
+            <Button
+              variant="filled"
+              size="sm"
+              radius="xl"
+              leftSection={<IconSearch size={18} />}
+              rightSection={
+                <Group gap={2} className={styles.shortcut}>
+                  <Text size="xs" c="dimmed">
+                    ⌘
+                  </Text>
+                  <Text size="xs" c="dimmed">
+                    K
+                  </Text>
+                </Group>
+              }
+              className={styles.searchButton}
+              onClick={() => setSearchModalOpened(true)}
+              fullWidth
+            >
+              {t('search.placeholder', 'Suchen...')}
+            </Button>
+          )}
         </Box>
 
         {/* Main navigation */}
@@ -119,12 +161,20 @@ export function Sidebar() {
                 href={link.href}
                 className={styles.navLink}
               >
-                <Group gap="xs" className={styles.navItem}>
-                  <Box className={styles.navIcon}>{link.icon}</Box>
-                  <Text size="sm" className={styles.navLabel}>
-                    {link.label}
-                  </Text>
-                </Group>
+                {collapsed ? (
+                  <Tooltip label={link.label} position="right">
+                    <Group gap="xs" className={styles.navItem}>
+                      <Box className={styles.navIcon}>{link.icon}</Box>
+                    </Group>
+                  </Tooltip>
+                ) : (
+                  <Group gap="xs" className={styles.navItem}>
+                    <Box className={styles.navIcon}>{link.icon}</Box>
+                    <Text size="sm" className={styles.navLabel}>
+                      {link.label}
+                    </Text>
+                  </Group>
+                )}
               </Link>
             ))}
             {libraryLinks.map(link => (
@@ -133,12 +183,20 @@ export function Sidebar() {
                 href={link.href}
                 className={styles.navLink}
               >
-                <Group gap="xs" className={styles.navItem}>
-                  <Box className={styles.navIcon}>{link.icon}</Box>
-                  <Text size="sm" className={styles.navLabel}>
-                    {link.label}
-                  </Text>
-                </Group>
+                {collapsed ? (
+                  <Tooltip label={link.label} position="right">
+                    <Group gap="xs" className={styles.navItem}>
+                      <Box className={styles.navIcon}>{link.icon}</Box>
+                    </Group>
+                  </Tooltip>
+                ) : (
+                  <Group gap="xs" className={styles.navItem}>
+                    <Box className={styles.navIcon}>{link.icon}</Box>
+                    <Text size="sm" className={styles.navLabel}>
+                      {link.label}
+                    </Text>
+                  </Group>
+                )}
               </Link>
             ))}
           </Stack>

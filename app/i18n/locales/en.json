@@ -125,5 +125,9 @@
     "privacy": "Privacy",
     "terms": "Terms of Use",
     "contact": "Contact"
+  },
+  "sidebar": {
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar"
   }
 }
