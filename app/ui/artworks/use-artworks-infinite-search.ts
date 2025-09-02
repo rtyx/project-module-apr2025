@@ -1,10 +1,10 @@
-import {
-  parseAsArrayOf,
-  parseAsInteger,
-  parseAsString,
-  useQueryState,
-} from 'next-usequerystate';
 import { useArtworksInfinite } from '@/app/lib/hooks/use-artworks-infinite';
+import {
+    parseAsArrayOf,
+    parseAsInteger,
+    parseAsString,
+    useQueryState,
+} from 'next-usequerystate';
 
 interface ArtworksInfiniteSearchState {
   loading: boolean;
@@ -124,7 +124,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
   };
 
   const enhancedSetArtist = (value: number | null) => {
-    setArtist(value);
+    setArtist(value === 0 ? null : value);
   };
 
   const enhancedSetPageSize = (value: number) => {
@@ -147,11 +147,11 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
     setSearch(null);
     setFromYear(null);
     setToYear(null);
-
-    setViewType(null);
     setArtist(null);
     setCategories(null);
     setKeywords(null);
+    setArtisticMovements(null);
+    setViewType(null);
     setPageSize(24);
   };
 

@@ -1,7 +1,7 @@
-import { IconUser } from '@tabler/icons-react';
-import { Autocomplete, CloseButton, rem } from '@mantine/core';
-import { useEffect, useMemo, useState } from 'react';
 import { usePersons } from '@/app/lib/hooks/use-cached-data';
+import { Autocomplete, CloseButton, rem } from '@mantine/core';
+import { IconUser } from '@tabler/icons-react';
+import { useEffect, useMemo, useState } from 'react';
 
 interface PersonFilterProps {
   value: number | null;
@@ -20,7 +20,7 @@ export function PersonFilter({
 
   // Local state for the input value to enable debouncing
   const [localValue, setLocalValue] = useState<string>('');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(''); // Start with empty to show initial results
 
   // Sync with external value changes
   useEffect(() => {
@@ -36,10 +36,14 @@ export function PersonFilter({
   // Debounce the search query for API calls
   useEffect(() => {
     const timer = setTimeout(() => {
-      // Only search if we have at least 2 characters to avoid too many API calls
+      // Show initial results when empty, or search when user types
       if (localValue.length >= 2) {
         setSearchQuery(localValue);
+      } else if (localValue.length === 0) {
+        // Show initial results when field is empty
+        setSearchQuery('');
       } else {
+        // Clear search when user has typed 1 character (not enough for search)
         setSearchQuery('');
       }
     }, 300);
@@ -77,18 +81,8 @@ export function PersonFilter({
       const persons = data.data;
       const processed = persons
         .map((person: any) => {
-          let displayName = '';
-
-          if (person?.first && person?.name) {
-            displayName = `${person.first} ${person.name}`.trim();
-          } else {
-            displayName = (person?.name || '').trim();
-          }
-
-          // Add birth date in parentheses to differentiate persons with the same name
-          if (person?.birthDate) {
-            displayName += ` (${person.birthDate})`;
-          }
+          // The API now returns the display name directly in the 'name' field
+          const displayName = person?.name || '';
 
           return {
             value: person.id.toString(), // Use person ID as value

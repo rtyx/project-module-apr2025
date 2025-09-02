@@ -58,7 +58,7 @@ export function useMovements(locale: string = 'de') {
   });
 }
 
-// Hook for persons with search
+// Hook for persons with search (lightweight for autocomplete)
 export function usePersons(
   search: string = '',
   page: number = 1,
@@ -67,8 +67,21 @@ export function usePersons(
   return useQuery({
     queryKey: ['persons', search, page, locale],
     queryFn: async () => {
-      // TODO: Replace with Zetcom API call
-      return { data: [], pagination: { total: 0, totalPages: 0 } };
+      const searchParams = new URLSearchParams();
+      
+      if (search) {
+        searchParams.set('q', search);
+      }
+      searchParams.set('limit', '100'); // Get more results for autocomplete
+      
+      // Use the lightweight search endpoint for autocomplete
+      const response = await fetch(
+        buildApiUrl(`persons/search?${searchParams.toString()}`, getSafeLocale(locale))
+      );
+      if (!response.ok) {
+        throw new Error('Failed to fetch persons');
+      }
+      return response.json();
     },
     // Cache configuration
     staleTime: search ? 2 * 60 * 1000 : 10 * 60 * 1000, // Shorter cache for search results
@@ -98,6 +111,30 @@ export function usePerson(id: number | null, locale: string = 'de') {
     // Only fetch when we have an ID
     enabled: !!id,
     // Cache person details for 10 minutes
+    staleTime: 10 * 60 * 1000,
+    gcTime: 20 * 60 * 1000,
+  });
+}
+
+// Hook for getting person name by ID (lightweight)
+export function usePersonName(id: number | null, locale: string = 'de') {
+  return useQuery({
+    queryKey: ['person-name', id, locale],
+    queryFn: async () => {
+      if (!id) return null;
+      // Use the lightweight person name endpoint
+      const response = await fetch(
+        buildApiUrl(`persons/${id}/name`, getSafeLocale(locale))
+      );
+      if (!response.ok) {
+        throw new Error('Failed to fetch person name');
+      }
+      const result = await response.json();
+      return result.data?.name || null;
+    },
+    // Only fetch when we have an ID
+    enabled: !!id,
+    // Cache person name for 10 minutes
     staleTime: 10 * 60 * 1000,
     gcTime: 20 * 60 * 1000,
   });

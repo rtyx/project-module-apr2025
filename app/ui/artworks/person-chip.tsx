@@ -1,3 +1,4 @@
+import { usePersonName } from '@/app/lib/hooks/use-cached-data';
 import { IconUser } from '@tabler/icons-react';
 import { FilterChip } from '../shared';
 
@@ -13,14 +14,19 @@ export function PersonChip({ personId, personName, onClear }: PersonChipProps) {
     return null;
   }
 
+  // Fetch person name if not provided
+  const { data: fetchedPersonName } = usePersonName(personId);
+
   const icon = (
     <IconUser size={18} style={{ color: 'var(--mantine-color-gray-6)' }} />
   );
 
+  const displayName = personName || fetchedPersonName || `Person ${personId}`;
+
   return (
     <FilterChip
       icon={icon}
-      label={personName || `Person ${personId}`}
+      label={displayName}
       onClear={onClear}
       variant="filter"
     />
