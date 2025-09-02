@@ -52,7 +52,7 @@ export async function classifyQuery(
                     'general_knowledge',
                     specificCategory,
                   ],
-                  description: `greeting: hello, hi, thanks, casual conversation; general_knowledge: general art history, techniques, movements the LLM knows; ${specificCategory}: questions about this specific ${contextType} needing database info; creative: write a poem about art, creative writing; math: calculations, numbers`,
+                  description: `greeting: hello, hi, thanks, casual conversation; general_knowledge: general art history, techniques, movements the LLM knows that are NOT specific to the current ${contextType}; ${specificCategory}: questions about this specific ${contextType} needing database info, including questions about people mentioned in connection with this ${contextType} (collectors, dealers, previous owners, etc.); creative: write a poem about art, creative writing; math: calculations, numbers`,
                 },
                 confidence: {
                   type: 'number',
