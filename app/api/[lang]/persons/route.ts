@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { solrClient } from '@/app/lib/solr';
 import { apiLogger } from '@/app/lib/logger';
+import { solrClient } from '@/app/lib/solr';
+import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(request: NextRequest) {
   try {
@@ -10,12 +10,14 @@ export async function GET(request: NextRequest) {
     const pageSize = parseInt(searchParams.get('pageSize') || '20');
     const q = searchParams.get('q') || '';
     const limit = parseInt(searchParams.get('limit') || '20');
+    const sort = searchParams.get('sort') || 'last_modified_sml desc';
 
     // Build Solr search parameters for persons
     const solrParams = {
       query: q || undefined,
       pageSize: limit || pageSize,
       start: (page - 1) * (limit || pageSize),
+      sort: sort,
     };
 
     // Search persons using Solr

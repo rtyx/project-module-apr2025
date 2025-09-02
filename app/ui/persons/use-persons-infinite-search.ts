@@ -20,6 +20,10 @@ export function usePersonsInfiniteSearch() {
       throttleMs: 800,
     })
   );
+  const [sort, setSort] = useQueryState(
+    'sort',
+    parseAsString.withDefault('last_modified_sml desc')
+  );
 
   const {
     data,
@@ -31,6 +35,7 @@ export function usePersonsInfiniteSearch() {
   } = usePersonsInfinite({
     pageSize: parseInt(pageSize || '20'),
     search: search || undefined,
+    sort: sort || 'last_modified_sml desc',
   });
 
   const persons = data?.pages.flatMap(page => page.data) || [];
@@ -38,6 +43,7 @@ export function usePersonsInfiniteSearch() {
 
   const handleFilterReset = () => {
     setSearch(null);
+    setSort(null);
     setViewType(null);
     setPageSize(null);
   };
@@ -54,6 +60,7 @@ export function usePersonsInfiniteSearch() {
 
     // Filter states
     search: search || '',
+    sort: sort || 'last_modified_sml desc',
 
     // Actions
     setPageSize: (value: number) => setPageSize(value.toString()),
@@ -63,5 +70,6 @@ export function usePersonsInfiniteSearch() {
 
     // Filter actions
     setSearch: (value: string) => setSearch(value === '' ? null : value),
+    setSort: (value: string) => setSort(value === 'last_modified_sml desc' ? null : value),
   };
 }

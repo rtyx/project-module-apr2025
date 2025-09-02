@@ -22,6 +22,14 @@
     "showLess": "Weniger anzeigen",
     "by": "von"
   },
+  "sorting": {
+    "title": "Sortierung",
+    "default": "Sortierung",
+    "nameAsc": "Personen (A - Z)",
+    "nameDesc": "Personen (Z - A)",
+    "birthYearDesc": "Geburtsjahr (absteigend)",
+    "birthYearAsc": "Geburtsjahr (aufsteigend)"
+  },
   "homepage": {
     "title": "KUNSTHAUS - Sammlung Online",
     "subtitle": "Entdecken Sie die digitale Sammlung des Kunsthaus Zürich",

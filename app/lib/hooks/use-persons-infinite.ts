@@ -4,6 +4,7 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 export interface PersonsInfiniteParams {
   pageSize: number;
   search?: string;
+  sort?: string;
 }
 
 export function usePersonsInfinite(
@@ -15,6 +16,7 @@ export function usePersonsInfinite(
     ...params,
     // Normalize empty strings to undefined for better caching
     search: params.search || undefined,
+    sort: params.sort || undefined,
   };
 
   const queryKey = ['persons-infinite', normalizedParams, locale];
