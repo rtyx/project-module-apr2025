@@ -40,7 +40,7 @@
 
 .userMessage {
   margin-left: auto;
-  background: var(--mantine-color-blue-6);
+  background: var(--mantine-color-primary-6);
   color: var(--mantine-color-white);
   padding: 12px 16px;
   max-width: fit-content;
@@ -176,7 +176,7 @@
 }
 
 [data-mantine-color-scheme='dark'] .userMessage {
-  background: var(--mantine-color-blue-6);
+  background: var(--mantine-color-primary-6);
   color: var(--mantine-color-white);
 }
 
