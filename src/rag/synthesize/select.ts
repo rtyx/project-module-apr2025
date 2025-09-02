@@ -6,7 +6,7 @@ import type { Lang } from '../types';
 export function selectContext(
   docs: Array<{
     id: string;
-    type: 'artwork' | 'person';
+    type: 'artwork' | 'person' | 'external';
     sourceId: number;
     lang: Lang;
     title?: string;
