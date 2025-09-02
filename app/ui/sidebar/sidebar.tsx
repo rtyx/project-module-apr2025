@@ -106,7 +106,7 @@ export function Sidebar() {
             onClick={() => setSearchModalOpened(true)}
             fullWidth
           >
-            {t('search.placeholder', 'Suche...')}
+            {t('search.placeholder', 'Suchen...')}
           </Button>
         </Box>
 
@@ -127,22 +127,6 @@ export function Sidebar() {
                 </Group>
               </Link>
             ))}
-          </Stack>
-        </Box>
-
-        {/* Library section */}
-        <Box className={styles.navSection}>
-          <Text
-            size="xs"
-            fw={700}
-            c="dimmed"
-            tt="uppercase"
-            lts={0.5}
-            className={styles.sectionTitle}
-          >
-            {t('sidebar.library', 'Bibliothek')}
-          </Text>
-          <Stack gap="xs">
             {libraryLinks.map(link => (
               <Link
                 key={link.label}

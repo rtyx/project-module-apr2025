@@ -175,7 +175,7 @@
 
 .themeSection {
   margin-top: auto;
-  padding-top: 16px;
+  padding-top: 0px;
 }
 
 [data-mantine-color-scheme='dark'] .themeSection {

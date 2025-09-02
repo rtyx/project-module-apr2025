@@ -1,7 +1,7 @@
 {
   "navigation": {
     "home": "Startseite",
-    "artworks": "Kunstwerke",
+    "artworks": "Sammlung",
     "persons": "Personen",
     "favorites": "Favoriten",
     "search": "Suchen"
@@ -107,9 +107,6 @@
     "remove": "Aus Favoriten entfernen",
     "empty": "Sie haben noch keine Favoriten hinzugefügt",
     "emptyDescription": "Durchsuchen Sie die Sammlung und fügen Sie Kunstwerke zu Ihren Favoriten hinzu"
-  },
-  "sidebar": {
-    "library": "Bibliothek"
   },
   "footer": {
     "copyright": "© 2025 Kunsthaus Zürich. Alle Rechte vorbehalten.",

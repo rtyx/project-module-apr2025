@@ -108,9 +108,6 @@
     "empty": "You haven't added any favorites yet",
     "emptyDescription": "Browse the collection and add artworks to your favorites"
   },
-  "sidebar": {
-    "library": "Library"
-  },
   "footer": {
     "copyright": "© 2025 Kunsthaus Zürich. All rights reserved.",
     "privacy": "Privacy",
