@@ -402,57 +402,49 @@ export async function lexicalSearch(
       const body = {
         size: k,
         query: {
-          function_score: {
-            query: {
-              bool: {
-                must: [
-                  {
-                    multi_match: {
-                      query: q,
-                      fields: ['chunk^4', 'title^2', 'categories', 'systematics'],
-                      type: 'most_fields' as const,
-                    },
-                  },
-                ],
-                filter: must,
-                should: [
-                  {
-                    term: {
-                      'section.keyword': {
-                        value: 'overview',
-                        boost: 1.5,
-                      },
-                    },
-                  },
-                  {
-                    term: {
-                      'section.keyword': {
-                        value: 'description',
-                        boost: 1.3,
-                      },
-                    },
-                  },
-                  {
-                    rank_feature: {
-                      field: 'priority',
-                    },
-                  },
-                ],
-                minimum_should_match: 0,
-              },
-            },
-            functions: [
+          bool: {
+            must: [
               {
-                filter: {
-                  term: {
-                    'section.keyword': 'provenance'
-                  }
+                multi_match: {
+                  query: q,
+                  fields: ['chunk^4', 'title^2', 'categories', 'systematics'],
+                  type: 'most_fields' as const,
                 },
-                weight: 0.2
-              }
+              },
             ],
-            boost_mode: 'multiply',
-            score_mode: 'multiply'
+            filter: must,
+            should: [
+              {
+                term: {
+                  'section.keyword': {
+                    value: 'overview',
+                    boost: 1.5,
+                  },
+                },
+              },
+              {
+                term: {
+                  'section.keyword': {
+                    value: 'description',
+                    boost: 1.3,
+                  },
+                },
+              },
+              {
+                term: {
+                  'section.keyword': {
+                    value: 'provenance',
+                    boost: 0.3, // Lower weight for provenance sections
+                  },
+                },
+              },
+              {
+                rank_feature: {
+                  field: 'priority',
+                },
+              },
+            ],
+            minimum_should_match: 0,
           },
         },
         highlight: { fields: { chunk: {} } },
