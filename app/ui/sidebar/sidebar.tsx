@@ -37,12 +37,23 @@ export function Sidebar({ onCollapsedChange }: SidebarProps = {}) {
   // Prevent hydration mismatch by only rendering after mount
   useEffect(() => {
     setMounted(true);
+    
+    // Load collapsed state from session storage
+    const savedCollapsedState = sessionStorage.getItem('sidebar-collapsed');
+    if (savedCollapsedState !== null) {
+      setCollapsed(JSON.parse(savedCollapsedState));
+    }
   }, []);
 
-  // Notify parent of collapsed state changes
+  // Notify parent of collapsed state changes and save to session storage
   useEffect(() => {
     onCollapsedChange?.(collapsed);
-  }, [collapsed, onCollapsedChange]);
+    
+    // Save collapsed state to session storage
+    if (mounted) {
+      sessionStorage.setItem('sidebar-collapsed', JSON.stringify(collapsed));
+    }
+  }, [collapsed, onCollapsedChange, mounted]);
 
   // Use a default light theme until mounted to prevent hydration mismatch
   const light = mounted ? colorScheme === 'light' : true;
