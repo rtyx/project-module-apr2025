@@ -11,6 +11,7 @@ export interface ArtworksInfiniteParams {
   categories?: string[];
   keywords?: string[];
   artisticMovements?: string[];
+  provenanceStatuses?: string[];
   imgSize?: string;
 }
 
@@ -26,6 +27,8 @@ export function useArtworksInfinite(
     person: params.person || undefined,
     categories: params.categories?.length ? params.categories : undefined,
     keywords: params.keywords?.length ? params.keywords : undefined,
+    artisticMovements: params.artisticMovements?.length ? params.artisticMovements : undefined,
+    provenanceStatuses: params.provenanceStatuses?.length ? params.provenanceStatuses : undefined,
   };
 
   const queryKey = ['artworks-infinite', normalizedParams, locale];

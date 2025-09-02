@@ -1,20 +1,21 @@
 'use client';
 
-import { Box, Button, Center, Group, Stack } from '@mantine/core';
 import { ArtworkInfiniteList } from '@/app/ui/artworks/artwork-infinite-list';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
-import { ArtworkTableSkeleton, ArtworkMasonrySkeleton } from '@/app/ui/skeletons';
+import { ArtworkMasonrySkeleton, ArtworkTableSkeleton } from '@/app/ui/skeletons';
+import { Box, Button, Center, Group, Stack } from '@mantine/core';
 
-import { FiltersModal } from '@/app/ui/artworks/filters-modal';
-import { SearchChip } from '@/app/ui/artworks/search-chip';
-import { YearChip } from '@/app/ui/artworks/year-chip';
-import { PersonChip } from '@/app/ui/artworks/person-chip';
-import { CategoriesChip } from '@/app/ui/artworks/categories-chip';
-import { KeywordsChip } from '@/app/ui/artworks/keywords-chip';
-import { ArtisticMovementsChip } from '@/app/ui/artworks/artistic-movements-chip';
-import { useArtworksInfiniteSearch } from '@/app/ui/artworks/use-artworks-infinite-search';
-import { usePageTitle } from '@/app/lib/hooks/use-page-title';
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
+import { usePageTitle } from '@/app/lib/hooks/use-page-title';
+import { ArtisticMovementsChip } from '@/app/ui/artworks/artistic-movements-chip';
+import { CategoriesChip } from '@/app/ui/artworks/categories-chip';
+import { FiltersModal } from '@/app/ui/artworks/filters-modal';
+import { KeywordsChip } from '@/app/ui/artworks/keywords-chip';
+import { PersonChip } from '@/app/ui/artworks/person-chip';
+import { ProvenanceStatusesChip } from '@/app/ui/artworks/provenance-statuses-chip';
+import { SearchChip } from '@/app/ui/artworks/search-chip';
+import { useArtworksInfiniteSearch } from '@/app/ui/artworks/use-artworks-infinite-search';
+import { YearChip } from '@/app/ui/artworks/year-chip';
 
 export default function Page() {
   const { t } = useTranslations();
@@ -36,6 +37,7 @@ export default function Page() {
     categories,
     keywords,
     artisticMovements,
+    provenanceStatuses,
 
     // Actions
     setPageSize,
@@ -50,6 +52,7 @@ export default function Page() {
     setCategories,
     setKeywords,
     setArtisticMovements,
+    setProvenanceStatuses,
   } = useArtworksInfiniteSearch();
 
   const handleYearRangeChange = (
@@ -102,6 +105,10 @@ export default function Page() {
                 artisticMovements={artisticMovements}
                 onClear={() => setArtisticMovements([])}
               />
+              <ProvenanceStatusesChip
+                provenanceStatuses={provenanceStatuses}
+                onClear={() => setProvenanceStatuses([])}
+              />
             </Group>
           </Box>
           <Group>
@@ -117,6 +124,8 @@ export default function Page() {
               onKeywordsChange={setKeywords}
               artisticMovements={artisticMovements}
               onArtisticMovementsChange={setArtisticMovements}
+              provenanceStatuses={provenanceStatuses}
+              onProvenanceStatusesChange={setProvenanceStatuses}
             />
             <ViewSelector
               value={viewType}

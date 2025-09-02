@@ -1,0 +1,30 @@
+import { apiLogger } from '@/app/lib/logger';
+import { solrClient } from '@/app/lib/solr';
+import { NextRequest } from 'next/server';
+
+export async function GET(request: NextRequest) {
+  try {
+    // Get provenance statuses from Solr facets
+    const result = await solrClient.searchArtworks({
+      query: '*:*',
+      pageSize: 0, // We only want facets, not actual results
+    });
+
+    // Extract provenance categories from facets
+    const provenanceStatuses = result.facets.provenanceCategories.map(facet => ({
+      name: facet.value,
+      count: facet.count,
+    }));
+
+    return Response.json({
+      success: true,
+      data: provenanceStatuses,
+    });
+  } catch (error) {
+    apiLogger.error({ error }, 'Error fetching provenance statuses');
+    return Response.json(
+      { error: 'Failed to fetch provenance statuses' },
+      { status: 500 }
+    );
+  }
+}

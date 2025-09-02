@@ -139,3 +139,22 @@ export function usePersonName(id: number | null, locale: string = 'de') {
     gcTime: 20 * 60 * 1000,
   });
 }
+
+// Hook for provenance statuses
+export function useProvenanceStatuses(locale: string = 'de') {
+  return useQuery({
+    queryKey: ['provenance-statuses', locale],
+    queryFn: async () => {
+      const response = await fetch(
+        buildApiUrl('provenance-statuses', getSafeLocale(locale))
+      );
+      if (!response.ok) {
+        throw new Error('Failed to fetch provenance statuses');
+      }
+      return response.json();
+    },
+    // Cache provenance statuses for 60 minutes since they rarely change
+    staleTime: 60 * 60 * 1000,
+    gcTime: 120 * 60 * 1000, // Keep in cache for 2 hours
+  });
+}

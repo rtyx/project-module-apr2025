@@ -1,5 +1,5 @@
-import { solrClient } from '@/app/lib/solr';
 import { apiLogger } from '@/app/lib/logger';
+import { solrClient } from '@/app/lib/solr';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -19,6 +19,8 @@ export async function GET(request: Request) {
   const keywords: string[] = searchParams.get('keywords')?.split(',') || [];
   const artisticMovements: string[] =
     searchParams.get('artisticMovements')?.split(',') || [];
+  const provenanceStatuses: string[] =
+    searchParams.get('provenanceStatuses')?.split(',') || [];
 
   try {
     // Build Solr search parameters
@@ -34,6 +36,8 @@ export async function GET(request: Request) {
       keywords: keywords.length > 0 ? keywords : undefined,
       artisticMovements:
         artisticMovements.length > 0 ? artisticMovements : undefined,
+      provenanceStatuses:
+        provenanceStatuses.length > 0 ? provenanceStatuses : undefined,
     };
 
     // Search artworks using Solr
