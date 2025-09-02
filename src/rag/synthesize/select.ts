@@ -17,7 +17,9 @@ export function selectContext(
   maxTokens: number
 ): ContextDoc[] {
   // Sort by score desc if present, else keep order
-  const sorted = [...docs].sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+  // Only include documents with reasonable relevance scores
+  const filtered = docs.filter(d => !d.score || d.score >= 0.1); // Basic quality threshold
+  const sorted = filtered.sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
   const out: ContextDoc[] = [];
   let used = 0;
 
