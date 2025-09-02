@@ -22,8 +22,8 @@ import { transformPerson } from '@/app/lib/mappers/person-mapper';
 import type { ChunkDoc, Lang } from '../src/rag/types';
 
 // Import the specialized document builders
-import { buildArtworkDocument } from '../src/data/transform/builders/artwork-document';
 import { optimizeChunks } from '../src/data/transform/builders';
+import { buildArtworkDocument } from '../src/data/transform/builders/artwork-document';
 import { buildExternalPersonChunks } from '../src/data/transform/builders/external-document';
 import { buildPersonDocument } from '../src/data/transform/builders/person-document';
 import type { InternalChunkDoc } from '../src/data/types';
@@ -49,13 +49,13 @@ import type { InternalChunkDoc } from '../src/data/types';
 function convertToChunkDocs(
   internalChunks: InternalChunkDoc[], 
   sourceData: any, 
-  type: 'artwork' | 'person', 
+  type: 'artwork' | 'person' | 'external', 
   lang: Lang
 ): ChunkDoc[] {
   return internalChunks.map((internalChunk, index) => {
     const chunkDoc: ChunkDoc = {
       id: `${type}-${sourceData.id || 'unknown'}-${lang}-${internalChunk.section || 'content'}-${index}`,
-      type: type as 'artwork' | 'person',
+      type: type as 'artwork' | 'person' | 'external',
       sourceId: sourceData.id || 0,
       lang,
       chunk: internalChunk.content,
@@ -68,6 +68,9 @@ function convertToChunkDocs(
 
     // Add artwork-specific fields when type is artwork
     if (type === 'artwork') {
+      // Extract person IDs from personRef
+      const personIds = sourceData.personRef?.items?.map((item: any) => item.referencedId).filter((id: any) => id != null) || [];
+      
       Object.assign(chunkDoc, {
         ...(sourceData.title ? { title: sourceData.title } : {}),
         ...(sourceData.date ? { yearFrom: sourceData.date } : {}),
@@ -78,6 +81,7 @@ function convertToChunkDocs(
         ...(sourceData.titleDate ? { titleDate: sourceData.titleDate } : {}),
         ...(sourceData.currentLocation?.location ? { currentLocation: sourceData.currentLocation.location } : {}),
         ...(sourceData.creditline ? { creditline: sourceData.creditline } : {}),
+        ...(personIds.length > 0 ? { personIds } : {}),
       });
     }
 
@@ -85,6 +89,15 @@ function convertToChunkDocs(
     if (type === 'person') {
       Object.assign(chunkDoc, {
         ...(sourceData.nameSort ? { personSort: sourceData.nameSort } : {}),
+      });
+    }
+
+    // Add external-specific fields when type is external
+    if (type === 'external') {
+      Object.assign(chunkDoc, {
+        ...(internalChunk.sourceType ? { sourceType: internalChunk.sourceType } : {}),
+        ...(internalChunk.sourceUrl ? { sourceUrl: internalChunk.sourceUrl } : {}),
+        ...(internalChunk.extractedAt ? { extractedAt: internalChunk.extractedAt } : {}),
       });
     }
 
@@ -208,14 +221,37 @@ export async function buildExternalPersonDoc(raw: unknown, lang: Lang): Promise<
     const personName = (personData as any).name || 'Unknown Person';
     const personId = (personData as any).id || 0;
     
+    ragLogger.debug({
+      personId,
+      personName,
+      externalUrlsCount: externalUrls.length,
+      externalUrls: externalUrls.map((url: any) => ({ url: url.url, label: url.label }))
+    }, 'Building external person document');
+    
     // Build external document chunks using the modular system
     const internalChunks = await buildExternalPersonChunks(personId, personName, externalUrls, lang);
+    
+    ragLogger.debug({
+      personId,
+      personName,
+      internalChunksCount: internalChunks.length
+    }, 'Generated internal chunks for external document');
     
     // Optimize chunks for indexing
     const optimizedInternalChunks = optimizeChunks(internalChunks);
     
-    // Convert to final ChunkDoc format
-    return convertToChunkDocs(optimizedInternalChunks, personData, 'person', lang);
+    // Convert to final ChunkDoc format with external type
+    const finalChunks = convertToChunkDocs(optimizedInternalChunks, personData, 'external', lang);
+    
+    ragLogger.debug({
+      personId,
+      personName,
+      finalChunksCount: finalChunks.length,
+      chunkTypes: finalChunks.map(c => c.type),
+      chunkSourceIds: finalChunks.map(c => c.sourceId)
+    }, 'Generated final external chunks');
+    
+    return finalChunks;
     
   } catch (error) {
     ragLogger.error({ error }, 'Error building external person document');
