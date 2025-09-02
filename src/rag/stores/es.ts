@@ -402,41 +402,57 @@ export async function lexicalSearch(
       const body = {
         size: k,
         query: {
-          bool: {
-            must: [
-              {
-                multi_match: {
-                  query: q,
-                  fields: ['chunk^4', 'title^2', 'categories', 'systematics'],
-                  type: 'most_fields' as const,
-                },
-              },
-            ],
-            filter: must,
-            should: [
-              {
-                term: {
-                  'section.keyword': {
-                    value: 'overview',
-                    boost: 1.5,
+          function_score: {
+            query: {
+              bool: {
+                must: [
+                  {
+                    multi_match: {
+                      query: q,
+                      fields: ['chunk^4', 'title^2', 'categories', 'systematics'],
+                      type: 'most_fields' as const,
+                    },
                   },
-                },
-              },
-              {
-                term: {
-                  'section.keyword': {
-                    value: 'description',
-                    boost: 1.3,
+                ],
+                filter: must,
+                should: [
+                  {
+                    term: {
+                      'section.keyword': {
+                        value: 'overview',
+                        boost: 1.5,
+                      },
+                    },
                   },
-                },
+                  {
+                    term: {
+                      'section.keyword': {
+                        value: 'description',
+                        boost: 1.3,
+                      },
+                    },
+                  },
+                  {
+                    rank_feature: {
+                      field: 'priority',
+                    },
+                  },
+                ],
+                minimum_should_match: 0,
               },
+            },
+            functions: [
               {
-                rank_feature: {
-                  field: 'priority',
+                filter: {
+                  term: {
+                    'section.keyword': 'provenance'
+                  }
                 },
-              },
+                weight: 0.2
+              }
             ],
-            minimum_should_match: 0,
+            boost_mode: 'multiply',
+            score_mode: 'multiply'
           },
         },
         highlight: { fields: { chunk: {} } },
