@@ -18,7 +18,7 @@ import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { ArtworkChatContainer } from '@/app/ui/artworks/artwork-chat-container';
 import { ArtworkContentDescriptions } from '@/app/ui/artworks/artwork-content-descriptions';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
-import { ArtworkDetailSkeleton } from '@/app/ui/artworks/artwork-detail-skeleton';
+import { ArtworkDetailSkeleton } from '@/app/ui/skeletons';
 import { ArtworkPeopleList } from '@/app/ui/artworks/artwork-people-list';
 import { ArtworkProvenance } from '@/app/ui/artworks/artwork-provenance';
 import { FavoriteButton } from '@/app/ui/artworks/favorite-button';

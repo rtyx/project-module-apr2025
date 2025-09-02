@@ -4,8 +4,7 @@ import { SearchChip } from '@/app/ui/artworks/search-chip';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
 import { PersonsFiltersModal } from '@/app/ui/persons/persons-filters-modal';
 import { PersonsInfiniteList } from '@/app/ui/persons/persons-infinite-list';
-import { PersonsMasonrySkeleton } from '@/app/ui/persons/persons-masonry-skeleton';
-import { PersonsTableSkeleton } from '@/app/ui/persons/persons-table-skeleton';
+import { PersonsMasonrySkeleton, PersonsTableSkeleton } from '@/app/ui/skeletons';
 import { usePersonsInfiniteSearch } from '@/app/ui/persons/use-persons-infinite-search';
 import { Box, Button, Center, Group, Space, Stack, Title } from '@mantine/core';
 

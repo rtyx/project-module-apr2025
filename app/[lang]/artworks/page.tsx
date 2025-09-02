@@ -3,8 +3,7 @@
 import { Box, Button, Center, Group, Stack } from '@mantine/core';
 import { ArtworkInfiniteList } from '@/app/ui/artworks/artwork-infinite-list';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
-import { ArtworkTableSkeleton } from '@/app/ui/artworks/artwork-table-skeleton';
-import { ArtworkMasonrySkeleton } from '@/app/ui/artworks/artwork-masonry-skeleton';
+import { ArtworkTableSkeleton, ArtworkMasonrySkeleton } from '@/app/ui/skeletons';
 
 import { FiltersModal } from '@/app/ui/artworks/filters-modal';
 import { SearchChip } from '@/app/ui/artworks/search-chip';

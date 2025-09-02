@@ -1,4 +1,4 @@
-import { ArtworkDetailSkeleton } from '@/app/ui/artworks/artwork-detail-skeleton';
+import { ArtworkDetailSkeleton } from '@/app/ui/skeletons';
 
 export default function Loading() {
   return <ArtworkDetailSkeleton />;

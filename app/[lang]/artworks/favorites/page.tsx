@@ -11,7 +11,7 @@ import type {
 import type { Artwork } from '@/app/types/artwork';
 import type { ArtworkCardArtwork } from '@/app/ui/artworks/artwork-card';
 import { ArtworkMasonry } from '@/app/ui/artworks/artwork-masonry';
-import { ArtworkMasonrySkeleton } from '@/app/ui/artworks/artwork-masonry-skeleton';
+import { ArtworkMasonrySkeleton } from '@/app/ui/skeletons';
 import { Box, Center, Stack, Text, Title } from '@mantine/core';
 import { useEffect, useState } from 'react';
 

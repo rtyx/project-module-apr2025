@@ -1,5 +1,5 @@
 import { Box, Group, Skeleton, Space } from '@mantine/core';
-import { ArtworkTableSkeleton } from '@/app/ui/artworks/artwork-table-skeleton';
+import { ArtworkTableSkeleton } from '@/app/ui/skeletons';
 
 export default function FavoritesLoading() {
   return (
