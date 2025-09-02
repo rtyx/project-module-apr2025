@@ -15,6 +15,9 @@ export interface ArtworkCardArtwork {
   imageUrl: string | null;
   personsDisplay?: string;
   movements?: string[];
+  date?: string;
+  materialTechnique?: string;
+  objectNumber?: string;
 }
 
 export function ArtworkCard({

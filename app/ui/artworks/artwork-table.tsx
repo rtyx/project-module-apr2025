@@ -1,11 +1,11 @@
 'use client';
 
-import { Code, Image, Table, Text } from '@mantine/core';
-import { ArtworkCardArtwork } from './artwork-card';
-import Link from 'next/link';
-import styles from './artwork-table.module.css';
-import { usePathname, useSearchParams } from 'next/navigation';
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
+import { Image, Table, Text } from '@mantine/core';
+import Link from 'next/link';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { ArtworkCardArtwork } from './artwork-card';
+import styles from './artwork-table.module.css';
 
 export function ArtworkTable({ artworks }: { artworks: ArtworkCardArtwork[] }) {
   const pathname = usePathname();
@@ -61,14 +61,20 @@ export function ArtworkTable({ artworks }: { artworks: ArtworkCardArtwork[] }) {
           {injectNewlineBeforeParenthesis(artwork.personsDisplay || '')}
         </Text>
       </Table.Td>
-      <Table.Td>{/* Date not available in ArtworkCardArtwork */}</Table.Td>
       <Table.Td>
-        <Text lineClamp={2}>
-          {/* Technique not available in ArtworkCardArtwork */}
+        <Text lineClamp={2} title={artwork.date || ''}>
+          {artwork.date || ''}
+        </Text>
+      </Table.Td>
+      <Table.Td>
+        <Text lineClamp={2} title={artwork.materialTechnique || ''}>
+          {artwork.materialTechnique || ''}
         </Text>
       </Table.Td>
       <Table.Td ta="right">
-        {/* Inventory key not available in ArtworkCardArtwork */}
+        <Text title={artwork.objectNumber || ''}>
+          {artwork.objectNumber || ''}
+        </Text>
       </Table.Td>
     </Table.Tr>
   ));

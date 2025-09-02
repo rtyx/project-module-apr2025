@@ -16,6 +16,9 @@ function transformToArtworkCard(artwork: Artwork): ArtworkCardArtwork {
         ?.mediumUri || null,
     personsDisplay: artwork.personList,
     movements: [], // Movements not available in full Artwork type
+    date: artwork.date,
+    materialTechnique: artwork.materialTechnique,
+    objectNumber: artwork.objectNumber,
   };
 }
 
