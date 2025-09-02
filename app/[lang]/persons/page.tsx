@@ -1,13 +1,13 @@
 'use client';
 
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
+import { usePageTitle } from '@/app/lib/hooks/use-page-title';
 import { SearchChip } from '@/app/ui/artworks/search-chip';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
 import { PersonsFiltersModal } from '@/app/ui/persons/persons-filters-modal';
 import { PersonsInfiniteList } from '@/app/ui/persons/persons-infinite-list';
-import { PersonsMasonrySkeleton, PersonsTableSkeleton } from '@/app/ui/skeletons';
 import { usePersonsInfiniteSearch } from '@/app/ui/persons/use-persons-infinite-search';
-import { usePageTitle } from '@/app/lib/hooks/use-page-title';
-import { useTranslations } from '@/app/i18n/hooks/use-translations';
+import { PersonsMasonrySkeleton, PersonsTableSkeleton } from '@/app/ui/skeletons';
 import { Box, Button, Center, Group, Space, Stack, Title } from '@mantine/core';
 
 export default function Page() {
@@ -23,6 +23,7 @@ export default function Page() {
     viewType,
     // Filter states
     search,
+    sort,
 
     // Actions
     setPageSize,
@@ -31,6 +32,7 @@ export default function Page() {
     fetchNextPage,
     // Filter actions
     setSearch,
+    setSort,
   } = usePersonsInfiniteSearch();
 
   return (
@@ -57,7 +59,10 @@ export default function Page() {
             </Group>
           </Box>
           <Group>
-            <PersonsFiltersModal />
+            <PersonsFiltersModal 
+              sort={sort}
+              onSortChange={setSort}
+            />
             <ViewSelector
               value={viewType}
               onChange={value => setViewType(value)}
