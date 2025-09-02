@@ -2,7 +2,7 @@ import type { Lang } from '../rag/types';
 
 export interface ContextDoc {
   id: string;
-  type: 'artwork' | 'person';
+  type: 'artwork' | 'person' | 'external';
   sourceId: number;
   lang: Lang;
   title?: string;
@@ -13,6 +13,9 @@ export interface ContextDoc {
     personSort?: string;
     categories?: string[];
     systematics?: string[];
+    sourceType?: 'wikipedia' | 'gnd' | 'ulan' | 'other';
+    sourceUrl?: string;
+    extractedAt?: Date;
   };
 }
 
@@ -69,11 +72,14 @@ export function formatContext(docs: ContextDoc[]) {
   const citations: Array<{
     n: number;
     id: string;
-    type: 'artwork' | 'person';
+    type: 'artwork' | 'person' | 'external';
     sourceId: number;
     lang: Lang;
     title?: string;
     score?: number;
+    sourceType?: 'wikipedia' | 'gnd' | 'ulan' | 'other';
+    sourceUrl?: string;
+    extractedAt?: Date;
   }> = [];
 
   let n = 0;
@@ -87,6 +93,9 @@ export function formatContext(docs: ContextDoc[]) {
       lang: head.lang,
       title: head.title,
       score: head.score,
+      sourceType: head.meta?.sourceType,
+      sourceUrl: head.meta?.sourceUrl,
+      extractedAt: head.meta?.extractedAt,
     });
     const header = `[${n}] ${head.type}:${head.sourceId} ${head.lang}${head.title ? ` — ${head.title}` : ''}`;
     const meta = head.meta ? JSON.stringify(head.meta) : '';
