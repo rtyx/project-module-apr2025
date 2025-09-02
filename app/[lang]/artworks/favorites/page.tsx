@@ -2,6 +2,7 @@
 
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { useFavorites } from '@/app/lib/hooks/use-favorites';
+import { usePageTitle } from '@/app/lib/hooks/use-page-title';
 import { apiLogger } from '@/app/lib/logger';
 import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
 import type {
@@ -16,6 +17,8 @@ import { Box, Center, Stack, Text, Title } from '@mantine/core';
 import { useEffect, useState } from 'react';
 
 export default function FavoritesPage() {
+  const { t } = useTranslations();
+  usePageTitle(`${t('navigation.favorites', 'Favoriten')} - ${t('navigation.artworks', 'Sammlung')} - KUNSTHAUS Zürich`);
   const { getFavoriteIds, isLoaded } = useFavorites();
   const [artworks, setArtworks] = useState<ArtworkCardArtwork[]>([]);
   const [loading, setLoading] = useState(true);
