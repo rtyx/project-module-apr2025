@@ -1,16 +1,10 @@
-.icon {
-  width: 1.15rem;
-  height: 1.15rem;
+.trigger {
+  color: var(--mantine-color-text);
+  transition: all 0.2s ease;
+  border-radius: 50%;
 }
-.light {
-  display: block;
-}
-.dark {
-  display: none;
-}
-:global(html[data-mantine-color-scheme='dark']) .light {
-  display: none;
-}
-:global(html[data-mantine-color-scheme='dark']) .dark {
-  display: block;
+
+.trigger:hover {
+  background-color: var(--mantine-color-gray-1);
+  color: var(--mantine-color-primary-6);
 }

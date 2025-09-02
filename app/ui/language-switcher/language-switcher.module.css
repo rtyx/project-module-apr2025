@@ -1,6 +1,7 @@
 .trigger {
   color: var(--mantine-color-text);
   transition: all 0.2s ease;
+  border-radius: 50%;
 }
 
 .trigger:hover {
