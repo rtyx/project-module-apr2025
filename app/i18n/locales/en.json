@@ -94,6 +94,9 @@
       "artworks": "Artworks",
       "exhibitions": "Exhibitions",
       "publications": "Publications"
+    },
+    "table": {
+      "works": "Works"
     }
   },
   "search": {

@@ -25,10 +25,20 @@ export async function GET(request: NextRequest) {
     const persons = result.artworks.map((solrArtist: any) => ({
       id: parseInt(solrArtist.oid) || 0,
       name: solrArtist.name || '',
-      date: solrArtist.date || null,
+      dates: solrArtist.date || '',
       birthYear: solrArtist.birthYear || null,
-      sortName: solrArtist.name || '',
-      objectReferences: solrArtist.objects || [],
+      nameSort: solrArtist.name || '',
+      artworksRef: {
+        module: "Object",
+        totalSizeLnu: (solrArtist.objects || []).length,
+        items: []
+      },
+      externalUrls: [],
+      personsRef: {
+        module: "Person",
+        totalSizeLnu: 0,
+        items: []
+      }
     }));
 
     return NextResponse.json({

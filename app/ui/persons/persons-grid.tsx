@@ -10,7 +10,7 @@ interface PersonsGridProps {
 }
 
 export function PersonsGrid({ persons }: PersonsGridProps) {
-  const { locale } = useTranslations();
+  const { locale, t } = useTranslations();
 
   return (
     <SimpleGrid cols={{ base: 1, sm: 2, md: 3, lg: 4 }} spacing="md">
@@ -38,9 +38,9 @@ export function PersonsGrid({ persons }: PersonsGridProps) {
                 </Text>
               )}
 
-              {person.birthYear && (
+              {person.artworksRef?.totalSizeLnu > 0 && (
                 <Text size="sm" c="dimmed">
-                  Born: {person.birthYear}
+                  {person.artworksRef.totalSizeLnu} {t('persons.table.works', 'Werke')}
                 </Text>
               )}
             </Stack>

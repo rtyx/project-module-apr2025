@@ -10,19 +10,22 @@ interface PersonsTableProps {
 }
 
 export function PersonsTable({ persons }: PersonsTableProps) {
-  const { locale } = useTranslations();
+  const { locale, t } = useTranslations();
 
   return (
     <Table>
       <Table.Thead>
         <Table.Tr>
           <Table.Th>Person</Table.Th>
+          <Table.Th style={{ textAlign: 'right' }}>
+            {t('persons.table.works', 'Werke')}
+          </Table.Th>
         </Table.Tr>
       </Table.Thead>
       <Table.Tbody>
         {persons.map(person => (
-          <Table.Tr key={person.id} style={{ cursor: 'pointer' }}>
-            <Table.Td>
+          <Table.Tr key={person.id}>
+            <Table.Td style={{ cursor: 'pointer' }}>
               <Link
                 href={`/${locale}/persons/${person.id}`}
                 style={{
@@ -43,6 +46,11 @@ export function PersonsTable({ persons }: PersonsTableProps) {
                   )}
                 </Stack>
               </Link>
+            </Table.Td>
+            <Table.Td style={{ textAlign: 'right', verticalAlign: 'middle' }}>
+              <Text size="sm" c="dimmed">
+                {person.artworksRef?.totalSizeLnu || 0}
+              </Text>
             </Table.Td>
           </Table.Tr>
         ))}
