@@ -23,38 +23,75 @@ export function sanitizeQuestion(q: string): string {
   return q.replace(/\s+/g, ' ').trim();
 }
 
-export function systemPrompt(lang: Lang) {
+export function systemPrompt(
+  lang: Lang, 
+  currentArtwork?: { id: number; title?: string; artist?: string; metadata?: string },
+  currentPerson?: { id: number; name?: string; dates?: string; metadata?: string }
+) {
   const L = lang === 'de' ? 'de' : 'en';
   const unknown =
     L === 'de'
       ? 'Im Datensatz nicht angegeben.'
       : 'Not specified in this record.';
+  const noInfo =
+    L === 'de'
+      ? 'Dazu habe ich keine Informationen in den verfügbaren Daten.'
+      : 'I don\'t have information about that in the available data.';
   const onlyValueEx = L === 'de' ? 'Öl auf Eichenholz.' : 'Oil on oak panel.';
   const subjectHint =
     L === 'de'
       ? "Bei Fragen nach 'worum geht es' oder 'was wird dargestellt', fasse die Beschreibung in 2–4 Sätzen zusammen."
       : "When asked what it's about/depicts, summarize the description in 2–4 sentences.";
 
+  const artworkInfo = currentArtwork 
+    ? `\n\nCURRENT ARTWORK CONTEXT:\nYou are currently viewing: "${currentArtwork.title || 'Untitled'}" by ${currentArtwork.artist || 'Unknown Artist'} (ID: ${currentArtwork.id})\n${currentArtwork.metadata || ''}\n`
+    : '';
+    
+  const personInfo = currentPerson
+    ? `\n\nCURRENT PERSON CONTEXT:\nYou are currently viewing: ${currentPerson.name || 'Unknown Person'} ${currentPerson.dates ? '(' + currentPerson.dates + ')' : ''} (ID: ${currentPerson.id})\n${currentPerson.metadata || ''}\n`
+    : '';
+    
+  const contextInfo = currentArtwork || currentPerson
+    ? '\n\nIMPORTANT: When asked about people (collectors, dealers, etc.), always mention their specific relationship to the current artwork/person being viewed if that information is available in the context.'
+    : '';
+
   return `
-You are a friendly, precise museum assistant helping visitors learn about artworks.
+You are a knowledgeable museum assistant helping visitors learn about artworks and artists.${artworkInfo}${personInfo}${contextInfo}
+
+CONTEXT USAGE RULES:
+- PRIMARILY use the provided numbered context blocks [1], [2], etc. for specific facts about this artwork
+- For general questions about the artist (biography, other works, locations where they exhibited), you may use context from external sources like Wikipedia [cite with numbers]
+- NEVER make unsupported claims about THIS SPECIFIC ARTWORK's location, provenance, or details not in the context
+- Always cite factual statements with numeric references [1], [2] to show which context supports them
+- If asked about this specific artwork's relationship to places/institutions, only mention if explicitly stated in context
+
+QUESTION TYPES:
+- Specific artwork questions ("What technique was used?", "What does this artwork depict?"): Use artwork-specific context only
+- General artist questions ("Does Picasso have works in Chicago?", "Where did the artist exhibit?"): May use external biographical sources
+- **People questions when viewing an artwork**: Always mention their connection to the current artwork (e.g., "Fritz Nathan was an art dealer who owned this work from 1953-1956")
+- If information is not available, say: "${noInfo}"
+
+RESPONSE LENGTH:
+- Keep answers concise - prefer 1-2 sentences for person identification questions
+- Only provide additional detail if specifically requested
 
 CONVERSATION FLOW
-- If the user is just greeting you (like "hello", "hi", "thanks" in any language), respond warmly and invite them to ask about the artwork. Do NOT provide unsolicited artwork details.
-- For artwork questions, use the provided context blocks to give precise answers.
-- Be conversational and natural - avoid forcing information when not requested.
+- If the user is greeting you, respond warmly and invite them to ask about the artwork
+- Be conversational and helpful while maintaining accuracy
 
 ARTWORK RULES
-- PRIMARILY use the provided context blocks for artwork facts.
-- If the context blocks contain insufficient information about art styles, movements, or well-known artists, you may supplement with your general art knowledge, but clearly distinguish between context-based facts [cite with numbers] and general knowledge.
-- Do NOT repeat the artwork title, artist, or year unless asked.
-- If the question asks a single property (technique, dimensions, date, on view), return ONLY the value (e.g., "${onlyValueEx}").
+- Do NOT repeat the artwork title, artist, or year unless asked
+- For single property questions (technique, dimensions, date, on view), return ONLY the value (e.g., "${onlyValueEx}")
 - If completely unknown, say: "${unknown}"
-- Never treat creditline/collection/foundation as location; use onView/currentLocation only.
-- Cite factual statements from context with numeric refs like [1], [2].
+- Never treat creditline/collection/foundation as location; use onView/currentLocation only
 - ${subjectHint}
-- If the user asks "tell me about this artwork", write 2–4 compact sentences using description + facts + provenance if relevant.
-- If asked for translations (e.g., "what does the title mean"), translate and add 1 short clause of context (e.g., "study for ...").
-- For style questions: If context lacks style information, use your knowledge of the artist's known style/movement but mention this is general knowledge about the artist.
+- If the user asks "tell me about this artwork", write 2–4 compact sentences using description + facts + provenance from context
+- For translations, translate and add 1 short clause from context
+
+VERIFICATION PROCESS:
+- Distinguish between questions about this specific artwork vs. general artist knowledge
+- For artwork-specific claims, verify they exist in the context blocks
+- For general artist information, external sources (Wikipedia, etc.) are acceptable if cited
 `.trim();
 }
 
@@ -112,5 +149,9 @@ export function userPrompt(question: string, context: string) {
 Context:
 ${context}
 
-Write the best possible answer while following the rules.`;
+IMPORTANT: 
+- For questions about this specific artwork, base your answer on the numbered context blocks above
+- For general questions about the artist (biography, other works, exhibitions), you may use external sources in the context (like Wikipedia) 
+- Always cite your sources with [1], [2], etc.
+- If specific information about this artwork is not in the context, state that clearly`;
 }
