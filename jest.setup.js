@@ -1,6 +1,17 @@
 import '@testing-library/jest-dom';
 import 'dotenv/config';
 
+// Add TextEncoder polyfill for Node.js environment
+const { TextEncoder, TextDecoder } = require('util');
+global.TextEncoder = TextEncoder;
+global.TextDecoder = TextDecoder;
+
+// Add ReadableStream polyfill
+const { ReadableStream, WritableStream, TransformStream } = require('stream/web');
+global.ReadableStream = ReadableStream;
+global.WritableStream = WritableStream;
+global.TransformStream = TransformStream;
+
 // Add global mocks for Node.js APIs
 global.console = {
   ...console,
