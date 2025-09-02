@@ -12,6 +12,7 @@ export interface ChunkDoc {
   yearFrom?: string;
   onView?: boolean;
   personSort?: string;
+  personIds?: number[];
   categories?: string[];
   systematics?: string[];
   section?:
