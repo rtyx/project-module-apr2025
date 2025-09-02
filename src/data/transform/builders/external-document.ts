@@ -4,6 +4,8 @@
 
 import { scriptLogger } from '@/app/lib/logger';
 import type { Lang } from '@/src/rag/types';
+import { CheerioWebBaseLoader } from '@langchain/community/document_loaders/web/cheerio';
+import { HtmlToTextTransformer } from '@langchain/community/document_transformers/html_to_text';
 import { Document } from 'langchain/document';
 import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
 import { DOC_BUILD_CONFIG } from '../../config';
@@ -34,11 +36,12 @@ export interface DocumentExtractor {
 }
 
 /**
- * Wikipedia extractor using Wikipedia API with improved error handling
+ * Wikipedia extractor using LangChain's CheerioWebBaseLoader for robust HTML parsing
  */
 export class WikipediaExtractor implements DocumentExtractor {
   private readonly rateLimiter = new Map<string, number>();
   private readonly RATE_LIMIT_MS = 1000; // 1 second between requests
+  private readonly htmlToTextTransformer = new HtmlToTextTransformer();
 
   canHandle(url: string): boolean {
     try {
@@ -54,33 +57,44 @@ export class WikipediaExtractor implements DocumentExtractor {
       // Rate limiting
       await this.enforceRateLimit(url);
 
-      const title = this.extractPageTitle(url);
-      if (!title) {
-        scriptLogger.warn(`Could not extract page title from URL: ${url}`);
-        return null;
-      }
+      scriptLogger.debug(`Extracting Wikipedia content from: ${url}`);
 
-      scriptLogger.debug(`Extracting Wikipedia content for title: "${title}"`);
-
-      // Use Wikipedia API for full page content
-      const apiUrl = `https://${lang}.wikipedia.org/api/rest_v1/page/html/${encodeURIComponent(title)}`;
-      
-      const response = await fetch(apiUrl, {
+      // Use LangChain's CheerioWebBaseLoader for robust HTML parsing
+      const loader = new CheerioWebBaseLoader(url, {
+        selector: 'main, .mw-content-ltr, .mw-parser-output', // Focus on main content
+        timeout: 10000, // 10 second timeout
         headers: {
           'User-Agent': 'RAG-Pipeline/1.0 (educational use)',
-          'Accept': 'text/html',
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          'Accept-Language': lang === 'de' ? 'de-DE,de;q=0.9,en;q=0.8' : 'en-US,en;q=0.9',
         },
       });
 
-      if (!response.ok) {
-        scriptLogger.warn(`Wikipedia API failed for ${title}: ${response.status} - URL: ${apiUrl}`);
+      // Load the document
+      const docs = await loader.load();
+      
+      if (!docs || docs.length === 0) {
+        scriptLogger.warn(`No content loaded from Wikipedia URL: ${url}`);
         return null;
       }
 
-      const htmlContent = await response.text();
+      // Convert HTML to clean text using LangChain's transformer
+      const textDocs = await this.htmlToTextTransformer.transformDocuments(docs);
       
-      // Extract clean text content from HTML
-      return this.extractTextFromHtml(htmlContent);
+      if (!textDocs || textDocs.length === 0) {
+        scriptLogger.warn(`No text extracted from Wikipedia HTML: ${url}`);
+        return null;
+      }
+
+      // Combine all text content
+      const extractedText = textDocs.map(doc => doc.pageContent).join('\n\n');
+      
+      // Clean up Wikipedia-specific navigation elements
+      const cleanedText = this.cleanWikipediaText(extractedText);
+      
+      scriptLogger.debug(`Wikipedia extraction result for ${url}: extracted length=${cleanedText.length}`);
+      
+      return cleanedText;
     } catch (error) {
       scriptLogger.error(`Wikipedia extraction failed for ${url}: ${String(error)}`);
       return null;
@@ -100,40 +114,7 @@ export class WikipediaExtractor implements DocumentExtractor {
     this.rateLimiter.set(domain, Date.now());
   }
 
-  private extractPageTitle(url: string): string | null {
-    try {
-      const urlObj = new URL(url);
-      const pathSegments = urlObj.pathname.split('/');
-      const wikiIndex = pathSegments.findIndex(segment => segment === 'wiki');
-      
-      if (wikiIndex !== -1 && wikiIndex + 1 < pathSegments.length) {
-        return decodeURIComponent(pathSegments[wikiIndex + 1]);
-      }
-      
-      return null;
-    } catch {
-      return null;
-    }
-  }
-
-  private extractTextFromHtml(html: string): string {
-    // Remove HTML tags and extract meaningful content
-    let text = html
-      // Remove script and style tags
-      .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
-      .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
-      // Remove HTML tags
-      .replace(/<[^>]+>/g, ' ')
-      // Remove extra whitespace
-      .replace(/\s+/g, ' ')
-      // Remove special characters and entities
-      .replace(/&[a-zA-Z]+;/g, ' ')
-      .replace(/&[#\d]+;/g, ' ')
-      // Clean up multiple spaces and newlines
-      .replace(/\n\s*\n/g, '\n')
-      .replace(/\s+/g, ' ')
-      .trim();
-
+  private cleanWikipediaText(text: string): string {
     // Remove common Wikipedia navigation elements and metadata
     const lines = text.split('\n').filter(line => {
       const trimmed = line.trim();
@@ -157,17 +138,23 @@ export class WikipediaExtractor implements DocumentExtractor {
              !trimmed.includes('Wikidata item') &&
              !trimmed.includes('Wikidata-Element') &&
              !trimmed.includes('Cite this page') &&
-             !trimmed.includes('Diese Seite zitieren');
+             !trimmed.includes('Diese Seite zitieren') &&
+             !trimmed.includes('Jump to navigation') &&
+             !trimmed.includes('Jump to search') &&
+             !trimmed.includes('Zur Navigation springen') &&
+             !trimmed.includes('Zur Suche springen');
     });
 
-    return lines.join('\n');
+    return lines.join('\n').trim();
   }
 }
 
 /**
- * General web page extractor using fetch and basic HTML parsing
+ * General web page extractor using LangChain's CheerioWebBaseLoader
  */
 export class WebPageExtractor implements DocumentExtractor {
+  private readonly htmlToTextTransformer = new HtmlToTextTransformer();
+
   canHandle(url: string): boolean {
     try {
       const urlObj = new URL(url);
@@ -183,7 +170,10 @@ export class WebPageExtractor implements DocumentExtractor {
     try {
       scriptLogger.debug(`Extracting web page content from: ${url}`);
 
-      const response = await fetch(url, {
+      // Use LangChain's CheerioWebBaseLoader for robust HTML parsing
+      const loader = new CheerioWebBaseLoader(url, {
+        selector: 'main, article, .content, .post-content, .entry-content', // Focus on main content
+        timeout: 10000, // 10 second timeout
         headers: {
           'User-Agent': 'RAG-Pipeline/1.0 (educational use)',
           'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
@@ -191,38 +181,32 @@ export class WebPageExtractor implements DocumentExtractor {
         },
       });
 
-      if (!response.ok) {
-        scriptLogger.warn(`Failed to fetch URL: ${url} - Status: ${response.status}`);
+      // Load the document
+      const docs = await loader.load();
+      
+      if (!docs || docs.length === 0) {
+        scriptLogger.warn(`No content loaded from URL: ${url}`);
         return null;
       }
 
-      const htmlContent = await response.text();
-      return this.extractTextFromHtml(htmlContent);
+      // Convert HTML to clean text using LangChain's transformer
+      const textDocs = await this.htmlToTextTransformer.transformDocuments(docs);
+      
+      if (!textDocs || textDocs.length === 0) {
+        scriptLogger.warn(`No text extracted from HTML: ${url}`);
+        return null;
+      }
+
+      // Combine all text content
+      const extractedText = textDocs.map(doc => doc.pageContent).join('\n\n');
+      
+      scriptLogger.debug(`Web page extraction result for ${url}: extracted length=${extractedText.length}`);
+      
+      return extractedText.trim();
     } catch (error) {
       scriptLogger.error(`Web page extraction failed for ${url}: ${String(error)}`);
       return null;
     }
-  }
-
-  private extractTextFromHtml(html: string): string {
-    // Basic HTML to text conversion
-    let text = html
-      // Remove script and style tags
-      .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
-      .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
-      // Remove HTML tags
-      .replace(/<[^>]+>/g, ' ')
-      // Remove extra whitespace
-      .replace(/\s+/g, ' ')
-      // Remove special characters and entities
-      .replace(/&[a-zA-Z]+;/g, ' ')
-      .replace(/&[#\d]+;/g, ' ')
-      // Clean up multiple spaces and newlines
-      .replace(/\n\s*\n/g, '\n')
-      .replace(/\s+/g, ' ')
-      .trim();
-
-    return text;
   }
 }
 
