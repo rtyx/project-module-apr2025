@@ -161,9 +161,7 @@ export async function handleNonRAGQuery(
 }
 
 export function pickLang(req: NextRequest, bodyLang?: Lang): Lang {
-  if (bodyLang === 'de' || bodyLang === 'en') return bodyLang;
-  const accept = req.headers.get('accept-language') || '';
-  return /^de\b/i.test(accept) ? 'de' : 'en';
+  return bodyLang === 'de' || bodyLang === 'en' ? bodyLang : 'en';
 }
 
 /**

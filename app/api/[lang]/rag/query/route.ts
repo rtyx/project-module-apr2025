@@ -1,8 +1,8 @@
-import 'dotenv/config';
-import { NextRequest } from 'next/server';
 import { OpenAIEmbeddings } from '@/src/rag/embeddings';
 import { knnSearch, lexicalSearch, rrfMerge } from '@/src/rag/stores/es';
 import type { QueryRequest } from '@/src/rag/types';
+import 'dotenv/config';
+import { NextRequest } from 'next/server';
 
 export const runtime = 'nodejs';
 
@@ -25,11 +25,8 @@ export async function POST(req: NextRequest) {
     const k = coerceInt(body?.k, 8, 1, 20);
     const filters = (body?.filters ?? {}) as Record<string, any>;
 
-    // determine lang
-    const accept = req.headers.get('accept-language') || '';
-    const headerLang = /^de\b/i.test(accept) ? 'de' : 'en';
-    const lang =
-      body?.lang === 'de' || body?.lang === 'en' ? body.lang : headerLang;
+    // Use provided language or default to English
+    const lang = body?.lang === 'de' || body?.lang === 'en' ? body.lang : 'en';
 
     // inject default language if caller didn't specify one
     if (!filters.lang) filters.lang = lang;

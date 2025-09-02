@@ -1,14 +1,12 @@
-import 'dotenv/config';
-import { NextRequest } from 'next/server';
 import { answerRag } from '@/src/rag';
 import type { Lang } from '@/src/rag/types';
+import 'dotenv/config';
+import { NextRequest } from 'next/server';
 
 export const runtime = 'nodejs';
 
 function pickLang(req: NextRequest, bodyLang?: Lang): Lang {
-  if (bodyLang === 'de' || bodyLang === 'en') return bodyLang;
-  const accept = req.headers.get('accept-language') || '';
-  return /^de\b/i.test(accept) ? 'de' : 'en';
+  return bodyLang === 'de' || bodyLang === 'en' ? bodyLang : 'en';
 }
 
 export async function POST(req: NextRequest) {

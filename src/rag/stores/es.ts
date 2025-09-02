@@ -434,7 +434,7 @@ export async function lexicalSearch(
                 term: {
                   'section.keyword': {
                     value: 'provenance',
-                    boost: 0.3, // Lower weight for provenance sections
+                    boost: 1.0,
                   },
                 },
               },

@@ -5,8 +5,7 @@ import type { Lang } from '@/src/rag/types';
 import { NextRequest } from 'next/server';
 import {
     classifyQuery,
-    handleNonRAGQuery,
-    pickLang
+    handleNonRAGQuery
 } from './shared';
 
 export interface RAGContext {
@@ -43,7 +42,7 @@ export async function handleRAGRequest(
       });
     }
 
-    const lang = pickLang(req, body?.lang);
+    const lang = body?.lang === 'de' || body?.lang === 'en' ? body.lang : 'en';
     const history = (body?.history || []) as Array<{ role: 'user' | 'assistant'; content: string }>;
 
     // Classify query to determine if RAG is needed

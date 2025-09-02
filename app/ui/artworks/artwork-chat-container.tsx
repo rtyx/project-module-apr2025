@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { buildApiUrl } from '@/app/lib/utils/api-url';
 import { useState } from 'react';
 import { ArtworkComposer } from './artwork-composer';
@@ -14,58 +15,7 @@ interface ArtworkChatContainerProps {
   artworkTitle?: string;
 }
 
-// Simple language detection cache to avoid repeated API calls
-const languageCache = new Map<string, 'en' | 'de' | null>();
 
-async function detectLanguage(text: string): Promise<'en' | 'de' | null> {
-  if (text.trim().length < 3) return null;
-
-  // Check cache first
-  const cacheKey = text.trim().toLowerCase();
-  if (languageCache.has(cacheKey)) {
-    return languageCache.get(cacheKey)!;
-  }
-
-  // Simple heuristic-based detection for common patterns
-  const trimmedText = text.trim().toLowerCase();
-  const germanWords = ['der', 'die', 'das', 'und', 'ist', 'mit', 'von', 'zu', 'auf', 'für', 'an', 'in', 'den', 'dem', 'des', 'eine', 'einen', 'einem', 'eines'];
-  const englishWords = ['the', 'and', 'is', 'with', 'from', 'to', 'on', 'for', 'in', 'a', 'an', 'this', 'that', 'what', 'how', 'when', 'where', 'why'];
-  
-  const germanCount = germanWords.filter(word => trimmedText.includes(word)).length;
-  const englishCount = englishWords.filter(word => trimmedText.includes(word)).length;
-  
-  // If we have a clear winner from heuristics, use it
-  if (germanCount > englishCount && germanCount > 0) {
-    languageCache.set(cacheKey, 'de');
-    return 'de';
-  } else if (englishCount > germanCount && englishCount > 0) {
-    languageCache.set(cacheKey, 'en');
-    return 'en';
-  }
-
-  // Fallback to API for ambiguous cases
-  try {
-    const response = await fetch('/api/detect-language', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text }),
-    });
-
-    if (response.ok) {
-      const result = await response.json();
-      const detected = result.language === 'de' || result.language === 'en'
-        ? result.language
-        : null;
-      languageCache.set(cacheKey, detected);
-      return detected;
-    }
-  } catch (error) {
-    console.warn('Language detection API failed');
-  }
-
-  languageCache.set(cacheKey, null);
-  return null;
-}
 
 export function ArtworkChatContainer({
   artworkId,
@@ -74,16 +24,7 @@ export function ArtworkChatContainer({
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isChatLoading, setIsChatLoading] = useState(false);
   const [loadingStage, setLoadingStage] = useState<string>('');
-  const [conversationLang, setConversationLang] = useState<'en' | 'de'>(() => {
-    // Extract initial locale from pathname like /de/artworks/123 or /en/artworks/123
-    if (typeof window !== 'undefined') {
-      const pathSegments =
-        window.location.pathname?.split('/').filter(Boolean) || [];
-      const locale = pathSegments[0];
-      return locale === 'de' || locale === 'en' ? locale : 'de';
-    }
-    return 'de';
-  });
+  const { locale } = useTranslations();
 
   const turns: Turn[] = [
     ...messages.map(msg => ({
@@ -119,14 +60,8 @@ export function ArtworkChatContainer({
     setIsChatLoading(true);
     setLoadingStage('Processing your question...');
 
-    // Detect language from user input (non-blocking)
-    const detectedLang = await detectLanguage(content);
-    const currentLang = detectedLang || conversationLang;
-
-    // Update conversation language if needed
-    if (detectedLang && detectedLang !== conversationLang) {
-      setConversationLang(detectedLang);
-    }
+    // Use the current locale from the URL
+    const currentLang = locale;
 
     setLoadingStage('Searching for relevant information...');
 
