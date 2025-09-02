@@ -8,6 +8,7 @@ import type { Person } from '@/app/types/person';
 
 // Import test fixtures
 import person1Fixture from './fixtures/persons/raw-minimal-person-1.json';
+import person10Fixture from './fixtures/persons/raw-minimal-person-10.json';
 import person2Fixture from './fixtures/persons/raw-minimal-person-2.json';
 import person3Fixture from './fixtures/persons/raw-minimal-person-3.json';
 import person4Fixture from './fixtures/persons/raw-minimal-person-4.json';
@@ -16,13 +17,12 @@ import person6Fixture from './fixtures/persons/raw-minimal-person-6.json';
 import person7Fixture from './fixtures/persons/raw-minimal-person-7.json';
 import person8Fixture from './fixtures/persons/raw-minimal-person-8.json';
 import person9Fixture from './fixtures/persons/raw-minimal-person-9.json';
-import person10Fixture from './fixtures/persons/raw-minimal-person-10.json';
 
 // Import transformed fixtures for integration tests
+import { RawPersonData } from "@/mongodb/types/person";
 import transformedPerson1 from './fixtures/persons/transformed-minimal-person-1.json';
 import transformedPerson2 from './fixtures/persons/transformed-minimal-person-2.json';
 import transformedPerson6 from './fixtures/persons/transformed-minimal-person-6.json';
-import { RawPersonData } from "@/mongodb/types/person";
 
 const personFixtures = [
   person1Fixture,
