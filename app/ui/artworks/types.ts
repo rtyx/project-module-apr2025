@@ -1,11 +1,15 @@
 export interface Citation {
   n: number;
   id: string;
-  type: 'artwork' | 'person';
+  type: 'artwork' | 'person' | 'external';
   sourceId: number;
   lang: 'en' | 'de';
   title?: string;
   score?: number;
+  // External document specific fields
+  sourceType?: 'wikipedia' | 'gnd' | 'ulan' | 'other';
+  sourceUrl?: string;
+  extractedAt?: Date;
 }
 
 export interface ChatMessage {
