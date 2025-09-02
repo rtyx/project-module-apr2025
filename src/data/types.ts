@@ -64,24 +64,56 @@ export interface ProvenanceResult {
 /**
  * All sections extracted from an artwork for document chunking.
  * Each section represents a different aspect of the artwork information.
+ * 
+ * Refactored to provide more granular, semantically coherent chunks:
+ * - Facts are split into physical, identifiers, collection, and classification
+ * - Provenance is split into timeline and status
+ * - Literature provides both individual entries and consolidated overview
  */
 export interface ArtworkSections {
   /** Artwork description and additional title information */
   description: string;
-  /** Technical facts: medium, dimensions, dates, etc. */
-  facts: string;
-  /** Provenance/ownership history text */
-  provenance?: string;
+  
+  // Refactored facts sections - more granular and semantically coherent
+  /** Physical characteristics: date, material, dimensions, inscriptions */
+  factsPhysical?: string;
+  /** Identifiers: object numbers, inventory numbers, encoded IDs */
+  factsIdentifiers?: string;
+  /** Collection info: creditline, location, work counts */
+  factsCollection?: string;
+  /** Classification: style, subject, type, place descriptors */
+  factsClassification?: string;
+  
+  // Refactored provenance sections
+  /** Historical ownership timeline with names and dates */
+  provenanceTimeline?: string;
+  /** Curatorial status, review notes, provenance category */
+  provenanceStatus?: string;
   /** Entities extracted from provenance text */
   provEntities?: string[];
-  /** Literature and bibliography */
+  
+  // Literature sections
+  /** Individual literature entries (for individual chunking) */
   literature?: string;
+  /** Consolidated literature overview (all entries joined) */
+  literatureAll?: string;
+  
   /** Content description: artistic style, keywords, subjects */
   contentDescription?: string;
   /** Current location and exhibition information */
   currentLocation?: string;
   /** Object group and related artworks */
   objectGroup?: string;
+  
+  // Additional metadata fields (from previous refactoring)
+  /** List of all provenance sources */
+  provenanceSources?: string[];
+  /** Combined inventoryNumber, encodedId, otherNumber */
+  identifiers?: string;
+  /** Summary of artist(s) from personRef/personMultipleRef */
+  people?: string;
+  /** Photocredit + internetVoc.label + usage flag */
+  mediaRights?: string;
 }
 
 /**
@@ -168,3 +200,4 @@ export type { ChunkDoc, Lang, SourceType } from '../rag/types';
 
 export type { RawArtworkData } from "@/mongodb/types/artwork";
 export type { RawPersonData } from "@/mongodb/types/person";
+

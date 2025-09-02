@@ -12,9 +12,9 @@ import { artworkLogger } from '@/app/lib/logger';
 import { Document } from 'langchain/document';
 import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
 import type { Artwork } from '../../../../app/types/artwork';
-import { buildArtworkSections } from './artwork-section';
 import { DOC_BUILD_CONFIG, SECTION_BOOST_CONFIG } from '../../config';
 import type { InternalChunkDoc } from '../../types';
+import { buildArtworkSections } from './artwork-section';
 
 // ============================================================================
 // Global Text Splitter Configuration
@@ -199,30 +199,78 @@ export async function buildArtworkDocument(artwork: Artwork): Promise<InternalCh
       chunks.push(...descriptionChunks);
     }
 
-    // Create facts chunks using LangChain splitter
-    if (sections.facts) {
-      const factsChunks = await createTextChunks(
-        sections.facts,
-        'facts',
+    // Create granular facts chunks using LangChain splitter
+    if (sections.factsPhysical) {
+      const factsPhysicalChunks = await createTextChunks(
+        sections.factsPhysical,
+        'facts-physical',
         artwork.id.toString(),
         artwork.objectNumber,
         undefined,
         DOC_BUILD_CONFIG.PRIORITIES.CONTENT
       );
-      chunks.push(...factsChunks);
+      chunks.push(...factsPhysicalChunks);
     }
 
-    // Create provenance chunks using LangChain splitter
-    if (sections.provenance) {
-      const provenanceChunks = await createTextChunks(
-        sections.provenance,
-        'provenance',
+    if (sections.factsIdentifiers) {
+      const factsIdentifiersChunks = await createTextChunks(
+        sections.factsIdentifiers,
+        'facts-identifiers',
+        artwork.id.toString(),
+        artwork.objectNumber,
+        undefined,
+        DOC_BUILD_CONFIG.PRIORITIES.CONTENT
+      );
+      chunks.push(...factsIdentifiersChunks);
+    }
+
+    if (sections.factsCollection) {
+      const factsCollectionChunks = await createTextChunks(
+        sections.factsCollection,
+        'facts-collection',
+        artwork.id.toString(),
+        artwork.objectNumber,
+        undefined,
+        DOC_BUILD_CONFIG.PRIORITIES.CONTENT
+      );
+      chunks.push(...factsCollectionChunks);
+    }
+
+    if (sections.factsClassification) {
+      const factsClassificationChunks = await createTextChunks(
+        sections.factsClassification,
+        'facts-classification',
+        artwork.id.toString(),
+        artwork.objectNumber,
+        undefined,
+        DOC_BUILD_CONFIG.PRIORITIES.CONTENT
+      );
+      chunks.push(...factsClassificationChunks);
+    }
+
+    // Create granular provenance chunks using LangChain splitter
+    if (sections.provenanceTimeline) {
+      const provenanceTimelineChunks = await createTextChunks(
+        sections.provenanceTimeline,
+        'provenance-timeline',
         artwork.id.toString(),
         artwork.objectNumber,
         sections.provEntities,
         DOC_BUILD_CONFIG.PRIORITIES.PROVENANCE
       );
-      chunks.push(...provenanceChunks);
+      chunks.push(...provenanceTimelineChunks);
+    }
+
+    if (sections.provenanceStatus) {
+      const provenanceStatusChunks = await createTextChunks(
+        sections.provenanceStatus,
+        'provenance-status',
+        artwork.id.toString(),
+        artwork.objectNumber,
+        undefined,
+        DOC_BUILD_CONFIG.PRIORITIES.PROVENANCE
+      );
+      chunks.push(...provenanceStatusChunks);
     }
 
     // Create provenance actors chunk
@@ -247,6 +295,19 @@ export async function buildArtworkDocument(artwork: Artwork): Promise<InternalCh
         DOC_BUILD_CONFIG.PRIORITIES.CONTENT
       );
       chunks.push(...literatureChunks);
+    }
+
+    // Create consolidated literature overview chunk
+    if (sections.literatureAll) {
+      const literatureAllChunks = await createTextChunks(
+        sections.literatureAll,
+        'literature-all',
+        artwork.id.toString(),
+        artwork.objectNumber,
+        undefined,
+        DOC_BUILD_CONFIG.PRIORITIES.CONTENT
+      );
+      chunks.push(...literatureAllChunks);
     }
 
     // Create content description chunks using LangChain splitter
@@ -310,7 +371,7 @@ export async function buildArtworkDocument(artwork: Artwork): Promise<InternalCh
     return chunks;
   } catch (error) {
     artworkLogger.error(
-      { error: (error as Error).message, artworkId: artwork.id },
+      { error: (error as Error).message, artworkId: artwork?.id },
       'Document building failed'
     );
     return [];

@@ -29,11 +29,17 @@ export function buildArtworkSections(
 
     const description = buildDescription(artwork);
 
-    const facts = buildFacts(artwork);
+    // Build granular facts sections
+    const factsPhysical = buildFactsPhysical(artwork);
+    const factsIdentifiers = buildFactsIdentifiers(artwork);
+    const factsCollection = buildFactsCollection(artwork);
+    const factsClassification = buildFactsClassification(artwork);
 
-    const { provenance, entities } = buildProvenance(artwork);
+    // Build granular provenance sections
+    const { provenanceTimeline, provenanceStatus, entities } = buildProvenanceSections(artwork);
 
-    const literature = buildLiterature(artwork);
+    // Build literature sections
+    const { literature, literatureAll } = buildLiteratureSections(artwork);
 
     const contentDescription = buildContentDescription(artwork);
 
@@ -41,15 +47,30 @@ export function buildArtworkSections(
 
     const objectGroup = buildObjectGroup(artwork);
 
+    // Additional metadata fields (from previous refactoring)
+    const provenanceSources = buildProvenanceSources(artwork);
+    const identifiers = buildIdentifiers(artwork);
+    const people = buildPeople(artwork);
+    const mediaRights = buildMediaRights(artwork);
+
     const sections: ArtworkSections = {
       description,
-      facts,
-      provenance,
+      factsPhysical,
+      factsIdentifiers,
+      factsCollection,
+      factsClassification,
+      provenanceTimeline,
+      provenanceStatus,
       provEntities: entities,
       literature,
+      literatureAll,
       contentDescription,
       currentLocation,
       objectGroup,
+      provenanceSources,
+      identifiers,
+      people,
+      mediaRights,
     };
 
     return {
@@ -94,9 +115,9 @@ function buildDescription(artwork: Artwork): string {
 }
 
 /**
- * Builds facts section from technical fields.
+ * Builds physical characteristics section: date, material, dimensions, inscriptions.
  */
-function buildFacts(artwork: Artwork): string {
+function buildFactsPhysical(artwork: Artwork): string | undefined {
   const facts: string[] = [];
 
   if (artwork.date) {
@@ -111,69 +132,112 @@ function buildFacts(artwork: Artwork): string {
     facts.push(`Dimensions: ${artwork.dimensions}`);
   }
 
-  if (artwork.creditline) {
-    facts.push(`Credit: ${artwork.creditline}`);
-  }
-
-  if (artwork.objectNumber) {
-    facts.push(`Object number: ${artwork.objectNumber}`);
-  }
-
   if (artwork.inscription) {
     facts.push(`Inscription: ${artwork.inscription}`);
   }
 
+  return facts.length > 0 ? facts.join('. ') : undefined;
+}
+
+/**
+ * Builds identifiers section: object numbers, inventory numbers, encoded IDs.
+ */
+function buildFactsIdentifiers(artwork: Artwork): string | undefined {
+  const identifiers: string[] = [];
+
+  if (artwork.objectNumber) {
+    identifiers.push(`Object number: ${artwork.objectNumber}`);
+  }
+
+  if (artwork.inventoryNumber) {
+    identifiers.push(`Inventory number: ${artwork.inventoryNumber}`);
+  }
+
+  if (artwork.encodedId) {
+    identifiers.push(`Encoded ID: ${artwork.encodedId}`);
+  }
+
+  if (artwork.otherNumber) {
+    identifiers.push(`Other number: ${artwork.otherNumber}`);
+  }
+
+  return identifiers.length > 0 ? identifiers.join('. ') : undefined;
+}
+
+/**
+ * Builds collection information section: creditline, location, work counts.
+ */
+function buildFactsCollection(artwork: Artwork): string | undefined {
+  const collection: string[] = [];
+
+  if (artwork.creditline) {
+    collection.push(`Credit: ${artwork.creditline}`);
+  }
+
   if (artwork.currentLocation?.location) {
-    facts.push(`Location: ${artwork.currentLocation.location}`);
+    collection.push(`Location: ${artwork.currentLocation.location}`);
   }
 
   if (artwork.personWorksCount) {
-    facts.push(`Collection info: ${artwork.personWorksCount}`);
+    collection.push(`Collection info: ${artwork.personWorksCount}`);
   }
 
   if (artwork.objectWorksCount) {
-    facts.push(`Object works: ${artwork.objectWorksCount}`);
+    collection.push(`Object works: ${artwork.objectWorksCount}`);
   }
+
+  return collection.length > 0 ? collection.join('. ') : undefined;
+}
+
+/**
+ * Builds classification section: style, subject, type, place descriptors.
+ */
+function buildFactsClassification(artwork: Artwork): string | undefined {
+  const classification: string[] = [];
 
   // Add all content description data
   if (artwork.contentDescription && artwork.contentDescription.length > 0) {
     artwork.contentDescription.forEach(desc => {
       if (desc.artisticCurrencVoc?.label) {
-        facts.push(`Style: ${desc.artisticCurrencVoc.label}`);
+        classification.push(`Style: ${desc.artisticCurrencVoc.label}`);
       }
       if (desc.keyWordVoc?.label) {
-        facts.push(`Subject: ${desc.keyWordVoc.label}`);
+        classification.push(`Subject: ${desc.keyWordVoc.label}`);
       }
       if (desc.placeGNDVoc?.label) {
-        facts.push(`Place: ${desc.placeGNDVoc.label}`);
+        classification.push(`Place: ${desc.placeGNDVoc.label}`);
       }
       if (desc.person && desc.person.trim()) {
-        facts.push(`Person depicted: ${desc.person.trim()}`);
+        classification.push(`Person depicted: ${desc.person.trim()}`);
       }
       if (desc.typeVoc?.label) {
-        facts.push(`Type: ${desc.typeVoc.label}`);
+        classification.push(`Type: ${desc.typeVoc.label}`);
       }
     });
   }
 
-  return facts.join('. ');
+  return classification.length > 0 ? classification.join('. ') : undefined;
 }
 
 /**
- * Builds provenance section and extracts entities.
+ * Builds granular provenance sections: timeline and status, plus extracts entities.
  */
-function buildProvenance(artwork: Artwork): {
-  provenance?: string;
+function buildProvenanceSections(artwork: Artwork): {
+  provenanceTimeline?: string;
+  provenanceStatus?: string;
   entities?: string[];
 } {
-  const provenanceParts: string[] = [];
+  const timelineParts: string[] = [];
+  const statusParts: string[] = [];
   const entities: string[] = [];
 
+  // Build timeline from ownership data
   if (artwork.ownership && artwork.ownership.length > 0) {
     artwork.ownership.forEach(owner => {
       if (owner.provenance) {
-        provenanceParts.push(owner.provenance);
+        timelineParts.push(owner.provenance);
 
+        // Extract entity names from provenance text
         const nameMatches = owner.provenance.match(
           /\b[A-Z][a-z]+\s+[A-Z][a-z]+\b/g
         );
@@ -184,31 +248,62 @@ function buildProvenance(artwork: Artwork): {
     });
   }
 
+  // Build status from curatorial notes and placeholders
   if (artwork.provenanceWithoutDate) {
-    provenanceParts.push(artwork.provenanceWithoutDate);
+    statusParts.push(artwork.provenanceWithoutDate);
   }
 
   if (artwork.aboutProvenance) {
-    provenanceParts.push(artwork.aboutProvenance);
+    statusParts.push(artwork.aboutProvenance);
   }
 
-  const provenance =
-    provenanceParts.length > 0 ? provenanceParts.join('. ') : undefined;
-  const uniqueEntities =
-    entities.length > 0 ? [...new Set(entities)] : undefined;
+  // Add provenance category/status if available
+  if (artwork.ownershipStatus && artwork.ownershipStatus.length > 0) {
+    const firstStatus = artwork.ownershipStatus[0];
+    if (firstStatus.categoryVoc?.label) {
+      statusParts.push(`Status: ${firstStatus.categoryVoc.label}`);
+    }
+  }
 
-  return { provenance, entities: uniqueEntities };
+  if (artwork.provenanceCategory) {
+    statusParts.push(`Category: ${artwork.provenanceCategory}`);
+  }
+
+  const provenanceTimeline =
+    timelineParts.length > 0 ? timelineParts.join('. ') : undefined;
+  const provenanceStatus =
+    statusParts.length > 0 ? statusParts.join('. ') : undefined;
+  const uniqueEntities =
+    entities.length > 0 ? Array.from(new Set(entities)) : undefined;
+
+  return { 
+    provenanceTimeline, 
+    provenanceStatus, 
+    entities: uniqueEntities 
+  };
 }
 
 /**
- * Builds literature section from bibliography data.
+ * Builds literature sections: individual entries and consolidated overview.
  */
-function buildLiterature(artwork: Artwork): string | undefined {
+function buildLiteratureSections(artwork: Artwork): {
+  literature?: string;
+  literatureAll?: string;
+} {
   if (!artwork.literature) {
-    return undefined;
+    return { literature: undefined, literatureAll: undefined };
   }
 
-  return artwork.literature.trim();
+  const literatureText = artwork.literature.trim();
+  
+  // For individual chunking, we'll return the raw text
+  // The document builder will handle splitting it into individual entries
+  const literature = literatureText;
+  
+  // For consolidated overview, we'll create a summary
+  const literatureAll = `Literature and Bibliography: ${literatureText}`;
+
+  return { literature, literatureAll };
 }
 
 /**
@@ -273,4 +368,102 @@ function buildObjectGroup(artwork: Artwork): string | undefined {
 
   const count = artwork.objectGroupRef.items.length;
   return `Related artworks: ${count} items in object group`;
+}
+
+/**
+ * Builds provenance sources list from ownership data.
+ */
+function buildProvenanceSources(artwork: Artwork): string[] | undefined {
+  if (!artwork.ownership || artwork.ownership.length === 0) {
+    return undefined;
+  }
+
+  const sources = artwork.ownership
+    .map(owner => owner.source)
+    .filter((source): source is string => source !== null && source.trim() !== '');
+  
+  // Deduplicate sources
+  const uniqueSources = Array.from(new Set(sources));
+  
+  return uniqueSources.length > 0 ? uniqueSources : undefined;
+}
+
+/**
+ * Builds identifiers string from inventoryNumber, encodedId, and otherNumber.
+ */
+function buildIdentifiers(artwork: Artwork): string | undefined {
+  const identifiers: string[] = [];
+
+  if (artwork.inventoryNumber) {
+    identifiers.push(artwork.inventoryNumber);
+  }
+
+  if (artwork.encodedId) {
+    identifiers.push(artwork.encodedId);
+  }
+
+  if (artwork.otherNumber) {
+    identifiers.push(artwork.otherNumber);
+  }
+
+  return identifiers.length > 0 ? identifiers.join(', ') : undefined;
+}
+
+/**
+ * Builds people summary from personRef and personMultipleRef.
+ * Note: This creates a simplified summary since we don't have access to full person data here.
+ */
+function buildPeople(artwork: Artwork): string | undefined {
+  const people: string[] = [];
+
+  // Add personListLabel if available (this is already processed person data)
+  if (artwork.personListLabel) {
+    people.push(artwork.personListLabel);
+  }
+
+  // Add personList if available and different from personListLabel
+  if (artwork.personList && artwork.personList !== artwork.personListLabel) {
+    people.push(artwork.personList);
+  }
+
+  // If we have person references but no processed labels, create a basic summary
+  if (people.length === 0) {
+    const personRefCount = artwork.personRef?.items?.length || 0;
+    const personMultipleRefCount = artwork.personMultipleRef?.items?.length || 0;
+    const totalPersonRefs = personRefCount + personMultipleRefCount;
+    
+    if (totalPersonRefs > 0) {
+      people.push(`${totalPersonRefs} associated person${totalPersonRefs > 1 ? 's' : ''}`);
+    }
+  }
+
+  return people.length > 0 ? people.join('; ') : undefined;
+}
+
+
+
+/**
+ * Builds media rights from multimediaMainImageRef data.
+ */
+function buildMediaRights(artwork: Artwork): string | undefined {
+  if (!artwork.multimediaMainImageRef?.items || artwork.multimediaMainImageRef.items.length === 0) {
+    return undefined;
+  }
+
+  const firstItem = artwork.multimediaMainImageRef.items[0];
+  const rights: string[] = [];
+
+  if (firstItem.photocredit) {
+    rights.push(`Photo: ${firstItem.photocredit}`);
+  }
+
+  if (firstItem.internetVoc?.label) {
+    rights.push(`Usage: ${firstItem.internetVoc.label}`);
+  }
+
+  if (firstItem.usage !== undefined) {
+    rights.push(`Public: ${firstItem.usage ? 'Yes' : 'No'}`);
+  }
+
+  return rights.length > 0 ? rights.join('; ') : undefined;
 }

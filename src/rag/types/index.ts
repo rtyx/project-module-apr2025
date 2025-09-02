@@ -17,9 +17,16 @@ export interface ChunkDoc {
   systematics?: string[];
   section?:
     | 'facts'
+    | 'facts-physical'
+    | 'facts-identifiers'
+    | 'facts-collection'
+    | 'facts-classification'
     | 'description'
     | 'provenance'
+    | 'provenance-timeline'
+    | 'provenance-status'
     | 'literature'
+    | 'literature-all'
     | 'identifiers'
     | 'people'
     | 'bio'

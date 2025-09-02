@@ -60,22 +60,41 @@ export const SECTION_BOOST_CONFIG = {
   overview: 1.8,
   /** Important: detailed descriptions */
   description: 1.5,
-  /** Standard: factual information */
-  facts: 1.3,
-  /** Specialized: provenance and historical data */
-  provenance: 1.2,
+  
+  // Refactored facts sections - more granular and semantically coherent
+  /** Physical characteristics: date, material, dimensions, inscriptions */
+  'facts-physical': 1.4,
+  /** Identifiers: object numbers, inventory numbers, encoded IDs */
+  'facts-identifiers': 1.3,
+  /** Collection info: creditline, location, work counts */
+  'facts-collection': 1.3,
+  /** Classification: style, subject, type, place descriptors */
+  'facts-classification': 1.4,
+  
+  // Refactored provenance sections
+  /** Historical ownership timeline with names and dates */
+  'provenance-timeline': 1.3,
+  /** Curatorial status, review notes, provenance category */
+  'provenance-status': 1.2,
   /** Specialized: extracted entities and actors */
   'provenance-actors': 1.2,
-  /** Standard: biographical information */
-  bio: 1.3,
-  /** Standard: associated works */
-  works: 1.1,
-  /** Literature and bibliography */
+  
+  // Literature sections
+  /** Individual literature entries */
   literature: 1.4,
+  /** Consolidated literature overview */
+  'literature-all': 1.5,
+  
   /** Content description and artistic analysis */
   'content-description': 1.3,
   /** Current location and exhibition info */
   'current-location': 1.2,
   /** Object group and related artworks */
   'object-group': 1.1,
+  
+  // Person-specific sections (kept for compatibility)
+  /** Standard: biographical information */
+  bio: 1.3,
+  /** Standard: associated works */
+  works: 1.1,
 } as const;
