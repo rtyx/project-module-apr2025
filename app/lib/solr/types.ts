@@ -14,6 +14,7 @@ export interface SolrSearchParams {
   categories?: string[];
   keywords?: string[];
   artisticMovements?: string[];
+  provenanceStatuses?: string[];
   withImages?: string;
 }
 

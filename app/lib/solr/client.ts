@@ -35,6 +35,7 @@ export class SolrClient {
     searchParams.append('facet.field', 'category_en_s');
     searchParams.append('facet.field', 'key_word_de_ss');
     searchParams.append('facet.field', 'art_currenc_de_ss');
+    searchParams.append('facet.field', 'category_provenance_de_s');
     searchParams.set('facet.sort', 'index');
     searchParams.set('facet.mincount', '0');
     searchParams.set('facet.limit', '50');
@@ -96,6 +97,14 @@ export class SolrClient {
         .map((movement: string) => `"${movement}"`)
         .join(' OR ');
       searchParams.append('fq', `art_currenc_de_ss:(${movementFilter})`);
+    }
+
+    // Add provenance status filter - map to category_provenance_de_s field
+    if (params.provenanceStatuses && params.provenanceStatuses.length > 0) {
+      const provenanceFilter = params.provenanceStatuses
+        .map((status: string) => `"${status}"`)
+        .join(' OR ');
+      searchParams.append('fq', `category_provenance_de_s:(${provenanceFilter})`);
     }
 
     // Add image filter
