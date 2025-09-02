@@ -7,6 +7,7 @@ import { ArtisticMovementFilter } from './artistic-movement-filter';
 import styles from './filters-modal.module.css';
 import { KeywordFilter } from './keyword-filter';
 import { PersonFilter } from './person-filter';
+import { ProvenanceStatusFilter } from './provenance-status-filter';
 import { YearRangeFilter } from './year-range-filter';
 
 interface FiltersModalProps {
@@ -21,6 +22,8 @@ interface FiltersModalProps {
   onKeywordsChange?: (keywords: string[]) => void;
   artisticMovements?: string[];
   onArtisticMovementsChange?: (artisticMovements: string[]) => void;
+  provenanceStatuses?: string[];
+  onProvenanceStatusesChange?: (provenanceStatuses: string[]) => void;
 }
 
 export function FiltersModal({
@@ -35,6 +38,8 @@ export function FiltersModal({
   onKeywordsChange,
   artisticMovements,
   onArtisticMovementsChange,
+  provenanceStatuses,
+  onProvenanceStatusesChange,
 }: FiltersModalProps) {
   const [opened, setOpened] = useState(false);
   const [localArtist, setLocalArtist] = useState(person || null);
@@ -45,6 +50,9 @@ export function FiltersModal({
   const [localArtisticMovements, setLocalArtisticMovements] = useState(
     artisticMovements || []
   );
+  const [localProvenanceStatuses, setLocalProvenanceStatuses] = useState(
+    provenanceStatuses || []
+  );
   const backdropStyles = useModalBackdrop();
 
   useEffect(() => {
@@ -54,7 +62,8 @@ export function FiltersModal({
     setLocalCategories(categories || []);
     setLocalKeywords(keywords || []);
     setLocalArtisticMovements(artisticMovements || []);
-  }, [person, fromYear, toYear, categories, keywords, artisticMovements]);
+    setLocalProvenanceStatuses(provenanceStatuses || []);
+  }, [person, fromYear, toYear, categories, keywords, artisticMovements, provenanceStatuses]);
 
   const handleYearRangeChange = (value: [Date | null, Date | null]) => {
     const [fromDate, toDate] = value;
@@ -83,6 +92,10 @@ export function FiltersModal({
     setLocalArtisticMovements(value);
   };
 
+  const handleProvenanceStatusesChange = (value: string[]) => {
+    setLocalProvenanceStatuses(value);
+  };
+
   const handleApply = () => {
     if (onArtistChange) onArtistChange(localArtist);
     // We no longer need onArtistIdChange since person field now contains the ID
@@ -92,6 +105,8 @@ export function FiltersModal({
     if (onKeywordsChange) onKeywordsChange(localKeywords);
     if (onArtisticMovementsChange)
       onArtisticMovementsChange(localArtisticMovements);
+    if (onProvenanceStatusesChange)
+      onProvenanceStatusesChange(localProvenanceStatuses);
     setOpened(false);
   };
 
@@ -102,6 +117,7 @@ export function FiltersModal({
     setLocalCategories(categories || []);
     setLocalKeywords(keywords || []);
     setLocalArtisticMovements(artisticMovements || []);
+    setLocalProvenanceStatuses(provenanceStatuses || []);
     setOpened(false);
   };
 
@@ -164,6 +180,16 @@ export function FiltersModal({
             <ArtisticMovementFilter
               value={localArtisticMovements}
               onChange={handleArtisticMovementsChange}
+            />
+          </div>
+
+          <div>
+            <Title order={4} mb="xs">
+              Provenienzstatus
+            </Title>
+            <ProvenanceStatusFilter
+              value={localProvenanceStatuses}
+              onChange={handleProvenanceStatusesChange}
             />
           </div>
 

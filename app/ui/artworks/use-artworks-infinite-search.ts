@@ -1,9 +1,9 @@
 import { useArtworksInfinite } from '@/app/lib/hooks/use-artworks-infinite';
 import {
-    parseAsArrayOf,
-    parseAsInteger,
-    parseAsString,
-    useQueryState,
+  parseAsArrayOf,
+  parseAsInteger,
+  parseAsString,
+  useQueryState,
 } from 'next-usequerystate';
 
 interface ArtworksInfiniteSearchState {
@@ -22,6 +22,7 @@ interface ArtworksInfiniteSearchState {
   categories: string[];
   keywords: string[];
   artisticMovements: string[];
+  provenanceStatuses: string[];
 }
 
 interface ArtworksInfiniteSearchActions {
@@ -37,6 +38,7 @@ interface ArtworksInfiniteSearchActions {
   setCategories: (categories: string[]) => void;
   setKeywords: (keywords: string[]) => void;
   setArtisticMovements: (artisticMovements: string[]) => void;
+  setProvenanceStatuses: (provenanceStatuses: string[]) => void;
 }
 
 export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
@@ -93,6 +95,12 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
       throttleMs: 1000,
     })
   );
+  const [provenanceStatuses, setProvenanceStatuses] = useQueryState(
+    'provenanceStatuses',
+    parseAsArrayOf(parseAsString).withDefault([]).withOptions({
+      throttleMs: 1000,
+    })
+  );
 
   // Use React Query for infinite loading
   const {
@@ -112,6 +120,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
     categories: categories || undefined,
     keywords: keywords || undefined,
     artisticMovements: artisticMovements || undefined,
+    provenanceStatuses: provenanceStatuses || undefined,
   });
 
   // Flatten all pages into a single array
@@ -143,6 +152,10 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
     setKeywords(value.length === 0 ? null : value);
   };
 
+  const enhancedSetProvenanceStatuses = (value: string[]) => {
+    setProvenanceStatuses(value.length === 0 ? null : value);
+  };
+
   const handleFilterReset = () => {
     setSearch(null);
     setFromYear(null);
@@ -151,6 +164,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
     setCategories(null);
     setKeywords(null);
     setArtisticMovements(null);
+    setProvenanceStatuses(null);
     setViewType(null);
     setPageSize(24);
   };
@@ -171,6 +185,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
     categories: categories || [],
     keywords: keywords || [],
     artisticMovements: artisticMovements || [],
+    provenanceStatuses: provenanceStatuses || [],
 
     // Actions
     setPageSize: enhancedSetPageSize,
@@ -185,5 +200,6 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
     setCategories: enhancedSetCategories,
     setKeywords: enhancedSetKeywords,
     setArtisticMovements: setArtisticMovements,
+    setProvenanceStatuses: enhancedSetProvenanceStatuses,
   };
 }
