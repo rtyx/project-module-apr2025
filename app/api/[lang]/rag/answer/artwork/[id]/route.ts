@@ -1,11 +1,11 @@
+import { chatComplete } from '@/src/llm/client';
+import { answerRag, rewriteQuery } from '@/src/rag';
+import { ES_INDEX, esClient } from '@/src/rag/stores/es';
+import type { Lang } from '@/src/rag/types';
 import 'dotenv/config';
 import { NextRequest } from 'next/server';
 import { getCollection } from '../../../../../../../mongodb/config';
 import { apiLogger } from '../../../../../../lib/logger';
-import { answerRag, rewriteQuery } from '@/src/rag';
-import { ES_INDEX, esClient } from '@/src/rag/stores/es';
-import { chatComplete } from '@/src/llm/client';
-import type { Lang } from '@/src/rag/types';
 
 export const runtime = 'nodejs';
 
@@ -308,10 +308,10 @@ export async function POST(
       apiLogger.info({ original: q, standalone }, 'RAG query rewrite');
     }
 
-    // Build filters to include both the artwork and those persons
+    // Build filters to include the artwork, those persons, and external documents
     const filters = {
       lang,
-      type: ['artwork', 'person'],
+      type: ['artwork', 'person', 'external'],
       sourceId: [numId, ...personIds],
     };
 
