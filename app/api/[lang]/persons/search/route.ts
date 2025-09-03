@@ -11,10 +11,10 @@ export async function GET(request: NextRequest) {
     const limit = parseInt(searchParams.get('limit') || '20');
 
     const collection = await getCollection('persons');
-    
+
     // Build MongoDB query
     let query: any = {};
-    
+
     if (q && q.trim()) {
       // Search in multiple fields for better results
       query.$or = [
@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
           PerDeathYearTxt: 1,
           PerDateTxt_de: 1,
           PerDateTxt_en: 1,
-        }
+        },
       })
       .sort({ PerPersonSortTxt: 1 }) // Sort by sort name
       .limit(limit)
@@ -51,7 +51,8 @@ export async function GET(request: NextRequest) {
       // Create display name
       let displayName = '';
       if (person.PerFirstNameTxt && person.PerLastNameTxt) {
-        displayName = `${person.PerFirstNameTxt} ${person.PerLastNameTxt}`.trim();
+        displayName =
+          `${person.PerFirstNameTxt} ${person.PerLastNameTxt}`.trim();
       } else if (person.PerPersonTxt_de) {
         displayName = person.PerPersonTxt_de;
       } else if (person.PerPersonTxt_en) {
