@@ -7,7 +7,7 @@ import type {
   ErrorResponse,
 } from '@/app/types/api-responses';
 import { getCollection } from '@/mongodb/config';
-import { RawArtworkData } from "@/mongodb/types/artwork";
+import { RawArtworkData } from '@/mongodb/types/artwork';
 
 export async function GET(
   request: Request,
