@@ -12,10 +12,18 @@ export async function generateMetadata({
   const { lang } = await params;
   const locale = lang as Locale;
   const translations = await getTranslations(locale);
-  
-  const title = getNestedTranslation(translations, 'homepage.title', 'KUNSTHAUS - Sammlung Online');
-  const description = getNestedTranslation(translations, 'homepage.subtitle', 'Entdecken Sie die digitale Sammlung des Kunsthaus Zürich');
-  
+
+  const title = getNestedTranslation(
+    translations,
+    'homepage.title',
+    'KUNSTHAUS - Sammlung Online'
+  );
+  const description = getNestedTranslation(
+    translations,
+    'homepage.subtitle',
+    'Entdecken Sie die digitale Sammlung des Kunsthaus Zürich'
+  );
+
   return {
     title,
     description,
