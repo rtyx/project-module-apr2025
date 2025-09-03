@@ -70,6 +70,7 @@ export function usePersonsInfiniteSearch() {
 
     // Filter actions
     setSearch: (value: string) => setSearch(value === '' ? null : value),
-    setSort: (value: string) => setSort(value === 'last_modified_sml desc' ? null : value),
+    setSort: (value: string) =>
+      setSort(value === 'last_modified_sml desc' ? null : value),
   };
 }
