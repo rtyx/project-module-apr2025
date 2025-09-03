@@ -98,3 +98,6 @@ Thumbs.db
 
 # Idea
 .idea/
+
+# Temporary files and reports
+temp/
