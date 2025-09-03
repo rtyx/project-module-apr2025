@@ -10,34 +10,36 @@ export async function chunkText(
 ): Promise<string[]> {
   const size = opts.size ?? 800;
   const overlap = opts.overlap ?? 100;
-  
+
   if (!text || text.trim().length === 0) return [];
-  
+
   // If text is smaller than chunk size, return as single chunk
   if (text.length <= size) return [text.trim()];
-  
+
   // Use LangChain's intelligent text splitter
   const splitter = new RecursiveCharacterTextSplitter({
     chunkSize: size,
     chunkOverlap: overlap,
     // Respect these separators in order of preference
     separators: [
-      '\n\n',  // Paragraph breaks first
-      '\n',    // Line breaks
-      '. ',    // Sentences
-      '! ',    // Exclamations
-      '? ',    // Questions
-      '; ',    // Semi-colons
-      ', ',    // Commas
-      ' ',     // Words
-      ''        // Characters (fallback)
+      '\n\n', // Paragraph breaks first
+      '\n', // Line breaks
+      '. ', // Sentences
+      '! ', // Exclamations
+      '? ', // Questions
+      '; ', // Semi-colons
+      ', ', // Commas
+      ' ', // Words
+      '', // Characters (fallback)
     ],
     // Keep separators in the chunks for better context
     keepSeparator: true,
   });
-  
+
   const chunks = await splitter.splitText(text);
-  return chunks.map((chunk: string) => chunk.trim()).filter((chunk: string) => chunk.length > 0);
+  return chunks
+    .map((chunk: string) => chunk.trim())
+    .filter((chunk: string) => chunk.length > 0);
 }
 
 /**

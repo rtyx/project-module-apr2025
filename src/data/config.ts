@@ -60,7 +60,7 @@ export const SECTION_BOOST_CONFIG = {
   overview: 1.8,
   /** Important: detailed descriptions */
   description: 1.5,
-  
+
   // Refactored facts sections - more granular and semantically coherent
   /** Physical characteristics: date, material, dimensions, inscriptions */
   'facts-physical': 1.4,
@@ -70,7 +70,7 @@ export const SECTION_BOOST_CONFIG = {
   'facts-collection': 1.3,
   /** Classification: style, subject, type, place descriptors */
   'facts-classification': 1.4,
-  
+
   // Refactored provenance sections
   /** Historical ownership timeline with names and dates */
   'provenance-timeline': 1.3,
@@ -78,20 +78,20 @@ export const SECTION_BOOST_CONFIG = {
   'provenance-status': 1.2,
   /** Specialized: extracted entities and actors */
   'provenance-actors': 1.2,
-  
+
   // Literature sections
   /** Individual literature entries */
   literature: 1.4,
   /** Consolidated literature overview */
   'literature-all': 1.5,
-  
+
   /** Content description and artistic analysis */
   'content-description': 1.3,
   /** Current location and exhibition info */
   'current-location': 1.2,
   /** Object group and related artworks */
   'object-group': 1.1,
-  
+
   // Person-specific sections (kept for compatibility)
   /** Standard: biographical information */
   bio: 1.3,

@@ -36,7 +36,8 @@ export function buildArtworkSections(
     const factsClassification = buildFactsClassification(artwork);
 
     // Build granular provenance sections
-    const { provenanceTimeline, provenanceStatus, entities } = buildProvenanceSections(artwork);
+    const { provenanceTimeline, provenanceStatus, entities } =
+      buildProvenanceSections(artwork);
 
     // Build literature sections
     const { literature, literatureAll } = buildLiteratureSections(artwork);
@@ -276,10 +277,10 @@ function buildProvenanceSections(artwork: Artwork): {
   const uniqueEntities =
     entities.length > 0 ? Array.from(new Set(entities)) : undefined;
 
-  return { 
-    provenanceTimeline, 
-    provenanceStatus, 
-    entities: uniqueEntities 
+  return {
+    provenanceTimeline,
+    provenanceStatus,
+    entities: uniqueEntities,
   };
 }
 
@@ -295,11 +296,11 @@ function buildLiteratureSections(artwork: Artwork): {
   }
 
   const literatureText = artwork.literature.trim();
-  
+
   // For individual chunking, we'll return the raw text
   // The document builder will handle splitting it into individual entries
   const literature = literatureText;
-  
+
   // For consolidated overview, we'll create a summary
   const literatureAll = `Literature and Bibliography: ${literatureText}`;
 
@@ -380,11 +381,13 @@ function buildProvenanceSources(artwork: Artwork): string[] | undefined {
 
   const sources = artwork.ownership
     .map(owner => owner.source)
-    .filter((source): source is string => source !== null && source.trim() !== '');
-  
+    .filter(
+      (source): source is string => source !== null && source.trim() !== ''
+    );
+
   // Deduplicate sources
   const uniqueSources = Array.from(new Set(sources));
-  
+
   return uniqueSources.length > 0 ? uniqueSources : undefined;
 }
 
@@ -429,24 +432,28 @@ function buildPeople(artwork: Artwork): string | undefined {
   // If we have person references but no processed labels, create a basic summary
   if (people.length === 0) {
     const personRefCount = artwork.personRef?.items?.length || 0;
-    const personMultipleRefCount = artwork.personMultipleRef?.items?.length || 0;
+    const personMultipleRefCount =
+      artwork.personMultipleRef?.items?.length || 0;
     const totalPersonRefs = personRefCount + personMultipleRefCount;
-    
+
     if (totalPersonRefs > 0) {
-      people.push(`${totalPersonRefs} associated person${totalPersonRefs > 1 ? 's' : ''}`);
+      people.push(
+        `${totalPersonRefs} associated person${totalPersonRefs > 1 ? 's' : ''}`
+      );
     }
   }
 
   return people.length > 0 ? people.join('; ') : undefined;
 }
 
-
-
 /**
  * Builds media rights from multimediaMainImageRef data.
  */
 function buildMediaRights(artwork: Artwork): string | undefined {
-  if (!artwork.multimediaMainImageRef?.items || artwork.multimediaMainImageRef.items.length === 0) {
+  if (
+    !artwork.multimediaMainImageRef?.items ||
+    artwork.multimediaMainImageRef.items.length === 0
+  ) {
     return undefined;
   }
 

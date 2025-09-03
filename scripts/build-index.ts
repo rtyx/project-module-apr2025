@@ -17,7 +17,11 @@
  *   - EMBED_DIMS: Embedding dimensions
  */
 import { scriptLogger } from '@/app/lib/logger';
-import { buildArtworkDoc, buildExternalPersonDoc, buildPersonDoc } from '@/scripts/build-docs';
+import {
+  buildArtworkDoc,
+  buildExternalPersonDoc,
+  buildPersonDoc,
+} from '@/scripts/build-docs';
 import { OpenAIEmbeddings } from '@/src/rag/embeddings';
 import { bulkUpsert, ensureIndex, refreshIndex } from '@/src/rag/stores/es';
 import type { Lang } from '@/src/rag/types';
@@ -200,9 +204,7 @@ async function pAll<T>(
   return ret;
 }
 
-function validateCheckpoint(
-  checkpoint: Checkpoint,
-): void {
+function validateCheckpoint(checkpoint: Checkpoint): void {
   const { phase, currentBatchIndex, artworksProcessed, personsProcessed } =
     checkpoint;
 
@@ -265,38 +267,48 @@ async function getTestModeData(db: any): Promise<{
   const testPersons = await db
     .collection('persons')
     .find({
-      Id: { $in: testPersonIds }
+      Id: { $in: testPersonIds },
     })
     .toArray();
 
-  scriptLogger.info(`Found ${testPersons.length} test persons: ${testPersons.map((p: any) => `${p.name || p.NameTxt} (ID: ${p.Id})`).join(', ')}`);
+  scriptLogger.info(
+    `Found ${testPersons.length} test persons: ${testPersons.map((p: any) => `${p.name || p.NameTxt} (ID: ${p.Id})`).join(', ')}`
+  );
 
   // Extract artwork IDs from the person records
   const artworkIds: number[] = [];
   testPersons.forEach((person: any) => {
     // Extract artwork IDs from PerObjectRef.Items
     if (person.PerObjectRef && person.PerObjectRef.Items) {
-      const ids = person.PerObjectRef.Items
-        .map((item: any) => item.ReferencedId)
-        .filter((id: any) => id != null);
+      const ids = person.PerObjectRef.Items.map(
+        (item: any) => item.ReferencedId
+      ).filter((id: any) => id != null);
       artworkIds.push(...ids);
-      scriptLogger.info(`Found ${ids.length} artwork IDs for person ${person.Id}: ${ids.slice(0, 5).join(', ')}${ids.length > 5 ? '...' : ''}`);
+      scriptLogger.info(
+        `Found ${ids.length} artwork IDs for person ${person.Id}: ${ids.slice(0, 5).join(', ')}${ids.length > 5 ? '...' : ''}`
+      );
     }
   });
 
   const uniqueArtworkIds = [...new Set(artworkIds.filter(id => id != null))];
-  scriptLogger.info(`Extracted ${uniqueArtworkIds.length} artwork IDs from person records: ${uniqueArtworkIds.slice(0, 5).join(', ')}${uniqueArtworkIds.length > 5 ? '...' : ''}`);
+  scriptLogger.info(
+    `Extracted ${uniqueArtworkIds.length} artwork IDs from person records: ${uniqueArtworkIds.slice(0, 5).join(', ')}${uniqueArtworkIds.length > 5 ? '...' : ''}`
+  );
 
   // Find artworks by their IDs
-  const testArtworks = uniqueArtworkIds.length > 0 
-    ? await db.collection('artworks').find({ Id: { $in: uniqueArtworkIds } }).toArray()
-    : [];
+  const testArtworks =
+    uniqueArtworkIds.length > 0
+      ? await db
+          .collection('artworks')
+          .find({ Id: { $in: uniqueArtworkIds } })
+          .toArray()
+      : [];
 
   scriptLogger.info(`Found ${testArtworks.length} artworks by test artists`);
 
   return {
     artworks: testArtworks,
-    persons: testPersons
+    persons: testPersons,
   };
 }
 
@@ -311,89 +323,107 @@ async function reindexSingleItem(
   }
 ): Promise<void> {
   const { personId, artworkId } = options;
-  
+
   if (personId) {
     scriptLogger.info(`🔄 Reindexing person ${personId}...`);
-    
+
     // Find the person
     const person = await db.collection('persons').findOne({ Id: personId });
     if (!person) {
       scriptLogger.error(`Person with ID ${personId} not found`);
       return;
     }
-    
+
     const langs = DEFAULT_LANGS;
     let totalProcessed = 0;
-    
+
     for (const lang of langs) {
       let docs = [];
-      
+
       // Regular person content
       const personDocs = await buildPersonDoc(person, lang as Lang);
       docs.push(...personDocs);
-      scriptLogger.info(`Generated ${docs.length} regular person chunks for ${lang}`);
-      
+      scriptLogger.info(
+        `Generated ${docs.length} regular person chunks for ${lang}`
+      );
+
       // External content (automatically included when processing a person)
       try {
         const externalDocs = await buildExternalPersonDoc(person, lang as Lang);
         docs.push(...externalDocs);
-        scriptLogger.info(`Generated ${externalDocs.length} external chunks for ${lang}`);
+        scriptLogger.info(
+          `Generated ${externalDocs.length} external chunks for ${lang}`
+        );
       } catch (error) {
-        scriptLogger.warn(`Failed to build external content for person ${personId}: ${(error as Error).message}`);
+        scriptLogger.warn(
+          `Failed to build external content for person ${personId}: ${(error as Error).message}`
+        );
       }
-      
+
       if (docs.length > 0) {
         const batches = chunk(docs, EMBED_BATCH);
-        scriptLogger.info(`Processing ${docs.length} chunks in ${batches.length} batches for ${lang}`);
-        
+        scriptLogger.info(
+          `Processing ${docs.length} chunks in ${batches.length} batches for ${lang}`
+        );
+
         for (const batch of batches) {
           const result = await processBatch(batch, embeddings);
           if (result.success) {
             totalProcessed += result.processed;
-            scriptLogger.info(`✓ Processed batch of ${result.processed} chunks`);
+            scriptLogger.info(
+              `✓ Processed batch of ${result.processed} chunks`
+            );
           } else {
             scriptLogger.error(`✗ Failed to process batch`);
           }
         }
       }
     }
-    
-    scriptLogger.info(`✅ Completed reindexing person ${personId}: ${totalProcessed} chunks processed`);
+
+    scriptLogger.info(
+      `✅ Completed reindexing person ${personId}: ${totalProcessed} chunks processed`
+    );
   }
-  
+
   if (artworkId) {
     scriptLogger.info(`🔄 Reindexing artwork ${artworkId}...`);
-    
+
     // Find the artwork
     const artwork = await db.collection('artworks').findOne({ Id: artworkId });
     if (!artwork) {
       scriptLogger.error(`Artwork with ID ${artworkId} not found`);
       return;
     }
-    
+
     const langs = DEFAULT_LANGS;
     let totalProcessed = 0;
-    
+
     for (const lang of langs) {
       const docs = await buildArtworkDoc(artwork, lang as Lang);
-      
+
       if (docs.length > 0) {
         const batches = chunk(docs, EMBED_BATCH);
-        scriptLogger.info(`Processing ${docs.length} chunks in ${batches.length} batches for ${lang}`);
-        
+        scriptLogger.info(
+          `Processing ${docs.length} chunks in ${batches.length} batches for ${lang}`
+        );
+
         for (const batch of batches) {
           const result = await processBatch(batch, embeddings);
           if (result.success) {
             totalProcessed += result.processed;
-            scriptLogger.info(`✓ Processed batch of ${result.processed} chunks`);
+            scriptLogger.info(
+              `✓ Processed batch of ${result.processed} chunks`
+            );
           } else {
             scriptLogger.error(`✗ Failed to process batch`);
           }
         }
       }
     }
-    
-    scriptLogger.info(`✅ Completed reindexing artwork ${artworkId}: ${totalProcessed} chunks processed`);
+
+    scriptLogger.info(
+      `✅ Completed reindexing artwork ${artworkId}: ${totalProcessed} chunks processed`
+    );
   }
 }
 
@@ -436,20 +466,22 @@ async function main() {
       personId,
       artworkId,
     });
-    
+
     // Refresh the index
     await refreshIndex();
     await client.close();
-    
+
     scriptLogger.info(`🎉 Single item reindexing complete!`);
     return;
   }
 
   // Load data based on mode
   let artworks: any[], persons: any[];
-  
+
   if (testMode) {
-    scriptLogger.info('🧪 Test mode enabled: Loading Giacometti and Picasso subset...');
+    scriptLogger.info(
+      '🧪 Test mode enabled: Loading Giacometti and Picasso subset...'
+    );
     const testData = await getTestModeData(db);
     artworks = testData.artworks;
     persons = testData.persons;
@@ -482,7 +514,9 @@ async function main() {
 
   scriptLogger.info(`\n🎯 Processing phases: ${phases.join(' → ')}`);
   if (testMode) {
-    scriptLogger.info(`🧪 TEST MODE: Processing only Giacometti and Picasso data`);
+    scriptLogger.info(
+      `🧪 TEST MODE: Processing only Giacometti and Picasso data`
+    );
   }
   scriptLogger.info(
     `🌍 Multi-language mode: ${DEFAULT_LANGS.join(', ').toUpperCase()}`
@@ -517,18 +551,25 @@ async function main() {
       docs = personDocs.flat();
     } else if (type === 'external') {
       // Process external content for persons only (for now)
-      scriptLogger.info(`Processing external content for ${persons.length} persons...`);
+      scriptLogger.info(
+        `Processing external content for ${persons.length} persons...`
+      );
       const externalDocs = [];
-      
+
       for (const person of persons) {
         try {
-          const externalChunks = await buildExternalPersonDoc(person, lang as Lang);
+          const externalChunks = await buildExternalPersonDoc(
+            person,
+            lang as Lang
+          );
           externalDocs.push(...externalChunks);
         } catch (error) {
-          scriptLogger.warn(`Failed to build external content for person ${(person as any).id}: ${(error as Error).message}`);
+          scriptLogger.warn(
+            `Failed to build external content for person ${(person as any).id}: ${(error as Error).message}`
+          );
         }
       }
-      
+
       docs = externalDocs;
       scriptLogger.info(`Generated ${docs.length} external content chunks`);
     } else {

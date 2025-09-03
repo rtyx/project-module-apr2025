@@ -2,6 +2,7 @@ import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { LanguageSwitcher } from '@/app/ui/language-switcher';
 import { SearchModal } from '@/app/ui/search-modal';
 import { ThemeSwitcher } from '@/app/ui/theme-switcher';
+import Image from 'next/image';
 import {
   Box,
   Button,
@@ -37,7 +38,7 @@ export function Sidebar({ onCollapsedChange }: SidebarProps = {}) {
   // Prevent hydration mismatch by only rendering after mount
   useEffect(() => {
     setMounted(true);
-    
+
     // Load collapsed state from session storage
     const savedCollapsedState = sessionStorage.getItem('sidebar-collapsed');
     if (savedCollapsedState !== null) {
@@ -48,7 +49,7 @@ export function Sidebar({ onCollapsedChange }: SidebarProps = {}) {
   // Notify parent of collapsed state changes and save to session storage
   useEffect(() => {
     onCollapsedChange?.(collapsed);
-    
+
     // Save collapsed state to session storage
     if (mounted) {
       sessionStorage.setItem('sidebar-collapsed', JSON.stringify(collapsed));
@@ -95,24 +96,35 @@ export function Sidebar({ onCollapsedChange }: SidebarProps = {}) {
   return (
     <Box className={`${styles.sidebar} ${collapsed ? styles.collapsed : ''}`}>
       {/* Collapse toggle button */}
-              <Box className={styles.collapseToggle}>
-          <Tooltip label={collapsed ? t('sidebar.expand', 'Expand sidebar') : t('sidebar.collapse', 'Collapse sidebar')} position="left">
-            <Button
-              variant="subtle"
-              size="xs"
-              onClick={() => setCollapsed(!collapsed)}
-              className={styles.collapseButton}
-            >
-              {collapsed ? <IconLayoutSidebarLeftExpand size={16} /> : <IconLayoutSidebarLeftCollapse size={16} />}
-            </Button>
-          </Tooltip>
-        </Box>
-      
+      <Box className={styles.collapseToggle}>
+        <Tooltip
+          label={
+            collapsed
+              ? t('sidebar.expand', 'Expand sidebar')
+              : t('sidebar.collapse', 'Collapse sidebar')
+          }
+          position="left"
+        >
+          <Button
+            variant="subtle"
+            size="xs"
+            onClick={() => setCollapsed(!collapsed)}
+            className={styles.collapseButton}
+          >
+            {collapsed ? (
+              <IconLayoutSidebarLeftExpand size={16} />
+            ) : (
+              <IconLayoutSidebarLeftCollapse size={16} />
+            )}
+          </Button>
+        </Tooltip>
+      </Box>
+
       <Stack gap="xl" className={styles.sidebarContent}>
         {/* Logo section */}
         <Box className={styles.logoSection}>
           <Link href={'/'}>
-            <img
+            <Image
               src="/k.png"
               alt="K"
               width={collapsed ? 24 : 36}
@@ -126,7 +138,10 @@ export function Sidebar({ onCollapsedChange }: SidebarProps = {}) {
         {/* Search button */}
         <Box className={styles.searchSection}>
           {collapsed ? (
-            <Tooltip label={t('search.placeholder', 'Suchen...')} position="right">
+            <Tooltip
+              label={t('search.placeholder', 'Suchen...')}
+              position="right"
+            >
               <Button
                 variant="filled"
                 size="sm"

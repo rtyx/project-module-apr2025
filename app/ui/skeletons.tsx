@@ -1,4 +1,14 @@
-import { Box, Container, Grid, GridCol, Group, SimpleGrid, Skeleton, Stack, Table } from '@mantine/core';
+import {
+  Box,
+  Container,
+  Grid,
+  GridCol,
+  Group,
+  SimpleGrid,
+  Skeleton,
+  Stack,
+  Table,
+} from '@mantine/core';
 import styles from './artworks/artwork-masonry.module.css';
 
 // Loading animation
@@ -39,7 +49,7 @@ export function ArtworkDetailSkeleton() {
               <Skeleton height={20} width="40%" />
               <Skeleton height={20} width="75%" />
               <Skeleton height={20} width="65%" />
-              
+
               {/* People section */}
               <Box mt="lg">
                 <Skeleton height={20} width={150} mb="sm" />
@@ -127,7 +137,8 @@ export function ArtworkMasonrySkeleton() {
   // Predefined realistic height variations that mimic actual artwork cards
   // These heights include dramatic variations from portrait artworks and varying text content
   const heightVariations = [
-    180, 450, 160, 420, 240, 190, 170, 480, 250, 185, 400, 195, 175, 520, 235, 160, 380, 200, 460, 220
+    180, 450, 160, 420, 240, 190, 170, 480, 250, 185, 400, 195, 175, 520, 235,
+    160, 380, 200, 460, 220,
   ];
 
   const generateSkeletonCards = (count: number, startIndex: number) => {

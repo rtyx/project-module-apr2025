@@ -1,20 +1,23 @@
-import { AIMessage, BaseMessage, HumanMessage } from "@langchain/core/messages";
-import { StringOutputParser } from "@langchain/core/output_parsers";
-import { ChatPromptTemplate, MessagesPlaceholder } from "@langchain/core/prompts";
-import { ChatOpenAI } from "@langchain/openai";
+import { AIMessage, BaseMessage, HumanMessage } from '@langchain/core/messages';
+import { StringOutputParser } from '@langchain/core/output_parsers';
+import {
+  ChatPromptTemplate,
+  MessagesPlaceholder,
+} from '@langchain/core/prompts';
+import { ChatOpenAI } from '@langchain/openai';
 
 // Create the LLM instance
 const model = new ChatOpenAI({
-  modelName: process.env.LLM_MODEL || "gpt-4o-mini",
+  modelName: process.env.LLM_MODEL || 'gpt-4o-mini',
   temperature: 0.1,
   maxTokens: 100,
 });
 
 // Create the query transformation prompt following LangChain best practices
 const queryTransformPrompt = ChatPromptTemplate.fromMessages([
-  new MessagesPlaceholder("messages"),
+  new MessagesPlaceholder('messages'),
   [
-    "user",
+    'user',
     `Given the above conversation, generate a search query to look up in order to get information relevant to the conversation.
 
 Rules for query transformation:
@@ -51,20 +54,20 @@ export async function transformQuery(
   history: Array<{ role: 'user' | 'assistant'; content: string }> = []
 ): Promise<string> {
   // Build context message
-  const contextString = context.personId 
+  const contextString = context.personId
     ? `Person: ${context.name || ''} (${context.dates || ''})`
     : context.artworkId
-    ? `Artwork: ${context.title || ''} by ${context.artist || ''}`
-    : '';
+      ? `Artwork: ${context.title || ''} by ${context.artist || ''}`
+      : '';
 
   // Convert history to LangChain messages
   const messages: BaseMessage[] = [];
-  
+
   // Add context if available
   if (contextString) {
     messages.push(new HumanMessage(`Context: ${contextString}`));
   }
-  
+
   // Add conversation history
   history.slice(-3).forEach(turn => {
     if (turn.role === 'user') {
@@ -73,7 +76,7 @@ export async function transformQuery(
       messages.push(new AIMessage(turn.content));
     }
   });
-  
+
   // Add the current query
   messages.push(new HumanMessage(originalQuery));
 
@@ -85,21 +88,23 @@ export async function transformQuery(
     return transformedQuery.trim();
   } catch (error) {
     console.error('Query transformation failed:', error);
-    
+
     // Fallback: simple expansion
     let fallback = originalQuery;
-    
+
     // Replace pronouns with person name if available
     if (context.name && /\b(he|she|they)\b/i.test(originalQuery)) {
       fallback = originalQuery.replace(/\b(he|she|they)\b/gi, context.name);
     }
-    
+
     // Add sculpture for location-based artwork questions
-    if (/\b(artwork|art|piece|work)\b/i.test(originalQuery) && 
-        /\b(in|at|from|located|where)\s+/i.test(originalQuery)) {
+    if (
+      /\b(artwork|art|piece|work)\b/i.test(originalQuery) &&
+      /\b(in|at|from|located|where)\s+/i.test(originalQuery)
+    ) {
       fallback += ' sculpture';
     }
-    
+
     return fallback;
   }
 }

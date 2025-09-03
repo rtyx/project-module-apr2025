@@ -15,7 +15,10 @@ import {
 } from '@langchain/core/prompts';
 import { RunnableWithMessageHistory } from '@langchain/core/runnables';
 
-import { ChatOpenAI, OpenAIEmbeddings as LCOpenAIEmbeddings } from '@langchain/openai';
+import {
+  ChatOpenAI,
+  OpenAIEmbeddings as LCOpenAIEmbeddings,
+} from '@langchain/openai';
 
 import {
   formatContext,
@@ -31,9 +34,12 @@ const embeddingCache = new Map<string, number[]>();
 const CACHE_MAX_SIZE = 1000;
 
 // Simple embedding cache with LRU eviction
-function getCachedEmbedding(query: string, embeddings: LCOpenAIEmbeddings): Promise<number[]> {
+function getCachedEmbedding(
+  query: string,
+  embeddings: LCOpenAIEmbeddings
+): Promise<number[]> {
   const cacheKey = query.toLowerCase().trim();
-  
+
   if (embeddingCache.has(cacheKey)) {
     if (RAG_DEBUG) {
       ragLogger.debug({ query: cacheKey }, 'Using cached embedding');
@@ -52,7 +58,10 @@ function getCachedEmbedding(query: string, embeddings: LCOpenAIEmbeddings): Prom
   return embeddings.embedQuery(query).then(embedding => {
     embeddingCache.set(cacheKey, embedding);
     if (RAG_DEBUG) {
-      ragLogger.debug({ query: cacheKey, cacheSize: embeddingCache.size }, 'Cached new embedding');
+      ragLogger.debug(
+        { query: cacheKey, cacheSize: embeddingCache.size },
+        'Cached new embedding'
+      );
     }
     return embedding;
   });
@@ -64,10 +73,12 @@ function createRunnableChain(
   llm: ChatOpenAI,
   lang: Lang,
   currentArtwork?: any,
-  currentPerson?: any,
+  currentPerson?: any
 ): RunnableWithMessageHistory<any, any> {
   const prompt = ChatPromptTemplate.fromMessages([
-    SystemMessagePromptTemplate.fromTemplate(systemPrompt(lang, currentArtwork, currentPerson)),
+    SystemMessagePromptTemplate.fromTemplate(
+      systemPrompt(lang, currentArtwork, currentPerson)
+    ),
     HumanMessagePromptTemplate.fromTemplate('{user}'),
   ]);
 
@@ -113,9 +124,18 @@ export type AnswerParams = {
 
 function answerMode(q: string): 'value' | 'brief' | 'rich' {
   const s = q.toLowerCase().trim();
-  if (/\b(technique|medium|material|dimensions?|size|date|year|on\s*(display|view)|where\b.*(exhibit|display))\b/.test(s))
+  if (
+    /\b(technique|medium|material|dimensions?|size|date|year|on\s*(display|view)|where\b.*(exhibit|display))\b/.test(
+      s
+    )
+  )
     return 'value';
-  if (/\b(what\b.*(about|depict|mean|signify|context)|why\b|how\b.*(relate|develop))\b/.test(s)) return 'rich';
+  if (
+    /\b(what\b.*(about|depict|mean|signify|context)|why\b|how\b.*(relate|develop))\b/.test(
+      s
+    )
+  )
+    return 'rich';
   if (s.length > 80) return 'rich';
   return 'brief';
 }
@@ -152,11 +172,13 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
     mode === 'value'
       ? 'Return only the value, no extra words.'
       : mode === 'brief'
-      ? 'Answer in 1–2 natural sentences.'
-      : 'Answer in 2–4 compact sentences using the description plus any clearly relevant facts.';
+        ? 'Answer in 1–2 natural sentences.'
+        : 'Answer in 2–4 compact sentences using the description plus any clearly relevant facts.';
 
   const lang = params.lang === 'de' ? 'de' : 'en';
-  const k = Number.isFinite(params.k) ? Math.max(8, Math.min(24, params.k as number)) : 16;
+  const k = Number.isFinite(params.k)
+    ? Math.max(8, Math.min(24, params.k as number))
+    : 16;
   const recall = 20; // Slightly higher recall for better coverage
   const ctxBudget = Number.isFinite(params.maxContextTokens)
     ? Math.max(1200, Math.min(7000, params.maxContextTokens as number))
@@ -179,14 +201,20 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
 
   // Simple query enhancement for better search results
   let searchQuery = q;
-  
+
   // Enhance artwork questions with more specific terms
-  if (/\b(what.*about|describe|tell.*about)\b/i.test(q) && params.currentArtwork) {
+  if (
+    /\b(what.*about|describe|tell.*about)\b/i.test(q) &&
+    params.currentArtwork
+  ) {
     searchQuery = `${q} ${params.currentArtwork.title} ${params.currentArtwork.artist} artwork description`;
   }
 
   if (RAG_DEBUG) {
-    ragLogger.debug({ original: q, enhanced: searchQuery }, 'Query enhancement');
+    ragLogger.debug(
+      { original: q, enhanced: searchQuery },
+      'Query enhancement'
+    );
   }
 
   // Get cached embedding for the query
@@ -206,46 +234,53 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
   );
 
   if (RAG_DEBUG) {
-    const peek = searchResults
-      ?.slice(0, 5)
-      .map((x) => {
-        const sc = Number(x.score);
-        const scTxt = Number.isFinite(sc) ? sc.toFixed(3) : 'n/a';
-        return `${x.src?.type}:${x.src?.sourceId}:${x.src?.section} score=${scTxt}`;
-      })
-      .join(' | ') || 'no hits';
-    const externalCount = searchResults.filter((d) => d.src?.type === 'external').length;
+    const peek =
+      searchResults
+        ?.slice(0, 5)
+        .map(x => {
+          const sc = Number(x.score);
+          const scTxt = Number.isFinite(sc) ? sc.toFixed(3) : 'n/a';
+          return `${x.src?.type}:${x.src?.sourceId}:${x.src?.section} score=${scTxt}`;
+        })
+        .join(' | ') || 'no hits';
+    const externalCount = searchResults.filter(
+      d => d.src?.type === 'external'
+    ).length;
     ragLogger.debug({ hybridTop: peek }, 'hybrid search top results');
-    ragLogger.debug({ externalCount }, 'external document count in search results');
+    ragLogger.debug(
+      { externalCount },
+      'external document count in search results'
+    );
   }
 
   // Convert search results to documents
-  let documents = searchResults.map((result) =>
-    new Document({
-      pageContent: result.src?.chunk || '',
-      metadata: {
-        id: result.id,
-        type: result.src?.type,
-        sourceId: result.src?.sourceId,
-        lang: result.src?.lang,
-        title: result.src?.title,
-        section: result.src?.section,
-        _score: result.score,
-        onView: result.src?.onView,
-        personSort: result.src?.personSort,
-        categories: result.src?.categories,
-        systematics: result.src?.systematics,
-        sourceType: result.src?.sourceType,
-        sourceUrl: result.src?.sourceUrl,
-        extractedAt: result.src?.extractedAt,
-      },
-    })
+  let documents = searchResults.map(
+    result =>
+      new Document({
+        pageContent: result.src?.chunk || '',
+        metadata: {
+          id: result.id,
+          type: result.src?.type,
+          sourceId: result.src?.sourceId,
+          lang: result.src?.lang,
+          title: result.src?.title,
+          section: result.src?.section,
+          _score: result.score,
+          onView: result.src?.onView,
+          personSort: result.src?.personSort,
+          categories: result.src?.categories,
+          systematics: result.src?.systematics,
+          sourceType: result.src?.sourceType,
+          sourceUrl: result.src?.sourceUrl,
+          extractedAt: result.src?.extractedAt,
+        },
+      })
   );
 
   // Skip exact-name boost for maximum speed
 
   // normalize -> your internal doc shape
-  const fused = documents.map((doc) => {
+  const fused = documents.map(doc => {
     const md: any = doc.metadata || {};
     return {
       id: md.id,
@@ -282,14 +317,14 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
     : null;
 
   // Boost external content scores to ensure they get included
-  const boostedFused = fused.map((d) => {
+  const boostedFused = fused.map(d => {
     if (d.type === 'external') {
       return { ...d, score: d.score * 1.2 }; // 20% boost for external content
     }
     return d;
   });
 
-  const scoped = boostedFused.filter((d) => {
+  const scoped = boostedFused.filter(d => {
     const okType = allowedTypes ? allowedTypes.has(d.type) : true;
     const okId = allowedIds ? allowedIds.has(Number(d.sourceId)) : true;
     return okType && okId;
@@ -299,12 +334,12 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
     ragLogger.debug(
       {
         scopedPool: scoped
-          .map((d) => `${d.type}:${d.sourceId}:${(d as any).section}`)
+          .map(d => `${d.type}:${d.sourceId}:${(d as any).section}`)
           .slice(0, 10)
           .join(' | '),
         totalScoped: scoped.length,
       },
-      'scoped pool',
+      'scoped pool'
     );
   }
 
@@ -321,8 +356,15 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
     score: 1e9,
     metadata: src,
   }));
-  const seenKey = new Set(pinned.map((d) => `${d.type}:${d.sourceId}:${d.section}`));
-  const pool = [...pinned, ...basePool.filter((d) => !seenKey.has(`${d.type}:${d.sourceId}:${(d as any).section}`))];
+  const seenKey = new Set(
+    pinned.map(d => `${d.type}:${d.sourceId}:${d.section}`)
+  );
+  const pool = [
+    ...pinned,
+    ...basePool.filter(
+      d => !seenKey.has(`${d.type}:${d.sourceId}:${(d as any).section}`)
+    ),
+  ];
 
   const ctxDocs = selectContext(pool, ctxBudget);
 
@@ -344,22 +386,31 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
   }
 
   const { formatted, citations } = formatContext(ctxDocs);
-  const contextWithMeta = params.metaNote ? params.metaNote + formatted : formatted;
+  const contextWithMeta = params.metaNote
+    ? params.metaNote + formatted
+    : formatted;
 
   // Simplified conversation context
   let conversationContext = `${q}\n\nLength: ${lengthHint}`;
   if (params.history && params.history.length > 0) {
-    const historyText = params.history.map((t) => `${t.role}: ${t.content}`).join('\n');
+    const historyText = params.history
+      .map(t => `${t.role}: ${t.content}`)
+      .join('\n');
     conversationContext = `Previous conversation:\n${historyText}\n\nCurrent question: ${q}\n\nLength: ${lengthHint}`;
   }
   const usr = userPrompt(conversationContext, contextWithMeta);
 
   // message-history aware call
-  const runnable = createRunnableChain(llm, lang, params.currentArtwork, params.currentPerson);
+  const runnable = createRunnableChain(
+    llm,
+    lang,
+    params.currentArtwork,
+    params.currentPerson
+  );
   const sessionId = `khz:${lang}:${params.currentArtwork?.id ?? 'generic'}`;
   const response = await runnable.invoke(
     { user: usr },
-    { configurable: { sessionId } },
+    { configurable: { sessionId } }
   );
 
   const answer = String((response as any).content ?? '');
@@ -390,7 +441,7 @@ export async function rewriteQuery(
     name?: string;
     dates?: string;
     lang?: string;
-  } = {},
+  } = {}
 ): Promise<string> {
   // Skip query transformation for maximum speed
   return q;
@@ -409,7 +460,7 @@ function filterReferencedCitations(
     sourceType?: 'wikipedia' | 'gnd' | 'ulan' | 'other';
     sourceUrl?: string;
     extractedAt?: Date;
-  }>,
+  }>
 ): typeof allCitations {
   const referencedNumbers = new Set<number>();
   const citationMatches = answer.match(/\[(\d+)\]/g);
@@ -420,5 +471,5 @@ function filterReferencedCitations(
     }
   }
   if (referencedNumbers.size === 0) return [];
-  return allCitations.filter((c) => referencedNumbers.has(c.n));
+  return allCitations.filter(c => referencedNumbers.has(c.n));
 }

@@ -50,7 +50,7 @@ const getIndexMappings = (dims: number) => ({
   properties: {
     id: { type: 'keyword' },
     type: { type: 'keyword' },
-    sourceId: { 
+    sourceId: {
       type: 'keyword',
     },
     lang: { type: 'keyword' },
@@ -367,13 +367,19 @@ export async function bulkUpsert(
             return `${error?.type}: ${error?.reason} (caused by: ${error?.caused_by?.reason || 'unknown'})`;
           })
           .join('; ');
-        
+
         // Log detailed errors for debugging
-        esLogger.error(`Detailed bulk upsert errors - Total: ${errorItems.length}, Sample errors: ${JSON.stringify(errorItems.slice(0, 5).map(it => ({
-          docId: it.index?._id,
-          error: it.index?.error
-        })), null, 2)}`);
-        
+        esLogger.error(
+          `Detailed bulk upsert errors - Total: ${errorItems.length}, Sample errors: ${JSON.stringify(
+            errorItems.slice(0, 5).map(it => ({
+              docId: it.index?._id,
+              error: it.index?.error,
+            })),
+            null,
+            2
+          )}`
+        );
+
         throw new ESError(
           `Bulk upsert failed: ${errorItems.length}/${docs.length} items had errors. First errors: ${errorSummary}`,
           'bulkUpsert'

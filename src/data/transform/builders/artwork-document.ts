@@ -152,7 +152,9 @@ function createArtworkEntitiesChunk(
  * // ]
  * ```
  */
-export async function buildArtworkDocument(artwork: Artwork): Promise<InternalChunkDoc[]> {
+export async function buildArtworkDocument(
+  artwork: Artwork
+): Promise<InternalChunkDoc[]> {
   try {
     // Basic validation
     if (!artwork || !artwork.id) {

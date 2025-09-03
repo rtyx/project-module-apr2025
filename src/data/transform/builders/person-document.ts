@@ -86,7 +86,9 @@ async function createTextChunks(
  * @param text - Biographical text for the overview
  * @returns Overview chunk or null if creation fails
  */
-async function createPersonOverviewChunk(text: string): Promise<InternalChunkDoc | null> {
+async function createPersonOverviewChunk(
+  text: string
+): Promise<InternalChunkDoc | null> {
   if (!text || text.trim().length < 50) {
     return null;
   }
@@ -212,8 +214,8 @@ export async function buildPersonDocument(
     // Create works chunks using LangChain splitter
     if (sections.works) {
       const worksChunks = await createPersonWorksChunk(
-        sections.works, 
-        'works', 
+        sections.works,
+        'works',
         person.id.toString()
       );
       chunks.push(...worksChunks);

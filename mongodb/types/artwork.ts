@@ -109,13 +109,6 @@ export interface RawOwnershipStatus {
 }
 
 /**
- * Raw ownership status structure
- */
-export interface RawOwnershipStatus {
-  CategoryVoc?: RawVocab;
-}
-
-/**
  * Base module reference structure
  */
 export interface RawModuleRef {

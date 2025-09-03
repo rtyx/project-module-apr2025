@@ -64,7 +64,7 @@ export interface ProvenanceResult {
 /**
  * All sections extracted from an artwork for document chunking.
  * Each section represents a different aspect of the artwork information.
- * 
+ *
  * Refactored to provide more granular, semantically coherent chunks:
  * - Facts are split into physical, identifiers, collection, and classification
  * - Provenance is split into timeline and status
@@ -73,7 +73,7 @@ export interface ProvenanceResult {
 export interface ArtworkSections {
   /** Artwork description and additional title information */
   description: string;
-  
+
   // Refactored facts sections - more granular and semantically coherent
   /** Physical characteristics: date, material, dimensions, inscriptions */
   factsPhysical?: string;
@@ -83,7 +83,7 @@ export interface ArtworkSections {
   factsCollection?: string;
   /** Classification: style, subject, type, place descriptors */
   factsClassification?: string;
-  
+
   // Refactored provenance sections
   /** Historical ownership timeline with names and dates */
   provenanceTimeline?: string;
@@ -91,20 +91,20 @@ export interface ArtworkSections {
   provenanceStatus?: string;
   /** Entities extracted from provenance text */
   provEntities?: string[];
-  
+
   // Literature sections
   /** Individual literature entries (for individual chunking) */
   literature?: string;
   /** Consolidated literature overview (all entries joined) */
   literatureAll?: string;
-  
+
   /** Content description: artistic style, keywords, subjects */
   contentDescription?: string;
   /** Current location and exhibition information */
   currentLocation?: string;
   /** Object group and related artworks */
   objectGroup?: string;
-  
+
   // Additional metadata fields (from previous refactoring)
   /** List of all provenance sources */
   provenanceSources?: string[];
@@ -143,7 +143,6 @@ export interface StringCollectionOptions {
   /** Whether to deduplicate collected strings */
   deduplicate?: boolean;
 }
-
 
 // ============================================================================
 // Error Types
@@ -198,6 +197,5 @@ export type { ChunkDoc, Lang, SourceType } from '../rag/types';
 
 /** Re-export raw data types from their canonical locations */
 
-export type { RawArtworkData } from "@/mongodb/types/artwork";
-export type { RawPersonData } from "@/mongodb/types/person";
-
+export type { RawArtworkData } from '@/mongodb/types/artwork';
+export type { RawPersonData } from '@/mongodb/types/person';

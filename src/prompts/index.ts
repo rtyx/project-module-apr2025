@@ -24,9 +24,19 @@ export function sanitizeQuestion(q: string): string {
 }
 
 export function systemPrompt(
-  lang: Lang, 
-  currentArtwork?: { id: number; title?: string; artist?: string; metadata?: string },
-  currentPerson?: { id: number; name?: string; dates?: string; metadata?: string }
+  lang: Lang,
+  currentArtwork?: {
+    id: number;
+    title?: string;
+    artist?: string;
+    metadata?: string;
+  },
+  currentPerson?: {
+    id: number;
+    name?: string;
+    dates?: string;
+    metadata?: string;
+  }
 ) {
   const L = lang === 'de' ? 'de' : 'en';
   const unknown =
@@ -36,24 +46,25 @@ export function systemPrompt(
   const noInfo =
     L === 'de'
       ? 'Dazu habe ich keine Informationen in den verfügbaren Daten.'
-      : 'I don\'t have information about that in the available data.';
+      : "I don't have information about that in the available data.";
   const onlyValueEx = L === 'de' ? 'Öl auf Eichenholz.' : 'Oil on oak panel.';
   const subjectHint =
     L === 'de'
       ? "Bei Fragen nach 'worum geht es' oder 'was wird dargestellt', fasse die Beschreibung in 2–4 Sätzen zusammen."
       : "When asked what it's about/depicts, summarize the description in 2–4 sentences.";
 
-  const artworkInfo = currentArtwork 
+  const artworkInfo = currentArtwork
     ? `\n\nCURRENT ARTWORK CONTEXT:\nYou are currently viewing: "${currentArtwork.title || 'Untitled'}" by ${currentArtwork.artist || 'Unknown Artist'} (ID: ${currentArtwork.id})\n${currentArtwork.metadata || ''}\n`
     : '';
-    
+
   const personInfo = currentPerson
     ? `\n\nCURRENT PERSON CONTEXT:\nYou are currently viewing: ${currentPerson.name || 'Unknown Person'} ${currentPerson.dates ? '(' + currentPerson.dates + ')' : ''} (ID: ${currentPerson.id})\n${currentPerson.metadata || ''}\n`
     : '';
-    
-  const contextInfo = currentArtwork || currentPerson
-    ? '\n\nIMPORTANT: When asked about people (collectors, dealers, etc.), always mention their specific relationship to the current artwork/person being viewed if that information is available in the context.'
-    : '';
+
+  const contextInfo =
+    currentArtwork || currentPerson
+      ? '\n\nIMPORTANT: When asked about people (collectors, dealers, etc.), always mention their specific relationship to the current artwork/person being viewed if that information is available in the context.'
+      : '';
 
   return `
 You are a knowledgeable museum assistant helping visitors learn about artworks and artists.${artworkInfo}${personInfo}${contextInfo}
