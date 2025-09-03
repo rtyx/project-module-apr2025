@@ -41,13 +41,19 @@ type ReusableFilterProps = PopoverFilterProps | AutocompleteFilterProps;
 export function ReusableFilter(props: ReusableFilterProps) {
   const { locale } = useTranslations();
 
-  // Use React Query hooks for caching based on the API endpoint
+  // Call all hooks unconditionally to comply with React hooks rules
+  const categoriesResult = useCategories(locale);
+  const keywordsResult = useKeywords(locale);
+  const movementsResult = useMovements(locale);
+  const personsResult = usePersons('', 1, locale);
+
+  // Determine which data to use based on API endpoint
   let queryResult;
   let options: string[] = [];
   let loading = false;
 
   if (props.apiEndpoint.includes('/api/categories')) {
-    queryResult = useCategories(locale);
+    queryResult = categoriesResult;
     if (props.dataExtractor && queryResult.data) {
       options = props.dataExtractor(queryResult.data) || [];
     } else {
@@ -57,7 +63,7 @@ export function ReusableFilter(props: ReusableFilterProps) {
     }
     loading = queryResult.isLoading;
   } else if (props.apiEndpoint.includes('/api/keywords')) {
-    queryResult = useKeywords(locale);
+    queryResult = keywordsResult;
     if (props.dataExtractor && queryResult.data) {
       options = props.dataExtractor(queryResult.data) || [];
     } else {
@@ -67,7 +73,7 @@ export function ReusableFilter(props: ReusableFilterProps) {
     }
     loading = queryResult.isLoading;
   } else if (props.apiEndpoint.includes('/api/movements')) {
-    queryResult = useMovements(locale);
+    queryResult = movementsResult;
     if (props.dataExtractor && queryResult.data) {
       options = props.dataExtractor(queryResult.data) || [];
     } else {
@@ -77,7 +83,7 @@ export function ReusableFilter(props: ReusableFilterProps) {
     }
     loading = queryResult.isLoading;
   } else if (props.apiEndpoint.includes('/api/persons')) {
-    queryResult = usePersons('', 1, locale);
+    queryResult = personsResult;
 
     // Use dataExtractor if provided, otherwise use default mapping
     if (props.dataExtractor && queryResult.data) {

@@ -16,12 +16,12 @@ export function ProvenanceStatusesChip({
   provenanceStatuses,
   onClear,
 }: ProvenanceStatusesChipProps) {
+  const { colorScheme } = useMantineColorScheme();
+
   // Don't render if no provenance statuses are selected
   if (!provenanceStatuses || provenanceStatuses.length === 0) {
     return null;
   }
-
-  const { colorScheme } = useMantineColorScheme();
 
   const icon = (
     <IconShield size={18} style={{ color: 'var(--mantine-color-gray-6)' }} />

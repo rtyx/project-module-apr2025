@@ -1,6 +1,6 @@
 'use client';
 
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 import styles from './glass-container.module.css';
 
 interface GlassContainerProps {

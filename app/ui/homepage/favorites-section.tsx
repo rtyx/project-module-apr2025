@@ -3,17 +3,12 @@
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { useFavorites } from '@/app/lib/hooks/use-favorites';
 import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
-import type { Artwork } from '@/app/types/artwork';
 import type { ArtworkCardArtwork } from '@/app/ui/artworks/artwork-card';
 import { ArtworkMasonry } from '@/app/ui/artworks/artwork-masonry';
 import { Anchor, Container, Stack, Text, Title } from '@mantine/core';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import classes from './favorites-section.module.css';
-
-interface FavoriteArtwork extends Artwork {
-  // Extends the base Artwork type if needed
-}
 
 export function FavoritesSection() {
   const { getFavoriteIds, isLoaded, removeFavorite } = useFavorites();

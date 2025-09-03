@@ -2,6 +2,7 @@
 
 import { ActionIcon, Tooltip } from '@mantine/core';
 import { IconHeart, IconHeartFilled } from '@tabler/icons-react';
+import React from 'react';
 import { useFavorites } from '@/app/lib/hooks/use-favorites';
 
 interface FavoriteButtonProps {

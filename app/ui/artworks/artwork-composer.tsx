@@ -1,7 +1,7 @@
 'use client';
 
 import { Textarea } from '@mantine/core';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import styles from './artwork-composer.module.css';
 
 interface ArtworkComposerProps {

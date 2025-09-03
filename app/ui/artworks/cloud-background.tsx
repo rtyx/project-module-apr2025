@@ -3,7 +3,8 @@
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
 import { useMantineColorScheme } from '@mantine/core';
-import { useEffect, useState } from 'react';
+import Image from 'next/image';
+import React, { useEffect, useState } from 'react';
 import styles from './cloud-background.module.css';
 
 interface CloudBackgroundProps {
@@ -85,41 +86,34 @@ export function CloudBackground({
 
   return (
     <div className={`${styles.container} ${className}`}>
-      <picture className={styles.backgroundPicture}>
-        {cloudBackgroundUrl && (
-          <>
-            <source type="image/webp" srcSet={cloudBackgroundUrl} />
-            <img
-              className={`${styles.backgroundImage} ${blur ? styles.blurred : ''}`}
-              style={{
-                opacity: isLoading ? 0 : finalOpacity,
-                transition: 'opacity 0.3s ease-in-out',
-              }}
-              alt=""
-              aria-hidden="true"
-              loading="eager"
-              fetchPriority="high"
-              src={cloudBackgroundUrl}
-              onLoad={() => setIsLoading(false)}
-              onError={() => {
-                console.warn(
-                  `Failed to load cloud background for artwork ${artworkId}`
-                );
-                setError('Failed to load background');
-              }}
-            />
-          </>
-        )}
-        {showGradient && (
-          <div
-            className={`${styles.gradient} ${
-              colorScheme === 'dark'
-                ? styles.gradientDark
-                : styles.gradientLight
-            }`}
-          />
-        )}
-      </picture>
+      {cloudBackgroundUrl && (
+        <Image
+          className={`${styles.backgroundImage} ${blur ? styles.blurred : ''}`}
+          style={{
+            opacity: isLoading ? 0 : finalOpacity,
+            transition: 'opacity 0.3s ease-in-out',
+          }}
+          alt=""
+          aria-hidden="true"
+          priority
+          fill
+          src={cloudBackgroundUrl}
+          onLoad={() => setIsLoading(false)}
+          onError={() => {
+            console.warn(
+              `Failed to load cloud background for artwork ${artworkId}`
+            );
+            setError('Failed to load background');
+          }}
+        />
+      )}
+      {showGradient && (
+        <div
+          className={`${styles.gradient} ${
+            colorScheme === 'dark' ? styles.gradientDark : styles.gradientLight
+          }`}
+        />
+      )}
       {children && <div className={styles.content}>{children}</div>}
     </div>
   );

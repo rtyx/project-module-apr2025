@@ -1,5 +1,6 @@
 'use client';
 
+import React from 'react';
 import styles from './artwork-composer.module.css';
 
 interface ThreadViewportProps {

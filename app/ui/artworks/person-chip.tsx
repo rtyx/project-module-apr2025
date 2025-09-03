@@ -9,13 +9,13 @@ interface PersonChipProps {
 }
 
 export function PersonChip({ personId, personName, onClear }: PersonChipProps) {
+  // Fetch person name if not provided (hooks must be called unconditionally)
+  const { data: fetchedPersonName } = usePersonName(personId);
+
   // Don't render if no person is selected
   if (personId === null) {
     return null;
   }
-
-  // Fetch person name if not provided
-  const { data: fetchedPersonName } = usePersonName(personId);
 
   const icon = (
     <IconUser size={18} style={{ color: 'var(--mantine-color-gray-6)' }} />
