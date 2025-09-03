@@ -31,16 +31,16 @@ export async function GET(request: NextRequest) {
       birthYear: solrArtist.birthYear || null,
       nameSort: solrArtist.name || '',
       artworksRef: {
-        module: "Object",
+        module: 'Object',
         totalSizeLnu: (solrArtist.objects || []).length,
-        items: []
+        items: [],
       },
       externalUrls: [],
       personsRef: {
-        module: "Person",
+        module: 'Person',
         totalSizeLnu: 0,
-        items: []
-      }
+        items: [],
+      },
     }));
 
     return NextResponse.json({
