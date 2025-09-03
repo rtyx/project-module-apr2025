@@ -1,6 +1,10 @@
 'use client';
 
-import { SIDEBAR_GAP, SIDEBAR_WIDTH, SIDEBAR_WIDTH_COLLAPSED } from '@/app/const';
+import {
+  SIDEBAR_GAP,
+  SIDEBAR_WIDTH,
+  SIDEBAR_WIDTH_COLLAPSED,
+} from '@/app/const';
 import { AppShell, useMantineColorScheme } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { IIIFViewerProvider } from './artworks/iiif-viewer-provider';
@@ -18,28 +22,30 @@ export function AppShellWrapper({ children }: { children: React.ReactNode }) {
 
   // Use a default light theme style until mounted to prevent hydration mismatch
   const isLight = mounted ? colorScheme === 'light' : true;
-  
+
   // Calculate current sidebar width based on collapsed state
-  const currentSidebarWidth = sidebarCollapsed ? SIDEBAR_WIDTH_COLLAPSED : SIDEBAR_WIDTH;
+  const currentSidebarWidth = sidebarCollapsed
+    ? SIDEBAR_WIDTH_COLLAPSED
+    : SIDEBAR_WIDTH;
 
   return (
     <IIIFViewerProvider>
-              <AppShell
-          navbar={{
-            width: currentSidebarWidth,
-            breakpoint: 'md',
-            collapsed: { mobile: true },
-          }}
-          padding="xs"
-          style={
-            {
-              background: 'transparent',
-              '--sidebar-width': `${currentSidebarWidth}px`,
-              '--sidebar-width-collapsed': `${SIDEBAR_WIDTH_COLLAPSED}px`,
-              '--sidebar-gap': `${SIDEBAR_GAP}px`,
-            } as React.CSSProperties
-          }
-        >
+      <AppShell
+        navbar={{
+          width: currentSidebarWidth,
+          breakpoint: 'md',
+          collapsed: { mobile: true },
+        }}
+        padding="xs"
+        style={
+          {
+            background: 'transparent',
+            '--sidebar-width': `${currentSidebarWidth}px`,
+            '--sidebar-width-collapsed': `${SIDEBAR_WIDTH_COLLAPSED}px`,
+            '--sidebar-gap': `${SIDEBAR_GAP}px`,
+          } as React.CSSProperties
+        }
+      >
         <AppShell.Navbar
           style={{
             background: isLight

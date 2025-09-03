@@ -1,9 +1,9 @@
 import {
-    ActionIcon,
-    Box,
-    Group,
-    Text,
-    useMantineColorScheme,
+  ActionIcon,
+  Box,
+  Group,
+  Text,
+  useMantineColorScheme,
 } from '@mantine/core';
 import { IconShield, IconX } from '@tabler/icons-react';
 

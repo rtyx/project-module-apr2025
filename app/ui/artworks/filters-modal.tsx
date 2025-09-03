@@ -63,7 +63,15 @@ export function FiltersModal({
     setLocalKeywords(keywords || []);
     setLocalArtisticMovements(artisticMovements || []);
     setLocalProvenanceStatuses(provenanceStatuses || []);
-  }, [person, fromYear, toYear, categories, keywords, artisticMovements, provenanceStatuses]);
+  }, [
+    person,
+    fromYear,
+    toYear,
+    categories,
+    keywords,
+    artisticMovements,
+    provenanceStatuses,
+  ]);
 
   const handleYearRangeChange = (value: [Date | null, Date | null]) => {
     const [fromDate, toDate] = value;

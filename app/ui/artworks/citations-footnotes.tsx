@@ -5,7 +5,7 @@ import type { Citation } from './types';
 
 export function CitationsFootnotes({ citations }: { citations: Citation[] }) {
   const params = useParams();
-  const lang = params.lang as string || 'de';
+  const lang = (params.lang as string) || 'de';
 
   if (!citations?.length) return null;
 
@@ -26,11 +26,11 @@ export function CitationsFootnotes({ citations }: { citations: Citation[] }) {
     const baseText = `${citation.type}:${citation.sourceId}`;
     const titleText = citation.title ? ` — ${citation.title}` : '';
     const langText = ` (${citation.lang})`;
-    
+
     if (citation.type === 'external' && citation.sourceType) {
       return `${citation.sourceType.toUpperCase()}${titleText}${langText}`;
     }
-    
+
     return `${baseText}${titleText}${langText}`;
   };
 
@@ -39,10 +39,11 @@ export function CitationsFootnotes({ citations }: { citations: Citation[] }) {
       {citations.map(c => {
         const url = getCitationUrl(c);
         const text = getCitationText(c);
-        
+
         return (
           <Text key={c.n} size="xs" c="dimmed">
-            [{c.n}] {url ? (
+            [{c.n}]{' '}
+            {url ? (
               <Anchor
                 href={url}
                 target="_blank"

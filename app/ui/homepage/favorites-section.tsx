@@ -38,14 +38,14 @@ export function FavoritesSection() {
       try {
         // Limit to 6 favorites for the homepage
         const limitedFavoriteIds = favoriteIds.slice(0, 6);
-        
+
         // Fetch artworks for limited favorite IDs with 514px thumbnails
         const artworkPromises = limitedFavoriteIds.map(id =>
           fetch(
             buildApiUrl(`artworks/${id}?imgSize=514`, getSafeLocale(locale))
           )
             .then(response => response.json())
-            .then(data => data.success ? data.data : null)
+            .then(data => (data.success ? data.data : null))
             .catch(error => {
               console.error(`Failed to fetch artwork ${id}:`, error);
               return null;
@@ -53,7 +53,7 @@ export function FavoritesSection() {
         );
 
         const artworks = await Promise.all(artworkPromises);
-        
+
         // Filter out any null results (failed requests) and ensure artwork has required properties
         const validArtworks = artworks.filter(
           artwork => artwork !== null && artwork.id
@@ -63,8 +63,8 @@ export function FavoritesSection() {
         const transformedArtworks = validArtworks.map(artwork => ({
           id: artwork.id,
           title: artwork.title,
-          imageUrl: artwork.multimediaMainImageRef?.items?.[0]
-            ?.thumbnails?.[0]?.sizes?.largeUri
+          imageUrl: artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]
+            ?.sizes?.largeUri
             ? `/api/zetcom-images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.largeUri}`
             : null,
           personsDisplay: artwork.personList,
@@ -96,7 +96,12 @@ export function FavoritesSection() {
             <Title order={2} size="h2" fw={600} ta="left">
               Ihre Favoriten
             </Title>
-            <Anchor component={Link} href={`/${locale}/artworks/favorites`} size="sm" c="dimmed">
+            <Anchor
+              component={Link}
+              href={`/${locale}/artworks/favorites`}
+              size="sm"
+              c="dimmed"
+            >
               Alle Favoriten anzeigen
             </Anchor>
           </Stack>

@@ -16,8 +16,9 @@ export function ProvenanceStatusFilter({
   const { data: provenanceStatuses, isLoading } = useProvenanceStatuses(locale);
 
   const options =
-    provenanceStatuses?.data?.map((status: any) => status?.name).filter(Boolean) ||
-    [];
+    provenanceStatuses?.data
+      ?.map((status: any) => status?.name)
+      .filter(Boolean) || [];
 
   return (
     <MultiSelect

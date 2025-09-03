@@ -15,8 +15,6 @@ interface ArtworkChatContainerProps {
   artworkTitle?: string;
 }
 
-
-
 export function ArtworkChatContainer({
   artworkId,
   artworkTitle,
