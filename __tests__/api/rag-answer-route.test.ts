@@ -1,0 +1,677 @@
+import { POST } from '@/app/api/[lang]/rag/answer/route';
+import { NextRequest } from 'next/server';
+
+jest.mock('@/src/rag', () => ({
+  answerRag: jest.fn(),
+}));
+
+jest.mock('dotenv/config', () => ({}));
+
+import { answerRag } from '@/src/rag';
+
+const mockAnswerRag = answerRag as jest.MockedFunction<typeof answerRag>;
+
+describe('RAG Answer API Route', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  describe('POST /api/[lang]/rag/answer', () => {
+    it('should handle successful RAG query', async () => {
+      const mockResponse = {
+        answer: 'This is a test answer about the artwork.',
+        citations: [
+          {
+            n: 1,
+            id: 'test-id',
+            type: 'artwork',
+            sourceId: 123,
+            lang: 'en',
+            title: 'Test Artwork',
+            score: 0.95,
+          },
+        ],
+        used: {
+          lang: 'en',
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
+      };
+
+      mockAnswerRag.mockResolvedValue(mockResponse);
+
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: 'Tell me about this artwork',
+            lang: 'en',
+            k: 16,
+            maxContextTokens: 4000,
+            filters: { type: 'artwork' },
+          }),
+        }
+      );
+
+      const response = await POST(mockRequest);
+      const data = await response.json();
+
+      expect(response.status).toBe(200);
+      expect(data).toEqual(mockResponse);
+      expect(mockAnswerRag).toHaveBeenCalledWith({
+        q: 'Tell me about this artwork',
+        lang: 'en',
+        k: 16,
+        maxContextTokens: 4000,
+        filters: { lang: 'en', type: 'artwork' },
+      });
+    });
+
+    it('should return error for empty query', async () => {
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: '',
+          }),
+        }
+      );
+
+      const response = await POST(mockRequest);
+      const data = await response.json();
+
+      expect(response.status).toBe(400);
+      expect(data).toEqual({ error: 'Empty query' });
+      expect(mockAnswerRag).not.toHaveBeenCalled();
+    });
+
+    it('should return error for whitespace-only query', async () => {
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: '   ',
+          }),
+        }
+      );
+
+      const response = await POST(mockRequest);
+      const data = await response.json();
+
+      expect(response.status).toBe(400);
+      expect(data).toEqual({ error: 'Empty query' });
+      expect(mockAnswerRag).not.toHaveBeenCalled();
+    });
+
+    it('should handle missing query parameter', async () => {
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            lang: 'en',
+          }),
+        }
+      );
+
+      const response = await POST(mockRequest);
+      const data = await response.json();
+
+      expect(response.status).toBe(400);
+      expect(data).toEqual({ error: 'Empty query' });
+      expect(mockAnswerRag).not.toHaveBeenCalled();
+    });
+
+    it('should default to English when language is not specified', async () => {
+      const mockResponse = {
+        answer: 'Test answer',
+        citations: [],
+        used: {
+          lang: 'en',
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
+      };
+
+      mockAnswerRag.mockResolvedValue(mockResponse);
+
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: 'What is this artwork?',
+          }),
+        }
+      );
+
+      const response = await POST(mockRequest);
+      const data = await response.json();
+
+      expect(response.status).toBe(200);
+      expect(mockAnswerRag).toHaveBeenCalledWith({
+        q: 'What is this artwork?',
+        lang: 'en',
+        k: undefined,
+        maxContextTokens: undefined,
+        filters: { lang: 'en' },
+      });
+    });
+
+    it('should handle German language correctly', async () => {
+      const mockResponse = {
+        answer: 'Das ist eine Testantwort.',
+        citations: [],
+        used: {
+          lang: 'de',
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
+      };
+
+      mockAnswerRag.mockResolvedValue(mockResponse);
+
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/de/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: 'Was ist das für ein Kunstwerk?',
+            lang: 'de',
+          }),
+        }
+      );
+
+      const response = await POST(mockRequest);
+
+      expect(response.status).toBe(200);
+      expect(mockAnswerRag).toHaveBeenCalledWith({
+        q: 'Was ist das für ein Kunstwerk?',
+        lang: 'de',
+        k: undefined,
+        maxContextTokens: undefined,
+        filters: { lang: 'de' },
+      });
+    });
+
+    it('should default to English for invalid language', async () => {
+      const mockResponse = {
+        answer: 'Test answer',
+        citations: [],
+        used: {
+          lang: 'en',
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
+      };
+
+      mockAnswerRag.mockResolvedValue(mockResponse);
+
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/fr/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: 'What is this artwork?',
+            lang: 'fr',
+          }),
+        }
+      );
+
+      await POST(mockRequest);
+
+      expect(mockAnswerRag).toHaveBeenCalledWith(
+        expect.objectContaining({
+          lang: 'en',
+        })
+      );
+    });
+
+    it('should handle numeric parameters correctly', async () => {
+      const mockResponse = {
+        answer: 'Test answer',
+        citations: [],
+        used: {
+          lang: 'en',
+          k: 20,
+          ctxBudget: 5000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
+      };
+
+      mockAnswerRag.mockResolvedValue(mockResponse);
+
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: 'Tell me about this artwork',
+            k: 20,
+            maxContextTokens: 5000,
+          }),
+        }
+      );
+
+      await POST(mockRequest);
+
+      expect(mockAnswerRag).toHaveBeenCalledWith({
+        q: 'Tell me about this artwork',
+        lang: 'en',
+        k: 20,
+        maxContextTokens: 5000,
+        filters: { lang: 'en' },
+      });
+    });
+
+    it('should handle invalid numeric parameters gracefully', async () => {
+      const mockResponse = {
+        answer: 'Test answer',
+        citations: [],
+        used: {
+          lang: 'en',
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
+      };
+
+      mockAnswerRag.mockResolvedValue(mockResponse);
+
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: 'Tell me about this artwork',
+            k: 'invalid',
+            maxContextTokens: 'also-invalid',
+          }),
+        }
+      );
+
+      await POST(mockRequest);
+
+      expect(mockAnswerRag).toHaveBeenCalledWith({
+        q: 'Tell me about this artwork',
+        lang: 'en',
+        k: undefined,
+        maxContextTokens: undefined,
+        filters: { lang: 'en' },
+      });
+    });
+
+    it('should handle filters correctly', async () => {
+      const mockResponse = {
+        answer: 'Test answer',
+        citations: [],
+        used: {
+          lang: 'en',
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
+      };
+
+      mockAnswerRag.mockResolvedValue(mockResponse);
+
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: 'Tell me about this artwork',
+            filters: {
+              type: 'artwork',
+              onView: true,
+              category: 'painting',
+            },
+          }),
+        }
+      );
+
+      await POST(mockRequest);
+
+      expect(mockAnswerRag).toHaveBeenCalledWith({
+        q: 'Tell me about this artwork',
+        lang: 'en',
+        k: undefined,
+        maxContextTokens: undefined,
+        filters: {
+          lang: 'en',
+          type: 'artwork',
+          onView: true,
+          category: 'painting',
+        },
+      });
+    });
+
+    it('should handle scope with artworkId (legacy compatibility)', async () => {
+      const mockResponse = {
+        answer: 'Test answer about specific artwork',
+        citations: [],
+        used: {
+          lang: 'en',
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
+      };
+
+      mockAnswerRag.mockResolvedValue(mockResponse);
+
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: 'Tell me about this artwork',
+            scope: {
+              artworkId: '12345',
+            },
+          }),
+        }
+      );
+
+      const response = await POST(mockRequest);
+
+      expect(mockAnswerRag).toHaveBeenCalledWith({
+        q: 'Tell me about this artwork',
+        lang: 'en',
+        k: undefined,
+        maxContextTokens: undefined,
+        filters: {
+          lang: 'en',
+          type: 'artwork',
+          sourceId: 12345,
+        },
+      });
+    });
+
+    it('should handle malformed JSON request', async () => {
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: 'invalid json',
+        }
+      );
+
+      const response = await POST(mockRequest);
+      const data = await response.json();
+
+      expect(response.status).toBe(400);
+      expect(data).toEqual({ error: 'Empty query' });
+      expect(mockAnswerRag).not.toHaveBeenCalled();
+    });
+
+    it('should handle answerRag errors', async () => {
+      mockAnswerRag.mockRejectedValue(new Error('RAG service unavailable'));
+
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: 'Tell me about this artwork',
+          }),
+        }
+      );
+
+      const response = await POST(mockRequest);
+      const data = await response.json();
+
+      expect(response.status).toBe(400);
+      expect(data).toEqual({ error: 'RAG service unavailable' });
+    });
+
+    it('should handle answerRag errors without message', async () => {
+      mockAnswerRag.mockRejectedValue({});
+
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: 'Tell me about this artwork',
+          }),
+        }
+      );
+
+      const response = await POST(mockRequest);
+      const data = await response.json();
+
+      expect(response.status).toBe(400);
+      expect(data).toEqual({ error: 'Internal error' });
+    });
+
+    it('should preserve existing filters when adding lang filter', async () => {
+      const mockResponse = {
+        answer: 'Test answer',
+        citations: [],
+        used: {
+          lang: 'en',
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
+      };
+
+      mockAnswerRag.mockResolvedValue(mockResponse);
+
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: 'Tell me about this artwork',
+            filters: {
+              type: 'artwork',
+              sourceId: 123,
+              lang: 'de', // This should be overridden
+            },
+          }),
+        }
+      );
+
+      const response = await POST(mockRequest);
+
+      expect(mockAnswerRag).toHaveBeenCalledWith({
+        q: 'Tell me about this artwork',
+        lang: 'en',
+        k: undefined,
+        maxContextTokens: undefined,
+        filters: {
+          type: 'artwork',
+          sourceId: 123,
+          lang: 'en', // Should be overridden to match the detected lang
+        },
+      });
+    });
+
+    it('should handle empty filters object', async () => {
+      const mockResponse = {
+        answer: 'Test answer',
+        citations: [],
+        used: {
+          lang: 'en',
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
+      };
+
+      mockAnswerRag.mockResolvedValue(mockResponse);
+
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: 'Tell me about this artwork',
+            filters: {},
+          }),
+        }
+      );
+
+      const response = await POST(mockRequest);
+
+      expect(mockAnswerRag).toHaveBeenCalledWith({
+        q: 'Tell me about this artwork',
+        lang: 'en',
+        k: undefined,
+        maxContextTokens: undefined,
+        filters: { lang: 'en' },
+      });
+    });
+
+    it('should handle null filters', async () => {
+      const mockResponse = {
+        answer: 'Test answer',
+        citations: [],
+        used: {
+          lang: 'en',
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
+      };
+
+      mockAnswerRag.mockResolvedValue(mockResponse);
+
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: 'Tell me about this artwork',
+            filters: null,
+          }),
+        }
+      );
+
+      const response = await POST(mockRequest);
+
+      expect(mockAnswerRag).toHaveBeenCalledWith({
+        q: 'Tell me about this artwork',
+        lang: 'en',
+        k: undefined,
+        maxContextTokens: undefined,
+        filters: { lang: 'en' },
+      });
+    });
+  });
+
+  describe('pickLang function behavior', () => {
+    it('should prefer body language over request params', async () => {
+      const mockResponse = {
+        answer: 'Antwort auf Deutsch',
+        citations: [],
+        used: {
+          lang: 'de',
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
+      };
+
+      mockAnswerRag.mockResolvedValue(mockResponse);
+
+      const mockRequest = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: 'Was ist das für ein Kunstwerk?',
+            lang: 'de',
+          }),
+        }
+      );
+
+      const response = await POST(mockRequest);
+
+      expect(mockAnswerRag).toHaveBeenCalledWith(
+        expect.objectContaining({
+          lang: 'de',
+        })
+      );
+    });
+
+    it('should handle various language values', async () => {
+      const mockResponse = {
+        answer: 'Test answer',
+        citations: [],
+        used: {
+          lang: 'en',
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
+      };
+
+      mockAnswerRag.mockResolvedValue(mockResponse);
+
+      // Test with undefined language
+      const mockRequest1 = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: 'Tell me about this artwork',
+            lang: undefined,
+          }),
+        }
+      );
+
+      const response1 = await POST(mockRequest1);
+
+      expect(mockAnswerRag).toHaveBeenCalledWith(
+        expect.objectContaining({
+          lang: 'en',
+        })
+      );
+
+      mockAnswerRag.mockClear();
+
+      // Test with null language
+      const mockRequest2 = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            q: 'Tell me about this artwork',
+            lang: null,
+          }),
+        }
+      );
+
+      const response2 = await POST(mockRequest2);
+
+      expect(mockAnswerRag).toHaveBeenCalledWith(
+        expect.objectContaining({
+          lang: 'en',
+        })
+      );
+    });
+  });
+});
