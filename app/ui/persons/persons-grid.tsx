@@ -40,7 +40,8 @@ export function PersonsGrid({ persons }: PersonsGridProps) {
 
               {person.artworksRef?.totalSizeLnu > 0 && (
                 <Text size="sm" c="dimmed">
-                  {person.artworksRef.totalSizeLnu} {t('persons.table.works', 'Werke')}
+                  {person.artworksRef.totalSizeLnu}{' '}
+                  {t('persons.table.works', 'Werke')}
                 </Text>
               )}
             </Stack>
