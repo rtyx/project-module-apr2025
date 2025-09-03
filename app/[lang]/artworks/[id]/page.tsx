@@ -49,13 +49,15 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
   const [resolvedSearchParams, setResolvedSearchParams] = useState<{
     backUrl?: string;
   } | null>(null);
-  
+
   const getPageTitle = () => {
-    if (!artwork) return `${t('navigation.artworks', 'Sammlung')} - KUNSTHAUS Zürich`;
-    
-    const title = artwork.title || t('artworks.detail.noTitle', 'Unbekannter Titel');
+    if (!artwork)
+      return `${t('navigation.artworks', 'Sammlung')} - KUNSTHAUS Zürich`;
+
+    const title =
+      artwork.title || t('artworks.detail.noTitle', 'Unbekannter Titel');
     const artist = artwork.personRef?.items?.[0]?.name || '';
-    
+
     if (artist) {
       return `${title} ${t('common.by', 'von')} ${artist} - KUNSTHAUS Zürich`;
     }
@@ -446,6 +448,6 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
           </Box>
         </div>
       </div>
-      </IIIFViewerProvider>
+    </IIIFViewerProvider>
   );
 }
