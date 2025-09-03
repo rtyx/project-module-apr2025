@@ -3,9 +3,13 @@ import { buildArtworkDoc, buildPersonDoc } from '../../scripts/build-docs';
 // Mock MongoDB Client
 const mockDb = {
   collection: jest.fn().mockReturnValue({
-    insertOne: jest.fn().mockResolvedValue({ acknowledged: true, insertedId: 'test-id' }),
+    insertOne: jest
+      .fn()
+      .mockResolvedValue({ acknowledged: true, insertedId: 'test-id' }),
     findOne: jest.fn(),
-    deleteOne: jest.fn().mockResolvedValue({ acknowledged: true, deletedCount: 1 }),
+    deleteOne: jest
+      .fn()
+      .mockResolvedValue({ acknowledged: true, deletedCount: 1 }),
   }),
 };
 
@@ -23,9 +27,9 @@ const mockEsClient = {
     body: {
       hits: {
         total: { value: 0 },
-        hits: []
-      }
-    }
+        hits: [],
+      },
+    },
   }),
   deleteByQuery: jest.fn().mockResolvedValue({ deleted: 0 }),
   indices: {
@@ -67,21 +71,21 @@ const mockArtwork = {
       ObjArtisticCurrencVoc: {
         NodeId: 1,
         LabelTxt_en: 'Modern',
-        LabelTxt_de: 'Moderne'
+        LabelTxt_de: 'Moderne',
       },
       ObjKeyWordVoc: {
         NodeId: 2,
         LabelTxt_en: 'Abstract',
-        LabelTxt_de: 'Abstrakt'
-      }
-    }
+        LabelTxt_de: 'Abstrakt',
+      },
+    },
   ],
   ObjOwnershipGrp: [
     {
       ObjProvenanceTxt: 'Test Owner',
       ObjSourceTxt: 'Test Source',
-      ObjSortLnu: 1
-    }
+      ObjSortLnu: 1,
+    },
   ],
   ObjPersonRef: {
     ModuleTxt: 'Person',
@@ -90,10 +94,10 @@ const mockArtwork = {
       {
         ReferencedId: 8888,
         LinkLabelTxt_en: 'Test Artist',
-        LinkLabelTxt_de: 'Test Künstler'
-      }
-    ]
-  }
+        LinkLabelTxt_de: 'Test Künstler',
+      },
+    ],
+  },
 };
 
 const mockPerson = {
@@ -112,10 +116,10 @@ const mockPerson = {
     TotalSizeLnu: 1,
     Items: [
       {
-        ReferencedId: 9999
-      }
-    ]
-  }
+        ReferencedId: 9999,
+      },
+    ],
+  },
 };
 
 describe('Indexing Script Tests', () => {
@@ -125,13 +129,13 @@ describe('Indexing Script Tests', () => {
 
   beforeAll(async () => {
     // Use mocked clients instead of real connections
-    const { MongoClient } = require('mongodb');
-    const { Client } = require('@elastic/elasticsearch');
-    
+    const { MongoClient } = await import('mongodb');
+    const { Client } = await import('@elastic/elasticsearch');
+
     mongoClient = new MongoClient();
     await mongoClient.connect();
     db = mongoClient.db();
-    
+
     esClient = new Client();
   });
 
@@ -235,19 +239,27 @@ describe('Indexing Script Tests', () => {
   describe('Database Integration', () => {
     test('should insert test data into MongoDB', async () => {
       // Setup mock responses
-      mockDb.collection().findOne
-        .mockResolvedValueOnce({ Id: 9999, ObjTitleTxt: 'Test Artwork' })
+      mockDb
+        .collection()
+        .findOne.mockResolvedValueOnce({
+          Id: 9999,
+          ObjTitleTxt: 'Test Artwork',
+        })
         .mockResolvedValueOnce({ Id: 8888, PerNameTxt: 'Test Artist' });
 
       // Insert test artwork
       await db.collection('artworks').insertOne(mockArtwork);
-      const insertedArtwork = await db.collection('artworks').findOne({ Id: 9999 });
+      const insertedArtwork = await db
+        .collection('artworks')
+        .findOne({ Id: 9999 });
       expect(insertedArtwork).toBeTruthy();
       expect(insertedArtwork.ObjTitleTxt).toBe('Test Artwork');
 
       // Insert test person
       await db.collection('persons').insertOne(mockPerson);
-      const insertedPerson = await db.collection('persons').findOne({ Id: 8888 });
+      const insertedPerson = await db
+        .collection('persons')
+        .findOne({ Id: 8888 });
       expect(insertedPerson).toBeTruthy();
       expect(insertedPerson.PerNameTxt).toBe('Test Artist');
 
@@ -268,13 +280,18 @@ describe('Indexing Script Tests', () => {
       const personDeDocs = await buildPersonDoc(mockPerson, 'de');
 
       // Index documents
-      const allDocs = [...artworkEnDocs, ...artworkDeDocs, ...personEnDocs, ...personDeDocs];
-      
+      const allDocs = [
+        ...artworkEnDocs,
+        ...artworkDeDocs,
+        ...personEnDocs,
+        ...personDeDocs,
+      ];
+
       for (const doc of allDocs) {
         await esClient.index({
           index: 'khz-chunks',
           id: doc.id,
-          body: doc
+          body: doc,
         });
       }
 
@@ -297,11 +314,11 @@ describe('Indexing Script Tests', () => {
               must: [
                 { term: { sourceId: 9999 } },
                 { term: { type: 'artwork' } },
-                { term: { lang: 'en' } }
-              ]
-            }
-          }
-        }
+                { term: { lang: 'en' } },
+              ],
+            },
+          },
+        },
       });
 
       const artworkDeCount = await esClient.count({
@@ -312,11 +329,11 @@ describe('Indexing Script Tests', () => {
               must: [
                 { term: { sourceId: 9999 } },
                 { term: { type: 'artwork' } },
-                { term: { lang: 'de' } }
-              ]
-            }
-          }
-        }
+                { term: { lang: 'de' } },
+              ],
+            },
+          },
+        },
       });
 
       const personEnCount = await esClient.count({
@@ -327,11 +344,11 @@ describe('Indexing Script Tests', () => {
               must: [
                 { term: { sourceId: 8888 } },
                 { term: { type: 'person' } },
-                { term: { lang: 'en' } }
-              ]
-            }
-          }
-        }
+                { term: { lang: 'en' } },
+              ],
+            },
+          },
+        },
       });
 
       const personDeCount = await esClient.count({
@@ -342,11 +359,11 @@ describe('Indexing Script Tests', () => {
               must: [
                 { term: { sourceId: 8888 } },
                 { term: { type: 'person' } },
-                { term: { lang: 'de' } }
-              ]
-            }
-          }
-        }
+                { term: { lang: 'de' } },
+              ],
+            },
+          },
+        },
       });
 
       expect(artworkEnCount.body.count).toBe(artworkEnDocs.length);
@@ -356,7 +373,9 @@ describe('Indexing Script Tests', () => {
 
       // Verify all methods were called
       expect(esClient.index).toHaveBeenCalledTimes(allDocs.length);
-      expect(esClient.indices.refresh).toHaveBeenCalledWith({ index: 'khz-chunks' });
+      expect(esClient.indices.refresh).toHaveBeenCalledWith({
+        index: 'khz-chunks',
+      });
       expect(esClient.count).toHaveBeenCalledTimes(4);
     });
 
@@ -370,18 +389,18 @@ describe('Indexing Script Tests', () => {
               {
                 _source: {
                   lang: 'en',
-                  chunk: 'Test content in English'
-                }
+                  chunk: 'Test content in English',
+                },
               },
               {
                 _source: {
                   lang: 'en',
-                  chunk: 'More English content'
-                }
-              }
-            ]
-          }
-        }
+                  chunk: 'More English content',
+                },
+              },
+            ],
+          },
+        },
       };
 
       const mockDeSearchResponse = {
@@ -392,18 +411,18 @@ describe('Indexing Script Tests', () => {
               {
                 _source: {
                   lang: 'de',
-                  chunk: 'Test Inhalt auf Deutsch'
-                }
+                  chunk: 'Test Inhalt auf Deutsch',
+                },
               },
               {
                 _source: {
                   lang: 'de',
-                  chunk: 'Mehr deutscher Inhalt'
-                }
-              }
-            ]
-          }
-        }
+                  chunk: 'Mehr deutscher Inhalt',
+                },
+              },
+            ],
+          },
+        },
       };
 
       mockEsClient.search
@@ -416,13 +435,10 @@ describe('Indexing Script Tests', () => {
         body: {
           query: {
             bool: {
-              must: [
-                { term: { sourceId: 9999 } },
-                { term: { lang: 'en' } }
-              ]
-            }
-          }
-        }
+              must: [{ term: { sourceId: 9999 } }, { term: { lang: 'en' } }],
+            },
+          },
+        },
       });
 
       // Search for German artwork documents
@@ -431,13 +447,10 @@ describe('Indexing Script Tests', () => {
         body: {
           query: {
             bool: {
-              must: [
-                { term: { sourceId: 9999 } },
-                { term: { lang: 'de' } }
-              ]
-            }
-          }
-        }
+              must: [{ term: { sourceId: 9999 } }, { term: { lang: 'de' } }],
+            },
+          },
+        },
       });
 
       expect(enSearch.body.hits.total.value).toBeGreaterThan(0);
@@ -486,7 +499,7 @@ describe('Indexing Script Tests', () => {
       const artworkWithMissingContent = {
         ...mockArtwork,
         ObjTitleFurtherTxt_en: '', // Missing English content
-        ObjBriefDescriptionTxt_de: null // Missing German content
+        ObjBriefDescriptionTxt_de: null, // Missing German content
       };
 
       const enDocs = await buildArtworkDoc(artworkWithMissingContent, 'en');
