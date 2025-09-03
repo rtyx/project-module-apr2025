@@ -62,7 +62,7 @@ describe('Logger Module', () => {
     it('should create module logger with child method', () => {
       const moduleName = 'TEST_MODULE';
       const moduleLogger = createModuleLogger(moduleName);
-      
+
       expect(moduleLogger).toBeDefined();
       expect(logger.child).toHaveBeenCalledWith({ module: moduleName });
     });
@@ -70,7 +70,7 @@ describe('Logger Module', () => {
     it('should create different loggers for different modules', () => {
       const moduleA = createModuleLogger('MODULE_A');
       const moduleB = createModuleLogger('MODULE_B');
-      
+
       expect(moduleA).toBeDefined();
       expect(moduleB).toBeDefined();
       expect(logger.child).toHaveBeenCalledTimes(2);
@@ -95,7 +95,7 @@ describe('Logger Module', () => {
   describe('pre-configured module loggers', () => {
     const expectedLoggers = {
       artworkLogger: 'ARTWORK_BUILDER',
-      personLogger: 'PERSON_BUILDER', 
+      personLogger: 'PERSON_BUILDER',
       ragLogger: 'RAG',
       apiLogger: 'API',
       scriptLogger: 'SCRIPT',
@@ -104,9 +104,32 @@ describe('Logger Module', () => {
       uiLogger: 'UI',
     };
 
-    Object.entries(expectedLoggers).forEach(([loggerName, moduleName]) => {
+    Object.entries(expectedLoggers).forEach(([loggerName]) => {
       it(`should create ${loggerName} with correct module name`, () => {
-        const loggerInstance = eval(loggerName); // Get the actual logger instance
+        // Get the actual logger instance from imported variables
+        const loggerInstance = (() => {
+          switch (loggerName) {
+            case 'artworkLogger':
+              return artworkLogger;
+            case 'personLogger':
+              return personLogger;
+            case 'ragLogger':
+              return ragLogger;
+            case 'apiLogger':
+              return apiLogger;
+            case 'scriptLogger':
+              return scriptLogger;
+            case 'esLogger':
+              return esLogger;
+            case 'favoritesLogger':
+              return favoritesLogger;
+            case 'uiLogger':
+              return uiLogger;
+            default:
+              return null;
+          }
+        })();
+
         expect(loggerInstance).toBeDefined();
         expect(typeof loggerInstance.info).toBe('function');
         expect(typeof loggerInstance.debug).toBe('function');
@@ -129,8 +152,14 @@ describe('Logger Module', () => {
     it('should create loggers with proper inheritance', () => {
       // Each logger should have all standard logging methods
       const loggers = [
-        artworkLogger, personLogger, ragLogger, apiLogger,
-        scriptLogger, esLogger, favoritesLogger, uiLogger
+        artworkLogger,
+        personLogger,
+        ragLogger,
+        apiLogger,
+        scriptLogger,
+        esLogger,
+        favoritesLogger,
+        uiLogger,
       ];
 
       loggers.forEach(logger => {
@@ -150,7 +179,7 @@ describe('Logger Module', () => {
       logger.debug('Test debug message');
       logger.warn('Test warn message');
       logger.error('Test error message');
-      
+
       expect(logger.info).toHaveBeenCalledWith('Test info message');
       expect(logger.debug).toHaveBeenCalledWith('Test debug message');
       expect(logger.warn).toHaveBeenCalledWith('Test warn message');
@@ -160,8 +189,11 @@ describe('Logger Module', () => {
     it('should handle structured logging with objects', () => {
       const testData = { userId: 123, action: 'test' };
       logger.info(testData, 'Test message with data');
-      
-      expect(logger.info).toHaveBeenCalledWith(testData, 'Test message with data');
+
+      expect(logger.info).toHaveBeenCalledWith(
+        testData,
+        'Test message with data'
+      );
     });
 
     it('should handle logging with only message', () => {
@@ -173,11 +205,14 @@ describe('Logger Module', () => {
       const complexData = {
         user: { id: 1, name: 'test' },
         metadata: { timestamp: new Date(), tags: ['a', 'b'] },
-        nested: { deep: { value: 42 } }
+        nested: { deep: { value: 42 } },
       };
-      
+
       logger.info(complexData, 'Complex data logging');
-      expect(logger.info).toHaveBeenCalledWith(complexData, 'Complex data logging');
+      expect(logger.info).toHaveBeenCalledWith(
+        complexData,
+        'Complex data logging'
+      );
     });
   });
 
@@ -186,33 +221,50 @@ describe('Logger Module', () => {
       artworkLogger.info('Artwork processing started');
       personLogger.debug('Person data transformed');
       ragLogger.warn('RAG index out of date');
-      
-      expect(artworkLogger.info).toHaveBeenCalledWith('Artwork processing started');
-      expect(personLogger.debug).toHaveBeenCalledWith('Person data transformed');
+
+      expect(artworkLogger.info).toHaveBeenCalledWith(
+        'Artwork processing started'
+      );
+      expect(personLogger.debug).toHaveBeenCalledWith(
+        'Person data transformed'
+      );
       expect(ragLogger.warn).toHaveBeenCalledWith('RAG index out of date');
     });
 
     it('should handle structured logging in module loggers', () => {
       const artworkData = { id: 123, title: 'Test Artwork' };
       artworkLogger.info(artworkData, 'Processing artwork');
-      
-      expect(artworkLogger.info).toHaveBeenCalledWith(artworkData, 'Processing artwork');
+
+      expect(artworkLogger.info).toHaveBeenCalledWith(
+        artworkData,
+        'Processing artwork'
+      );
     });
 
     it('should handle error logging with stack traces', () => {
       const error = new Error('Test error');
       apiLogger.error({ error }, 'API request failed');
-      
-      expect(apiLogger.error).toHaveBeenCalledWith({ error }, 'API request failed');
+
+      expect(apiLogger.error).toHaveBeenCalledWith(
+        { error },
+        'API request failed'
+      );
     });
   });
 
   describe('type definitions', () => {
     it('should export LogLevel type', () => {
       // Test that LogLevel type accepts valid values
-      const validLevels: LogLevel[] = ['fatal', 'error', 'warn', 'info', 'debug', 'trace'];
+      const validLevels: LogLevel[] = [
+        'fatal',
+        'error',
+        'warn',
+        'info',
+        'debug',
+        'trace',
+      ];
       expect(validLevels).toHaveLength(6);
-      
+
       // Type test - these should compile without errors
       const level1: LogLevel = 'info';
       const level2: LogLevel = 'debug';
@@ -223,11 +275,17 @@ describe('Logger Module', () => {
     it('should export ModuleName type', () => {
       // Test that ModuleName type accepts valid values
       const validModules: ModuleName[] = [
-        'ARTWORK_BUILDER', 'PERSON_BUILDER', 'RAG', 'API',
-        'SCRIPT', 'ELASTICSEARCH', 'FAVORITES', 'UI'
+        'ARTWORK_BUILDER',
+        'PERSON_BUILDER',
+        'RAG',
+        'API',
+        'SCRIPT',
+        'ELASTICSEARCH',
+        'FAVORITES',
+        'UI',
       ];
       expect(validModules).toHaveLength(8);
-      
+
       // Type test - these should compile without errors
       const module1: ModuleName = 'API';
       const module2: ModuleName = 'RAG';
@@ -236,43 +294,43 @@ describe('Logger Module', () => {
   });
 
   describe('environment configuration', () => {
-    it('should handle development environment', () => {
+    it('should handle development environment', async () => {
       process.env.NODE_ENV = 'development';
       // Re-import to test environment detection
-      jest.isolateModules(() => {
-        const { logger } = require('../../app/lib/logger');
+      await jest.isolateModules(async () => {
+        const { logger } = await import('../../app/lib/logger');
         expect(logger).toBeDefined();
       });
     });
 
-    it('should handle production environment', () => {
+    it('should handle production environment', async () => {
       process.env.NODE_ENV = 'production';
-      jest.isolateModules(() => {
-        const { logger } = require('../../app/lib/logger');
+      await jest.isolateModules(async () => {
+        const { logger } = await import('../../app/lib/logger');
         expect(logger).toBeDefined();
       });
     });
 
-    it('should handle test environment', () => {
+    it('should handle test environment', async () => {
       process.env.NODE_ENV = 'test';
-      jest.isolateModules(() => {
-        const { logger } = require('../../app/lib/logger');
+      await jest.isolateModules(async () => {
+        const { logger } = await import('../../app/lib/logger');
         expect(logger).toBeDefined();
       });
     });
 
-    it('should handle RAG debug flag', () => {
+    it('should handle RAG debug flag', async () => {
       process.env.RAG_DEBUG = '1';
-      jest.isolateModules(() => {
-        const { logger } = require('../../app/lib/logger');
+      await jest.isolateModules(async () => {
+        const { logger } = await import('../../app/lib/logger');
         expect(logger).toBeDefined();
       });
     });
 
-    it('should handle browser environment detection', () => {
+    it('should handle browser environment detection', async () => {
       (global as any).window = {};
-      jest.isolateModules(() => {
-        const { logger } = require('../../app/lib/logger');
+      await jest.isolateModules(async () => {
+        const { logger } = await import('../../app/lib/logger');
         expect(logger).toBeDefined();
       });
       delete (global as any).window;
@@ -283,11 +341,11 @@ describe('Logger Module', () => {
     it('should support request tracing patterns', () => {
       const requestId = 'req-123';
       const contextLogger = createModuleLogger('API').child({ requestId });
-      
+
       contextLogger.info('Request started');
       contextLogger.debug('Processing data');
       contextLogger.info('Request completed');
-      
+
       expect(contextLogger.info).toHaveBeenCalledWith('Request started');
       expect(contextLogger.debug).toHaveBeenCalledWith('Processing data');
       expect(contextLogger.info).toHaveBeenCalledWith('Request completed');
@@ -300,11 +358,14 @@ describe('Logger Module', () => {
         startTime,
         endTime: startTime + 1000,
         duration: 1000,
-        recordsProcessed: 150
+        recordsProcessed: 150,
       };
-      
+
       artworkLogger.info(performanceData, 'Artwork transformation completed');
-      expect(artworkLogger.info).toHaveBeenCalledWith(performanceData, 'Artwork transformation completed');
+      expect(artworkLogger.info).toHaveBeenCalledWith(
+        performanceData,
+        'Artwork transformation completed'
+      );
     });
 
     it('should support error context patterns', () => {
@@ -313,11 +374,14 @@ describe('Logger Module', () => {
         error,
         operation: 'user-fetch',
         userId: 123,
-        retryAttempt: 2
+        retryAttempt: 2,
       };
-      
+
       apiLogger.error(errorContext, 'Operation failed after retries');
-      expect(apiLogger.error).toHaveBeenCalledWith(errorContext, 'Operation failed after retries');
+      expect(apiLogger.error).toHaveBeenCalledWith(
+        errorContext,
+        'Operation failed after retries'
+      );
     });
 
     it('should support debug information patterns', () => {
@@ -325,11 +389,14 @@ describe('Logger Module', () => {
         query: 'SELECT * FROM artworks',
         parameters: { limit: 50, offset: 100 },
         executionTime: 245,
-        resultCount: 42
+        resultCount: 42,
       };
-      
+
       esLogger.debug(debugInfo, 'Database query executed');
-      expect(esLogger.debug).toHaveBeenCalledWith(debugInfo, 'Database query executed');
+      expect(esLogger.debug).toHaveBeenCalledWith(
+        debugInfo,
+        'Database query executed'
+      );
     });
   });
 
@@ -344,7 +411,7 @@ describe('Logger Module', () => {
     it('should handle circular object references', () => {
       const circularObj: any = { name: 'test' };
       circularObj.self = circularObj;
-      
+
       expect(() => {
         logger.info(circularObj, 'Circular object test');
       }).not.toThrow();
@@ -352,9 +419,11 @@ describe('Logger Module', () => {
 
     it('should handle very large objects', () => {
       const largeObj = {
-        data: new Array(1000).fill(0).map((_, i) => ({ id: i, value: `item-${i}` }))
+        data: new Array(1000)
+          .fill(0)
+          .map((_, i) => ({ id: i, value: `item-${i}` })),
       };
-      
+
       expect(() => {
         logger.info(largeObj, 'Large object test');
       }).not.toThrow();
