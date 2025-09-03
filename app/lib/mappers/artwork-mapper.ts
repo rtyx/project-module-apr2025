@@ -1,8 +1,5 @@
 import * as _ from 'lodash';
-import {
-  Artwork,
-  Vocab,
-} from '../../types/artwork';
+import { Artwork, Vocab } from '../../types/artwork';
 import {
   FIELD_NAMES,
   Lang,
@@ -13,10 +10,12 @@ import {
 import {
   RawArtworkData,
   RawContentDescription,
-  RawCurrentLocation, RawMultimediaItem,
+  RawCurrentLocation,
+  RawMultimediaItem,
   RawOwnership,
-  RawOwnershipStatus, RawPersonItem
-} from "@/mongodb/types/artwork";
+  RawOwnershipStatus,
+  RawPersonItem,
+} from '@/mongodb/types/artwork';
 
 /**
  * Transform raw artwork data into structured Artwork format
