@@ -2,7 +2,14 @@ import pino from 'pino';
 
 // Environment type definitions for better type safety
 type NodeEnv = 'development' | 'production' | 'test';
-type LogLevel = 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace';
+type LogLevel =
+  | 'fatal'
+  | 'error'
+  | 'warn'
+  | 'info'
+  | 'debug'
+  | 'trace'
+  | 'silent';
 
 const NODE_ENV = (process.env.NODE_ENV as NodeEnv) || 'development';
 const isDevelopment = NODE_ENV !== 'production';
