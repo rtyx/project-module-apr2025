@@ -4,7 +4,10 @@ import dynamic from 'next/dynamic';
 
 // Dynamically import ReactQueryDevtools to prevent SSR issues
 const ReactQueryDevtools = dynamic(
-  () => import('@tanstack/react-query-devtools').then(mod => mod.ReactQueryDevtools),
+  () =>
+    import('@tanstack/react-query-devtools').then(
+      mod => mod.ReactQueryDevtools
+    ),
   {
     ssr: false,
     loading: () => null,
