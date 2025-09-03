@@ -35,7 +35,9 @@ describe('API URL Utilities', () => {
     });
 
     it('should handle complex paths', () => {
-      expect(buildApiUrl('rag/answer/artwork/123', 'en')).toBe('/api/en/rag/answer/artwork/123');
+      expect(buildApiUrl('rag/answer/artwork/123', 'en')).toBe(
+        '/api/en/rag/answer/artwork/123'
+      );
     });
 
     it('should handle persons paths', () => {
@@ -44,7 +46,9 @@ describe('API URL Utilities', () => {
     });
 
     it('should handle count endpoints', () => {
-      expect(buildApiUrl('artworks/count', 'de')).toBe('/api/de/artworks/count');
+      expect(buildApiUrl('artworks/count', 'de')).toBe(
+        '/api/de/artworks/count'
+      );
     });
 
     it('should handle RAG endpoints', () => {
@@ -81,7 +85,9 @@ describe('API URL Utilities', () => {
 
   describe('buildApiUrlWithParams', () => {
     it('should build URL without parameters', () => {
-      expect(buildApiUrlWithParams('artworks', {}, 'de')).toBe('/api/de/artworks');
+      expect(buildApiUrlWithParams('artworks', {}, 'de')).toBe(
+        '/api/de/artworks'
+      );
     });
 
     it('should build URL with single parameter', () => {
@@ -102,11 +108,11 @@ describe('API URL Utilities', () => {
     });
 
     it('should filter out undefined and null parameters', () => {
-      const params = { 
-        page: 1, 
-        pageSize: undefined, 
+      const params = {
+        page: 1,
+        pageSize: undefined,
         q: null as any,
-        withImages: true 
+        withImages: true,
       };
       const result = buildApiUrlWithParams('artworks', params, 'de');
       expect(result).toBe('/api/de/artworks?page=1&withImages=true');
@@ -192,7 +198,7 @@ describe('API URL Utilities', () => {
       const artworksPath: ApiPath = 'artworks';
       const personsPath: ApiPath = 'persons';
       const ragPath: ApiPath = 'rag/query';
-      
+
       expect(buildApiUrl(artworksPath, 'de')).toBe('/api/de/artworks');
       expect(buildApiUrl(personsPath, 'en')).toBe('/api/en/persons');
       expect(buildApiUrl(ragPath, 'de')).toBe('/api/de/rag/query');
@@ -219,7 +225,9 @@ describe('API URL Utilities', () => {
 
     it('should preserve query parameters in existing URL', () => {
       // Note: buildApiUrl doesn't handle query params, that's what buildApiUrlWithParams is for
-      expect(buildApiUrl('artworks?existing=param', 'en')).toBe('/api/en/artworks?existing=param');
+      expect(buildApiUrl('artworks?existing=param', 'en')).toBe(
+        '/api/en/artworks?existing=param'
+      );
     });
   });
 });
