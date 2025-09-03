@@ -68,15 +68,18 @@ export function usePersons(
     queryKey: ['persons', search, page, locale],
     queryFn: async () => {
       const searchParams = new URLSearchParams();
-      
+
       if (search) {
         searchParams.set('q', search);
       }
       searchParams.set('limit', '100'); // Get more results for autocomplete
-      
+
       // Use the lightweight search endpoint for autocomplete
       const response = await fetch(
-        buildApiUrl(`persons/search?${searchParams.toString()}`, getSafeLocale(locale))
+        buildApiUrl(
+          `persons/search?${searchParams.toString()}`,
+          getSafeLocale(locale)
+        )
       );
       if (!response.ok) {
         throw new Error('Failed to fetch persons');
