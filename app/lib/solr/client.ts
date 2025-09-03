@@ -104,7 +104,10 @@ export class SolrClient {
       const provenanceFilter = params.provenanceStatuses
         .map((status: string) => `"${status}"`)
         .join(' OR ');
-      searchParams.append('fq', `category_provenance_de_s:(${provenanceFilter})`);
+      searchParams.append(
+        'fq',
+        `category_provenance_de_s:(${provenanceFilter})`
+      );
     }
 
     // Add image filter
