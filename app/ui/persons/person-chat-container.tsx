@@ -16,8 +16,6 @@ interface PersonChatContainerProps {
   personName?: string;
 }
 
-
-
 export function PersonChatContainer({
   personId,
   personName,
