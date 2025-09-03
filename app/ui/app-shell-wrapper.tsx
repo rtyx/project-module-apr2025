@@ -6,7 +6,7 @@ import {
   SIDEBAR_WIDTH_COLLAPSED,
 } from '@/app/const';
 import { AppShell, useMantineColorScheme } from '@mantine/core';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { IIIFViewerProvider } from './artworks/iiif-viewer-provider';
 import { Sidebar } from './sidebar';
 
