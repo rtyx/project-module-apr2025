@@ -2,6 +2,7 @@ import '@mantine/core/styles.css';
 import '@mantine/core/styles/Chip.css';
 import '@mantine/core/styles/Chip.layer.css';
 import '@mantine/dates/styles.css';
+import React from 'react';
 import { defaultLocale, Locale, locales } from '../i18n/settings';
 import { AppShellWrapper } from '../ui/app-shell-wrapper';
 import { LocaleProvider } from './locale-provider';
