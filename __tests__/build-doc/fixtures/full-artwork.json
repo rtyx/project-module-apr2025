@@ -1,0 +1,102 @@
+{
+  "id": 1004,
+  "title": "Complete Test Artwork",
+  "titleFurther": "A comprehensive test artwork with all fields",
+  "briefDescription": "This is a comprehensive test artwork that includes all possible fields to test the complete document building functionality.",
+  "objectNumber": "FULL-001",
+  "inventoryNumber": "INV-1004",
+  "encodedId": "encoded-1004",
+  "otherNumber": "OTHER-1004",
+  "onView": true,
+  "acquisitionYear": "2022",
+  "date": "2020",
+  "materialTechnique": "Oil on canvas",
+  "dimensions": "100 x 80 cm",
+  "creditline": "Gift of the Artist",
+  "inscription": "Signed and dated lower right: Artist 2020",
+  "personListLabel": "Test Artist (1980 – present)",
+  "personList": "Test Artist",
+  "personWorksCount": "We have 5 artworks by Test Artist online.",
+  "objectWorksCount": "We have 1000 paintings.",
+  "currentLocation": {
+    "location": "Gallery A, Room 1",
+    "room": {
+      "nodeId": 1001,
+      "label": "Gallery A"
+    },
+    "text": "Gallery A, Room 1"
+  },
+  "ownership": [
+    {
+      "provenance": "Test Artist Studio, 2020",
+      "source": "Studio Records",
+      "sort": 1
+    },
+    {
+      "provenance": "Private Collection, 2020-2022",
+      "source": "Collection Records",
+      "sort": 2
+    },
+    {
+      "provenance": "Museum Collection, 2022-present",
+      "source": "Museum Archives",
+      "sort": 3
+    }
+  ],
+  "ownershipStatus": [
+    {
+      "categoryVoc": {
+        "label": "Owned"
+      }
+    }
+  ],
+  "provenanceCategory": "Gift",
+  "provenanceWithoutDate": "Additional provenance information without specific dates.",
+  "aboutProvenance": "This artwork has a complete provenance history.",
+  "literature": "- Smith, John. \"Modern Art Movements.\" Art Journal, vol. 45, no. 2, 2020, pp. 123-145.\n- Brown, Sarah. \"Contemporary Artists.\" Museum Press, 2019, pp. 67-89.\n- Wilson, Michael. \"Art History Review.\" Academic Press, 2021, pp. 234-256.",
+  "contentDescription": [
+    {
+      "artisticCurrencVoc": {
+        "label": "Contemporary"
+      },
+      "keyWordVoc": {
+        "label": "abstract"
+      },
+      "placeGNDVoc": {
+        "label": "New York"
+      },
+      "person": "Test Subject",
+      "typeVoc": {
+        "label": "Painting"
+      }
+    }
+  ],
+  "objectGroupRef": {
+    "module": "ObjectGroup",
+    "totalSizeLnu": 3,
+    "items": [
+      {
+        "referencedId": 1001
+      },
+      {
+        "referencedId": 1002
+      },
+      {
+        "referencedId": 1003
+      }
+    ]
+  },
+  "multimediaMainImageRef": {
+    "module": "Multimedia",
+    "totalSizeLnu": 1,
+    "items": [
+      {
+        "photocredit": "© Test Museum",
+        "internetVoc": {
+          "label": "Public Domain"
+        },
+        "usage": true
+      }
+    ]
+  }
+}

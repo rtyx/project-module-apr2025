@@ -1,0 +1,34 @@
+{
+  "id": 1002,
+  "title": "Provenance Test Artwork",
+  "objectNumber": "PROV-001",
+  "onView": false,
+  "acquisitionYear": "2019",
+  "ownership": [
+    {
+      "provenance": "Artist Studio, 1950",
+      "source": "Studio Records",
+      "sort": 1
+    },
+    {
+      "provenance": "Private Collection, 1960-1980",
+      "source": "Collection Records",
+      "sort": 2
+    },
+    {
+      "provenance": "Museum Collection, 1980-present",
+      "source": "Museum Archives",
+      "sort": 3
+    }
+  ],
+  "provenanceWithoutDate": "Additional provenance information without specific dates.",
+  "aboutProvenance": "This artwork has a complex provenance history that is currently under review.",
+  "ownershipStatus": [
+    {
+      "categoryVoc": {
+        "label": "Owned"
+      }
+    }
+  ],
+  "provenanceCategory": "Acquired"
+}
