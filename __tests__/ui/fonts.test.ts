@@ -7,7 +7,7 @@ jest.mock('next/font/local', () => {
     style: {
       fontFamily: 'KunsthausDIN, -apple-system, BlinkMacSystemFont, sans-serif',
     },
-    variable: '--font-kunsthaus-din'
+    variable: '--font-kunsthaus-din',
   }));
 });
 
@@ -20,8 +20,8 @@ describe('Fonts Configuration', () => {
       expect(kunsthausDin.style.fontFamily).toContain('KunsthausDIN');
     });
 
-    it('should have all required font weight variants', () => {
-      const mockLocalFont = require('next/font/local');
+    it('should have all required font weight variants', async () => {
+      const mockLocalFont = jest.mocked(await import('next/font/local'));
       expect(mockLocalFont).toHaveBeenCalledWith({
         src: [
           {
@@ -67,7 +67,7 @@ describe('Fonts Configuration', () => {
     it('should export font object with expected properties', () => {
       expect(kunsthausDin).toHaveProperty('className');
       expect(kunsthausDin).toHaveProperty('style');
-      
+
       expect(typeof kunsthausDin.className).toBe('string');
       expect(typeof kunsthausDin.style).toBe('object');
       expect(kunsthausDin.style).toHaveProperty('fontFamily');
@@ -89,27 +89,29 @@ describe('Fonts Configuration', () => {
   });
 
   describe('font configuration structure', () => {
-    it('should include all weight variants', () => {
-      const mockLocalFont = require('next/font/local');
+    it('should include all weight variants', async () => {
+      const mockLocalFont = jest.mocked(await import('next/font/local'));
       const callArgs = mockLocalFont.mock.calls[0][0];
-      
+
       expect(callArgs.src).toHaveLength(8);
-      
+
       const weights = callArgs.src.map((font: any) => font.weight);
       const expectedWeights = ['bold', '200', '400', '500'];
-      
+
       expectedWeights.forEach(weight => {
         expect(weights).toContain(weight);
       });
     });
 
-    it('should include italic variants', () => {
-      const mockLocalFont = require('next/font/local');
+    it('should include italic variants', async () => {
+      const mockLocalFont = jest.mocked(await import('next/font/local'));
       const callArgs = mockLocalFont.mock.calls[0][0];
-      
-      const italicFonts = callArgs.src.filter((font: any) => font.style === 'italic');
+
+      const italicFonts = callArgs.src.filter(
+        (font: any) => font.style === 'italic'
+      );
       expect(italicFonts).toHaveLength(4);
-      
+
       const italicWeights = italicFonts.map((font: any) => font.weight);
       expect(italicWeights).toContain('bold');
       expect(italicWeights).toContain('200');
@@ -117,10 +119,10 @@ describe('Fonts Configuration', () => {
       expect(italicWeights).toContain('500');
     });
 
-    it('should have correct file paths', () => {
-      const mockLocalFont = require('next/font/local');
+    it('should have correct file paths', async () => {
+      const mockLocalFont = jest.mocked(await import('next/font/local'));
       const callArgs = mockLocalFont.mock.calls[0][0];
-      
+
       callArgs.src.forEach((font: any) => {
         expect(font.path).toMatch(/^\.\/fonts\/KunsthausDIN_OT-.*\.otf$/);
         expect(font.path).toContain('KunsthausDIN_OT');
@@ -128,10 +130,10 @@ describe('Fonts Configuration', () => {
       });
     });
 
-    it('should maintain consistent naming convention', () => {
-      const mockLocalFont = require('next/font/local');
+    it('should maintain consistent naming convention', async () => {
+      const mockLocalFont = jest.mocked(await import('next/font/local'));
       const callArgs = mockLocalFont.mock.calls[0][0];
-      
+
       const expectedFiles = [
         './fonts/KunsthausDIN_OT-Bold.otf',
         './fonts/KunsthausDIN_OT-BoldItalic.otf',
@@ -142,7 +144,7 @@ describe('Fonts Configuration', () => {
         './fonts/KunsthausDIN_OT-Regular.otf',
         './fonts/KunsthausDIN_OT-RegularItalic.otf',
       ];
-      
+
       const actualFiles = callArgs.src.map((font: any) => font.path);
       expect(actualFiles.sort()).toEqual(expectedFiles.sort());
     });
