@@ -3,6 +3,8 @@
  * Provides type-safe patterns and utilities for common operations
  */
 
+import type { NodeJS } from 'node';
+
 // Utility types for better type inference and safety
 
 /**
