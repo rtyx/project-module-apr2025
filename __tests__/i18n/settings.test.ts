@@ -1,10 +1,10 @@
-import { 
-  locales, 
-  defaultLocale, 
-  localeNames, 
-  localeFlags, 
+import {
+  locales,
+  defaultLocale,
+  localeNames,
+  localeFlags,
   isValidLocale,
-  type Locale 
+  type Locale,
 } from '@/app/i18n/settings';
 
 describe('i18n Settings', () => {
@@ -22,7 +22,7 @@ describe('i18n Settings', () => {
     it('should have locale names for all supported locales', () => {
       expect(localeNames).toEqual({
         de: 'Deutsch',
-        en: 'English'
+        en: 'English',
       });
 
       locales.forEach(locale => {
@@ -35,7 +35,7 @@ describe('i18n Settings', () => {
     it('should have locale flags for all supported locales', () => {
       expect(localeFlags).toEqual({
         de: '🇨🇭',
-        en: '🇬🇧'
+        en: '🇬🇧',
       });
 
       locales.forEach(locale => {

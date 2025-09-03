@@ -25,21 +25,21 @@ const mockArtwork = {
       ObjArtisticCurrencVoc: {
         NodeId: 1,
         LabelTxt_en: 'Modern',
-        LabelTxt_de: 'Moderne'
+        LabelTxt_de: 'Moderne',
       },
       ObjKeyWordVoc: {
         NodeId: 2,
         LabelTxt_en: 'Abstract',
-        LabelTxt_de: 'Abstrakt'
-      }
-    }
+        LabelTxt_de: 'Abstrakt',
+      },
+    },
   ],
   ObjOwnershipGrp: [
     {
       ObjProvenanceTxt: 'Test Owner',
       ObjSourceTxt: 'Test Source',
-      ObjSortLnu: 1
-    }
+      ObjSortLnu: 1,
+    },
   ],
   ObjPersonRef: {
     ModuleTxt: 'Person',
@@ -48,10 +48,10 @@ const mockArtwork = {
       {
         ReferencedId: 8888,
         LinkLabelTxt_en: 'Test Artist',
-        LinkLabelTxt_de: 'Test Künstler'
-      }
-    ]
-  }
+        LinkLabelTxt_de: 'Test Künstler',
+      },
+    ],
+  },
 };
 
 const mockPerson = {
@@ -72,10 +72,10 @@ const mockPerson = {
     TotalSizeLnu: 1,
     Items: [
       {
-        ReferencedId: 9999
-      }
-    ]
-  }
+        ReferencedId: 9999,
+      },
+    ],
+  },
 };
 
 describe('Document Building Tests', () => {
@@ -156,20 +156,24 @@ describe('Document Building Tests', () => {
       expect(enSections).toContain('overview');
       expect(deSections).toContain('overview');
 
-      // Should have facts section
-      expect(enSections).toContain('facts');
-      expect(deSections).toContain('facts');
+      // Should have facts sections
+      expect(enSections).toContain('facts-physical');
+      expect(enSections).toContain('facts-classification');
+      expect(deSections).toContain('facts-physical');
+      expect(deSections).toContain('facts-classification');
 
-      // Should have provenance section
-      expect(enSections).toContain('provenance');
-      expect(deSections).toContain('provenance');
+      // Should have provenance sections
+      expect(enSections).toContain('provenance-timeline');
+      expect(enSections).toContain('provenance-status');
+      expect(deSections).toContain('provenance-timeline');
+      expect(deSections).toContain('provenance-status');
     });
 
     test('should handle missing language content gracefully', async () => {
       const artworkWithMissingContent = {
         ...mockArtwork,
         ObjTitleFurtherTxt_en: '', // Missing English content
-        ObjBriefDescriptionTxt_de: null // Missing German content
+        ObjBriefDescriptionTxt_de: null, // Missing German content
       };
 
       const enDocs = await buildArtworkDoc(artworkWithMissingContent, 'en');

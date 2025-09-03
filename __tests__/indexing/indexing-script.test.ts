@@ -13,12 +13,12 @@ jest.mock('mongodb', () => ({
         find: jest.fn().mockReturnValue({
           toArray: jest.fn().mockResolvedValue([
             { Id: 942, name: 'Giacometti' },
-            { Id: 1492, name: 'Picasso' }
-          ])
-        })
-      })
-    })
-  }))
+            { Id: 1492, name: 'Picasso' },
+          ]),
+        }),
+      }),
+    }),
+  })),
 }));
 
 // Mock Elasticsearch
@@ -26,29 +26,29 @@ jest.mock('@elastic/elasticsearch', () => ({
   Client: jest.fn().mockImplementation(() => ({
     ping: jest.fn().mockResolvedValue({}),
     index: jest.fn().mockResolvedValue({}),
-    bulk: jest.fn().mockResolvedValue({ errors: false, items: [] })
-  }))
+    bulk: jest.fn().mockResolvedValue({ errors: false, items: [] }),
+  })),
 }));
 
 // Mock the build-docs functions to avoid external dependencies
 jest.mock('../../scripts/build-docs', () => ({
   buildArtworkDoc: jest.fn(),
   buildPersonDoc: jest.fn(),
-  buildExternalPersonDoc: jest.fn()
+  buildExternalPersonDoc: jest.fn(),
 }));
 
 // Mock the embeddings and Elasticsearch functions
 jest.mock('../../src/rag/embeddings', () => ({
   OpenAIEmbeddings: jest.fn().mockImplementation(() => ({
     embed: jest.fn().mockResolvedValue(new Array(10).fill([0.1, 0.2, 0.3])),
-    dims: 1536
-  }))
+    dims: 1536,
+  })),
 }));
 
 jest.mock('../../src/rag/stores/es', () => ({
   bulkUpsert: jest.fn().mockResolvedValue(undefined),
   ensureIndex: jest.fn().mockResolvedValue(undefined),
-  refreshIndex: jest.fn().mockResolvedValue(undefined)
+  refreshIndex: jest.fn().mockResolvedValue(undefined),
 }));
 
 describe('Indexing Script Tests', () => {
@@ -60,11 +60,15 @@ describe('Indexing Script Tests', () => {
     // Skip tests if MongoDB is not available
     try {
       // Connect to MongoDB
-      mongoClient = new MongoClient(process.env.MONGODB_URI || 'mongodb://localhost:27017');
+      mongoClient = new MongoClient(
+        process.env.MONGODB_URI || 'mongodb://localhost:27017'
+      );
       await mongoClient.connect();
       db = mongoClient.db(process.env.MONGODB_DB_NAME || 'khz');
     } catch (error) {
-      console.log('MongoDB not available for testing, skipping integration tests');
+      console.log(
+        'MongoDB not available for testing, skipping integration tests'
+      );
       return;
     }
 
@@ -72,12 +76,14 @@ describe('Indexing Script Tests', () => {
     try {
       // Connect to Elasticsearch - use localhost for testing
       esClient = new Client({
-        node: 'http://localhost:9200'
+        node: 'http://localhost:9200',
       });
       // Test the connection
       await esClient.ping();
     } catch (error) {
-      console.log('Elasticsearch not available for testing, skipping integration tests');
+      console.log(
+        'Elasticsearch not available for testing, skipping integration tests'
+      );
       return;
     }
   });
@@ -113,9 +119,12 @@ describe('Indexing Script Tests', () => {
       }
 
       const testPersonIds = [942, 1492];
-      const testPersons = await db.collection('persons').find({
-        Id: { $in: testPersonIds }
-      }).toArray();
+      const testPersons = await db
+        .collection('persons')
+        .find({
+          Id: { $in: testPersonIds },
+        })
+        .toArray();
 
       expect(testPersons.length).toBeGreaterThan(0);
 
@@ -143,10 +152,10 @@ describe('Indexing Script Tests', () => {
             size: 0,
             aggs: {
               langs: {
-                terms: { field: 'lang' }
-              }
-            }
-          }
+                terms: { field: 'lang' },
+              },
+            },
+          },
         });
 
         const buckets = response.body.aggregations?.langs?.buckets || [];
@@ -176,13 +185,10 @@ describe('Indexing Script Tests', () => {
           body: {
             query: {
               bool: {
-                must: [
-                  { term: { type: 'artwork' } },
-                  { term: { lang: 'en' } }
-                ]
-              }
-            }
-          }
+                must: [{ term: { type: 'artwork' } }, { term: { lang: 'en' } }],
+              },
+            },
+          },
         });
 
         const deArtworkCount = await esClient.count({
@@ -190,13 +196,10 @@ describe('Indexing Script Tests', () => {
           body: {
             query: {
               bool: {
-                must: [
-                  { term: { type: 'artwork' } },
-                  { term: { lang: 'de' } }
-                ]
-              }
-            }
-          }
+                must: [{ term: { type: 'artwork' } }, { term: { lang: 'de' } }],
+              },
+            },
+          },
         });
 
         // Should have artwork documents in both languages
@@ -226,14 +229,11 @@ describe('Indexing Script Tests', () => {
           body: {
             query: {
               bool: {
-                must: [
-                  { term: { type: 'artwork' } },
-                  { term: { lang: 'en' } }
-                ]
-              }
+                must: [{ term: { type: 'artwork' } }, { term: { lang: 'en' } }],
+              },
             },
-            size: 1
-          }
+            size: 1,
+          },
         });
 
         const deArtwork = await esClient.search({
@@ -241,17 +241,17 @@ describe('Indexing Script Tests', () => {
           body: {
             query: {
               bool: {
-                must: [
-                  { term: { type: 'artwork' } },
-                  { term: { lang: 'de' } }
-                ]
-              }
+                must: [{ term: { type: 'artwork' } }, { term: { lang: 'de' } }],
+              },
             },
-            size: 1
-          }
+            size: 1,
+          },
         });
 
-        if (enArtwork.body.hits.hits.length > 0 && deArtwork.body.hits.hits.length > 0) {
+        if (
+          enArtwork.body.hits.hits.length > 0 &&
+          deArtwork.body.hits.hits.length > 0
+        ) {
           const enContent = enArtwork.body.hits.hits[0]._source.chunk;
           const deContent = deArtwork.body.hits.hits[0]._source.chunk;
 
@@ -284,8 +284,8 @@ describe('Indexing Script Tests', () => {
           index: 'khz-chunks',
           body: {
             query: { match_all: {} },
-            size: 1
-          }
+            size: 1,
+          },
         });
 
         if (response.body.hits.hits.length > 0) {
@@ -337,13 +337,11 @@ describe('Indexing Script Tests', () => {
           body: {
             query: {
               bool: {
-                must: [
-                  { term: { lang: 'en' } }
-                ]
-              }
+                must: [{ term: { lang: 'en' } }],
+              },
             },
-            size: 5
-          }
+            size: 5,
+          },
         });
 
         const deSearch = await esClient.search({
@@ -351,13 +349,11 @@ describe('Indexing Script Tests', () => {
           body: {
             query: {
               bool: {
-                must: [
-                  { term: { lang: 'de' } }
-                ]
-              }
+                must: [{ term: { lang: 'de' } }],
+              },
             },
-            size: 5
-          }
+            size: 5,
+          },
         });
 
         // Should find documents in both languages
@@ -393,13 +389,11 @@ describe('Indexing Script Tests', () => {
           body: {
             query: {
               bool: {
-                must: [
-                  { term: { type: 'artwork' } }
-                ]
-              }
+                must: [{ term: { type: 'artwork' } }],
+              },
             },
-            size: 5
-          }
+            size: 5,
+          },
         });
 
         const personSearch = await esClient.search({
@@ -407,13 +401,11 @@ describe('Indexing Script Tests', () => {
           body: {
             query: {
               bool: {
-                must: [
-                  { term: { type: 'person' } }
-                ]
-              }
+                must: [{ term: { type: 'person' } }],
+              },
             },
-            size: 5
-          }
+            size: 5,
+          },
         });
 
         // Should find both artwork and person documents
