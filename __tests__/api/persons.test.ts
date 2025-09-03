@@ -41,13 +41,13 @@ describe('/api/[lang]/persons/route', () => {
       birthYear: 1881,
       objects: [
         { id: '1', title: 'Artwork 1' },
-        { id: '2', title: 'Artwork 2' }
-      ]
+        { id: '2', title: 'Artwork 2' },
+      ],
     };
 
     const mockSolrResponse = {
       artworks: [mockSolrPerson], // Note: Solr uses 'artworks' field name for persons too
-      total: 1
+      total: 1,
     };
 
     it('should return persons successfully with default parameters', async () => {
@@ -66,23 +66,23 @@ describe('/api/[lang]/persons/route', () => {
         birthYear: 1881,
         nameSort: 'Pablo Picasso',
         artworksRef: {
-          module: "Object",
+          module: 'Object',
           totalSizeLnu: 2,
-          items: []
+          items: [],
         },
         externalUrls: [],
         personsRef: {
-          module: "Person",
+          module: 'Person',
           totalSizeLnu: 0,
-          items: []
-        }
+          items: [],
+        },
       });
 
       expect(responseData.pagination).toEqual({
         page: 1,
         limit: 20,
         total: 1,
-        totalPages: 1
+        totalPages: 1,
       });
 
       // Verify Solr was called with default parameters
@@ -90,7 +90,7 @@ describe('/api/[lang]/persons/route', () => {
         query: undefined,
         pageSize: 20,
         start: 0,
-        sort: 'last_modified_sml desc'
+        sort: 'last_modified_sml desc',
       });
     });
 
@@ -103,7 +103,7 @@ describe('/api/[lang]/persons/route', () => {
       expect(response.status).toBe(200);
       expect(mockSolrClient.searchPersons).toHaveBeenCalledWith(
         expect.objectContaining({
-          query: 'Picasso'
+          query: 'Picasso',
         })
       );
     });
@@ -117,7 +117,7 @@ describe('/api/[lang]/persons/route', () => {
       expect(response.status).toBe(200);
       expect(mockSolrClient.searchPersons).toHaveBeenCalledWith(
         expect.objectContaining({
-          query: undefined
+          query: undefined,
         })
       );
     });
@@ -125,7 +125,7 @@ describe('/api/[lang]/persons/route', () => {
     it('should handle pagination with page parameter', async () => {
       mockSolrClient.searchPersons.mockResolvedValue({
         ...mockSolrResponse,
-        total: 50
+        total: 50,
       });
 
       const request = createMockRequest({ page: '3' });
@@ -137,12 +137,12 @@ describe('/api/[lang]/persons/route', () => {
         page: 3,
         limit: 20,
         total: 50,
-        totalPages: 3
+        totalPages: 3,
       });
 
       expect(mockSolrClient.searchPersons).toHaveBeenCalledWith(
         expect.objectContaining({
-          start: 40 // (page - 1) * pageSize
+          start: 40, // (page - 1) * pageSize
         })
       );
     });
@@ -159,7 +159,7 @@ describe('/api/[lang]/persons/route', () => {
 
       expect(mockSolrClient.searchPersons).toHaveBeenCalledWith(
         expect.objectContaining({
-          pageSize: 20
+          pageSize: 20,
         })
       );
     });
@@ -176,7 +176,7 @@ describe('/api/[lang]/persons/route', () => {
 
       expect(mockSolrClient.searchPersons).toHaveBeenCalledWith(
         expect.objectContaining({
-          pageSize: 10
+          pageSize: 10,
         })
       );
     });
@@ -190,7 +190,7 @@ describe('/api/[lang]/persons/route', () => {
       expect(response.status).toBe(200);
       expect(mockSolrClient.searchPersons).toHaveBeenCalledWith(
         expect.objectContaining({
-          sort: 'name_sml asc'
+          sort: 'name_sml asc',
         })
       );
     });
@@ -198,12 +198,12 @@ describe('/api/[lang]/persons/route', () => {
     it('should handle person without objects', async () => {
       const personWithoutObjects = {
         ...mockSolrPerson,
-        objects: null
+        objects: null,
       };
 
       mockSolrClient.searchPersons.mockResolvedValue({
         artworks: [personWithoutObjects],
-        total: 1
+        total: 1,
       });
 
       const request = createMockRequest();
@@ -217,12 +217,12 @@ describe('/api/[lang]/persons/route', () => {
     it('should handle person without name', async () => {
       const personWithoutName = {
         ...mockSolrPerson,
-        name: null
+        name: null,
       };
 
       mockSolrClient.searchPersons.mockResolvedValue({
         artworks: [personWithoutName],
-        total: 1
+        total: 1,
       });
 
       const request = createMockRequest();
@@ -238,12 +238,12 @@ describe('/api/[lang]/persons/route', () => {
       const personWithoutDates = {
         ...mockSolrPerson,
         date: null,
-        birthYear: null
+        birthYear: null,
       };
 
       mockSolrClient.searchPersons.mockResolvedValue({
         artworks: [personWithoutDates],
-        total: 1
+        total: 1,
       });
 
       const request = createMockRequest();
@@ -258,12 +258,12 @@ describe('/api/[lang]/persons/route', () => {
     it('should handle invalid person ID', async () => {
       const personWithInvalidId = {
         ...mockSolrPerson,
-        oid: 'invalid-id'
+        oid: 'invalid-id',
       };
 
       mockSolrClient.searchPersons.mockResolvedValue({
         artworks: [personWithInvalidId],
-        total: 1
+        total: 1,
       });
 
       const request = createMockRequest();
@@ -282,13 +282,13 @@ describe('/api/[lang]/persons/route', () => {
           name: 'Claude Monet',
           date: '1840-1926',
           birthYear: 1840,
-          objects: [{ id: '3', title: 'Water Lilies' }]
-        }
+          objects: [{ id: '3', title: 'Water Lilies' }],
+        },
       ];
 
       mockSolrClient.searchPersons.mockResolvedValue({
         artworks: persons,
-        total: 2
+        total: 2,
       });
 
       const request = createMockRequest();
@@ -304,7 +304,7 @@ describe('/api/[lang]/persons/route', () => {
     it('should handle empty results', async () => {
       const emptyResponse = {
         artworks: [],
-        total: 0
+        total: 0,
       };
 
       mockSolrClient.searchPersons.mockResolvedValue(emptyResponse);
@@ -365,7 +365,7 @@ describe('/api/[lang]/persons/route', () => {
     it('should calculate total pages correctly', async () => {
       mockSolrClient.searchPersons.mockResolvedValue({
         artworks: [mockSolrPerson],
-        total: 55
+        total: 55,
       });
 
       const request = createMockRequest({ pageSize: '10' });
@@ -383,11 +383,11 @@ describe('/api/[lang]/persons/route', () => {
       const response = await GET(request);
 
       expect(response.status).toBe(200);
-      
+
       // Should default to page 1
       expect(mockSolrClient.searchPersons).toHaveBeenCalledWith(
         expect.objectContaining({
-          start: NaN // Invalid page number results in NaN
+          start: NaN, // Invalid page number results in NaN
         })
       );
     });
@@ -399,11 +399,11 @@ describe('/api/[lang]/persons/route', () => {
       const response = await GET(request);
 
       expect(response.status).toBe(200);
-      
+
       // Should default to 20
       expect(mockSolrClient.searchPersons).toHaveBeenCalledWith(
         expect.objectContaining({
-          pageSize: 20
+          pageSize: 20,
         })
       );
     });
@@ -415,11 +415,11 @@ describe('/api/[lang]/persons/route', () => {
       const response = await GET(request);
 
       expect(response.status).toBe(200);
-      
+
       // Should default to 20
       expect(mockSolrClient.searchPersons).toHaveBeenCalledWith(
         expect.objectContaining({
-          pageSize: 20
+          pageSize: 20,
         })
       );
     });
@@ -433,7 +433,7 @@ describe('/api/[lang]/persons/route', () => {
       expect(response.status).toBe(200);
       expect(mockSolrClient.searchPersons).toHaveBeenCalledWith(
         expect.objectContaining({
-          start: 19980 // (1000 - 1) * 20
+          start: 19980, // (1000 - 1) * 20
         })
       );
     });
@@ -441,12 +441,12 @@ describe('/api/[lang]/persons/route', () => {
     it('should handle person with undefined objects array', async () => {
       const personWithUndefinedObjects = {
         ...mockSolrPerson,
-        objects: undefined
+        objects: undefined,
       };
 
       mockSolrClient.searchPersons.mockResolvedValue({
         artworks: [personWithUndefinedObjects],
-        total: 1
+        total: 1,
       });
 
       const request = createMockRequest();
@@ -460,7 +460,7 @@ describe('/api/[lang]/persons/route', () => {
     it('should use correct pagination calculation with limit', async () => {
       mockSolrClient.searchPersons.mockResolvedValue({
         artworks: [mockSolrPerson],
-        total: 25
+        total: 25,
       });
 
       const request = createMockRequest({ page: '2', limit: '15' });
@@ -472,13 +472,13 @@ describe('/api/[lang]/persons/route', () => {
         page: 2,
         limit: 15,
         total: 25,
-        totalPages: 2 // Math.ceil(25 / 15)
+        totalPages: 2, // Math.ceil(25 / 15)
       });
 
       expect(mockSolrClient.searchPersons).toHaveBeenCalledWith(
         expect.objectContaining({
           pageSize: 15,
-          start: 15 // (2 - 1) * 15
+          start: 15, // (2 - 1) * 15
         })
       );
     });
