@@ -24,7 +24,7 @@ describe('/api/[lang]/movements API Route', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    
+
     mockCollection.mockImplementation((name: string) => {
       if (name === 'artistic_movements') {
         return {
@@ -54,9 +54,19 @@ describe('/api/[lang]/movements API Route', () => {
   describe('Successful movements retrieval', () => {
     it('should return movements with counts sorted by count descending', async () => {
       const mockMovements = [
-        { _id: '1', name_en: 'Impressionism', name_de: 'Impressionismus', nodeId: 'imp1' },
+        {
+          _id: '1',
+          name_en: 'Impressionism',
+          name_de: 'Impressionismus',
+          nodeId: 'imp1',
+        },
         { _id: '2', name_en: 'Cubism', name_de: 'Kubismus', nodeId: 'cub1' },
-        { _id: '3', name_en: 'Expressionism', name_de: 'Expressionismus', nodeId: 'exp1' },
+        {
+          _id: '3',
+          name_en: 'Expressionism',
+          name_de: 'Expressionismus',
+          nodeId: 'exp1',
+        },
       ];
 
       mockToArray.mockResolvedValue(mockMovements);
@@ -75,7 +85,7 @@ describe('/api/[lang]/movements API Route', () => {
           { id: 'cub1', name: 'Kubismus', count: 25 },
           { id: 'imp1', name: 'Impressionismus', count: 15 },
           { id: 'exp1', name: 'Expressionismus', count: 10 },
-        ]
+        ],
       });
 
       expect(mockFind).toHaveBeenCalledWith({});
@@ -121,15 +131,18 @@ describe('/api/[lang]/movements API Route', () => {
 
       expect(response.status).toBe(200);
       expect(data).toEqual({
-        data: [
-          { id: 'Impressionismus', name: 'Impressionismus', count: 8 },
-        ]
+        data: [{ id: 'Impressionismus', name: 'Impressionismus', count: 8 }],
       });
     });
 
     it('should handle movements with zero artworks', async () => {
       const mockMovements = [
-        { _id: '1', name_en: 'Unknown Style', name_de: 'Unbekannter Stil', nodeId: 'unk1' },
+        {
+          _id: '1',
+          name_en: 'Unknown Style',
+          name_de: 'Unbekannter Stil',
+          nodeId: 'unk1',
+        },
       ];
 
       mockToArray.mockResolvedValue(mockMovements);
@@ -141,9 +154,7 @@ describe('/api/[lang]/movements API Route', () => {
 
       expect(response.status).toBe(200);
       expect(data).toEqual({
-        data: [
-          { id: 'unk1', name: 'Unbekannter Stil', count: 0 },
-        ]
+        data: [{ id: 'unk1', name: 'Unbekannter Stil', count: 0 }],
       });
     });
 
@@ -171,7 +182,9 @@ describe('/api/[lang]/movements API Route', () => {
       const request = createMockRequest('en');
       const response = await GET(request);
 
-      expect(response.headers.get('Cache-Control')).toBe('public, max-age=3600, s-maxage=7200');
+      expect(response.headers.get('Cache-Control')).toBe(
+        'public, max-age=3600, s-maxage=7200'
+      );
       expect(response.headers.get('ETag')).toMatch(/^artistic-movements-\d+$/);
     });
 
@@ -190,7 +203,7 @@ describe('/api/[lang]/movements API Route', () => {
 
       const etag = response.headers.get('ETag');
       expect(etag).toBeTruthy();
-      
+
       const timestamp = parseInt(etag!.replace('artistic-movements-', ''));
       expect(timestamp).toBeGreaterThanOrEqual(beforeTime);
       expect(timestamp).toBeLessThanOrEqual(afterTime);
@@ -235,14 +248,17 @@ describe('/api/[lang]/movements API Route', () => {
 
     it('should handle multiple movements with different German names', async () => {
       const mockMovements = [
-        { _id: '1', name_en: 'Romanticism', name_de: 'Romantik', nodeId: 'rom1' },
+        {
+          _id: '1',
+          name_en: 'Romanticism',
+          name_de: 'Romantik',
+          nodeId: 'rom1',
+        },
         { _id: '2', name_en: 'Realism', name_de: 'Realismus', nodeId: 'real1' },
       ];
 
       mockToArray.mockResolvedValue(mockMovements);
-      mockCountDocuments
-        .mockResolvedValueOnce(8)
-        .mockResolvedValueOnce(12);
+      mockCountDocuments.mockResolvedValueOnce(8).mockResolvedValueOnce(12);
 
       const request = createMockRequest('de');
       await GET(request);
@@ -340,7 +356,12 @@ describe('/api/[lang]/movements API Route', () => {
   describe('Language parameter handling', () => {
     it('should work with English language parameter', async () => {
       const mockMovements = [
-        { _id: '1', name_en: 'Impressionism', name_de: 'Impressionismus', nodeId: 'imp1' },
+        {
+          _id: '1',
+          name_en: 'Impressionism',
+          name_de: 'Impressionismus',
+          nodeId: 'imp1',
+        },
       ];
 
       mockToArray.mockResolvedValue(mockMovements);
@@ -446,7 +467,9 @@ describe('/api/[lang]/movements API Route', () => {
       }));
 
       mockToArray.mockResolvedValue(mockMovements);
-      mockCountDocuments.mockImplementation(() => Promise.resolve(Math.floor(Math.random() * 50)));
+      mockCountDocuments.mockImplementation(() =>
+        Promise.resolve(Math.floor(Math.random() * 50))
+      );
 
       const request = createMockRequest('de');
       const response = await GET(request);
@@ -465,7 +488,7 @@ describe('/api/[lang]/movements API Route', () => {
       ];
 
       mockToArray.mockResolvedValue(mockMovements);
-      
+
       // Mock different count values without delays
       mockCountDocuments
         .mockResolvedValueOnce(10)
