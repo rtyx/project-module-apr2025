@@ -6,6 +6,7 @@ type LogLevel = 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace';
 
 const NODE_ENV = (process.env.NODE_ENV as NodeEnv) || 'development';
 const isDevelopment = NODE_ENV !== 'production';
+const isTest = NODE_ENV === 'test';
 const isRagDebug = process.env.RAG_DEBUG === '1';
 const isBrowser = typeof window !== 'undefined';
 
@@ -25,10 +26,11 @@ interface LoggerConfig {
 
 // Backend: Pino with pretty printing for readability
 // Frontend: Regular Pino (structured JSON for browser console)
+// Test: Simple logger without transport to avoid worker threads
 const loggerConfig: LoggerConfig = {
-  level: isDevelopment || isRagDebug ? 'debug' : 'info',
+  level: isTest ? 'silent' : isDevelopment || isRagDebug ? 'debug' : 'info',
   transport:
-    !isBrowser && isDevelopment
+    !isBrowser && isDevelopment && !isTest
       ? {
           target: 'pino-pretty',
           options: {
