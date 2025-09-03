@@ -1,3 +1,6 @@
+/**
+ * @jest-environment jsdom
+ */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { Providers } from '@/app/providers';
@@ -5,7 +8,11 @@ import { Providers } from '@/app/providers';
 // Mock MantineProvider
 jest.mock('@mantine/core', () => ({
   MantineProvider: ({ children, theme, defaultColorScheme }: any) => (
-    <div data-testid="mantine-provider" data-theme={JSON.stringify(theme)} data-color-scheme={defaultColorScheme}>
+    <div
+      data-testid="mantine-provider"
+      data-theme={JSON.stringify(theme)}
+      data-color-scheme={defaultColorScheme}
+    >
       {children}
     </div>
   ),
@@ -22,7 +29,9 @@ jest.mock('@tanstack/react-query', () => ({
 
 // Mock ReactQueryDevtoolsProvider
 jest.mock('@/app/components/react-query-devtools', () => ({
-  ReactQueryDevtoolsProvider: () => <div data-testid="devtools-provider">DevTools</div>,
+  ReactQueryDevtoolsProvider: () => (
+    <div data-testid="devtools-provider">DevTools</div>
+  ),
 }));
 
 // Mock queryClient
@@ -33,8 +42,8 @@ jest.mock('@/app/lib/query-client', () => ({
       queries: {
         staleTime: 10 * 60 * 1000,
         gcTime: 20 * 60 * 1000,
-      }
-    })
+      },
+    }),
   },
 }));
 
@@ -42,10 +51,10 @@ jest.mock('@/app/lib/query-client', () => ({
 jest.mock('@/app/theme', () => ({
   theme: {
     colors: {
-      primary: { name: 'primary', dark: 'gray', light: 'dark' }
+      primary: { name: 'primary', dark: 'gray', light: 'dark' },
     },
     primaryColor: 'primary',
-    headings: { fontFamily: 'KunsthausDIN' }
+    headings: { fontFamily: 'KunsthausDIN' },
   },
 }));
 
@@ -105,13 +114,13 @@ describe('Providers', () => {
 
     const mantineProvider = screen.getByTestId('mantine-provider');
     const themeData = JSON.parse(mantineProvider.getAttribute('data-theme')!);
-    
+
     expect(themeData).toEqual({
       colors: {
-        primary: { name: 'primary', dark: 'gray', light: 'dark' }
+        primary: { name: 'primary', dark: 'gray', light: 'dark' },
       },
       primaryColor: 'primary',
-      headings: { fontFamily: 'KunsthausDIN' }
+      headings: { fontFamily: 'KunsthausDIN' },
     });
   });
 
@@ -177,11 +186,13 @@ describe('Providers', () => {
     it('should be marked as client component', () => {
       // The 'use client' directive should be at the top of the file
       // This is more of a static analysis test, but we can verify the component renders
-      expect(() => render(
-        <Providers>
-          <TestChild />
-        </Providers>
-      )).not.toThrow();
+      expect(() =>
+        render(
+          <Providers>
+            <TestChild />
+          </Providers>
+        )
+      ).not.toThrow();
     });
 
     it('should handle client-side rendering lifecycle', () => {
@@ -240,9 +251,7 @@ describe('Providers', () => {
   describe('integration', () => {
     it('should integrate all providers successfully', () => {
       const IntegratedChild = () => (
-        <div data-testid="integrated-child">
-          All providers are working
-        </div>
+        <div data-testid="integrated-child">All providers are working</div>
       );
 
       render(
