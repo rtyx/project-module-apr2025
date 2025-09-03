@@ -35,20 +35,22 @@ jest.mock('@/app/lib/mappers/person-mapper', () => ({
   transformPerson: jest.fn(),
 }));
 
-const mockGetCollection = require('@/mongodb/config')
-  .getCollection as jest.MockedFunction<any>;
-const mockAnswerRag = require('@/src/rag')
-  .answerRag as jest.MockedFunction<any>;
-const mockRewriteQuery = require('@/src/rag')
-  .rewriteQuery as jest.MockedFunction<any>;
-const mockClassifyQuery = require('@/app/api/[lang]/rag/answer/shared')
-  .classifyQuery as jest.MockedFunction<any>;
-const mockHandleNonRAGQuery = require('@/app/api/[lang]/rag/answer/shared')
-  .handleNonRAGQuery as jest.MockedFunction<any>;
-const mockTransformArtwork = require('@/app/lib/mappers/artwork-mapper')
-  .transformArtwork as jest.MockedFunction<any>;
-const mockTransformPerson = require('@/app/lib/mappers/person-mapper')
-  .transformPerson as jest.MockedFunction<any>;
+import { getCollection } from '@/mongodb/config';
+import { answerRag, rewriteQuery } from '@/src/rag';
+import {
+  classifyQuery,
+  handleNonRAGQuery,
+} from '@/app/api/[lang]/rag/answer/shared';
+import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
+import { transformPerson } from '@/app/lib/mappers/person-mapper';
+
+const mockGetCollection = jest.mocked(getCollection);
+const mockAnswerRag = jest.mocked(answerRag);
+const mockRewriteQuery = jest.mocked(rewriteQuery);
+const mockClassifyQuery = jest.mocked(classifyQuery);
+const mockHandleNonRAGQuery = jest.mocked(handleNonRAGQuery);
+const mockTransformArtwork = jest.mocked(transformArtwork);
+const mockTransformPerson = jest.mocked(transformPerson);
 
 describe('RAG Answer Base Handler', () => {
   beforeEach(() => {
@@ -580,8 +582,6 @@ describe('RAG Answer Base Handler', () => {
         ownershipStatus: [],
         contentDescription: [],
         inventoryNumber: undefined,
-        personSort: '',
-        personWorksCount: '',
       };
 
       const mockCollection = {
