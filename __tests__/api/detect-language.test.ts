@@ -20,14 +20,14 @@ afterAll(() => {
 
 describe('/api/detect-language API Route', () => {
   const mockFetch = fetch as jest.MockedFunction<typeof fetch>;
-  
+
   const originalEnv = process.env;
 
   beforeEach(() => {
     jest.clearAllMocks();
     process.env = {
       ...originalEnv,
-      OPENAI_API_KEY: 'sk-test-key-12345'
+      OPENAI_API_KEY: 'sk-test-key-12345',
     };
   });
 
@@ -50,17 +50,19 @@ describe('/api/detect-language API Route', () => {
       const mockOpenAIResponse = {
         ok: true,
         json: jest.fn().mockResolvedValue({
-          choices: [{
-            message: {
-              content: 'de'
-            }
-          }]
-        })
+          choices: [
+            {
+              message: {
+                content: 'de',
+              },
+            },
+          ],
+        }),
       };
       mockFetch.mockResolvedValue(mockOpenAIResponse as any);
 
       const request = createMockRequest({
-        text: 'Hallo, wie geht es dir heute?'
+        text: 'Hallo, wie geht es dir heute?',
       });
 
       const response = await POST(request);
@@ -77,7 +79,7 @@ describe('/api/detect-language API Route', () => {
             Authorization: 'Bearer sk-test-key-12345',
             'Content-Type': 'application/json',
           },
-          body: expect.stringContaining('Hallo, wie geht es dir heute?')
+          body: expect.stringContaining('Hallo, wie geht es dir heute?'),
         })
       );
     });
@@ -86,17 +88,19 @@ describe('/api/detect-language API Route', () => {
       const mockOpenAIResponse = {
         ok: true,
         json: jest.fn().mockResolvedValue({
-          choices: [{
-            message: {
-              content: 'en'
-            }
-          }]
-        })
+          choices: [
+            {
+              message: {
+                content: 'en',
+              },
+            },
+          ],
+        }),
       };
       mockFetch.mockResolvedValue(mockOpenAIResponse as any);
 
       const request = createMockRequest({
-        text: 'Hello, how are you doing today?'
+        text: 'Hello, how are you doing today?',
       });
 
       const response = await POST(request);
@@ -109,7 +113,7 @@ describe('/api/detect-language API Route', () => {
         'https://api.openai.com/v1/chat/completions',
         expect.objectContaining({
           method: 'POST',
-          body: expect.stringContaining('Hello, how are you doing today?')
+          body: expect.stringContaining('Hello, how are you doing today?'),
         })
       );
     });
@@ -118,17 +122,19 @@ describe('/api/detect-language API Route', () => {
       const mockOpenAIResponse = {
         ok: true,
         json: jest.fn().mockResolvedValue({
-          choices: [{
-            message: {
-              content: 'fr'
-            }
-          }]
-        })
+          choices: [
+            {
+              message: {
+                content: 'fr',
+              },
+            },
+          ],
+        }),
       };
       mockFetch.mockResolvedValue(mockOpenAIResponse as any);
 
       const request = createMockRequest({
-        text: 'Bonjour, comment allez-vous?'
+        text: 'Bonjour, comment allez-vous?',
       });
 
       const response = await POST(request);
@@ -142,17 +148,19 @@ describe('/api/detect-language API Route', () => {
       const mockOpenAIResponse = {
         ok: true,
         json: jest.fn().mockResolvedValue({
-          choices: [{
-            message: {
-              content: 'DE'
-            }
-          }]
-        })
+          choices: [
+            {
+              message: {
+                content: 'DE',
+              },
+            },
+          ],
+        }),
       };
       mockFetch.mockResolvedValue(mockOpenAIResponse as any);
 
       const request = createMockRequest({
-        text: 'Das ist ein Test'
+        text: 'Das ist ein Test',
       });
 
       const response = await POST(request);
@@ -166,17 +174,19 @@ describe('/api/detect-language API Route', () => {
       const mockOpenAIResponse = {
         ok: true,
         json: jest.fn().mockResolvedValue({
-          choices: [{
-            message: {
-              content: '  en  '
-            }
-          }]
-        })
+          choices: [
+            {
+              message: {
+                content: '  en  ',
+              },
+            },
+          ],
+        }),
       };
       mockFetch.mockResolvedValue(mockOpenAIResponse as any);
 
       const request = createMockRequest({
-        text: 'This is a test'
+        text: 'This is a test',
       });
 
       const response = await POST(request);
@@ -264,7 +274,7 @@ describe('/api/detect-language API Route', () => {
       mockFetch.mockResolvedValue(mockOpenAIResponse as any);
 
       const request = createMockRequest({
-        text: 'Test text for failed API'
+        text: 'Test text for failed API',
       });
 
       const response = await POST(request);
@@ -272,7 +282,10 @@ describe('/api/detect-language API Route', () => {
 
       expect(response.status).toBe(200);
       expect(data).toEqual({ language: 'unknown' });
-      expect(console.warn).toHaveBeenCalledWith('OpenAI language detection failed:', 401);
+      expect(console.warn).toHaveBeenCalledWith(
+        'OpenAI language detection failed:',
+        401
+      );
     });
 
     it('should return unknown when OpenAI API returns 500', async () => {
@@ -283,7 +296,7 @@ describe('/api/detect-language API Route', () => {
       mockFetch.mockResolvedValue(mockOpenAIResponse as any);
 
       const request = createMockRequest({
-        text: 'Test text for server error'
+        text: 'Test text for server error',
       });
 
       const response = await POST(request);
@@ -291,7 +304,10 @@ describe('/api/detect-language API Route', () => {
 
       expect(response.status).toBe(200);
       expect(data).toEqual({ language: 'unknown' });
-      expect(console.warn).toHaveBeenCalledWith('OpenAI language detection failed:', 500);
+      expect(console.warn).toHaveBeenCalledWith(
+        'OpenAI language detection failed:',
+        500
+      );
     });
 
     it('should return unknown when OpenAI API rate limited', async () => {
@@ -302,7 +318,7 @@ describe('/api/detect-language API Route', () => {
       mockFetch.mockResolvedValue(mockOpenAIResponse as any);
 
       const request = createMockRequest({
-        text: 'Test text for rate limit'
+        text: 'Test text for rate limit',
       });
 
       const response = await POST(request);
@@ -310,7 +326,10 @@ describe('/api/detect-language API Route', () => {
 
       expect(response.status).toBe(200);
       expect(data).toEqual({ language: 'unknown' });
-      expect(console.warn).toHaveBeenCalledWith('OpenAI language detection failed:', 429);
+      expect(console.warn).toHaveBeenCalledWith(
+        'OpenAI language detection failed:',
+        429
+      );
     });
   });
 
@@ -319,13 +338,13 @@ describe('/api/detect-language API Route', () => {
       const mockOpenAIResponse = {
         ok: true,
         json: jest.fn().mockResolvedValue({
-          choices: []
-        })
+          choices: [],
+        }),
       };
       mockFetch.mockResolvedValue(mockOpenAIResponse as any);
 
       const request = createMockRequest({
-        text: 'Test text with malformed response'
+        text: 'Test text with malformed response',
       });
 
       const response = await POST(request);
@@ -338,12 +357,12 @@ describe('/api/detect-language API Route', () => {
     it('should handle missing choices in OpenAI response', async () => {
       const mockOpenAIResponse = {
         ok: true,
-        json: jest.fn().mockResolvedValue({})
+        json: jest.fn().mockResolvedValue({}),
       };
       mockFetch.mockResolvedValue(mockOpenAIResponse as any);
 
       const request = createMockRequest({
-        text: 'Test text with missing choices'
+        text: 'Test text with missing choices',
       });
 
       const response = await POST(request);
@@ -357,13 +376,13 @@ describe('/api/detect-language API Route', () => {
       const mockOpenAIResponse = {
         ok: true,
         json: jest.fn().mockResolvedValue({
-          choices: [{}]
-        })
+          choices: [{}],
+        }),
       };
       mockFetch.mockResolvedValue(mockOpenAIResponse as any);
 
       const request = createMockRequest({
-        text: 'Test text with missing message'
+        text: 'Test text with missing message',
       });
 
       const response = await POST(request);
@@ -377,15 +396,17 @@ describe('/api/detect-language API Route', () => {
       const mockOpenAIResponse = {
         ok: true,
         json: jest.fn().mockResolvedValue({
-          choices: [{
-            message: {}
-          }]
-        })
+          choices: [
+            {
+              message: {},
+            },
+          ],
+        }),
       };
       mockFetch.mockResolvedValue(mockOpenAIResponse as any);
 
       const request = createMockRequest({
-        text: 'Test text with missing content'
+        text: 'Test text with missing content',
       });
 
       const response = await POST(request);
@@ -401,7 +422,7 @@ describe('/api/detect-language API Route', () => {
       mockFetch.mockRejectedValue(new Error('Network error'));
 
       const request = createMockRequest({
-        text: 'Test text with network error'
+        text: 'Test text with network error',
       });
 
       const response = await POST(request);
@@ -409,35 +430,44 @@ describe('/api/detect-language API Route', () => {
 
       expect(response.status).toBe(200);
       expect(data).toEqual({ language: 'unknown' });
-      expect(console.error).toHaveBeenCalledWith('Language detection error:', expect.any(Object));
+      expect(console.error).toHaveBeenCalledWith(
+        'Language detection error:',
+        expect.any(Object)
+      );
     });
 
     it('should handle JSON parsing errors', async () => {
-      const request = new NextRequest('http://localhost:3000/api/detect-language', {
-        method: 'POST',
-        body: 'invalid json',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
+      const request = new NextRequest(
+        'http://localhost:3000/api/detect-language',
+        {
+          method: 'POST',
+          body: 'invalid json',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+      );
 
       const response = await POST(request);
       const data = await response.json();
 
       expect(response.status).toBe(200);
       expect(data).toEqual({ language: 'unknown' });
-      expect(console.error).toHaveBeenCalledWith('Language detection error:', expect.any(Object));
+      expect(console.error).toHaveBeenCalledWith(
+        'Language detection error:',
+        expect.any(Object)
+      );
     });
 
     it('should handle OpenAI API JSON parsing errors', async () => {
       const mockOpenAIResponse = {
         ok: true,
-        json: jest.fn().mockRejectedValue(new Error('JSON parsing failed'))
+        json: jest.fn().mockRejectedValue(new Error('JSON parsing failed')),
       };
       mockFetch.mockResolvedValue(mockOpenAIResponse as any);
 
       const request = createMockRequest({
-        text: 'Test text with JSON error'
+        text: 'Test text with JSON error',
       });
 
       const response = await POST(request);
@@ -445,7 +475,10 @@ describe('/api/detect-language API Route', () => {
 
       expect(response.status).toBe(200);
       expect(data).toEqual({ language: 'unknown' });
-      expect(console.error).toHaveBeenCalledWith('Language detection error:', expect.any(Object));
+      expect(console.error).toHaveBeenCalledWith(
+        'Language detection error:',
+        expect.any(Object)
+      );
     });
   });
 
@@ -454,12 +487,14 @@ describe('/api/detect-language API Route', () => {
       const mockOpenAIResponse = {
         ok: true,
         json: jest.fn().mockResolvedValue({
-          choices: [{
-            message: {
-              content: 'en'
-            }
-          }]
-        })
+          choices: [
+            {
+              message: {
+                content: 'en',
+              },
+            },
+          ],
+        }),
       };
       mockFetch.mockResolvedValue(mockOpenAIResponse as any);
 
@@ -481,7 +516,8 @@ describe('/api/detect-language API Route', () => {
             messages: [
               {
                 role: 'system',
-                content: 'Detect the language of the given text. Respond with only "de" for German, "en" for English, or "unknown" if uncertain. Be very accurate.',
+                content:
+                  'Detect the language of the given text. Respond with only "de" for German, "en" for English, or "unknown" if uncertain. Be very accurate.',
               },
               {
                 role: 'user',
@@ -490,7 +526,7 @@ describe('/api/detect-language API Route', () => {
             ],
             max_tokens: 5,
             temperature: 0,
-          })
+          }),
         })
       );
     });
@@ -499,16 +535,21 @@ describe('/api/detect-language API Route', () => {
       const mockOpenAIResponse = {
         ok: true,
         json: jest.fn().mockResolvedValue({
-          choices: [{
-            message: {
-              content: 'en'
-            }
-          }]
-        })
+          choices: [
+            {
+              message: {
+                content: 'en',
+              },
+            },
+          ],
+        }),
       };
       mockFetch.mockResolvedValue(mockOpenAIResponse as any);
 
-      const longText = 'This is a very long text that contains multiple sentences and should still be processed correctly by the language detection API. '.repeat(10);
+      const longText =
+        'This is a very long text that contains multiple sentences and should still be processed correctly by the language detection API. '.repeat(
+          10
+        );
       const request = createMockRequest({ text: longText });
 
       const response = await POST(request);
@@ -519,7 +560,7 @@ describe('/api/detect-language API Route', () => {
       expect(mockFetch).toHaveBeenCalledWith(
         'https://api.openai.com/v1/chat/completions',
         expect.objectContaining({
-          body: expect.stringContaining(longText)
+          body: expect.stringContaining(longText),
         })
       );
     });
@@ -528,16 +569,19 @@ describe('/api/detect-language API Route', () => {
       const mockOpenAIResponse = {
         ok: true,
         json: jest.fn().mockResolvedValue({
-          choices: [{
-            message: {
-              content: 'de'
-            }
-          }]
-        })
+          choices: [
+            {
+              message: {
+                content: 'de',
+              },
+            },
+          ],
+        }),
       };
       mockFetch.mockResolvedValue(mockOpenAIResponse as any);
 
-      const specialText = 'Schöne Grüße aus München! Wie geht es Ihnen? äöüß @#$%';
+      const specialText =
+        'Schöne Grüße aus München! Wie geht es Ihnen? äöüß @#$%';
       const request = createMockRequest({ text: specialText });
 
       const response = await POST(request);
@@ -548,7 +592,7 @@ describe('/api/detect-language API Route', () => {
       expect(mockFetch).toHaveBeenCalledWith(
         'https://api.openai.com/v1/chat/completions',
         expect.objectContaining({
-          body: expect.stringContaining(specialText)
+          body: expect.stringContaining(specialText),
         })
       );
     });
