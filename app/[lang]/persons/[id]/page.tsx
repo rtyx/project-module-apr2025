@@ -58,7 +58,7 @@ export async function generateMetadata({
       title: `${person.name || 'Unknown Person'} - KUNSTHAUS`,
       description: `View information about ${person.name || 'this person'} at KUNSTHAUS`,
     };
-  } catch (error) {
+  } catch (_error) {
     return { title: 'Person - KUNSTHAUS' };
   }
 }

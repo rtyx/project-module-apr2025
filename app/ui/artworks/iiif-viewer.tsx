@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import {
   ActionIcon,
   Box,
@@ -16,6 +15,7 @@ import {
   IconZoomIn,
   IconZoomOut,
 } from '@tabler/icons-react';
+import { useEffect, useRef, useState } from 'react';
 import styles from './iiif-viewer.module.css';
 
 // Dynamic import to avoid SSR issues
@@ -34,7 +34,7 @@ interface IIIFViewerProps {
 
 export function IIIFViewer({
   artworkId,
-  title = 'Artwork',
+  title: _title = 'Artwork',
   className,
   height = 600,
   showControls = true,

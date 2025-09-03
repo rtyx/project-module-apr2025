@@ -1,6 +1,6 @@
 'use client';
 
-import clsx from 'clsx';
+import styles from '@/app/[lang]/artworks/[id]/artwork-detail.module.css';
 import {
   ActionIcon,
   ActionIconProps,
@@ -9,9 +9,9 @@ import {
   useMantineColorScheme,
 } from '@mantine/core';
 import { IconArrowLeft, IconFilter } from '@tabler/icons-react';
+import clsx from 'clsx';
 import Link from 'next/link';
 import React from 'react';
-import styles from '@/app/[lang]/artworks/[id]/artwork-detail.module.css';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
@@ -42,7 +42,7 @@ export function BackButton({
   href,
   size = 'md',
   variant = 'default',
-  className,
+  className: _className,
 }: BackButtonProps) {
   const { colorScheme } = useMantineColorScheme();
 
@@ -71,9 +71,9 @@ interface FilterButtonProps {
 export function FilterButton({
   onClick,
   size = 'md',
-  variant = 'subtle',
+  variant: _variant = 'subtle',
   className,
-  hasActiveFilters = false,
+  hasActiveFilters: _hasActiveFilters = false,
 }: FilterButtonProps) {
   const { colorScheme } = useMantineColorScheme();
 

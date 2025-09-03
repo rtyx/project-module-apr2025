@@ -14,7 +14,7 @@ export async function GET(request: Request) {
 
   // Parse person parameter as integer - it should always be an ID
   const artistId = person ? parseInt(person) : undefined;
-  const imgSize = searchParams.get('imgSize');
+  const _imgSize = searchParams.get('imgSize');
   const categories: string[] = searchParams.get('categories')?.split(',') || [];
   const keywords: string[] = searchParams.get('keywords')?.split(',') || [];
   const artisticMovements: string[] =

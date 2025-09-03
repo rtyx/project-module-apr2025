@@ -106,7 +106,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
   const {
     data,
     isLoading,
-    error,
+    error: _error,
     hasNextPage,
     isFetchingNextPage,
     fetchNextPage,

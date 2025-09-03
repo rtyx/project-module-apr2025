@@ -32,7 +32,7 @@ interface ThemeCardProps {
 function ThemeCard({ theme }: ThemeCardProps) {
   const { locale } = useTranslations();
   const [imageUrl, setImageUrl] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [_loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (theme.artworkId) {

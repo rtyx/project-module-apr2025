@@ -1,8 +1,8 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { solrClient } from '@/app/lib/solr';
 import { apiLogger } from '@/app/lib/logger';
+import { solrClient } from '@/app/lib/solr';
+import { NextRequest, NextResponse } from 'next/server';
 
-export async function GET(request: NextRequest) {
+export async function GET(_request: NextRequest) {
   try {
     // Get categories from Solr facets
     const result = await solrClient.searchArtworks({

@@ -13,7 +13,8 @@ export function ProvenanceStatusFilter({
   onChange,
 }: ProvenanceStatusFilterProps) {
   const { locale } = useTranslations();
-  const { data: provenanceStatuses, isLoading } = useProvenanceStatuses(locale);
+  const { data: provenanceStatuses, isLoading: _isLoading } =
+    useProvenanceStatuses(locale);
 
   const options =
     provenanceStatuses?.data

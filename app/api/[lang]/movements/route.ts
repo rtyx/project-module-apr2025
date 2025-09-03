@@ -1,6 +1,6 @@
+import { apiLogger } from '@/app/lib/logger';
 import { getDb } from '@/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
-import { apiLogger } from '@/app/lib/logger';
 
 interface MovementDocument {
   _id?: any;
@@ -9,7 +9,7 @@ interface MovementDocument {
   nodeId?: string;
 }
 
-export async function GET(request: NextRequest) {
+export async function GET(_request: NextRequest) {
   try {
     // Get artistic movements from MongoDB
     const db = await getDb();

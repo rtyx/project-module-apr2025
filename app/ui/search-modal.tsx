@@ -17,7 +17,7 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
   const searchParams = useSearchParams();
 
   // Use the same URL state management as the artworks page
-  const [search, setSearch] = useQueryState(
+  const [search, _setSearch] = useQueryState(
     'search',
     parseAsString.withDefault('').withOptions({
       throttleMs: 800,

@@ -88,7 +88,7 @@ export function FiltersModal({
     setLocalArtist(artistId);
   };
 
-  const handleCategoriesChange = (value: string[]) => {
+  const _handleCategoriesChange = (value: string[]) => {
     setLocalCategories(value);
   };
 

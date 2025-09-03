@@ -10,7 +10,7 @@ interface KeywordFilterProps {
 
 export function KeywordFilter({ value, onChange }: KeywordFilterProps) {
   const { locale } = useTranslations();
-  const { data: keywords, isLoading } = useKeywords(locale);
+  const { data: keywords, isLoading: _isLoading } = useKeywords(locale);
 
   const options =
     keywords?.data?.map((keyword: any) => keyword?.name).filter(Boolean) || [];

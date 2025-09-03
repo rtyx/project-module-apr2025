@@ -13,7 +13,7 @@ export function ArtisticMovementFilter({
   onChange,
 }: ArtisticMovementFilterProps) {
   const { locale } = useTranslations();
-  const { data: movements, isLoading } = useMovements(locale);
+  const { data: movements, isLoading: _isLoading } = useMovements(locale);
 
   const options =
     movements?.data?.map((movement: any) => movement?.name).filter(Boolean) ||

@@ -22,14 +22,14 @@ export default function Page() {
     total,
     hasNextPage,
     isFetchingNextPage,
-    pageSize,
+    pageSize: _pageSize,
     viewType,
     // Filter states
     search,
     sort,
 
     // Actions
-    setPageSize,
+    setPageSize: _setPageSize,
     setViewType,
     handleFilterReset,
     fetchNextPage,

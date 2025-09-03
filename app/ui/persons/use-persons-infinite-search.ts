@@ -31,7 +31,7 @@ export function usePersonsInfiniteSearch() {
     hasNextPage,
     isFetchingNextPage,
     isLoading,
-    error,
+    error: _error,
   } = usePersonsInfinite({
     pageSize: parseInt(pageSize || '20'),
     search: search || undefined,

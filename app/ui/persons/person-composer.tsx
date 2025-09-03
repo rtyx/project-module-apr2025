@@ -12,8 +12,8 @@ interface PersonComposerProps {
 }
 
 export function PersonComposer({
-  personId,
-  personName,
+  personId: _personId,
+  personName: _personName,
   onSendMessage,
   isLoading,
 }: PersonComposerProps) {

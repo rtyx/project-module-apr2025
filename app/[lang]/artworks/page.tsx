@@ -30,7 +30,7 @@ export default function Page() {
     total,
     hasNextPage,
     isFetchingNextPage,
-    pageSize,
+    pageSize: _pageSize,
     viewType,
     // Filter states
     search,
@@ -43,7 +43,7 @@ export default function Page() {
     provenanceStatuses,
 
     // Actions
-    setPageSize,
+    setPageSize: _setPageSize,
     setViewType,
     handleFilterReset,
     fetchNextPage,

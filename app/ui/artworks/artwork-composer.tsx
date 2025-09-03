@@ -12,8 +12,8 @@ interface ArtworkComposerProps {
 }
 
 export function ArtworkComposer({
-  artworkId,
-  artworkTitle,
+  artworkId: _artworkId,
+  artworkTitle: _artworkTitle,
   onSendMessage,
   isLoading,
 }: ArtworkComposerProps) {

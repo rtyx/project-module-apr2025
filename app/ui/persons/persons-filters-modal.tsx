@@ -17,7 +17,7 @@ export function PersonsFiltersModal({
   const [opened, setOpened] = useState(false);
   const { t } = useTranslations();
 
-  const hasActiveFilters = sort !== 'last_modified_sml desc';
+  const _hasActiveFilters = sort !== 'last_modified_sml desc';
 
   const handleSortChange = (value: string) => {
     onSortChange?.(value);

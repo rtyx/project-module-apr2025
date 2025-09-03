@@ -65,7 +65,7 @@ export function PersonFilter({
   }, [localValue, onChange]);
 
   // Fetch persons with search
-  const { data, isLoading } = usePersons(searchQuery);
+  const { data, isLoading: _isLoading } = usePersons(searchQuery);
 
   // Process person data
   const artistOptions = useMemo((): {
