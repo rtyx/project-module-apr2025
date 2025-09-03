@@ -22,8 +22,12 @@ jest.mock('@/app/lib/logger', () => ({
 }));
 
 describe('/api/[lang]/artworks/by-ids/route', () => {
-  const mockGetCollection = getCollection as jest.MockedFunction<typeof getCollection>;
-  const mockTransformArtwork = transformArtwork as jest.MockedFunction<typeof transformArtwork>;
+  const mockGetCollection = getCollection as jest.MockedFunction<
+    typeof getCollection
+  >;
+  const mockTransformArtwork = transformArtwork as jest.MockedFunction<
+    typeof transformArtwork
+  >;
   const mockApiLogger = apiLogger as jest.Mocked<typeof apiLogger>;
 
   beforeEach(() => {
@@ -48,7 +52,7 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
       Id: 123,
       ObjTitleTxt: 'First Artwork',
       ObjDateTxt: '1920',
-      ObjBriefDescriptionClb: 'First test artwork'
+      ObjBriefDescriptionClb: 'First test artwork',
     };
 
     const mockArtworkDocument2 = {
@@ -56,31 +60,34 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
       Id: 456,
       ObjTitleTxt: 'Second Artwork',
       ObjDateTxt: '1925',
-      ObjBriefDescriptionClb: 'Second test artwork'
+      ObjBriefDescriptionClb: 'Second test artwork',
     };
 
     const mockTransformedArtwork1 = {
       id: 123,
       title: 'First Artwork',
       date: '1920',
-      briefDescription: 'First test artwork'
+      briefDescription: 'First test artwork',
     };
 
     const mockTransformedArtwork2 = {
       id: 456,
       title: 'Second Artwork',
       date: '1925',
-      briefDescription: 'Second test artwork'
+      briefDescription: 'Second test artwork',
     };
 
     const createMockCollection = (documents: any[]) => ({
       find: jest.fn().mockReturnValue({
-        toArray: jest.fn().mockResolvedValue(documents)
-      })
+        toArray: jest.fn().mockResolvedValue(documents),
+      }),
     });
 
     it('should return artworks successfully for valid IDs in English', async () => {
-      const mockCollection = createMockCollection([mockArtworkDocument1, mockArtworkDocument2]);
+      const mockCollection = createMockCollection([
+        mockArtworkDocument1,
+        mockArtworkDocument2,
+      ]);
       mockGetCollection.mockResolvedValue(mockCollection as any);
       mockTransformArtwork
         .mockReturnValueOnce(mockTransformedArtwork1)
@@ -98,19 +105,27 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
 
       // Verify MongoDB query
       expect(mockCollection.find).toHaveBeenCalledWith({
-        Id: { $in: [123, 456] }
+        Id: { $in: [123, 456] },
       });
 
       // Verify transformations were called
       expect(mockTransformArtwork).toHaveBeenCalledTimes(2);
-      expect(mockTransformArtwork).toHaveBeenNthCalledWith(1, expect.objectContaining({
-        ...mockArtworkDocument1,
-        _id: expect.any(Object)
-      }), 'en');
-      expect(mockTransformArtwork).toHaveBeenNthCalledWith(2, expect.objectContaining({
-        ...mockArtworkDocument2,
-        _id: expect.any(Object)
-      }), 'en');
+      expect(mockTransformArtwork).toHaveBeenNthCalledWith(
+        1,
+        expect.objectContaining({
+          ...mockArtworkDocument1,
+          _id: expect.any(Object),
+        }),
+        'en'
+      );
+      expect(mockTransformArtwork).toHaveBeenNthCalledWith(
+        2,
+        expect.objectContaining({
+          ...mockArtworkDocument2,
+          _id: expect.any(Object),
+        }),
+        'en'
+      );
     });
 
     it('should return artworks successfully in German', async () => {
@@ -122,7 +137,10 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
       const response = await GET(request, createMockContext({ lang: 'de' }));
 
       expect(response.status).toBe(200);
-      expect(mockTransformArtwork).toHaveBeenCalledWith(expect.any(Object), 'de');
+      expect(mockTransformArtwork).toHaveBeenCalledWith(
+        expect.any(Object),
+        'de'
+      );
     });
 
     it('should handle invalid language parameter', async () => {
@@ -169,7 +187,10 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
     });
 
     it('should handle multiple artwork IDs with whitespace', async () => {
-      const mockCollection = createMockCollection([mockArtworkDocument1, mockArtworkDocument2]);
+      const mockCollection = createMockCollection([
+        mockArtworkDocument1,
+        mockArtworkDocument2,
+      ]);
       mockGetCollection.mockResolvedValue(mockCollection as any);
       mockTransformArtwork
         .mockReturnValueOnce(mockTransformedArtwork1)
@@ -182,7 +203,7 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
       expect(response.status).toBe(200);
       expect(responseData.artworks).toHaveLength(2);
       expect(mockCollection.find).toHaveBeenCalledWith({
-        Id: { $in: [123, 456] }
+        Id: { $in: [123, 456] },
       });
     });
 
@@ -196,7 +217,7 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
 
       expect(response.status).toBe(200);
       expect(mockCollection.find).toHaveBeenCalledWith({
-        Id: { $in: [123, 456, 789] } // Only valid numeric IDs
+        Id: { $in: [123, 456, 789] }, // Only valid numeric IDs
       });
     });
 
@@ -239,9 +260,12 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
     });
 
     it('should handle transformation failure for individual artworks', async () => {
-      const mockCollection = createMockCollection([mockArtworkDocument1, mockArtworkDocument2]);
+      const mockCollection = createMockCollection([
+        mockArtworkDocument1,
+        mockArtworkDocument2,
+      ]);
       mockGetCollection.mockResolvedValue(mockCollection as any);
-      
+
       // First artwork transforms successfully, second fails
       mockTransformArtwork
         .mockReturnValueOnce(mockTransformedArtwork1)
@@ -270,7 +294,7 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
     it('should handle non-Error transformation failures', async () => {
       const mockCollection = createMockCollection([mockArtworkDocument1]);
       mockGetCollection.mockResolvedValue(mockCollection as any);
-      
+
       mockTransformArtwork.mockImplementation(() => {
         throw 'String error'; // Non-Error object
       });
@@ -302,14 +326,16 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
 
       expect(response.status).toBe(500);
       expect(responseData.error).toBe('Failed to fetch artworks');
-      expect(responseData.message).toBe('An internal server error occurred while fetching artworks');
+      expect(responseData.message).toBe(
+        'An internal server error occurred while fetching artworks'
+      );
       expect(responseData.details).toEqual({ idsParam: '123' });
 
       expect(mockApiLogger.error).toHaveBeenCalledWith(
         {
           error: 'MongoDB connection failed',
           idsParam: '123',
-          stack: expect.any(String)
+          stack: expect.any(String),
         },
         'Error fetching artworks by IDs from MongoDB'
       );
@@ -319,8 +345,8 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
       const queryError = new Error('Invalid query');
       const mockCollection = {
         find: jest.fn().mockReturnValue({
-          toArray: jest.fn().mockRejectedValue(queryError)
-        })
+          toArray: jest.fn().mockRejectedValue(queryError),
+        }),
       };
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
@@ -348,7 +374,7 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
         {
           error: 'Unknown error',
           idsParam: '123',
-          stack: undefined
+          stack: undefined,
         },
         'Error fetching artworks by IDs from MongoDB'
       );
@@ -367,12 +393,12 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
 
     it('should convert ObjectId toString for transformation', async () => {
       const mockObjectId = {
-        toString: jest.fn().mockReturnValue('507f1f77bcf86cd799439011')
+        toString: jest.fn().mockReturnValue('507f1f77bcf86cd799439011'),
       };
 
       const artworkWithObjectId = {
         ...mockArtworkDocument1,
-        _id: mockObjectId
+        _id: mockObjectId,
       };
 
       const mockCollection = createMockCollection([artworkWithObjectId]);
@@ -386,7 +412,7 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
       expect(mockObjectId.toString).toHaveBeenCalled();
       expect(mockTransformArtwork).toHaveBeenCalledWith(
         expect.objectContaining({
-          _id: { $oid: '507f1f77bcf86cd799439011' }
+          _id: { $oid: '507f1f77bcf86cd799439011' },
         }),
         'en'
       );
@@ -395,7 +421,7 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
     it('should handle artwork without _id field', async () => {
       const artworkWithoutId = {
         ...mockArtworkDocument1,
-        _id: null
+        _id: null,
       };
 
       const mockCollection = createMockCollection([artworkWithoutId]);
@@ -408,7 +434,7 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
       expect(response.status).toBe(200);
       expect(mockTransformArtwork).toHaveBeenCalledWith(
         expect.objectContaining({
-          _id: undefined
+          _id: undefined,
         }),
         'en'
       );
@@ -417,7 +443,7 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
     it('should handle large number of IDs', async () => {
       const manyIds = Array.from({ length: 100 }, (_, i) => i + 1);
       const idsParam = manyIds.join(',');
-      
+
       const mockCollection = createMockCollection([]);
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
@@ -426,19 +452,22 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
 
       expect(response.status).toBe(200);
       expect(mockCollection.find).toHaveBeenCalledWith({
-        Id: { $in: manyIds }
+        Id: { $in: manyIds },
       });
     });
 
     it('should handle zero ID correctly', async () => {
       const artworkWithZeroId = {
         ...mockArtworkDocument1,
-        Id: 0
+        Id: 0,
       };
 
       const mockCollection = createMockCollection([artworkWithZeroId]);
       mockGetCollection.mockResolvedValue(mockCollection as any);
-      mockTransformArtwork.mockReturnValue({ ...mockTransformedArtwork1, id: 0 });
+      mockTransformArtwork.mockReturnValue({
+        ...mockTransformedArtwork1,
+        id: 0,
+      });
 
       const request = createMockRequest({ ids: '0' });
       const response = await GET(request, createMockContext({ lang: 'en' }));
@@ -460,7 +489,7 @@ describe('/api/[lang]/artworks/by-ids/route', () => {
       expect(response.status).toBe(200);
       // Should include all IDs (no deduplication)
       expect(mockCollection.find).toHaveBeenCalledWith({
-        Id: { $in: [123, 123, 123] }
+        Id: { $in: [123, 123, 123] },
       });
     });
   });
