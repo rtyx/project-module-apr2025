@@ -16,7 +16,9 @@ jest.mock('@/app/lib/logger', () => ({
 }));
 
 describe('/api/[lang]/persons/search/route', () => {
-  const mockGetCollection = getCollection as jest.MockedFunction<typeof getCollection>;
+  const mockGetCollection = getCollection as jest.MockedFunction<
+    typeof getCollection
+  >;
   const mockApiLogger = apiLogger as jest.Mocked<typeof apiLogger>;
 
   beforeEach(() => {
@@ -42,17 +44,17 @@ describe('/api/[lang]/persons/search/route', () => {
       PerBirthYearTxt: '1881',
       PerDeathYearTxt: '1973',
       PerDateTxt_de: '1881 Malaga – 1973 Mougins',
-      PerDateTxt_en: '1881 Malaga – 1973 Mougins'
+      PerDateTxt_en: '1881 Malaga – 1973 Mougins',
     };
 
     const createMockCollection = (documents: any[]) => ({
       find: jest.fn().mockReturnValue({
         sort: jest.fn().mockReturnValue({
           limit: jest.fn().mockReturnValue({
-            toArray: jest.fn().mockResolvedValue(documents)
-          })
-        })
-      })
+            toArray: jest.fn().mockResolvedValue(documents),
+          }),
+        }),
+      }),
     });
 
     it('should return persons successfully with search query', async () => {
@@ -72,19 +74,22 @@ describe('/api/[lang]/persons/search/route', () => {
         last: 'Picasso',
         birthDate: '1881',
         deathDate: '1973',
-        sortName: 'Picasso, Pablo'
+        sortName: 'Picasso, Pablo',
       });
 
       // Verify MongoDB query was constructed correctly
-      expect(mockCollection.find).toHaveBeenCalledWith({
-        $or: [
-          { PerPersonTxt_de: { $regex: 'Picasso', $options: 'i' } },
-          { PerPersonTxt_en: { $regex: 'Picasso', $options: 'i' } },
-          { PerFirstNameTxt: { $regex: 'Picasso', $options: 'i' } },
-          { PerLastNameTxt: { $regex: 'Picasso', $options: 'i' } },
-          { PerPersonSortTxt: { $regex: 'Picasso', $options: 'i' } }
-        ]
-      }, expect.any(Object));
+      expect(mockCollection.find).toHaveBeenCalledWith(
+        {
+          $or: [
+            { PerPersonTxt_de: { $regex: 'Picasso', $options: 'i' } },
+            { PerPersonTxt_en: { $regex: 'Picasso', $options: 'i' } },
+            { PerFirstNameTxt: { $regex: 'Picasso', $options: 'i' } },
+            { PerLastNameTxt: { $regex: 'Picasso', $options: 'i' } },
+            { PerPersonSortTxt: { $regex: 'Picasso', $options: 'i' } },
+          ],
+        },
+        expect.any(Object)
+      );
     });
 
     it('should handle empty search query', async () => {
@@ -95,7 +100,7 @@ describe('/api/[lang]/persons/search/route', () => {
       const response = await GET(request);
 
       expect(response.status).toBe(200);
-      
+
       // Should query with empty object when no search term
       expect(mockCollection.find).toHaveBeenCalledWith({}, expect.any(Object));
     });
@@ -119,7 +124,7 @@ describe('/api/[lang]/persons/search/route', () => {
       const response = await GET(request);
 
       expect(response.status).toBe(200);
-      
+
       // Verify limit was applied
       const limitCall = mockCollection.find().sort().limit;
       expect(limitCall).toHaveBeenCalledWith(5);
@@ -133,7 +138,7 @@ describe('/api/[lang]/persons/search/route', () => {
       const response = await GET(request);
 
       expect(response.status).toBe(200);
-      
+
       // Verify default limit of 20 was used
       const limitCall = mockCollection.find().sort().limit;
       expect(limitCall).toHaveBeenCalledWith(20);
@@ -145,7 +150,7 @@ describe('/api/[lang]/persons/search/route', () => {
         PerFirstNameTxt: null,
         PerLastNameTxt: null,
         PerPersonTxt_de: 'Unknown Artist',
-        PerPersonTxt_en: null
+        PerPersonTxt_en: null,
       };
 
       const mockCollection = createMockCollection([personWithoutNames]);
@@ -167,7 +172,7 @@ describe('/api/[lang]/persons/search/route', () => {
         PerPersonTxt_de: null,
         PerPersonTxt_en: 'English Artist',
         PerFirstNameTxt: null,
-        PerLastNameTxt: null
+        PerLastNameTxt: null,
       };
 
       const mockCollection = createMockCollection([personEnglishOnly]);
@@ -186,7 +191,7 @@ describe('/api/[lang]/persons/search/route', () => {
         ...mockPersonDocument,
         PerDateTxt_de: '*1950 Berlin',
         PerDateTxt_en: '*1950 Berlin',
-        PerDeathYearTxt: null
+        PerDeathYearTxt: null,
       };
 
       const mockCollection = createMockCollection([livingArtist]);
@@ -207,7 +212,7 @@ describe('/api/[lang]/persons/search/route', () => {
         PerBirthYearTxt: null,
         PerDeathYearTxt: null,
         PerDateTxt_de: null,
-        PerDateTxt_en: null
+        PerDateTxt_en: null,
       };
 
       const mockCollection = createMockCollection([personWithoutDates]);
@@ -232,8 +237,8 @@ describe('/api/[lang]/persons/search/route', () => {
           PerFirstNameTxt: 'Claude',
           PerLastNameTxt: 'Monet',
           PerPersonSortTxt: 'Monet, Claude',
-          PerDateTxt_de: '1840 Paris – 1926 Giverny'
-        }
+          PerDateTxt_de: '1840 Paris – 1926 Giverny',
+        },
       ];
 
       const mockCollection = createMockCollection(persons);
@@ -282,10 +287,10 @@ describe('/api/[lang]/persons/search/route', () => {
         find: jest.fn().mockReturnValue({
           sort: jest.fn().mockReturnValue({
             limit: jest.fn().mockReturnValue({
-              toArray: jest.fn().mockRejectedValue(queryError)
-            })
-          })
-        })
+              toArray: jest.fn().mockRejectedValue(queryError),
+            }),
+          }),
+        }),
       };
 
       mockGetCollection.mockResolvedValue(mockCollection as any);
@@ -310,7 +315,7 @@ describe('/api/[lang]/persons/search/route', () => {
       const response = await GET(request);
 
       expect(response.status).toBe(200);
-      
+
       // Should use default limit when invalid
       const limitCall = mockCollection.find().sort().limit;
       expect(limitCall).toHaveBeenCalledWith(NaN);
@@ -324,13 +329,16 @@ describe('/api/[lang]/persons/search/route', () => {
       const response = await GET(request);
 
       expect(response.status).toBe(200);
-      
+
       // Verify case-insensitive regex options
-      expect(mockCollection.find).toHaveBeenCalledWith({
-        $or: expect.arrayContaining([
-          { PerPersonTxt_de: { $regex: 'PICASSO', $options: 'i' } }
-        ])
-      }, expect.any(Object));
+      expect(mockCollection.find).toHaveBeenCalledWith(
+        {
+          $or: expect.arrayContaining([
+            { PerPersonTxt_de: { $regex: 'PICASSO', $options: 'i' } },
+          ]),
+        },
+        expect.any(Object)
+      );
     });
 
     it('should sort results by sort name', async () => {
@@ -341,7 +349,7 @@ describe('/api/[lang]/persons/search/route', () => {
       const response = await GET(request);
 
       expect(response.status).toBe(200);
-      
+
       // Verify sorting by PerPersonSortTxt
       const sortCall = mockCollection.find().sort;
       expect(sortCall).toHaveBeenCalledWith({ PerPersonSortTxt: 1 });
@@ -355,32 +363,31 @@ describe('/api/[lang]/persons/search/route', () => {
       const response = await GET(request);
 
       expect(response.status).toBe(200);
-      
+
       // Verify projection includes only necessary fields
-      expect(mockCollection.find).toHaveBeenCalledWith(
-        expect.any(Object),
-        {
-          projection: {
-            Id: 1,
-            PerPersonTxt_de: 1,
-            PerPersonTxt_en: 1,
-            PerFirstNameTxt: 1,
-            PerLastNameTxt: 1,
-            PerPersonSortTxt: 1,
-            PerBirthYearTxt: 1,
-            PerDeathYearTxt: 1,
-            PerDateTxt_de: 1,
-            PerDateTxt_en: 1
-          }
-        }
-      );
+      expect(mockCollection.find).toHaveBeenCalledWith(expect.any(Object), {
+        projection: {
+          Id: 1,
+          PerPersonTxt_de: 1,
+          PerPersonTxt_en: 1,
+          PerFirstNameTxt: 1,
+          PerLastNameTxt: 1,
+          PerPersonSortTxt: 1,
+          PerBirthYearTxt: 1,
+          PerDeathYearTxt: 1,
+          PerDateTxt_de: 1,
+          PerDateTxt_en: 1,
+        },
+      });
     });
 
     it('should handle German language route', async () => {
       const mockCollection = createMockCollection([mockPersonDocument]);
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
-      const request = new NextRequest('http://localhost:3000/api/de/persons/search?q=artist');
+      const request = new NextRequest(
+        'http://localhost:3000/api/de/persons/search?q=artist'
+      );
       const response = await GET(request);
 
       expect(response.status).toBe(200);
@@ -390,7 +397,7 @@ describe('/api/[lang]/persons/search/route', () => {
     it('should handle person with ID 0', async () => {
       const personWithZeroId = {
         ...mockPersonDocument,
-        Id: 0
+        Id: 0,
       };
 
       const mockCollection = createMockCollection([personWithZeroId]);
@@ -407,7 +414,7 @@ describe('/api/[lang]/persons/search/route', () => {
     it('should handle missing ID field', async () => {
       const personWithoutId = {
         ...mockPersonDocument,
-        Id: undefined
+        Id: undefined,
       };
 
       const mockCollection = createMockCollection([personWithoutId]);
