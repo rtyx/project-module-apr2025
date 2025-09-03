@@ -1,6 +1,9 @@
 import { NextRequest } from 'next/server';
 import { POST } from '@/app/api/[lang]/rag/answer/person/[id]/route';
-import { createPersonContext, handleRAGRequest } from '@/app/api/[lang]/rag/answer/base-handler';
+import {
+  createPersonContext,
+  handleRAGRequest,
+} from '@/app/api/[lang]/rag/answer/base-handler';
 
 // Mock the base handler functions
 jest.mock('@/app/api/[lang]/rag/answer/base-handler', () => ({
@@ -14,15 +17,22 @@ jest.mock('@/mongodb/config', () => ({
 }));
 
 describe('/api/[lang]/rag/answer/person/[id]/route', () => {
-  const mockCreatePersonContext = createPersonContext as jest.MockedFunction<typeof createPersonContext>;
-  const mockHandleRAGRequest = handleRAGRequest as jest.MockedFunction<typeof handleRAGRequest>;
+  const mockCreatePersonContext = createPersonContext as jest.MockedFunction<
+    typeof createPersonContext
+  >;
+  const mockHandleRAGRequest = handleRAGRequest as jest.MockedFunction<
+    typeof handleRAGRequest
+  >;
 
   beforeEach(() => {
     jest.clearAllMocks();
   });
 
   describe('POST', () => {
-    const createMockRequest = (body: any, url = 'http://localhost:3000/api/en/rag/answer/person/123') => {
+    const createMockRequest = (
+      body: any,
+      url = 'http://localhost:3000/api/en/rag/answer/person/123'
+    ) => {
       return new NextRequest(url, {
         method: 'POST',
         body: JSON.stringify(body),
@@ -45,22 +55,33 @@ describe('/api/[lang]/rag/answer/person/[id]/route', () => {
         person: { id: 123, name: 'Test Artist', dates: '1900-2000' },
       };
 
-      const mockResponse = new Response(JSON.stringify({
-        answer: 'This is information about the person',
-        citations: [],
-        used: { lang: 'en', k: 5, ctxBudget: 1000, recall: 10, model: 'gpt-4' }
-      }));
+      const mockResponse = new Response(
+        JSON.stringify({
+          answer: 'This is information about the person',
+          citations: [],
+          used: {
+            lang: 'en',
+            k: 5,
+            ctxBudget: 1000,
+            recall: 10,
+            model: 'gpt-4',
+          },
+        })
+      );
 
       mockCreatePersonContext.mockResolvedValue(mockPersonContext);
       mockHandleRAGRequest.mockResolvedValue(mockResponse);
 
       const request = createMockRequest({
         q: 'Tell me about this artist',
-        lang: 'en'
+        lang: 'en',
       });
 
-      const response = await POST(request, createMockContext({ id: '123', lang: 'en' }));
-      
+      const response = await POST(
+        request,
+        createMockContext({ id: '123', lang: 'en' })
+      );
+
       expect(mockCreatePersonContext).toHaveBeenCalledWith('123', 'en');
       expect(mockHandleRAGRequest).toHaveBeenCalled();
       expect(response.status).toBe(200);
@@ -75,22 +96,33 @@ describe('/api/[lang]/rag/answer/person/[id]/route', () => {
         person: { id: 456, name: 'Deutscher Künstler', dates: '1850-1920' },
       };
 
-      const mockResponse = new Response(JSON.stringify({
-        answer: 'Das sind Informationen über den Künstler',
-        citations: [],
-        used: { lang: 'de', k: 5, ctxBudget: 1000, recall: 10, model: 'gpt-4' }
-      }));
+      const mockResponse = new Response(
+        JSON.stringify({
+          answer: 'Das sind Informationen über den Künstler',
+          citations: [],
+          used: {
+            lang: 'de',
+            k: 5,
+            ctxBudget: 1000,
+            recall: 10,
+            model: 'gpt-4',
+          },
+        })
+      );
 
       mockCreatePersonContext.mockResolvedValue(mockPersonContext);
       mockHandleRAGRequest.mockResolvedValue(mockResponse);
 
       const request = createMockRequest({
         q: 'Erzählen Sie mir von diesem Künstler',
-        lang: 'de'
+        lang: 'de',
       });
 
-      const response = await POST(request, createMockContext({ id: '456', lang: 'de' }));
-      
+      const response = await POST(
+        request,
+        createMockContext({ id: '456', lang: 'de' })
+      );
+
       expect(mockCreatePersonContext).toHaveBeenCalledWith('456', 'de');
       expect(response.status).toBe(200);
     });
@@ -104,22 +136,33 @@ describe('/api/[lang]/rag/answer/person/[id]/route', () => {
         person: { id: 789, name: 'Default Artist', dates: '1800-1900' },
       };
 
-      const mockResponse = new Response(JSON.stringify({
-        answer: 'Default English response',
-        citations: [],
-        used: { lang: 'en', k: 5, ctxBudget: 1000, recall: 10, model: 'gpt-4' }
-      }));
+      const mockResponse = new Response(
+        JSON.stringify({
+          answer: 'Default English response',
+          citations: [],
+          used: {
+            lang: 'en',
+            k: 5,
+            ctxBudget: 1000,
+            recall: 10,
+            model: 'gpt-4',
+          },
+        })
+      );
 
       mockCreatePersonContext.mockResolvedValue(mockPersonContext);
       mockHandleRAGRequest.mockResolvedValue(mockResponse);
 
       const request = createMockRequest({
-        q: 'Tell me about this person'
+        q: 'Tell me about this person',
         // No lang specified
       });
 
-      const response = await POST(request, createMockContext({ id: '789', lang: 'en' }));
-      
+      const response = await POST(
+        request,
+        createMockContext({ id: '789', lang: 'en' })
+      );
+
       expect(mockCreatePersonContext).toHaveBeenCalledWith('789', 'en');
     });
 
@@ -132,26 +175,40 @@ describe('/api/[lang]/rag/answer/person/[id]/route', () => {
         person: { id: 123, name: 'Test Artist', dates: '1900-2000' },
       };
 
-      const mockResponse = new Response(JSON.stringify({
-        answer: 'Response with empty body',
-        citations: [],
-        used: { lang: 'en', k: 5, ctxBudget: 1000, recall: 10, model: 'gpt-4' }
-      }));
+      const mockResponse = new Response(
+        JSON.stringify({
+          answer: 'Response with empty body',
+          citations: [],
+          used: {
+            lang: 'en',
+            k: 5,
+            ctxBudget: 1000,
+            recall: 10,
+            model: 'gpt-4',
+          },
+        })
+      );
 
       mockCreatePersonContext.mockResolvedValue(mockPersonContext);
       mockHandleRAGRequest.mockResolvedValue(mockResponse);
 
       // Create request with invalid JSON
-      const request = new NextRequest('http://localhost:3000/api/en/rag/answer/person/123', {
-        method: 'POST',
-        body: 'invalid json{',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
+      const request = new NextRequest(
+        'http://localhost:3000/api/en/rag/answer/person/123',
+        {
+          method: 'POST',
+          body: 'invalid json{',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+      );
 
-      const response = await POST(request, createMockContext({ id: '123', lang: 'en' }));
-      
+      const response = await POST(
+        request,
+        createMockContext({ id: '123', lang: 'en' })
+      );
+
       expect(mockCreatePersonContext).toHaveBeenCalledWith('123', 'en');
       expect(response.status).toBe(200);
     });
@@ -161,11 +218,13 @@ describe('/api/[lang]/rag/answer/person/[id]/route', () => {
 
       const request = createMockRequest({
         q: 'Tell me about this person',
-        lang: 'en'
+        lang: 'en',
       });
 
-      await expect(POST(request, createMockContext({ id: '999', lang: 'en' }))).rejects.toThrow('Person not found');
-      
+      await expect(
+        POST(request, createMockContext({ id: '999', lang: 'en' }))
+      ).rejects.toThrow('Person not found');
+
       expect(mockCreatePersonContext).toHaveBeenCalledWith('999', 'en');
       expect(mockHandleRAGRequest).not.toHaveBeenCalled();
     });
@@ -180,15 +239,19 @@ describe('/api/[lang]/rag/answer/person/[id]/route', () => {
       };
 
       mockCreatePersonContext.mockResolvedValue(mockPersonContext);
-      mockHandleRAGRequest.mockRejectedValue(new Error('RAG processing failed'));
+      mockHandleRAGRequest.mockRejectedValue(
+        new Error('RAG processing failed')
+      );
 
       const request = createMockRequest({
         q: 'Tell me about this person',
-        lang: 'en'
+        lang: 'en',
       });
 
-      await expect(POST(request, createMockContext({ id: '123', lang: 'en' }))).rejects.toThrow('RAG processing failed');
-      
+      await expect(
+        POST(request, createMockContext({ id: '123', lang: 'en' }))
+      ).rejects.toThrow('RAG processing failed');
+
       expect(mockCreatePersonContext).toHaveBeenCalledWith('123', 'en');
       expect(mockHandleRAGRequest).toHaveBeenCalled();
     });
@@ -215,13 +278,16 @@ describe('/api/[lang]/rag/answer/person/[id]/route', () => {
       const originalRequestBody = {
         q: 'Test query',
         lang: 'en',
-        history: [{ role: 'user' as const, content: 'previous question' }]
+        history: [{ role: 'user' as const, content: 'previous question' }],
       };
 
       const request = createMockRequest(originalRequestBody);
-      
-      const response = await POST(request, createMockContext({ id: '123', lang: 'en' }));
-      
+
+      const response = await POST(
+        request,
+        createMockContext({ id: '123', lang: 'en' })
+      );
+
       expect(mockCreatePersonContext).toHaveBeenCalledWith('123', 'en');
       expect(mockHandleRAGRequest).toHaveBeenCalled();
       expect(response.status).toBe(200);
@@ -243,11 +309,14 @@ describe('/api/[lang]/rag/answer/person/[id]/route', () => {
 
       const request = createMockRequest({
         q: 'Tell me about this person',
-        lang: 'en'
+        lang: 'en',
       });
 
-      const response = await POST(request, createMockContext({ id: '42', lang: 'en' }));
-      
+      const response = await POST(
+        request,
+        createMockContext({ id: '42', lang: 'en' })
+      );
+
       expect(mockCreatePersonContext).toHaveBeenCalledWith('42', 'en');
       expect(response.status).toBe(200);
     });
@@ -261,7 +330,9 @@ describe('/api/[lang]/rag/answer/person/[id]/route', () => {
         person: { id: 123, name: 'Test Artist', dates: '1900-2000' },
       };
 
-      const mockResponse = new Response(JSON.stringify({ answer: 'response with history' }));
+      const mockResponse = new Response(
+        JSON.stringify({ answer: 'response with history' })
+      );
 
       mockCreatePersonContext.mockResolvedValue(mockPersonContext);
       mockHandleRAGRequest.mockResolvedValue(mockResponse);
@@ -271,12 +342,15 @@ describe('/api/[lang]/rag/answer/person/[id]/route', () => {
         lang: 'en',
         history: [
           { role: 'user', content: 'Tell me about this artist' },
-          { role: 'assistant', content: 'This artist is known for...' }
-        ]
+          { role: 'assistant', content: 'This artist is known for...' },
+        ],
       });
 
-      const response = await POST(request, createMockContext({ id: '123', lang: 'en' }));
-      
+      const response = await POST(
+        request,
+        createMockContext({ id: '123', lang: 'en' })
+      );
+
       expect(response.status).toBe(200);
     });
   });
