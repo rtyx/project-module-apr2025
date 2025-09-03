@@ -71,7 +71,7 @@ describe('/api/[lang]/artworks/route', () => {
       groupRefs: ['Group A'],
       personDates: ['1900-1980'],
       systematic: ['Painting'],
-      category: ['Fine Arts']
+      category: ['Fine Arts'],
     };
 
     const mockSolrResponse = {
@@ -80,8 +80,8 @@ describe('/api/[lang]/artworks/route', () => {
       facets: {
         categories: [{ value: 'Fine Arts', count: 10 }],
         movements: [{ value: 'Modernism', count: 5 }],
-        keywords: [{ value: 'modern', count: 8 }]
-      }
+        keywords: [{ value: 'modern', count: 8 }],
+      },
     };
 
     it('should return artworks successfully with default parameters', async () => {
@@ -98,7 +98,7 @@ describe('/api/[lang]/artworks/route', () => {
         page: 1,
         limit: 12,
         total: 1,
-        totalPages: 1
+        totalPages: 1,
       });
 
       // Verify Solr was called with default parameters
@@ -113,7 +113,7 @@ describe('/api/[lang]/artworks/route', () => {
         categories: undefined,
         keywords: undefined,
         artisticMovements: undefined,
-        provenanceStatuses: undefined
+        provenanceStatuses: undefined,
       });
     });
 
@@ -126,7 +126,7 @@ describe('/api/[lang]/artworks/route', () => {
       expect(response.status).toBe(200);
       expect(mockSolrClient.searchArtworks).toHaveBeenCalledWith(
         expect.objectContaining({
-          query: 'impressionist paintings'
+          query: 'impressionist paintings',
         })
       );
     });
@@ -134,7 +134,7 @@ describe('/api/[lang]/artworks/route', () => {
     it('should handle pagination parameters', async () => {
       mockSolrClient.searchArtworks.mockResolvedValue({
         ...mockSolrResponse,
-        total: 50
+        total: 50,
       });
 
       const request = createMockRequest({ page: '3', pageSize: '20' });
@@ -146,13 +146,13 @@ describe('/api/[lang]/artworks/route', () => {
         page: 3,
         limit: 20,
         total: 50,
-        totalPages: 3
+        totalPages: 3,
       });
 
       expect(mockSolrClient.searchArtworks).toHaveBeenCalledWith(
         expect.objectContaining({
           pageSize: 20,
-          start: 40 // (page - 1) * pageSize
+          start: 40, // (page - 1) * pageSize
         })
       );
     });
@@ -167,7 +167,7 @@ describe('/api/[lang]/artworks/route', () => {
       expect(mockSolrClient.searchArtworks).toHaveBeenCalledWith(
         expect.objectContaining({
           dateFrom: 1900,
-          dateTo: 2000
+          dateTo: 2000,
         })
       );
     });
@@ -181,7 +181,7 @@ describe('/api/[lang]/artworks/route', () => {
       expect(response.status).toBe(200);
       expect(mockSolrClient.searchArtworks).toHaveBeenCalledWith(
         expect.objectContaining({
-          withImages: 'true'
+          withImages: 'true',
         })
       );
     });
@@ -195,7 +195,7 @@ describe('/api/[lang]/artworks/route', () => {
       expect(response.status).toBe(200);
       expect(mockSolrClient.searchArtworks).toHaveBeenCalledWith(
         expect.objectContaining({
-          artistId: 123
+          artistId: 123,
         })
       );
     });
@@ -209,7 +209,7 @@ describe('/api/[lang]/artworks/route', () => {
       expect(response.status).toBe(200);
       expect(mockSolrClient.searchArtworks).toHaveBeenCalledWith(
         expect.objectContaining({
-          artistId: NaN
+          artistId: NaN,
         })
       );
     });
@@ -221,7 +221,7 @@ describe('/api/[lang]/artworks/route', () => {
         categories: 'painting,sculpture',
         keywords: 'modern,abstract',
         artisticMovements: 'impressionism,expressionism',
-        provenanceStatuses: 'unproblematic,problematic'
+        provenanceStatuses: 'unproblematic,problematic',
       });
       const response = await GET(request);
 
@@ -231,7 +231,7 @@ describe('/api/[lang]/artworks/route', () => {
           categories: ['painting', 'sculpture'],
           keywords: ['modern', 'abstract'],
           artisticMovements: ['impressionism', 'expressionism'],
-          provenanceStatuses: ['unproblematic', 'problematic']
+          provenanceStatuses: ['unproblematic', 'problematic'],
         })
       );
     });
@@ -243,7 +243,7 @@ describe('/api/[lang]/artworks/route', () => {
         categories: '',
         keywords: '',
         artisticMovements: '',
-        provenanceStatuses: ''
+        provenanceStatuses: '',
       });
       const response = await GET(request);
 
@@ -253,7 +253,7 @@ describe('/api/[lang]/artworks/route', () => {
           categories: [''],
           keywords: [''],
           artisticMovements: [''],
-          provenanceStatuses: ['']
+          provenanceStatuses: [''],
         })
       );
     });
@@ -266,7 +266,7 @@ describe('/api/[lang]/artworks/route', () => {
       const responseData = await response.json();
 
       const transformedArtwork = responseData.artworks[0];
-      
+
       expect(transformedArtwork).toEqual({
         id: 12345,
         title: 'Test Artwork',
@@ -317,19 +317,19 @@ describe('/api/[lang]/artworks/route', () => {
         personDates: ['1900-1980'],
         oid: '12345',
         systematic: ['Painting'],
-        category: ['Fine Arts']
+        category: ['Fine Arts'],
       });
     });
 
     it('should handle empty provenance array', async () => {
       const artworkWithoutProvenance = {
         ...mockSolrArtwork,
-        provenance: []
+        provenance: [],
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue({
         ...mockSolrResponse,
-        artworks: [artworkWithoutProvenance]
+        artworks: [artworkWithoutProvenance],
       });
 
       const request = createMockRequest();
@@ -342,12 +342,12 @@ describe('/api/[lang]/artworks/route', () => {
     it('should handle null/undefined provenance', async () => {
       const artworkWithNullProvenance = {
         ...mockSolrArtwork,
-        provenance: null
+        provenance: null,
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue({
         ...mockSolrResponse,
-        artworks: [artworkWithNullProvenance]
+        artworks: [artworkWithNullProvenance],
       });
 
       const request = createMockRequest();
@@ -383,7 +383,7 @@ describe('/api/[lang]/artworks/route', () => {
       expect(mockSolrClient.searchArtworks).toHaveBeenCalledWith(
         expect.objectContaining({
           pageSize: 100,
-          start: 99800 // (999 - 1) * 100
+          start: 99800, // (999 - 1) * 100
         })
       );
     });
@@ -404,8 +404,8 @@ describe('/api/[lang]/artworks/route', () => {
         facets: {
           categories: [],
           movements: [],
-          keywords: []
-        }
+          keywords: [],
+        },
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(emptyResponse);
@@ -423,12 +423,12 @@ describe('/api/[lang]/artworks/route', () => {
     it('should handle invalid artwork ID in Solr response', async () => {
       const invalidIdArtwork = {
         ...mockSolrArtwork,
-        oid: 'invalid-number'
+        oid: 'invalid-number',
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue({
         ...mockSolrResponse,
-        artworks: [invalidIdArtwork]
+        artworks: [invalidIdArtwork],
       });
 
       const request = createMockRequest();
@@ -459,7 +459,7 @@ describe('/api/[lang]/artworks/route', () => {
     it('should calculate total pages correctly', async () => {
       const responseWith25Items = {
         ...mockSolrResponse,
-        total: 25
+        total: 25,
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(responseWith25Items);

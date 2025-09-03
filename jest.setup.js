@@ -7,7 +7,11 @@ global.TextEncoder = TextEncoder;
 global.TextDecoder = TextDecoder;
 
 // Add ReadableStream polyfill
-const { ReadableStream, WritableStream, TransformStream } = require('stream/web');
+const {
+  ReadableStream,
+  WritableStream,
+  TransformStream,
+} = require('stream/web');
 global.ReadableStream = ReadableStream;
 global.WritableStream = WritableStream;
 global.TransformStream = TransformStream;
