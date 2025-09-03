@@ -12,6 +12,15 @@ import globals from 'globals';
 export default [
   js.configs.recommended,
   {
+    ignores: [
+      '.next/**/*',
+      'coverage/**/*',
+      'node_modules/**/*',
+      'dist/**/*',
+      'build/**/*',
+    ],
+  },
+  {
     files: ['**/*.{js,jsx,ts,tsx}'],
     plugins: {
       '@next/next': nextPlugin,
