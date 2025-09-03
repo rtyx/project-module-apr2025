@@ -16,7 +16,9 @@ jest.mock('@/app/lib/logger', () => ({
 }));
 
 describe('/api/[lang]/persons/[id]/name/route', () => {
-  const mockGetCollection = getCollection as jest.MockedFunction<typeof getCollection>;
+  const mockGetCollection = getCollection as jest.MockedFunction<
+    typeof getCollection
+  >;
   const mockApiLogger = apiLogger as jest.Mocked<typeof apiLogger>;
 
   beforeEach(() => {
@@ -24,7 +26,9 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
   });
 
   describe('GET', () => {
-    const createMockRequest = (url = 'http://localhost:3000/api/en/persons/123/name') => {
+    const createMockRequest = (
+      url = 'http://localhost:3000/api/en/persons/123/name'
+    ) => {
       return new NextRequest(url);
     };
 
@@ -39,11 +43,11 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       PerFirstNameTxt: 'Pablo',
       PerLastNameTxt: 'Picasso',
       PerDateTxt_de: '1881 Malaga – 1973 Mougins',
-      PerDateTxt_en: '1881 Malaga – 1973 Mougins'
+      PerDateTxt_en: '1881 Malaga – 1973 Mougins',
     };
 
     const createMockCollection = (document: any) => ({
-      findOne: jest.fn().mockResolvedValue(document)
+      findOne: jest.fn().mockResolvedValue(document),
     });
 
     it('should return person name successfully in English', async () => {
@@ -51,14 +55,17 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
+      const response = await GET(
+        request,
+        createMockContext({ id: '123', lang: 'en' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
       expect(responseData.success).toBe(true);
       expect(responseData.data).toEqual({
         id: 123,
-        name: 'Pablo Picasso (1881-1973)'
+        name: 'Pablo Picasso (1881-1973)',
       });
 
       // Verify MongoDB query
@@ -73,7 +80,7 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
             PerLastNameTxt: 1,
             PerDateTxt_de: 1,
             PerDateTxt_en: 1,
-          }
+          },
         }
       );
     });
@@ -82,8 +89,13 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       const mockCollection = createMockCollection(mockPersonDocument);
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
-      const request = createMockRequest('http://localhost:3000/api/de/persons/123/name');
-      const response = await GET(request, createMockContext({ id: '123', lang: 'de' }));
+      const request = createMockRequest(
+        'http://localhost:3000/api/de/persons/123/name'
+      );
+      const response = await GET(
+        request,
+        createMockContext({ id: '123', lang: 'de' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -97,14 +109,19 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
         PerFirstNameTxt: null,
         PerLastNameTxt: null,
         PerPersonTxt_de: 'Deutscher Künstler',
-        PerPersonTxt_en: 'German Artist'
+        PerPersonTxt_en: 'German Artist',
       };
 
       const mockCollection = createMockCollection(personWithoutNames);
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
-      const request = createMockRequest('http://localhost:3000/api/de/persons/123/name');
-      const response = await GET(request, createMockContext({ id: '123', lang: 'de' }));
+      const request = createMockRequest(
+        'http://localhost:3000/api/de/persons/123/name'
+      );
+      const response = await GET(
+        request,
+        createMockContext({ id: '123', lang: 'de' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -117,14 +134,19 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
         PerFirstNameTxt: null,
         PerLastNameTxt: null,
         PerPersonTxt_de: 'Deutscher Künstler',
-        PerPersonTxt_en: 'German Artist'
+        PerPersonTxt_en: 'German Artist',
       };
 
       const mockCollection = createMockCollection(personWithoutNames);
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
-      const request = createMockRequest('http://localhost:3000/api/en/persons/123/name');
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
+      const request = createMockRequest(
+        'http://localhost:3000/api/en/persons/123/name'
+      );
+      const response = await GET(
+        request,
+        createMockContext({ id: '123', lang: 'en' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -135,14 +157,17 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       const livingArtist = {
         ...mockPersonDocument,
         PerDateTxt_de: '*1950 Berlin',
-        PerDateTxt_en: '*1950 Berlin'
+        PerDateTxt_en: '*1950 Berlin',
       };
 
       const mockCollection = createMockCollection(livingArtist);
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
+      const response = await GET(
+        request,
+        createMockContext({ id: '123', lang: 'en' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -153,14 +178,17 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       const personWithoutDates = {
         ...mockPersonDocument,
         PerDateTxt_de: null,
-        PerDateTxt_en: null
+        PerDateTxt_en: null,
       };
 
       const mockCollection = createMockCollection(personWithoutDates);
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
+      const response = await GET(
+        request,
+        createMockContext({ id: '123', lang: 'en' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -171,14 +199,17 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       const personWithEmptyDates = {
         ...mockPersonDocument,
         PerDateTxt_de: '',
-        PerDateTxt_en: ''
+        PerDateTxt_en: '',
       };
 
       const mockCollection = createMockCollection(personWithEmptyDates);
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
+      const response = await GET(
+        request,
+        createMockContext({ id: '123', lang: 'en' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -190,18 +221,26 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '999', lang: 'en' }));
+      const response = await GET(
+        request,
+        createMockContext({ id: '999', lang: 'en' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(404);
       expect(responseData.success).toBe(false);
       expect(responseData.error).toBe('Person not found');
-      expect(responseData.message).toBe('Person with ID 999 does not exist in the database');
+      expect(responseData.message).toBe(
+        'Person with ID 999 does not exist in the database'
+      );
     });
 
     it('should handle missing ID parameter', async () => {
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '', lang: 'en' }));
+      const response = await GET(
+        request,
+        createMockContext({ id: '', lang: 'en' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(400);
@@ -213,7 +252,10 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       mockGetCollection.mockRejectedValue(connectionError);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
+      const response = await GET(
+        request,
+        createMockContext({ id: '123', lang: 'en' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(500);
@@ -230,12 +272,15 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
     it('should handle MongoDB query error', async () => {
       const queryError = new Error('Invalid query');
       const mockCollection = {
-        findOne: jest.fn().mockRejectedValue(queryError)
+        findOne: jest.fn().mockRejectedValue(queryError),
       };
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
+      const response = await GET(
+        request,
+        createMockContext({ id: '123', lang: 'en' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(500);
@@ -254,7 +299,10 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '42', lang: 'en' }));
+      const response = await GET(
+        request,
+        createMockContext({ id: '42', lang: 'en' })
+      );
 
       expect(response.status).toBe(200);
       expect(mockCollection.findOne).toHaveBeenCalledWith(
@@ -267,14 +315,17 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       const personWithComplexDates = {
         ...mockPersonDocument,
         PerDateTxt_de: '1900 Wien – 1980 New York',
-        PerDateTxt_en: '1900 Vienna – 1980 New York'
+        PerDateTxt_en: '1900 Vienna – 1980 New York',
       };
 
       const mockCollection = createMockCollection(personWithComplexDates);
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
+      const response = await GET(
+        request,
+        createMockContext({ id: '123', lang: 'en' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -287,14 +338,17 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
         PerFirstNameTxt: null,
         PerLastNameTxt: null,
         PerPersonTxt_de: 'Unbekannter Künstler',
-        PerPersonTxt_en: null
+        PerPersonTxt_en: null,
       };
 
       const mockCollection = createMockCollection(personGermanOnly);
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
+      const response = await GET(
+        request,
+        createMockContext({ id: '123', lang: 'en' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -307,14 +361,19 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
         PerFirstNameTxt: null,
         PerLastNameTxt: null,
         PerPersonTxt_de: null,
-        PerPersonTxt_en: 'Unknown Artist'
+        PerPersonTxt_en: 'Unknown Artist',
       };
 
       const mockCollection = createMockCollection(personEnglishOnly);
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
-      const request = createMockRequest('http://localhost:3000/api/de/persons/123/name');
-      const response = await GET(request, createMockContext({ id: '123', lang: 'de' }));
+      const request = createMockRequest(
+        'http://localhost:3000/api/de/persons/123/name'
+      );
+      const response = await GET(
+        request,
+        createMockContext({ id: '123', lang: 'de' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -327,14 +386,17 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
         PerFirstNameTxt: null,
         PerLastNameTxt: null,
         PerPersonTxt_de: null,
-        PerPersonTxt_en: null
+        PerPersonTxt_en: null,
       };
 
       const mockCollection = createMockCollection(personWithoutAnyName);
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
+      const response = await GET(
+        request,
+        createMockContext({ id: '123', lang: 'en' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -347,14 +409,17 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
         PerFirstNameTxt: '',
         PerLastNameTxt: '',
         PerPersonTxt_de: '',
-        PerPersonTxt_en: ''
+        PerPersonTxt_en: '',
       };
 
       const mockCollection = createMockCollection(personWithEmptyNames);
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
+      const response = await GET(
+        request,
+        createMockContext({ id: '123', lang: 'en' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -365,14 +430,17 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       const personWithMalformedDates = {
         ...mockPersonDocument,
         PerDateTxt_de: 'invalid date format',
-        PerDateTxt_en: 'invalid date format'
+        PerDateTxt_en: 'invalid date format',
       };
 
       const mockCollection = createMockCollection(personWithMalformedDates);
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
+      const response = await GET(
+        request,
+        createMockContext({ id: '123', lang: 'en' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -392,12 +460,15 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
     it('should handle zero ID correctly', async () => {
       const mockCollection = createMockCollection({
         ...mockPersonDocument,
-        Id: 0
+        Id: 0,
       });
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '0', lang: 'en' }));
+      const response = await GET(
+        request,
+        createMockContext({ id: '0', lang: 'en' })
+      );
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
