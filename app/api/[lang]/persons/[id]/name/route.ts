@@ -32,11 +32,9 @@ export async function GET(
           PerLastNameTxt: 1,
           PerDateTxt_de: 1,
           PerDateTxt_en: 1,
-        }
+        },
       }
     );
-
-
 
     if (!personData) {
       return NextResponse.json(
@@ -51,18 +49,21 @@ export async function GET(
 
     // Build display name similar to the search endpoint
     let displayName = '';
-    
+
     if (personData.PerFirstNameTxt && personData.PerLastNameTxt) {
-      displayName = `${personData.PerFirstNameTxt} ${personData.PerLastNameTxt}`.trim();
+      displayName =
+        `${personData.PerFirstNameTxt} ${personData.PerLastNameTxt}`.trim();
     } else {
       // Use localized person text
-      const personText = lang === 'en' ? personData.PerPersonTxt_en : personData.PerPersonTxt_de;
+      const personText =
+        lang === 'en' ? personData.PerPersonTxt_en : personData.PerPersonTxt_de;
       displayName = personText || '';
     }
 
     // Add birth/death dates if available
     if (personData.PerDateTxt_de || personData.PerDateTxt_en) {
-      const dateText = personData.PerDateTxt_de || personData.PerDateTxt_en || '';
+      const dateText =
+        personData.PerDateTxt_de || personData.PerDateTxt_en || '';
       if (dateText.trim()) {
         // Extract just the years from the date text, removing places
         const yearMatch = dateText.match(/(\d{4})[^–]*–[^(\d{4})]*(\d{4})/);
