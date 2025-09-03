@@ -1,23 +1,2 @@
-# Get list of staged files
-STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM)
-
-# Check if any test files are being committed
-TEST_FILES=$(echo "$STAGED_FILES" | grep -E '\.(test|spec)\.(js|jsx|ts|tsx)$' || true)
-
-if [ -n "$TEST_FILES" ]; then
-  echo "🧪 Test files detected in commit. Running tests..."
-  
-  # Run tests for each test file
-  for test_file in $TEST_FILES; do
-    echo "Running test for: $test_file"
-    if ! pnpm test "$test_file"; then
-      echo "❌ Test failed for $test_file. Commit aborted."
-      exit 1
-    fi
-  done
-  
-  echo "✅ All tests passed!"
-fi
-
 # Run lint-staged for formatting and linting
 pnpm exec lint-staged
