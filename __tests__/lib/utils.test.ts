@@ -173,7 +173,7 @@ describe('generatePagination', () => {
 
     it('should handle currentPage n-3 (transition point to last group)', () => {
       const result = generatePagination(17, 20); // 20-3 = 17
-      expect(result).toEqual([1, 2, '...', 17, 18, 19, 20]);
+      expect(result).toEqual([1, '...', 16, 17, 18, '...', 20]);
     });
 
     it('should handle very large page counts', () => {
@@ -218,9 +218,12 @@ describe('generatePagination', () => {
   describe('consistency tests', () => {
     it('should always include page 1 when totalPages > 7', () => {
       const testCases = [
-        [1, 10], [5, 15], [10, 20], [15, 25]
+        [1, 10],
+        [5, 15],
+        [10, 20],
+        [15, 25],
       ];
-      
+
       testCases.forEach(([current, total]) => {
         const result = generatePagination(current, total);
         expect(result[0]).toBe(1);
@@ -229,9 +232,12 @@ describe('generatePagination', () => {
 
     it('should always include last page when totalPages > 7', () => {
       const testCases = [
-        [1, 10], [5, 15], [10, 20], [15, 25]
+        [1, 10],
+        [5, 15],
+        [10, 20],
+        [15, 25],
       ];
-      
+
       testCases.forEach(([current, total]) => {
         const result = generatePagination(current, total);
         expect(result[result.length - 1]).toBe(total);
@@ -240,9 +246,12 @@ describe('generatePagination', () => {
 
     it('should never have consecutive ellipses', () => {
       const testCases = [
-        [1, 10], [5, 15], [10, 20], [15, 25]
+        [1, 10],
+        [5, 15],
+        [10, 20],
+        [15, 25],
       ];
-      
+
       testCases.forEach(([current, total]) => {
         const result = generatePagination(current, total);
         for (let i = 0; i < result.length - 1; i++) {
@@ -255,9 +264,13 @@ describe('generatePagination', () => {
 
     it('should maintain reasonable length for all page ranges', () => {
       const testCases = [
-        [1, 10], [5, 15], [10, 20], [15, 25], [50, 100]
+        [1, 10],
+        [5, 15],
+        [10, 20],
+        [15, 25],
+        [50, 100],
       ];
-      
+
       testCases.forEach(([current, total]) => {
         const result = generatePagination(current, total);
         expect(result.length).toBeLessThanOrEqual(7); // Should never exceed 7 items

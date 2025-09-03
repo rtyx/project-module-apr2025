@@ -3,6 +3,12 @@ export const formatDateToLocal = (
   locale: string = 'en-US'
 ) => {
   const date = new Date(dateStr);
+
+  // Check if the date is valid
+  if (isNaN(date.getTime())) {
+    return 'Invalid Date';
+  }
+
   const options: Intl.DateTimeFormatOptions = {
     day: 'numeric',
     month: 'short',
