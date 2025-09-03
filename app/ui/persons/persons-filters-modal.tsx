@@ -10,7 +10,10 @@ interface PersonsFiltersModalProps {
   onSortChange?: (sort: string) => void;
 }
 
-export function PersonsFiltersModal({ sort = 'last_modified_sml desc', onSortChange }: PersonsFiltersModalProps) {
+export function PersonsFiltersModal({
+  sort = 'last_modified_sml desc',
+  onSortChange,
+}: PersonsFiltersModalProps) {
   const [opened, setOpened] = useState(false);
   const { t } = useTranslations();
 
@@ -34,30 +37,27 @@ export function PersonsFiltersModal({ sort = 'last_modified_sml desc', onSortCha
           <Text size="lg" fw={500}>
             {t('sorting.title', 'Sortierung')}
           </Text>
-          
-          <Radio.Group
-            value={sort}
-            onChange={handleSortChange}
-          >
+
+          <Radio.Group value={sort} onChange={handleSortChange}>
             <Stack gap="sm">
-              <Radio 
-                value="last_modified_sml desc" 
+              <Radio
+                value="last_modified_sml desc"
                 label={t('sorting.default', 'Sortierung')}
               />
-              <Radio 
-                value="name_en_s asc" 
+              <Radio
+                value="name_en_s asc"
                 label={t('sorting.nameAsc', 'Personen (A - Z)')}
               />
-              <Radio 
-                value="name_en_s desc" 
+              <Radio
+                value="name_en_s desc"
                 label={t('sorting.nameDesc', 'Personen (Z - A)')}
               />
-              <Radio 
-                value="birth_year_n desc" 
+              <Radio
+                value="birth_year_n desc"
                 label={t('sorting.birthYearDesc', 'Geburtsjahr (absteigend)')}
               />
-              <Radio 
-                value="birth_year_n asc" 
+              <Radio
+                value="birth_year_n asc"
                 label={t('sorting.birthYearAsc', 'Geburtsjahr (aufsteigend)')}
               />
             </Stack>
