@@ -1,10 +1,13 @@
 /**
  * Person transformation with strong typing and modular design
  */
+import { Person } from '@/app/types/person';
 import {
-  Person,
-} from '@/app/types/person';
-import { RawObjectItem, RawPersonData, RawPersonRelationItem, RawThumbnail } from "@/mongodb/types/person";
+  RawObjectItem,
+  RawPersonData,
+  RawPersonRelationItem,
+  RawThumbnail,
+} from '@/mongodb/types/person';
 import * as _ from 'lodash';
 import {
   FIELD_NAMES,
