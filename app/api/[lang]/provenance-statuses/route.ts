@@ -11,10 +11,12 @@ export async function GET(request: NextRequest) {
     });
 
     // Extract provenance categories from facets
-    const provenanceStatuses = result.facets.provenanceCategories.map(facet => ({
-      name: facet.value,
-      count: facet.count,
-    }));
+    const provenanceStatuses = result.facets.provenanceCategories.map(
+      facet => ({
+        name: facet.value,
+        count: facet.count,
+      })
+    );
 
     return Response.json({
       success: true,
