@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
       : undefined;
 
     const filters = { ...(body?.filters || {}) };
-    if (!filters.lang) filters.lang = lang;
+    filters.lang = lang; // Always override with detected language
     // Optional scope injection kept for compatibility
     if (body?.scope?.artworkId) {
       filters.type = 'artwork';

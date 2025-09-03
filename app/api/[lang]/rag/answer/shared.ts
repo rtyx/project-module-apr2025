@@ -3,7 +3,12 @@ import { ES_INDEX, esClient } from '@/src/rag/stores/es';
 import type { Lang } from '@/src/rag/types';
 import { NextRequest } from 'next/server';
 
-export type QueryCategory = 'greeting' | 'gratitude' | 'general_knowledge' | 'artwork_specific' | 'person_specific';
+export type QueryCategory =
+  | 'greeting'
+  | 'gratitude'
+  | 'general_knowledge'
+  | 'artwork_specific'
+  | 'person_specific';
 
 // Cache for query classification to avoid repeated API calls
 const classificationCache = new Map<string, QueryCategory>();
@@ -14,8 +19,9 @@ export async function classifyQuery(
   history?: Array<{ role: string; content: string }>,
   contextType: 'artwork' | 'person' = 'artwork'
 ): Promise<QueryCategory> {
-  const specificCategory = contextType === 'artwork' ? 'artwork_specific' : 'person_specific';
-  
+  const specificCategory =
+    contextType === 'artwork' ? 'artwork_specific' : 'person_specific';
+
   // Check cache first
   const cacheKey = `${query.trim().toLowerCase()}_${contextType}`;
   if (classificationCache.has(cacheKey)) {
@@ -24,14 +30,13 @@ export async function classifyQuery(
 
   // Enhanced fallback detection with more patterns
   const trimmedQuery = query.trim().toLowerCase();
-  
+
   // Greeting patterns
   const greetingPatterns = [
     /^(hello|hi|hey|hallo|guten tag|guten morgen|guten abend)!?$/i,
-    /^(thanks|thank you|danke|danke schön)!?$/i,
     /^(good morning|good afternoon|good evening)!?$/i,
   ];
-  
+
   if (greetingPatterns.some(pattern => pattern.test(trimmedQuery))) {
     classificationCache.set(cacheKey, 'greeting');
     return 'greeting';
@@ -42,7 +47,7 @@ export async function classifyQuery(
     /^(thanks|thank you|danke|danke schön|vielen dank)!?$/i,
     /^(appreciate|appreciated|schätze|geschätzt)/i,
   ];
-  
+
   if (gratitudePatterns.some(pattern => pattern.test(trimmedQuery))) {
     classificationCache.set(cacheKey, 'gratitude');
     return 'gratitude';
@@ -50,12 +55,15 @@ export async function classifyQuery(
 
   // General knowledge patterns (art history, techniques, movements)
   const generalKnowledgePatterns = [
-    /^(what is|was ist|what are|was sind).*(art|kunst|painting|malerei|sculpture|skulptur|movement|bewegung|technique|technik)/i,
-    /^(explain|erkläre|describe|beschreibe).*(impressionism|expressionism|renaissance|baroque|modern|contemporary)/i,
+    /^(what is|was ist|what are|was sind).*(art|kunst|painting|malerei|sculpture|skulptur|movement|bewegung|technique|technik|impressionism|expressionism|renaissance|baroque|modern|contemporary)/i,
+    /^(explain|erkläre|describe|beschreibe).*(impressionism|expressionism|renaissance|baroque|modern|contemporary|art|kunst)/i,
     /^(how to|wie man|how does|wie funktioniert).*(paint|malen|sculpt|bildhauen|create|erschaffen)/i,
     /^(history of|geschichte von|evolution of|entwicklung von).*(art|kunst)/i,
+    // More flexible patterns for general art queries
+    /(impressionism|expressionism|renaissance|baroque|modern art|contemporary art|art history|kunst geschichte)/i,
+    /^(what is impressionism|explain baroque art|how to paint|history of art|was ist kunst|describe modern art)$/i,
   ];
-  
+
   if (generalKnowledgePatterns.some(pattern => pattern.test(trimmedQuery))) {
     classificationCache.set(cacheKey, 'general_knowledge');
     return 'general_knowledge';
@@ -223,13 +231,10 @@ export async function fetchPinnedArtworks(
     _source: true,
     query: {
       bool: {
-        must: [
-          { term: { lang } },
-          { term: { type: 'artwork' } },
-        ],
+        must: [{ term: { lang } }, { term: { type: 'artwork' } }],
         should: [
           { term: { personIds: personId } },
-          { rank_feature: { field: 'priority' } }
+          { rank_feature: { field: 'priority' } },
         ],
         minimum_should_match: 1,
       },

@@ -3,10 +3,7 @@ import { getCollection } from '@/mongodb/config';
 import { answerRag, rewriteQuery } from '@/src/rag';
 import type { Lang } from '@/src/rag/types';
 import { NextRequest } from 'next/server';
-import {
-    classifyQuery,
-    handleNonRAGQuery
-} from './shared';
+import { classifyQuery, handleNonRAGQuery } from './shared';
 
 export interface RAGContext {
   id: number;
@@ -43,15 +40,24 @@ export async function handleRAGRequest(
     }
 
     const lang = body?.lang === 'de' || body?.lang === 'en' ? body.lang : 'en';
-    const history = (body?.history || []) as Array<{ role: 'user' | 'assistant'; content: string }>;
+    const history = (body?.history || []) as Array<{
+      role: 'user' | 'assistant';
+      content: string;
+    }>;
 
     // Classify query to determine if RAG is needed
     const queryCategory = await classifyQuery(q, lang, history, context.type);
 
     // Handle non-RAG queries directly
-    const specificCategory = context.type === 'artwork' ? 'artwork_specific' : 'person_specific';
+    const specificCategory =
+      context.type === 'artwork' ? 'artwork_specific' : 'person_specific';
     if (queryCategory !== specificCategory) {
-      const result = await handleNonRAGQuery(q, queryCategory, lang, context.type);
+      const result = await handleNonRAGQuery(
+        q,
+        queryCategory,
+        lang,
+        context.type
+      );
       return Response.json(result);
     }
 
@@ -61,9 +67,23 @@ export async function handleRAGRequest(
       : undefined;
 
     if (context.type === 'artwork') {
-      return handleArtworkRAG(context as ArtworkContext, q, lang, history, k, maxContextTokens);
+      return await handleArtworkRAG(
+        context as ArtworkContext,
+        q,
+        lang,
+        history,
+        k,
+        maxContextTokens
+      );
     } else {
-      return handlePersonRAG(context as PersonContext, q, lang, history, k, maxContextTokens);
+      return await handlePersonRAG(
+        context as PersonContext,
+        q,
+        lang,
+        history,
+        k,
+        maxContextTokens
+      );
     }
   } catch (err: any) {
     return new Response(
@@ -139,7 +159,7 @@ async function handleArtworkRAG(
     id: context.id,
     title: artworkTitle,
     artist: primaryArtist,
-    metadata: metaNote
+    metadata: metaNote,
   };
 
   const result = await answerRag({
@@ -196,7 +216,7 @@ async function handlePersonRAG(
     id: context.id,
     name: personName,
     dates: personDates,
-    metadata: person.gndLink ? 'GND Link: Available\n' : ''
+    metadata: person.gndLink ? 'GND Link: Available\n' : '',
   };
 
   const result = await answerRag({
@@ -213,18 +233,21 @@ async function handlePersonRAG(
   return Response.json(result);
 }
 
-export async function createArtworkContext(id: string, lang: string = 'en'): Promise<ArtworkContext> {
+export async function createArtworkContext(
+  id: string,
+  lang: string = 'en'
+): Promise<ArtworkContext> {
   const numId = Number(id);
   const artworksCollection = await getCollection('artworks');
   const rawData = (await artworksCollection.findOne({ Id: numId })) as any;
-  
+
   if (!rawData) {
     throw new Error('Artwork not found');
   }
 
   // Transform the raw data using the same transformation system as the artwork API
   const { transformArtwork } = await import('@/app/lib/mappers/artwork-mapper');
-  
+
   // Convert MongoDB ObjectId to expected format for transformation
   const objData = {
     ...rawData,
@@ -249,18 +272,21 @@ export async function createArtworkContext(id: string, lang: string = 'en'): Pro
   };
 }
 
-export async function createPersonContext(id: string, lang: string = 'en'): Promise<PersonContext> {
+export async function createPersonContext(
+  id: string,
+  lang: string = 'en'
+): Promise<PersonContext> {
   const numId = Number(id);
   const personsCollection = await getCollection('persons');
   const rawData = (await personsCollection.findOne({ Id: numId })) as any;
-  
+
   if (!rawData) {
     throw new Error('Person not found');
   }
 
   // Transform the raw data using the same transformation system as the person API
   const { transformPerson } = await import('@/app/lib/mappers/person-mapper');
-  
+
   // Transform the data to get the processed person data
   const person = transformPerson(rawData, lang as 'de' | 'en');
 
@@ -272,4 +298,3 @@ export async function createPersonContext(id: string, lang: string = 'en'): Prom
     person,
   };
 }
-
