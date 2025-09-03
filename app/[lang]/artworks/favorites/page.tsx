@@ -18,7 +18,9 @@ import { useEffect, useState } from 'react';
 
 export default function FavoritesPage() {
   const { t } = useTranslations();
-  usePageTitle(`${t('navigation.favorites', 'Favoriten')} - ${t('navigation.artworks', 'Sammlung')} - KUNSTHAUS Zürich`);
+  usePageTitle(
+    `${t('navigation.favorites', 'Favoriten')} - ${t('navigation.artworks', 'Sammlung')} - KUNSTHAUS Zürich`
+  );
   const { getFavoriteIds, isLoaded } = useFavorites();
   const [artworks, setArtworks] = useState<ArtworkCardArtwork[]>([]);
   const [loading, setLoading] = useState(true);
