@@ -33,7 +33,7 @@ describe('Error Handling Utilities', () => {
     describe('ApiError', () => {
       it('should create ApiError with default values', () => {
         const error = new ApiError('Test error');
-        
+
         expect(error.name).toBe('ApiError');
         expect(error.message).toBe('Test error');
         expect(error.status).toBe(500);
@@ -43,8 +43,13 @@ describe('Error Handling Utilities', () => {
 
       it('should create ApiError with all parameters', () => {
         const details = { field: 'test' };
-        const error = new ApiError('Test error', 400, 'VALIDATION_FAILED', details);
-        
+        const error = new ApiError(
+          'Test error',
+          400,
+          'VALIDATION_FAILED',
+          details
+        );
+
         expect(error.name).toBe('ApiError');
         expect(error.message).toBe('Test error');
         expect(error.status).toBe(400);
@@ -56,14 +61,14 @@ describe('Error Handling Utilities', () => {
     describe('NetworkError', () => {
       it('should create NetworkError with default message', () => {
         const error = new NetworkError();
-        
+
         expect(error.name).toBe('NetworkError');
         expect(error.message).toBe('Network request failed');
       });
 
       it('should create NetworkError with custom message', () => {
         const error = new NetworkError('Connection timeout');
-        
+
         expect(error.name).toBe('NetworkError');
         expect(error.message).toBe('Connection timeout');
       });
@@ -72,7 +77,7 @@ describe('Error Handling Utilities', () => {
     describe('ValidationError', () => {
       it('should create ValidationError without field', () => {
         const error = new ValidationError('Invalid input');
-        
+
         expect(error.name).toBe('ValidationError');
         expect(error.message).toBe('Invalid input');
         expect(error.field).toBeUndefined();
@@ -80,7 +85,7 @@ describe('Error Handling Utilities', () => {
 
       it('should create ValidationError with field', () => {
         const error = new ValidationError('Invalid email', 'email');
-        
+
         expect(error.name).toBe('ValidationError');
         expect(error.message).toBe('Invalid email');
         expect(error.field).toBe('email');
@@ -90,7 +95,7 @@ describe('Error Handling Utilities', () => {
     describe('RateLimitError', () => {
       it('should create RateLimitError with default values', () => {
         const error = new RateLimitError();
-        
+
         expect(error.name).toBe('RateLimitError');
         expect(error.message).toBe('Too many requests');
         expect(error.retryAfter).toBe(60);
@@ -98,7 +103,7 @@ describe('Error Handling Utilities', () => {
 
       it('should create RateLimitError with custom values', () => {
         const error = new RateLimitError('Rate limit exceeded', 120);
-        
+
         expect(error.name).toBe('RateLimitError');
         expect(error.message).toBe('Rate limit exceeded');
         expect(error.retryAfter).toBe(120);
@@ -108,14 +113,14 @@ describe('Error Handling Utilities', () => {
     describe('TimeoutError', () => {
       it('should create TimeoutError with default message', () => {
         const error = new TimeoutError();
-        
+
         expect(error.name).toBe('TimeoutError');
         expect(error.message).toBe('Request timed out');
       });
 
       it('should create TimeoutError with custom message', () => {
         const error = new TimeoutError('Operation timed out');
-        
+
         expect(error.name).toBe('TimeoutError');
         expect(error.message).toBe('Operation timed out');
       });
@@ -192,7 +197,7 @@ describe('Error Handling Utilities', () => {
   describe('createErrorResponse', () => {
     it('should create error response with message only', () => {
       const response = createErrorResponse('Test error');
-      
+
       expect(response).toEqual({
         error: 'Test error',
         code: undefined,
@@ -203,7 +208,7 @@ describe('Error Handling Utilities', () => {
     it('should create error response with all parameters', () => {
       const details = { field: 'test' };
       const response = createErrorResponse('Test error', 'TEST_CODE', details);
-      
+
       expect(response).toEqual({
         error: 'Test error',
         code: 'TEST_CODE',
@@ -234,8 +239,10 @@ describe('Error Handling Utilities', () => {
         json: jest.fn().mockResolvedValue(errorData),
       } as any;
 
-      await expect(safeParseApiResponse(mockResponse, 'test context')).rejects.toThrow(ApiError);
-      
+      await expect(
+        safeParseApiResponse(mockResponse, 'test context')
+      ).rejects.toThrow(ApiError);
+
       try {
         await safeParseApiResponse(mockResponse, 'test context');
       } catch (error) {
@@ -256,8 +263,10 @@ describe('Error Handling Utilities', () => {
         json: jest.fn().mockRejectedValue(new Error('Invalid JSON')),
       } as any;
 
-      await expect(safeParseApiResponse(mockResponse)).rejects.toThrow(ApiError);
-      
+      await expect(safeParseApiResponse(mockResponse)).rejects.toThrow(
+        ApiError
+      );
+
       try {
         await safeParseApiResponse(mockResponse);
       } catch (error) {
@@ -276,8 +285,10 @@ describe('Error Handling Utilities', () => {
         url: 'http://example.com/api',
       } as any;
 
-      await expect(safeParseApiResponse(mockResponse, 'test context')).rejects.toThrow(ApiError);
-      
+      await expect(
+        safeParseApiResponse(mockResponse, 'test context')
+      ).rejects.toThrow(ApiError);
+
       try {
         await safeParseApiResponse(mockResponse, 'test context');
       } catch (error) {
@@ -293,46 +304,60 @@ describe('Error Handling Utilities', () => {
   describe('withErrorHandling', () => {
     it('should return successful operation result', async () => {
       const operation = jest.fn().mockResolvedValue('success');
-      
+
       const result = await withErrorHandling(operation);
       expect(result).toBe('success');
       expect(operation).toHaveBeenCalledTimes(1);
     });
 
     it('should return fallback value on error', async () => {
-      const operation = jest.fn().mockRejectedValue(new Error('Operation failed'));
-      
-      const result = await withErrorHandling(operation, 'test context', 'fallback');
+      const operation = jest
+        .fn()
+        .mockRejectedValue(new Error('Operation failed'));
+
+      const result = await withErrorHandling(
+        operation,
+        'test context',
+        'fallback'
+      );
       expect(result).toBe('fallback');
     });
 
     it('should rethrow error when no fallback provided', async () => {
       const error = new Error('Operation failed');
       const operation = jest.fn().mockRejectedValue(error);
-      
-      await expect(withErrorHandling(operation)).rejects.toThrow('Operation failed');
+
+      await expect(withErrorHandling(operation)).rejects.toThrow(
+        'Operation failed'
+      );
     });
   });
 
   describe('withRetry', () => {
     it('should return result on first success', async () => {
       const operation = jest.fn().mockResolvedValue('success');
-      
+
       const result = await withRetry(operation, 3, 10);
       expect(result).toBe('success');
       expect(operation).toHaveBeenCalledTimes(1);
     });
 
     it('should not retry ValidationError', async () => {
-      const operation = jest.fn().mockRejectedValue(new ValidationError('Invalid input'));
-      
-      await expect(withRetry(operation, 3, 10)).rejects.toThrow(ValidationError);
+      const operation = jest
+        .fn()
+        .mockRejectedValue(new ValidationError('Invalid input'));
+
+      await expect(withRetry(operation, 3, 10)).rejects.toThrow(
+        ValidationError
+      );
       expect(operation).toHaveBeenCalledTimes(1);
     });
 
     it('should not retry 4xx ApiError', async () => {
-      const operation = jest.fn().mockRejectedValue(new ApiError('Bad request', 400));
-      
+      const operation = jest
+        .fn()
+        .mockRejectedValue(new ApiError('Bad request', 400));
+
       await expect(withRetry(operation, 3, 10)).rejects.toThrow(ApiError);
       expect(operation).toHaveBeenCalledTimes(1);
     });
