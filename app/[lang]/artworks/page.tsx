@@ -2,7 +2,10 @@
 
 import { ArtworkInfiniteList } from '@/app/ui/artworks/artwork-infinite-list';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
-import { ArtworkMasonrySkeleton, ArtworkTableSkeleton } from '@/app/ui/skeletons';
+import {
+  ArtworkMasonrySkeleton,
+  ArtworkTableSkeleton,
+} from '@/app/ui/skeletons';
 import { Box, Button, Center, Group, Stack } from '@mantine/core';
 
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
@@ -20,7 +23,7 @@ import { YearChip } from '@/app/ui/artworks/year-chip';
 export default function Page() {
   const { t } = useTranslations();
   usePageTitle(`${t('navigation.artworks', 'Sammlung')} - KUNSTHAUS Zürich`);
-  
+
   const {
     loading,
     artworks,
