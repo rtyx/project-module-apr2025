@@ -1,6 +1,6 @@
 import { GET } from '@/app/api/[lang]/provenance-statuses/route';
-import { solrClient } from '@/app/lib/solr';
 import { apiLogger } from '@/app/lib/logger';
+import { solrClient } from '@/app/lib/solr';
 
 // Mock Solr client
 jest.mock('@/app/lib/solr', () => ({
@@ -25,7 +25,9 @@ describe('/api/[lang]/provenance-statuses/route', () => {
   });
 
   describe('GET', () => {
-    const createMockRequest = (url = 'http://localhost:3000/api/en/provenance-statuses') => {
+    const createMockRequest = (
+      url = 'http://localhost:3000/api/en/provenance-statuses'
+    ) => {
       return new Request(url);
     };
 
@@ -38,9 +40,9 @@ describe('/api/[lang]/provenance-statuses/route', () => {
           { value: 'Problematic', count: 45 },
           { value: 'Under investigation', count: 23 },
           { value: 'Returned', count: 12 },
-          { value: 'Unknown', count: 8 }
-        ]
-      }
+          { value: 'Unknown', count: 8 },
+        ],
+      },
     };
 
     it('should return provenance statuses successfully', async () => {
@@ -55,24 +57,26 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       expect(responseData.data).toHaveLength(5);
       expect(responseData.data[0]).toEqual({
         name: 'Unproblematic',
-        count: 150
+        count: 150,
       });
       expect(responseData.data[1]).toEqual({
         name: 'Problematic',
-        count: 45
+        count: 45,
       });
 
       // Verify Solr was called with correct parameters
       expect(mockSolrClient.searchArtworks).toHaveBeenCalledWith({
         query: '*:*',
-        pageSize: 0
+        pageSize: 0,
       });
     });
 
     it('should handle German language route', async () => {
       mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
 
-      const request = createMockRequest('http://localhost:3000/api/de/provenance-statuses');
+      const request = createMockRequest(
+        'http://localhost:3000/api/de/provenance-statuses'
+      );
       const response = await GET(request);
       const responseData = await response.json();
 
@@ -86,8 +90,8 @@ describe('/api/[lang]/provenance-statuses/route', () => {
         artworks: [],
         total: 0,
         facets: {
-          provenanceCategories: []
-        }
+          provenanceCategories: [],
+        },
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(emptySolrResponse);
@@ -106,10 +110,8 @@ describe('/api/[lang]/provenance-statuses/route', () => {
         artworks: [],
         total: 0,
         facets: {
-          provenanceCategories: [
-            { value: 'Unproblematic', count: 100 }
-          ]
-        }
+          provenanceCategories: [{ value: 'Unproblematic', count: 100 }],
+        },
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(singleStatusResponse);
@@ -123,7 +125,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       expect(responseData.data).toHaveLength(1);
       expect(responseData.data[0]).toEqual({
         name: 'Unproblematic',
-        count: 100
+        count: 100,
       });
     });
 
@@ -135,9 +137,9 @@ describe('/api/[lang]/provenance-statuses/route', () => {
           provenanceCategories: [
             { value: 'Unproblematic', count: 150 },
             { value: 'Problematic', count: 0 },
-            { value: 'Unknown', count: 5 }
-          ]
-        }
+            { value: 'Unknown', count: 5 },
+          ],
+        },
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(zeroCountResponse);
@@ -207,10 +209,12 @@ describe('/api/[lang]/provenance-statuses/route', () => {
         total: 0,
         facets: {
           // Missing provenanceCategories
-        }
+        },
       };
 
-      mockSolrClient.searchArtworks.mockResolvedValue(missingCategoriesResponse as any);
+      mockSolrClient.searchArtworks.mockResolvedValue(
+        missingCategoriesResponse as any
+      );
 
       const request = createMockRequest();
       const response = await GET(request);
@@ -227,9 +231,9 @@ describe('/api/[lang]/provenance-statuses/route', () => {
         facets: {
           provenanceCategories: Array.from({ length: 50 }, (_, i) => ({
             value: `Status ${i + 1}`,
-            count: Math.floor(Math.random() * 100) + 1
-          }))
-        }
+            count: Math.floor(Math.random() * 100) + 1,
+          })),
+        },
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(largeFacetResponse);
@@ -252,9 +256,9 @@ describe('/api/[lang]/provenance-statuses/route', () => {
             { value: 'Unproblematic (verified)', count: 120 },
             { value: 'Under investigation - priority', count: 30 },
             { value: 'Returned/Restituted', count: 15 },
-            { value: 'Unknown/Incomplete', count: 8 }
-          ]
-        }
+            { value: 'Unknown/Incomplete', count: 8 },
+          ],
+        },
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(specialCharResponse);
@@ -295,8 +299,8 @@ describe('/api/[lang]/provenance-statuses/route', () => {
 
       expect(mockSolrClient.searchArtworks).toHaveBeenCalledTimes(1);
       expect(mockSolrClient.searchArtworks).toHaveBeenCalledWith({
-        query: '*:*',    // Query all documents
-        pageSize: 0      // No results needed, just facets
+        query: '*:*', // Query all documents
+        pageSize: 0, // No results needed, just facets
       });
     });
   });
