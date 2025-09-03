@@ -1,7 +1,7 @@
 import { GET } from '@/app/api/[lang]/artworks/by-ids/route';
-import { getCollection } from '@/mongodb/config';
-import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
 import { apiLogger } from '@/app/lib/logger';
+import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
+import { getCollection } from '@/mongodb/config';
 
 // Mock MongoDB connection
 jest.mock('@/mongodb/config', () => ({
