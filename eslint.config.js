@@ -7,6 +7,7 @@ import prettierPlugin from 'eslint-plugin-prettier';
 import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import reactRefreshPlugin from 'eslint-plugin-react-refresh';
+import globals from 'globals';
 
 export default [
   js.configs.recommended,
@@ -24,34 +25,11 @@ export default [
       ecmaVersion: 'latest',
       sourceType: 'module',
       globals: {
-        // Jest globals
-        describe: 'readonly',
-        it: 'readonly',
-        test: 'readonly',
-        expect: 'readonly',
-        beforeEach: 'readonly',
-        afterEach: 'readonly',
-        beforeAll: 'readonly',
-        afterAll: 'readonly',
-        jest: 'readonly',
-        // Node.js globals
-        process: 'readonly',
-        module: 'readonly',
-        require: 'readonly',
-        console: 'readonly',
-        Buffer: 'readonly',
-        setInterval: 'readonly',
-        clearInterval: 'readonly',
-        setTimeout: 'readonly',
-        clearTimeout: 'readonly',
-        // Browser globals
-        self: 'readonly',
-        fetch: 'readonly',
+        ...globals.node,
+        ...globals.browser,
         // MongoDB shell globals
         db: 'readonly',
         print: 'readonly',
-        // URLSearchParams for tests
-        URLSearchParams: 'readonly',
       },
       parserOptions: {
         ecmaFeatures: {
@@ -135,10 +113,8 @@ export default [
     files: ['**/*.config.js', '**/*.config.mjs', '**/*.setup.js'],
     languageOptions: {
       globals: {
-        module: 'readonly',
-        require: 'readonly',
-        exports: 'readonly',
-        process: 'readonly',
+        ...globals.node,
+        ...globals.jest,
       },
     },
   },
@@ -161,13 +137,9 @@ export default [
     ],
     languageOptions: {
       globals: {
-        console: 'readonly',
-        fetch: 'readonly',
-        Buffer: 'readonly',
-        setInterval: 'readonly',
-        clearInterval: 'readonly',
-        setTimeout: 'readonly',
-        clearTimeout: 'readonly',
+        ...globals.node,
+        ...globals.jest,
+        ...globals.browser,
       },
     },
   },
