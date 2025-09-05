@@ -142,7 +142,7 @@ export default [
       '**/*.test.tsx',
       '**/*.spec.ts',
       '**/*.spec.tsx',
-      '__tests__/**/*',
+      'test/**/*',
     ],
     languageOptions: {
       globals: {

@@ -12,7 +12,7 @@ const customJestConfig = {
   testPathIgnorePatterns: [
     '<rootDir>/.next/',
     '<rootDir>/node_modules/',
-    '<rootDir>/__tests__/fixtures/',
+    '<rootDir>/test/fixtures/',
   ],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/$1',
