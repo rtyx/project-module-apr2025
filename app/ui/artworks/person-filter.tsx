@@ -21,6 +21,7 @@ export function PersonFilter({
   // Local state for the input value to enable debouncing
   const [localValue, setLocalValue] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState(''); // Start with empty to show initial results
+  const [error, setError] = useState<string | null>(null);
 
   // Sync with external value changes
   useEffect(() => {
@@ -106,8 +107,8 @@ export function PersonFilter({
       });
 
       return Array.from(uniquePersons.values());
-    } catch (error) {
-      console.warn('Error processing person data:', error);
+    } catch (err) {
+      setError('Error processing person data');
       return [];
     }
   }, [data]);

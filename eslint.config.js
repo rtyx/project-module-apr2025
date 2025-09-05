@@ -18,6 +18,7 @@ export default [
       'node_modules/**/*',
       'dist/**/*',
       'build/**/*',
+      'next-env.d.ts',
     ],
   },
   {

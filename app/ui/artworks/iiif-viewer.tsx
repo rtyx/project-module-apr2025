@@ -64,8 +64,6 @@ export function IIIFViewer({
         setIsLoading(true);
         setError(null);
 
-        console.log('Initializing viewer for artwork:', artworkId);
-
         // Dynamic import OpenSeadragon
         if (!OpenSeadragon) {
           OpenSeadragon = (await import('openseadragon')).default;
@@ -121,7 +119,6 @@ export function IIIFViewer({
         });
 
         viewer.addHandler('open', () => {
-          console.log('Image opened successfully');
           setIsLoading(false);
           // Fit the image to the viewer
           setTimeout(() => {
@@ -153,8 +150,9 @@ export function IIIFViewer({
       if (osdViewerRef.current) {
         try {
           osdViewerRef.current.destroy();
-        } catch (e) {
-          console.warn('Error destroying viewer:', e);
+        } catch (err) {
+          // Ignore errors thrown during destroy; viewer may already be cleaned up
+          void err;
         }
         osdViewerRef.current = null;
       }

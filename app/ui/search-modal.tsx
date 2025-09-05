@@ -39,16 +39,12 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
 
   const handleSearch = useCallback(() => {
     if (searchValue.trim()) {
-      console.log('Search triggered with:', searchValue.trim());
-
       // Determine current page and search target
       const currentPath = window.location.pathname;
-      console.log('Current path:', currentPath);
 
       // Extract language prefix if present
       const langMatch = currentPath.match(/^\/([a-z]{2})\//);
       const langPrefix = langMatch ? `/${langMatch[1]}` : '';
-      console.log('Language prefix:', langPrefix);
 
       const isOnArtworksListingPage =
         currentPath === '/artworks' ||
@@ -65,13 +61,6 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
         currentPath !== '/persons' &&
         !currentPath.match(/^\/[a-z]{2}\/persons$/);
 
-      console.log('Page detection:', {
-        isOnArtworksListingPage,
-        isOnArtworkDetailPage,
-        isOnPersonsListingPage,
-        isOnPersonDetailPage,
-      });
-
       // Navigate to appropriate page with search query
       const params = new URLSearchParams();
       // Only copy over relevant search parameters, excluding backUrl
@@ -86,27 +75,22 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
       if (isOnArtworksListingPage) {
         // Already on artworks listing page, just update the URL
         targetUrl = `${langPrefix}/artworks?${params.toString()}`;
-        console.log('Navigating to artworks listing (replace):', targetUrl);
         router.replace(targetUrl);
       } else if (isOnArtworkDetailPage) {
         // On artwork detail page, navigate to artworks listing with search
         targetUrl = `${langPrefix}/artworks?${params.toString()}`;
-        console.log('Navigating to artworks listing (push):', targetUrl);
         router.push(targetUrl);
       } else if (isOnPersonsListingPage) {
         // Already on persons listing page, just update the URL
         targetUrl = `${langPrefix}/persons?${params.toString()}`;
-        console.log('Navigating to persons listing (replace):', targetUrl);
         router.replace(targetUrl);
       } else if (isOnPersonDetailPage) {
         // On person detail page, navigate to persons listing with search
         targetUrl = `${langPrefix}/persons?${params.toString()}`;
-        console.log('Navigating to persons listing (push):', targetUrl);
         router.push(targetUrl);
       } else {
         // Not on either page, default to artworks search
         targetUrl = `${langPrefix}/artworks?${params.toString()}`;
-        console.log('Default navigation to artworks:', targetUrl);
         router.push(targetUrl);
       }
     }

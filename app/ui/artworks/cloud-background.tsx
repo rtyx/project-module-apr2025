@@ -62,7 +62,7 @@ export function CloudBackground({
           setCloudBackgroundUrl(data.cloudBackgroundUrl);
         }
       } catch (err) {
-        console.error('Error fetching cloud background:', err);
+        setError(err instanceof Error ? err.message : 'Unknown error');
         if (!cancelled) {
           setError(err instanceof Error ? err.message : 'Unknown error');
           // Fallback to local path if S3 fails
