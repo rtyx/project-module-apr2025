@@ -3,7 +3,7 @@ import {
   buildPersonDoc,
   buildExternalPersonDoc,
   analyzeDocumentBuilding,
-} from '../../scripts/build-docs';
+} from './build-docs';
 import type { ChunkDoc, Lang } from '@/rag/types';
 
 // Mock the logger

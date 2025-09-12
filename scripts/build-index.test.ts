@@ -1,4 +1,4 @@
-import { buildArtworkDoc, buildPersonDoc } from '../../scripts/build-docs';
+import { buildArtworkDoc, buildPersonDoc } from './build-docs';
 
 // Mock MongoDB Client
 const mockDb = {

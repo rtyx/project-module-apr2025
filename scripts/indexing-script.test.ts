@@ -31,7 +31,7 @@ jest.mock('@elastic/elasticsearch', () => ({
 }));
 
 // Mock the build-docs functions to avoid external dependencies
-jest.mock('../../scripts/build-docs', () => ({
+jest.mock('./build-docs', () => ({
   buildArtworkDoc: jest.fn(),
   buildPersonDoc: jest.fn(),
   buildExternalPersonDoc: jest.fn(),
