@@ -1,4 +1,4 @@
-import { formatDateToLocal, generatePagination } from '../../app/lib/utils';
+import { formatDateToLocal, generatePagination } from './utils';
 
 describe('formatDateToLocal', () => {
   describe('valid date inputs', () => {

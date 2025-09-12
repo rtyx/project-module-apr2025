@@ -6,7 +6,7 @@ import {
   SHARED_MODULE_NAMES,
   SHARED_FIELD_NAMES,
   type Lang,
-} from '../../../app/lib/mappers/shared-constants';
+} from './shared-constants';
 
 describe('Shared Constants', () => {
   describe('LANGUAGE_CODES', () => {

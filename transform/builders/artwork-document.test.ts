@@ -9,10 +9,10 @@ import type { Artwork } from '@/app/types/artwork';
 import { buildArtworkDocument } from '@/transform/builders/artwork-document';
 
 // Import test fixtures
-import basicArtwork from './fixtures/basic-artwork.json';
-import fullArtwork from './fixtures/full-artwork.json';
-import literatureOnlyArtwork from './fixtures/literature-only-artwork.json';
-import provenanceOnlyArtwork from './fixtures/provenance-only-artwork.json';
+import basicArtwork from '@/transform/fixtures/basic-artwork.json';
+import fullArtwork from '@/transform/fixtures/full-artwork.json';
+import literatureOnlyArtwork from '@/transform/fixtures/literature-only-artwork.json';
+import provenanceOnlyArtwork from '@/transform/fixtures/provenance-only-artwork.json';
 
 describe('buildArtworkDocument', () => {
   describe('Basic functionality', () => {

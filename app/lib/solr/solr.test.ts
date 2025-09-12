@@ -1,7 +1,7 @@
-import { solrClient } from '../../app/lib/solr';
+import { solrClient } from './index';
 
 // Mock the Solr client
-jest.mock('../../app/lib/solr', () => ({
+jest.mock('./index', () => ({
   solrClient: {
     searchArtworks: jest.fn(),
     searchPersons: jest.fn(),

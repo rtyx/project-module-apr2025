@@ -11,7 +11,7 @@ import {
   uiLogger,
   type LogLevel,
   type ModuleName,
-} from '../../app/lib/logger';
+} from './logger';
 
 // Mock pino
 jest.mock('pino', () => {
@@ -298,7 +298,7 @@ describe('Logger Module', () => {
       process.env.NODE_ENV = 'development';
       // Re-import to test environment detection
       await jest.isolateModules(async () => {
-        const { logger } = await import('../../app/lib/logger');
+        const { logger } = await import('./logger');
         expect(logger).toBeDefined();
       });
     });
@@ -306,7 +306,7 @@ describe('Logger Module', () => {
     it('should handle production environment', async () => {
       process.env.NODE_ENV = 'production';
       await jest.isolateModules(async () => {
-        const { logger } = await import('../../app/lib/logger');
+        const { logger } = await import('./logger');
         expect(logger).toBeDefined();
       });
     });
@@ -314,7 +314,7 @@ describe('Logger Module', () => {
     it('should handle test environment', async () => {
       process.env.NODE_ENV = 'test';
       await jest.isolateModules(async () => {
-        const { logger } = await import('../../app/lib/logger');
+        const { logger } = await import('./logger');
         expect(logger).toBeDefined();
       });
     });
@@ -322,7 +322,7 @@ describe('Logger Module', () => {
     it('should handle RAG debug flag', async () => {
       process.env.RAG_DEBUG = '1';
       await jest.isolateModules(async () => {
-        const { logger } = await import('../../app/lib/logger');
+        const { logger } = await import('./logger');
         expect(logger).toBeDefined();
       });
     });
@@ -330,7 +330,7 @@ describe('Logger Module', () => {
     it('should handle browser environment detection', async () => {
       (global as any).window = {};
       await jest.isolateModules(async () => {
-        const { logger } = await import('../../app/lib/logger');
+        const { logger } = await import('./logger');
         expect(logger).toBeDefined();
       });
       delete (global as any).window;
