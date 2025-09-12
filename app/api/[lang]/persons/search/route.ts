@@ -1,6 +1,6 @@
 import { apiLogger } from '@/app/lib/logger';
-import { getCollection } from '@/mongodb/config';
-import { RawPersonData } from '@/mongodb/types/person';
+import { getCollection } from '@/ingest/mongodb/config';
+import { RawPersonData } from '@/ingest/mongodb/types/person';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(request: NextRequest) {

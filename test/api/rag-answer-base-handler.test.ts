@@ -13,7 +13,7 @@ jest.mock('@/app/lib/logger', () => ({
   },
 }));
 
-jest.mock('@/mongodb/config', () => ({
+jest.mock('@/ingest/mongodb/config', () => ({
   getCollection: jest.fn(),
 }));
 
@@ -35,7 +35,7 @@ jest.mock('@/app/lib/mappers/person-mapper', () => ({
   transformPerson: jest.fn(),
 }));
 
-import { getCollection } from '@/mongodb/config';
+import { getCollection } from '@/ingest/mongodb/config';
 import { answerRag, rewriteQuery } from '@/rag';
 import {
   classifyQuery,

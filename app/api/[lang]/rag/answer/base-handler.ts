@@ -1,5 +1,5 @@
 import { apiLogger } from '@/app/lib/logger';
-import { getCollection } from '@/mongodb/config';
+import { getCollection } from '@/ingest/mongodb/config';
 import { answerRag, rewriteQuery } from '@/rag';
 import type { Lang } from '@/rag/types';
 import { NextRequest } from 'next/server';

@@ -12,7 +12,7 @@ jest.mock('@/app/api/[lang]/rag/answer/base-handler', () => ({
 }));
 
 // Mock MongoDB connection
-jest.mock('@/mongodb/config', () => ({
+jest.mock('@/ingest/mongodb/config', () => ({
   getCollection: jest.fn(),
 }));
 

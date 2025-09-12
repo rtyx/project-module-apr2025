@@ -34,6 +34,7 @@ export async function POST(req: NextRequest) {
     });
 
     if (!response.ok) {
+      console.warn('OpenAI language detection failed:', response.status);
       return NextResponse.json({ language: 'unknown' });
     }
 

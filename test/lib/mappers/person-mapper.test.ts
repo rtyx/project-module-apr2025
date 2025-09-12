@@ -19,7 +19,7 @@ import person8Fixture from './fixtures/persons/raw-minimal-person-8.json';
 import person9Fixture from './fixtures/persons/raw-minimal-person-9.json';
 
 // Import transformed fixtures for integration tests
-import { RawPersonData } from '@/mongodb/types/person';
+import { RawPersonData } from '@/ingest/mongodb/types/person';
 import transformedPerson1 from './fixtures/persons/transformed-minimal-person-1.json';
 import transformedPerson2 from './fixtures/persons/transformed-minimal-person-2.json';
 import transformedPerson6 from './fixtures/persons/transformed-minimal-person-6.json';

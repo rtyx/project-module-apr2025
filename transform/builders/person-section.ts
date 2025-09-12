@@ -7,8 +7,8 @@
  * @module person-section-builder
  */
 
-import type { Person } from '../../../app/types/person';
-import type { PersonSections, ProcessingResult } from '../../types';
+import type { Person } from '../../app/types/person';
+import type { PersonSections, ProcessingResult } from '../types';
 
 /**
  * Builds all sections for a person document.

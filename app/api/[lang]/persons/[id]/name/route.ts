@@ -1,5 +1,5 @@
 import { apiLogger } from '@/app/lib/logger';
-import { getCollection } from '@/mongodb/config';
+import { getCollection } from '@/ingest/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(

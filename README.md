@@ -117,7 +117,7 @@ curl -s http://localhost:3000/api/rag/answer/artwork/2114 \
 
 ## MongoDB Setup
 
-The project includes a complete MongoDB setup with Docker. See [mongodb/README.md](mongodb/README.md) for detailed documentation.
+The project includes a complete MongoDB setup with Docker. See [mongodb/README.md](ingest/mongodb/README.mdADME.md) for detailed documentation.
 
 ### Quick MongoDB Commands
 

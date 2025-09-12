@@ -7,7 +7,7 @@ import {
   RawPersonData,
   RawPersonRelationItem,
   RawThumbnail,
-} from '@/mongodb/types/person';
+} from '@/ingest/mongodb/types/person';
 import * as _ from 'lodash';
 import {
   FIELD_NAMES,

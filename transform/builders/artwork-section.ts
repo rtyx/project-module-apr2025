@@ -7,8 +7,8 @@
  * @module artwork-section-builder
  */
 
-import type { Artwork } from '../../../app/types/artwork';
-import type { ArtworkSections, ProcessingResult } from '../../types';
+import type { Artwork } from '../../app/types/artwork';
+import type { ArtworkSections, ProcessingResult } from '../types';
 
 /**
  * Builds all sections from transformed artwork data.

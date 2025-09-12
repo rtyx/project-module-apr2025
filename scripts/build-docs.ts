@@ -22,11 +22,11 @@ import { transformPerson } from '@/app/lib/mappers/person-mapper';
 import type { ChunkDoc, Lang } from '@/rag/types';
 
 // Import the specialized document builders
-import { optimizeChunks } from '@/data/transform/builders';
-import { buildArtworkDocument } from '@/data/transform/builders/artwork-document';
-import { buildExternalPersonChunks } from '@/data/transform/builders/external-document';
-import { buildPersonDocument } from '@/data/transform/builders/person-document';
-import type { InternalChunkDoc } from '@/data/types';
+import { optimizeChunks } from '@/transform/builders';
+import { buildArtworkDocument } from '@/transform/builders/artwork-document';
+import { buildExternalPersonChunks } from '@/transform/builders/external-document';
+import { buildPersonDocument } from '@/transform/builders/person-document';
+import type { InternalChunkDoc } from '@/transform/types';
 
 // ============================================================================
 // Utility Functions

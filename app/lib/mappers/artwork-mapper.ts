@@ -15,7 +15,7 @@ import {
   RawOwnership,
   RawOwnershipStatus,
   RawPersonItem,
-} from '@/mongodb/types/artwork';
+} from '@/ingest/mongodb/types/artwork';
 
 /**
  * Transform raw artwork data into structured Artwork format

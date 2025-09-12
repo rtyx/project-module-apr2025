@@ -1,5 +1,5 @@
 import { apiLogger } from '@/app/lib/logger';
-import { getDb } from '@/mongodb/config';
+import { getDb } from '@/ingest/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
 
 interface KeywordDocument {

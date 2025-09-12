@@ -197,5 +197,5 @@ export type { ChunkDoc, Lang, SourceType } from '@/rag/types';
 
 /** Re-export raw data types from their canonical locations */
 
-export type { RawArtworkData } from '@/mongodb/types/artwork';
-export type { RawPersonData } from '@/mongodb/types/person';
+export type { RawArtworkData } from '@/ingest/mongodb/types/artwork';
+export type { RawPersonData } from '@/ingest/mongodb/types/person';

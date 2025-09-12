@@ -24,29 +24,29 @@ jest.mock('@/app/lib/mappers/person-mapper', () => ({
 }));
 
 // Mock the document builders
-jest.mock('@/data/transform/builders/artwork-document', () => ({
+jest.mock('@/transform/builders/artwork-document', () => ({
   buildArtworkDocument: jest.fn(),
 }));
 
-jest.mock('@/data/transform/builders/person-document', () => ({
+jest.mock('@/transform/builders/person-document', () => ({
   buildPersonDocument: jest.fn(),
 }));
 
-jest.mock('@/data/transform/builders/external-document', () => ({
+jest.mock('@/transform/builders/external-document', () => ({
   buildExternalPersonChunks: jest.fn(),
 }));
 
-jest.mock('@/data/transform/builders', () => ({
+jest.mock('@/transform/builders', () => ({
   optimizeChunks: jest.fn(chunks => chunks), // Return chunks unchanged by default
 }));
 
 // Import the mocked modules
 import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
 import { transformPerson } from '@/app/lib/mappers/person-mapper';
-import { buildArtworkDocument } from '@/data/transform/builders/artwork-document';
-import { buildPersonDocument } from '@/data/transform/builders/person-document';
-import { buildExternalPersonChunks } from '@/data/transform/builders/external-document';
-import { optimizeChunks } from '@/data/transform/builders';
+import { buildArtworkDocument } from '@/transform/builders/artwork-document';
+import { buildPersonDocument } from '@/transform/builders/person-document';
+import { buildExternalPersonChunks } from '@/transform/builders/external-document';
+import { optimizeChunks } from '@/transform/builders';
 
 const mockTransformArtwork = transformArtwork as jest.MockedFunction<
   typeof transformArtwork

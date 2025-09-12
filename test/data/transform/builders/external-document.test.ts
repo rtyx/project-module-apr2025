@@ -4,7 +4,7 @@
 import {
   buildExternalPersonChunks,
   normalizeUrl,
-} from '@/data/transform/builders/external-document';
+} from '@/transform/builders/external-document';
 import type { Lang } from '@/rag/types';
 
 // Mock the dependencies that cause Jest issues

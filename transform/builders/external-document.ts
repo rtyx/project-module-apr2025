@@ -8,7 +8,7 @@ import { CheerioWebBaseLoader } from '@langchain/community/document_loaders/web/
 import { HtmlToTextTransformer } from '@langchain/community/document_transformers/html_to_text';
 import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
 import * as _ from 'lodash';
-import type { InternalChunkDoc } from '../../types';
+import type { InternalChunkDoc } from '../types';
 
 // ============================================================================
 // Types

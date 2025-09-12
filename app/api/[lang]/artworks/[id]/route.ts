@@ -2,7 +2,7 @@ import { apiLogger } from '@/app/lib/logger';
 import { Lang } from '@/rag/types';
 import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
 import type { Obj } from '@/app/lib/types';
-import { getCollection } from '@/mongodb/config';
+import { getCollection } from '@/ingest/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(

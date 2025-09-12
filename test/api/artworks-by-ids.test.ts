@@ -1,10 +1,10 @@
 import { GET } from '@/app/api/[lang]/artworks/by-ids/route';
 import { apiLogger } from '@/app/lib/logger';
 import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
-import { getCollection } from '@/mongodb/config';
+import { getCollection } from '@/ingest/mongodb/config';
 
 // Mock MongoDB connection
-jest.mock('@/mongodb/config', () => ({
+jest.mock('@/ingest/mongodb/config', () => ({
   getCollection: jest.fn(),
 }));
 

@@ -1,9 +1,9 @@
 import { GET } from '@/app/api/[lang]/movements/route';
-import { getDb } from '@/mongodb/config';
+import { getDb } from '@/ingest/mongodb/config';
 import { NextRequest } from 'next/server';
 
 // Mock MongoDB
-jest.mock('@/mongodb/config', () => ({
+jest.mock('@/ingest/mongodb/config', () => ({
   getDb: jest.fn(),
 }));
 

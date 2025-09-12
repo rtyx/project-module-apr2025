@@ -1,10 +1,10 @@
 import { GET } from '@/app/api/[lang]/persons/search/route';
 import { apiLogger } from '@/app/lib/logger';
-import { getCollection } from '@/mongodb/config';
+import { getCollection } from '@/ingest/mongodb/config';
 import { NextRequest } from 'next/server';
 
 // Mock MongoDB connection
-jest.mock('@/mongodb/config', () => ({
+jest.mock('@/ingest/mongodb/config', () => ({
   getCollection: jest.fn(),
 }));
 

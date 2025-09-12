@@ -11,9 +11,9 @@
 import { artworkLogger } from '@/app/lib/logger';
 import { Document } from 'langchain/document';
 import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
-import type { Artwork } from '../../../app/types/artwork';
-import { DOC_BUILD_CONFIG, SECTION_BOOST_CONFIG } from '../../config';
-import type { InternalChunkDoc } from '../../types';
+import type { Artwork } from '../../app/types/artwork';
+import { DOC_BUILD_CONFIG, SECTION_BOOST_CONFIG } from '../config';
+import type { InternalChunkDoc } from '../types';
 import { buildArtworkSections } from './artwork-section';
 
 // ============================================================================

@@ -3,7 +3,7 @@
 // Environment variables are loaded automatically by Node.js --env-file flag
 import fs from 'fs';
 import path from 'path';
-import { zetcomClient } from '../../app/lib/zetcom/client';
+import { zetcomClient } from '../../zetcom/client';
 import { clientPromise, getCollection } from '../config';
 
 interface SeedOptions {

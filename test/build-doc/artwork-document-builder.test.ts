@@ -6,7 +6,7 @@
  */
 
 import type { Artwork } from '@/app/types/artwork';
-import { buildArtworkDocument } from '@/data/transform/builders/artwork-document';
+import { buildArtworkDocument } from '@/transform/builders/artwork-document';
 
 // Import test fixtures
 import basicArtwork from './fixtures/basic-artwork.json';
