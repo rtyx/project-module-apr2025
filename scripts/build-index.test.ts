@@ -107,15 +107,19 @@ const mockArtwork = {
 
 const mockPerson = {
   Id: 8888,
-  PerNameTxt: 'Test Artist',
-  PerNameTxt_en: 'Test Artist',
-  PerNameTxt_de: 'Test Künstler',
+  // Name fields expected by person mapper
+  PerPersonTxt_en: 'Test Artist',
+  PerPersonTxt_de: 'Test Künstler',
+  // Dates
   PerDateTxt_en: '1980-2020',
   PerDateTxt_de: '1980-2020',
-  PerBioTxt_en: 'A test artist biography in English',
-  PerBioTxt_de: 'Eine Test-Künstler-Biographie auf Deutsch',
-  PerWorksTxt_en: 'Test works in English',
-  PerWorksTxt_de: 'Test-Werke auf Deutsch',
+  // Biography
+  PerBiographyTxt_en: 'A test artist biography in English',
+  PerBiographyTxt_de: 'Eine Test-Künstler-Biographie auf Deutsch',
+  // Profession (used to build works section)
+  PerProfessionTxt_en: 'Painter',
+  PerProfessionTxt_de: 'Maler',
+  // References to artworks
   PerObjectRef: {
     ModuleTxt: 'Object',
     TotalSizeLnu: 1,
@@ -137,11 +141,11 @@ describe('Indexing Script Tests', () => {
     const { MongoClient } = await import('mongodb');
     const { Client } = await import('@elastic/elasticsearch');
 
-    mongoClient = new MongoClient();
+    mongoClient = new MongoClient('mongodb://localhost:27017');
     await mongoClient.connect();
-    db = mongoClient.db();
+    db = mongoClient.db('test');
 
-    esClient = new Client();
+    esClient = new Client({ node: 'http://localhost:9200' });
   });
 
   afterAll(async () => {

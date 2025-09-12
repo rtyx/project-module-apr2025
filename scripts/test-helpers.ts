@@ -7,10 +7,10 @@
 type Doc = {
   id: string;
   type: string;
-  sourceId: number;
+  sourceId: number | string;
   lang: 'en' | 'de';
   chunk: string;
-  section: string;
+  section?: string;
   priority: number;
 };
 type BuildDocsFn = (input: unknown, lang: 'en' | 'de') => Promise<Array<Doc>>;
