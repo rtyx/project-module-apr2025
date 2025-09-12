@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import { defaultLocale, type Locale } from '../i18n/settings';
-import { getTranslations, getNestedTranslation } from '../i18n/utils';
+import { getNestedTranslation, getTranslations } from '../i18n/utils';
 import { HomePage } from '../ui/homepage';
 import type { Metadata } from 'next';
 

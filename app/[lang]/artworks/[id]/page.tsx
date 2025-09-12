@@ -9,6 +9,7 @@ import {
   Space,
   Text,
   Title,
+  useMantineColorScheme,
 } from '@mantine/core';
 import { IconChevronDown, IconEye, IconEyeOff } from '@tabler/icons-react';
 import { notFound } from 'next/navigation';
@@ -26,7 +27,6 @@ import { IIIFViewerButton } from '@/app/ui/artworks/iiif-viewer-button';
 import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
 import { BackButton } from '@/app/ui/button';
 import { ArtworkDetailSkeleton } from '@/app/ui/skeletons';
-import { useMantineColorScheme } from '@mantine/core';
 
 import styles from './artwork-detail.module.css';
 

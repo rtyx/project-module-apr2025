@@ -1,4 +1,4 @@
-import { getTranslations, getNestedTranslation } from '@/app/i18n/utils';
+import { getNestedTranslation, getTranslations } from '@/app/i18n/utils';
 import type { Locale } from '@/app/i18n/settings';
 
 // Mock the dynamic imports

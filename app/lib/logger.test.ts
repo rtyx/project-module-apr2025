@@ -1,16 +1,16 @@
 import {
-  logger,
-  createModuleLogger,
-  artworkLogger,
-  personLogger,
-  ragLogger,
   apiLogger,
-  scriptLogger,
+  artworkLogger,
+  createModuleLogger,
   esLogger,
   favoritesLogger,
-  uiLogger,
+  logger,
   type LogLevel,
   type ModuleName,
+  personLogger,
+  ragLogger,
+  scriptLogger,
+  uiLogger,
 } from './logger';
 
 // Mock pino

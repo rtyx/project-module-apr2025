@@ -4,13 +4,13 @@
  */
 
 import {
+  createLangField,
+  getFallbackLanguage,
   Lang,
   LANGUAGE_CODES,
   LANGUAGES,
-  createLangField,
-  getFallbackLanguage,
-  SHARED_MODULE_NAMES,
   SHARED_FIELD_NAMES,
+  SHARED_MODULE_NAMES,
 } from './shared-constants';
 
 export const FIELD_NAMES = {

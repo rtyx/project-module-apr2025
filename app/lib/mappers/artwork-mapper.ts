@@ -1,11 +1,11 @@
 import * as _ from 'lodash';
 import { Artwork, Vocab } from '../../types/artwork';
 import {
+  createLangField,
   FIELD_NAMES,
+  getFallbackLanguage,
   Lang,
   MAGIC_VALUES,
-  createLangField,
-  getFallbackLanguage,
 } from './artwork-mapper-constants';
 import {
   RawArtworkData,

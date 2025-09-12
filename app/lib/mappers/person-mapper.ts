@@ -10,11 +10,11 @@ import {
 } from '@/ingest/mongodb/types/person';
 import * as _ from 'lodash';
 import {
+  createLangField,
   FIELD_NAMES,
+  getFallbackLanguage,
   Lang,
   MAGIC_VALUES,
-  createLangField,
-  getFallbackLanguage,
 } from './person-mapper-constants';
 
 /**

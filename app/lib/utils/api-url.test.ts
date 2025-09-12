@@ -1,11 +1,11 @@
 import {
-  buildApiUrl,
-  localizeApiPath,
-  buildApiUrlWithParams,
-  isSupportedLocale,
-  getSafeLocale,
-  type SupportedLocale,
   type ApiPath,
+  buildApiUrl,
+  buildApiUrlWithParams,
+  getSafeLocale,
+  isSupportedLocale,
+  localizeApiPath,
+  type SupportedLocale,
 } from '@/app/lib/utils/api-url';
 
 describe('API URL Utilities', () => {

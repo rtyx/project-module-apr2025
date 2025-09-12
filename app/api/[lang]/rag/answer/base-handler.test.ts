@@ -1,11 +1,19 @@
 import {
+  type ArtworkContext,
   createArtworkContext,
   createPersonContext,
   handleRAGRequest,
-  type ArtworkContext,
   type PersonContext,
 } from '@/app/api/[lang]/rag/answer/base-handler';
 import { NextRequest } from 'next/server';
+import { getCollection } from '@/ingest/mongodb/config';
+import { answerRag, rewriteQuery } from '@/rag';
+import {
+  classifyQuery,
+  handleNonRAGQuery,
+} from '@/app/api/[lang]/rag/answer/shared';
+import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
+import { transformPerson } from '@/app/lib/mappers/person-mapper';
 
 jest.mock('@/app/lib/logger', () => ({
   apiLogger: {
@@ -34,15 +42,6 @@ jest.mock('@/app/lib/mappers/artwork-mapper', () => ({
 jest.mock('@/app/lib/mappers/person-mapper', () => ({
   transformPerson: jest.fn(),
 }));
-
-import { getCollection } from '@/ingest/mongodb/config';
-import { answerRag, rewriteQuery } from '@/rag';
-import {
-  classifyQuery,
-  handleNonRAGQuery,
-} from '@/app/api/[lang]/rag/answer/shared';
-import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
-import { transformPerson } from '@/app/lib/mappers/person-mapper';
 
 const mockGetCollection = jest.mocked(getCollection);
 const mockAnswerRag = jest.mocked(answerRag);

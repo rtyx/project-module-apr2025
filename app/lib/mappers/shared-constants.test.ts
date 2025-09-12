@@ -1,11 +1,11 @@
 import {
-  LANGUAGE_CODES,
-  LANGUAGES,
   createLangField,
   getFallbackLanguage,
-  SHARED_MODULE_NAMES,
-  SHARED_FIELD_NAMES,
   type Lang,
+  LANGUAGE_CODES,
+  LANGUAGES,
+  SHARED_FIELD_NAMES,
+  SHARED_MODULE_NAMES,
 } from './shared-constants';
 
 describe('Shared Constants', () => {

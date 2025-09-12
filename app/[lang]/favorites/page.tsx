@@ -1,5 +1,5 @@
 import { Container, Text } from '@mantine/core';
-import { getTranslations, getNestedTranslation } from '../../i18n/utils';
+import { getNestedTranslation, getTranslations } from '../../i18n/utils';
 import type { Locale } from '../../i18n/settings';
 import type { Metadata } from 'next';
 

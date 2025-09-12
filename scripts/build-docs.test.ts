@@ -1,10 +1,16 @@
 import {
-  buildArtworkDoc,
-  buildPersonDoc,
-  buildExternalPersonDoc,
   analyzeDocumentBuilding,
+  buildArtworkDoc,
+  buildExternalPersonDoc,
+  buildPersonDoc,
 } from './build-docs';
-import type { ChunkDoc, Lang } from '@/rag/types';
+// Import the mocked modules
+import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
+import { transformPerson } from '@/app/lib/mappers/person-mapper';
+import { buildArtworkDocument } from '@/transform/builders/artwork-document';
+import { buildPersonDocument } from '@/transform/builders/person-document';
+import { buildExternalPersonChunks } from '@/transform/builders/external-document';
+import { optimizeChunks } from '@/transform/builders';
 
 // Mock the logger
 jest.mock('@/app/lib/logger', () => ({
@@ -39,14 +45,6 @@ jest.mock('@/transform/builders/external-document', () => ({
 jest.mock('@/transform/builders', () => ({
   optimizeChunks: jest.fn(chunks => chunks), // Return chunks unchanged by default
 }));
-
-// Import the mocked modules
-import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
-import { transformPerson } from '@/app/lib/mappers/person-mapper';
-import { buildArtworkDocument } from '@/transform/builders/artwork-document';
-import { buildPersonDocument } from '@/transform/builders/person-document';
-import { buildExternalPersonChunks } from '@/transform/builders/external-document';
-import { optimizeChunks } from '@/transform/builders';
 
 const mockTransformArtwork = transformArtwork as jest.MockedFunction<
   typeof transformArtwork

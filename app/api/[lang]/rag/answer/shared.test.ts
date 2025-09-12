@@ -7,6 +7,8 @@ import {
   pickLang,
 } from '@/app/api/[lang]/rag/answer/shared';
 import { NextRequest } from 'next/server';
+import { chatComplete } from '@/llm/client';
+import { esClient } from '@/rag/stores/es';
 
 jest.mock('@/llm/client', () => ({
   chatComplete: jest.fn(),
@@ -16,9 +18,6 @@ jest.mock('@/rag/stores/es', () => ({
   ES_INDEX: 'test-index',
   esClient: jest.fn(),
 }));
-
-import { chatComplete } from '@/llm/client';
-import { esClient } from '@/rag/stores/es';
 
 const mockChatComplete = chatComplete as jest.MockedFunction<any>;
 const mockEsClient = esClient as jest.MockedFunction<any>;

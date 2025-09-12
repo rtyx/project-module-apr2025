@@ -1,10 +1,10 @@
 import {
-  locales,
   defaultLocale,
-  localeNames,
-  localeFlags,
   isValidLocale,
   type Locale,
+  localeFlags,
+  localeNames,
+  locales,
 } from '@/app/i18n/settings';
 
 describe('i18n Settings', () => {
