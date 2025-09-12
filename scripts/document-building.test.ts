@@ -1,4 +1,9 @@
 import { buildArtworkDoc, buildPersonDoc } from './build-docs';
+import {
+  assertArtworkDocsBothLanguages,
+  assertPersonDocsBothLanguages,
+  assertUniqueIdsContainLang,
+} from './test-helpers';
 
 // Mock data for testing
 const mockArtwork = {
@@ -81,68 +86,28 @@ const mockPerson = {
 describe('Document Building Tests', () => {
   describe('Artwork Document Building', () => {
     test('should build artwork documents in both languages', async () => {
-      const enDocs = await buildArtworkDoc(mockArtwork, 'en');
-      const deDocs = await buildArtworkDoc(mockArtwork, 'de');
-
-      expect(enDocs.length).toBeGreaterThan(0);
-      expect(deDocs.length).toBeGreaterThan(0);
-
-      // Check that documents have correct language
-      enDocs.forEach(doc => {
-        expect(doc.lang).toBe('en');
-        expect(doc.type).toBe('artwork');
-        expect(doc.sourceId).toBe(9999);
-      });
-
-      deDocs.forEach(doc => {
-        expect(doc.lang).toBe('de');
-        expect(doc.type).toBe('artwork');
-        expect(doc.sourceId).toBe(9999);
-      });
+      await assertArtworkDocsBothLanguages(buildArtworkDoc, mockArtwork);
     });
 
     test('should generate different content for different languages', async () => {
-      const enDocs = await buildArtworkDoc(mockArtwork, 'en');
-      const deDocs = await buildArtworkDoc(mockArtwork, 'de');
-
-      // Check that content is different between languages
+      const { enDocs, deDocs } = await assertArtworkDocsBothLanguages(
+        buildArtworkDoc,
+        mockArtwork
+      );
       const enContent = enDocs.map(d => d.chunk).join(' ');
       const deContent = deDocs.map(d => d.chunk).join(' ');
-      expect(enContent).not.toBe(deContent);
-
-      // Check that English content contains English text
       expect(enContent).toContain('English');
       expect(enContent).toContain('Oil on canvas');
-
-      // Check that German content contains German text
       expect(deContent).toContain('Deutsch');
       expect(deContent).toContain('Öl auf Leinwand');
     });
 
     test('should generate unique IDs for different languages', async () => {
-      const enDocs = await buildArtworkDoc(mockArtwork, 'en');
-      const deDocs = await buildArtworkDoc(mockArtwork, 'de');
-
-      const enIds = enDocs.map(d => d.id);
-      const deIds = deDocs.map(d => d.id);
-
-      // All IDs should be unique
-      expect(new Set(enIds).size).toBe(enIds.length);
-      expect(new Set(deIds).size).toBe(deIds.length);
-
-      // English and German IDs should be different
-      enIds.forEach(id => {
-        expect(deIds).not.toContain(id);
-      });
-
-      // IDs should contain language indicator
-      enIds.forEach(id => {
-        expect(id).toContain('-en-');
-      });
-
-      deIds.forEach(id => {
-        expect(id).toContain('-de-');
-      });
+      const { enDocs, deDocs } = await assertArtworkDocsBothLanguages(
+        buildArtworkDoc,
+        mockArtwork
+      );
+      assertUniqueIdsContainLang(enDocs, deDocs);
     });
 
     test('should include all required sections', async () => {
@@ -200,39 +165,17 @@ describe('Document Building Tests', () => {
 
   describe('Person Document Building', () => {
     test('should build person documents in both languages', async () => {
-      const enDocs = await buildPersonDoc(mockPerson, 'en');
-      const deDocs = await buildPersonDoc(mockPerson, 'de');
-
-      expect(enDocs.length).toBeGreaterThan(0);
-      expect(deDocs.length).toBeGreaterThan(0);
-
-      // Check that documents have correct language
-      enDocs.forEach(doc => {
-        expect(doc.lang).toBe('en');
-        expect(doc.type).toBe('person');
-        expect(doc.sourceId).toBe(8888);
-      });
-
-      deDocs.forEach(doc => {
-        expect(doc.lang).toBe('de');
-        expect(doc.type).toBe('person');
-        expect(doc.sourceId).toBe(8888);
-      });
+      await assertPersonDocsBothLanguages(buildPersonDoc, mockPerson);
     });
 
     test('should generate different content for different languages', async () => {
-      const enDocs = await buildPersonDoc(mockPerson, 'en');
-      const deDocs = await buildPersonDoc(mockPerson, 'de');
-
-      // Check that content is different between languages
+      const { enDocs, deDocs } = await assertPersonDocsBothLanguages(
+        buildPersonDoc,
+        mockPerson
+      );
       const enContent = enDocs.map(d => d.chunk).join(' ');
       const deContent = deDocs.map(d => d.chunk).join(' ');
-      expect(enContent).not.toBe(deContent);
-
-      // Check that English content contains English text
       expect(enContent).toContain('English');
-
-      // Check that German content contains German text
       expect(deContent).toContain('Deutsch');
     });
 

@@ -170,40 +170,6 @@ async function exponentialBackoff<T>(
   }
 }
 
-// Simple promise pool with error handling
-async function pAll<T>(
-  tasks: (() => Promise<T>)[],
-  concurrency: number
-): Promise<T[]> {
-  const ret: T[] = [];
-  let i = 0;
-  const errors: Error[] = [];
-
-  const run = async () => {
-    while (i < tasks.length) {
-      const taskIndex = i++;
-      try {
-        const result = await tasks[taskIndex]();
-        ret.push(result);
-      } catch (error: any) {
-        scriptLogger.error(`Task ${taskIndex + 1} failed:`, error.message);
-        errors.push(error);
-      }
-    }
-  };
-
-  const workers = Array.from({ length: Math.max(1, concurrency) }, run);
-  await Promise.all(workers);
-
-  if (errors.length > 0) {
-    scriptLogger.warn(
-      `${errors.length} tasks failed, but continuing with remaining work`
-    );
-  }
-
-  return ret;
-}
-
 function validateCheckpoint(checkpoint: Checkpoint): void {
   const { phase, currentBatchIndex, artworksProcessed, personsProcessed } =
     checkpoint;
@@ -313,6 +279,27 @@ async function getTestModeData(db: any): Promise<{
 }
 
 // Reindex a single person or artwork
+async function buildDocsForPersonWithExternal(
+  person: unknown,
+  lang: Lang,
+  buildExternalPerson: typeof buildExternalPersonDoc
+): Promise<any[]> {
+  return (async () => {
+    const docs: any[] = [];
+    const personDocs = await buildPersonDoc(person, lang as Lang);
+    docs.push(...personDocs);
+    try {
+      const externalDocs = await buildExternalPerson(person, lang as Lang);
+      docs.push(...externalDocs);
+    } catch (error) {
+      scriptLogger.warn(
+        `Failed to build external content for person ${(person as any).id}: ${(error as Error).message}`
+      );
+    }
+    return docs;
+  })();
+}
+
 async function reindexSingleItem(
   embeddings: OpenAIEmbeddings,
   client: MongoClient,
@@ -338,44 +325,25 @@ async function reindexSingleItem(
     let totalProcessed = 0;
 
     for (const lang of langs) {
-      let docs = [];
+      const docs = await buildDocsForPersonWithExternal(
+        person,
+        lang as Lang,
+        buildExternalPersonDoc
+      );
+      if (docs.length === 0) continue;
 
-      // Regular person content
-      const personDocs = await buildPersonDoc(person, lang as Lang);
-      docs.push(...personDocs);
+      const batches = chunk(docs, EMBED_BATCH);
       scriptLogger.info(
-        `Generated ${docs.length} regular person chunks for ${lang}`
+        `Processing ${docs.length} chunks in ${batches.length} batches for ${lang}`
       );
 
-      // External content (automatically included when processing a person)
-      try {
-        const externalDocs = await buildExternalPersonDoc(person, lang as Lang);
-        docs.push(...externalDocs);
-        scriptLogger.info(
-          `Generated ${externalDocs.length} external chunks for ${lang}`
-        );
-      } catch (error) {
-        scriptLogger.warn(
-          `Failed to build external content for person ${personId}: ${(error as Error).message}`
-        );
-      }
-
-      if (docs.length > 0) {
-        const batches = chunk(docs, EMBED_BATCH);
-        scriptLogger.info(
-          `Processing ${docs.length} chunks in ${batches.length} batches for ${lang}`
-        );
-
-        for (const batch of batches) {
-          const result = await processBatch(batch, embeddings);
-          if (result.success) {
-            totalProcessed += result.processed;
-            scriptLogger.info(
-              `✓ Processed batch of ${result.processed} chunks`
-            );
-          } else {
-            scriptLogger.error(`✗ Failed to process batch`);
-          }
+      for (const batch of batches) {
+        const result = await processBatch(batch, embeddings);
+        if (result.success) {
+          totalProcessed += result.processed;
+          scriptLogger.info(`✓ Processed batch of ${result.processed} chunks`);
+        } else {
+          scriptLogger.error(`✗ Failed to process batch`);
         }
       }
     }
@@ -554,23 +522,16 @@ async function main() {
       scriptLogger.info(
         `Processing external content for ${persons.length} persons...`
       );
-      const externalDocs = [];
-
-      for (const person of persons) {
-        try {
-          const externalChunks = await buildExternalPersonDoc(
+      const externalDocs = await Promise.all(
+        persons.map(person =>
+          buildDocsForPersonWithExternal(
             person,
-            lang as Lang
-          );
-          externalDocs.push(...externalChunks);
-        } catch (error) {
-          scriptLogger.warn(
-            `Failed to build external content for person ${(person as any).id}: ${(error as Error).message}`
-          );
-        }
-      }
-
-      docs = externalDocs;
+            lang as Lang,
+            buildExternalPersonDoc
+          )
+        )
+      );
+      docs = externalDocs.flat();
       scriptLogger.info(`Generated ${docs.length} external content chunks`);
     } else {
       docs = [];
