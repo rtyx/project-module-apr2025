@@ -4,7 +4,7 @@ import {
   buildExternalPersonDoc,
   analyzeDocumentBuilding,
 } from '../../scripts/build-docs';
-import type { ChunkDoc, Lang } from '../../src/rag/types';
+import type { ChunkDoc, Lang } from '@/rag/types';
 
 // Mock the logger
 jest.mock('@/app/lib/logger', () => ({
@@ -24,29 +24,29 @@ jest.mock('@/app/lib/mappers/person-mapper', () => ({
 }));
 
 // Mock the document builders
-jest.mock('../../src/data/transform/builders/artwork-document', () => ({
+jest.mock('@/data/transform/builders/artwork-document', () => ({
   buildArtworkDocument: jest.fn(),
 }));
 
-jest.mock('../../src/data/transform/builders/person-document', () => ({
+jest.mock('@/data/transform/builders/person-document', () => ({
   buildPersonDocument: jest.fn(),
 }));
 
-jest.mock('../../src/data/transform/builders/external-document', () => ({
+jest.mock('@/data/transform/builders/external-document', () => ({
   buildExternalPersonChunks: jest.fn(),
 }));
 
-jest.mock('../../src/data/transform/builders', () => ({
+jest.mock('@/data/transform/builders', () => ({
   optimizeChunks: jest.fn(chunks => chunks), // Return chunks unchanged by default
 }));
 
 // Import the mocked modules
 import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
 import { transformPerson } from '@/app/lib/mappers/person-mapper';
-import { buildArtworkDocument } from '../../src/data/transform/builders/artwork-document';
-import { buildPersonDocument } from '../../src/data/transform/builders/person-document';
-import { buildExternalPersonChunks } from '../../src/data/transform/builders/external-document';
-import { optimizeChunks } from '../../src/data/transform/builders';
+import { buildArtworkDocument } from '@/data/transform/builders/artwork-document';
+import { buildPersonDocument } from '@/data/transform/builders/person-document';
+import { buildExternalPersonChunks } from '@/data/transform/builders/external-document';
+import { optimizeChunks } from '@/data/transform/builders';
 
 const mockTransformArtwork = transformArtwork as jest.MockedFunction<
   typeof transformArtwork

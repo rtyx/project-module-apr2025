@@ -1,4 +1,4 @@
-import type { Lang } from '../rag/types';
+import type { Lang } from '@/rag/types';
 
 export interface ContextDoc {
   id: string;

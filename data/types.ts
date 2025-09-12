@@ -7,7 +7,7 @@
  * @module types
  */
 
-import type { ChunkDoc as BaseChunkDoc } from '../rag/types';
+import type { ChunkDoc as BaseChunkDoc } from '@/rag/types';
 
 // ============================================================================
 // Raw Data Interfaces
@@ -193,7 +193,7 @@ export interface InternalChunkDoc {
 // ============================================================================
 
 /** Re-export common types from the main types module */
-export type { ChunkDoc, Lang, SourceType } from '../rag/types';
+export type { ChunkDoc, Lang, SourceType } from '@/rag/types';
 
 /** Re-export raw data types from their canonical locations */
 

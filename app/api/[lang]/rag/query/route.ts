@@ -1,6 +1,6 @@
-import { OpenAIEmbeddings } from '@/src/rag/embeddings';
-import { knnSearch, lexicalSearch, rrfMerge } from '@/src/rag/stores/es';
-import type { QueryRequest } from '@/src/rag/types';
+import { OpenAIEmbeddings } from '@/rag/embeddings';
+import { knnSearch, lexicalSearch, rrfMerge } from '@/rag/stores/es';
+import type { QueryRequest } from '@/rag/types';
 import 'dotenv/config';
 import { NextRequest } from 'next/server';
 

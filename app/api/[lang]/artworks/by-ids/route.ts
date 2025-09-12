@@ -1,5 +1,5 @@
 import { apiLogger } from '@/app/lib/logger';
-import { Lang } from '@/src/rag/types';
+import { Lang } from '@/rag/types';
 import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
 import type { Artwork } from '@/app/types/artwork';
 import type {

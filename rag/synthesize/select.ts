@@ -1,4 +1,4 @@
-import { roughTokens } from '../../data/transform/chunk';
+import { roughTokens } from '@/data/transform/chunk';
 import type { ContextDoc } from '../../prompts';
 import type { Lang } from '../types';
 

@@ -38,14 +38,14 @@ jest.mock('../../scripts/build-docs', () => ({
 }));
 
 // Mock the embeddings and Elasticsearch functions
-jest.mock('../../src/rag/embeddings', () => ({
+jest.mock('@/rag/embeddings', () => ({
   OpenAIEmbeddings: jest.fn().mockImplementation(() => ({
     embed: jest.fn().mockResolvedValue(new Array(10).fill([0.1, 0.2, 0.3])),
     dims: 1536,
   })),
 }));
 
-jest.mock('../../src/rag/stores/es', () => ({
+jest.mock('@/rag/stores/es', () => ({
   bulkUpsert: jest.fn().mockResolvedValue(undefined),
   ensureIndex: jest.fn().mockResolvedValue(undefined),
   refreshIndex: jest.fn().mockResolvedValue(undefined),

@@ -22,9 +22,9 @@ import {
   buildExternalPersonDoc,
   buildPersonDoc,
 } from '@/scripts/build-docs';
-import { OpenAIEmbeddings } from '@/src/rag/embeddings';
-import { bulkUpsert, ensureIndex, refreshIndex } from '@/src/rag/stores/es';
-import type { Lang } from '@/src/rag/types';
+import { OpenAIEmbeddings } from '@/rag/embeddings';
+import { bulkUpsert, ensureIndex, refreshIndex } from '@/rag/stores/es';
+import type { Lang } from '@/rag/types';
 import 'dotenv/config';
 import { promises as fs } from 'fs';
 import { MongoClient } from 'mongodb';

@@ -7,7 +7,7 @@
  * @module person-section-builder
  */
 
-import type { Person } from '../../../../app/types/person';
+import type { Person } from '../../../app/types/person';
 import type { PersonSections, ProcessingResult } from '../../types';
 
 /**

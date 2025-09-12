@@ -1,13 +1,13 @@
 import { POST } from '@/app/api/[lang]/rag/answer/route';
 import { NextRequest } from 'next/server';
 
-jest.mock('@/src/rag', () => ({
+jest.mock('@/rag', () => ({
   answerRag: jest.fn(),
 }));
 
 jest.mock('dotenv/config', () => ({}));
 
-import { answerRag } from '@/src/rag';
+import { answerRag } from '@/rag';
 
 const mockAnswerRag = answerRag as jest.MockedFunction<typeof answerRag>;
 

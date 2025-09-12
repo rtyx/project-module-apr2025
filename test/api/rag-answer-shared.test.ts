@@ -8,17 +8,17 @@ import {
 } from '@/app/api/[lang]/rag/answer/shared';
 import { NextRequest } from 'next/server';
 
-jest.mock('@/src/llm/client', () => ({
+jest.mock('@/llm/client', () => ({
   chatComplete: jest.fn(),
 }));
 
-jest.mock('@/src/rag/stores/es', () => ({
+jest.mock('@/rag/stores/es', () => ({
   ES_INDEX: 'test-index',
   esClient: jest.fn(),
 }));
 
-import { chatComplete } from '@/src/llm/client';
-import { esClient } from '@/src/rag/stores/es';
+import { chatComplete } from '@/llm/client';
+import { esClient } from '@/rag/stores/es';
 
 const mockChatComplete = chatComplete as jest.MockedFunction<any>;
 const mockEsClient = esClient as jest.MockedFunction<any>;

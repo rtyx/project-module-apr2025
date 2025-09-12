@@ -1,11 +1,11 @@
 import { POST } from '@/app/api/[lang]/rag/query/route';
-import { OpenAIEmbeddings } from '@/src/rag/embeddings';
-import { knnSearch, lexicalSearch, rrfMerge } from '@/src/rag/stores/es';
+import { OpenAIEmbeddings } from '@/rag/embeddings';
+import { knnSearch, lexicalSearch, rrfMerge } from '@/rag/stores/es';
 import { NextRequest } from 'next/server';
 
 // Mock the RAG dependencies
-jest.mock('@/src/rag/embeddings');
-jest.mock('@/src/rag/stores/es', () => ({
+jest.mock('@/rag/embeddings');
+jest.mock('@/rag/stores/es', () => ({
   knnSearch: jest.fn(),
   lexicalSearch: jest.fn(),
   rrfMerge: jest.fn(),

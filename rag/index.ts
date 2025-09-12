@@ -1,7 +1,7 @@
 import 'dotenv/config';
 
 import { ragLogger } from '@/app/lib/logger';
-import { hybridSearch } from '@/src/rag/stores/es';
+import { hybridSearch } from '@/rag/stores/es';
 
 import { selectContext } from './synthesize/select';
 import type { Lang } from './types';

@@ -19,14 +19,14 @@
 import { ragLogger } from '@/app/lib/logger';
 import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
 import { transformPerson } from '@/app/lib/mappers/person-mapper';
-import type { ChunkDoc, Lang } from '../src/rag/types';
+import type { ChunkDoc, Lang } from '@/rag/types';
 
 // Import the specialized document builders
-import { optimizeChunks } from '../src/data/transform/builders';
-import { buildArtworkDocument } from '../src/data/transform/builders/artwork-document';
-import { buildExternalPersonChunks } from '../src/data/transform/builders/external-document';
-import { buildPersonDocument } from '../src/data/transform/builders/person-document';
-import type { InternalChunkDoc } from '../src/data/types';
+import { optimizeChunks } from '@/data/transform/builders';
+import { buildArtworkDocument } from '@/data/transform/builders/artwork-document';
+import { buildExternalPersonChunks } from '@/data/transform/builders/external-document';
+import { buildPersonDocument } from '@/data/transform/builders/person-document';
+import type { InternalChunkDoc } from '@/data/types';
 
 // ============================================================================
 // Utility Functions

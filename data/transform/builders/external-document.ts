@@ -3,7 +3,7 @@
  */
 
 import { scriptLogger } from '@/app/lib/logger';
-import type { Lang } from '@/src/rag/types';
+import type { Lang } from '@/rag/types';
 import { CheerioWebBaseLoader } from '@langchain/community/document_loaders/web/cheerio';
 import { HtmlToTextTransformer } from '@langchain/community/document_transformers/html_to_text';
 import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';

@@ -11,7 +11,7 @@
 import { Document } from 'langchain/document';
 import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
 import type { Lang, InternalChunkDoc } from '../../types';
-import type { Person } from '../../../../app/types/person';
+import type { Person } from '../../../app/types/person';
 import { DOC_BUILD_CONFIG, SECTION_BOOST_CONFIG } from '../../config';
 import { buildPersonSections } from './person-section';
 import { personLogger } from '@/app/lib/logger';

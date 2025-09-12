@@ -3,8 +3,8 @@
  * Tests actual network requests to validate the external document builder
  */
 import dotenv from 'dotenv';
-import { buildExternalPersonChunks } from '../../src/data/transform/builders/external-document';
-import type { Lang } from '../../src/rag/types';
+import { buildExternalPersonChunks } from '@/data/transform/builders/external-document';
+import type { Lang } from '@/rag/types';
 
 // Load environment variables for integration tests
 dotenv.config();

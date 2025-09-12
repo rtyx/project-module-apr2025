@@ -1,6 +1,6 @@
-import { chatComplete } from '@/src/llm/client';
-import { ES_INDEX, esClient } from '@/src/rag/stores/es';
-import type { Lang } from '@/src/rag/types';
+import { chatComplete } from '@/llm/client';
+import { ES_INDEX, esClient } from '@/rag/stores/es';
+import type { Lang } from '@/rag/types';
 import { NextRequest } from 'next/server';
 
 export type QueryCategory =

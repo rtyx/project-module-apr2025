@@ -1,5 +1,5 @@
-import { answerRag } from '@/src/rag';
-import type { Lang } from '@/src/rag/types';
+import { answerRag } from '@/rag';
+import type { Lang } from '@/rag/types';
 import 'dotenv/config';
 import { NextRequest } from 'next/server';
 

@@ -4,8 +4,8 @@
 import {
   buildExternalPersonChunks,
   normalizeUrl,
-} from '../../../../src/data/transform/builders/external-document';
-import type { Lang } from '../../../../src/rag/types';
+} from '@/data/transform/builders/external-document';
+import type { Lang } from '@/rag/types';
 
 // Mock the dependencies that cause Jest issues
 jest.mock('@langchain/community/document_loaders/web/cheerio', () => {

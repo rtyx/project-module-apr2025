@@ -17,7 +17,7 @@ jest.mock('@/mongodb/config', () => ({
   getCollection: jest.fn(),
 }));
 
-jest.mock('@/src/rag', () => ({
+jest.mock('@/rag', () => ({
   answerRag: jest.fn(),
   rewriteQuery: jest.fn(),
 }));
@@ -36,7 +36,7 @@ jest.mock('@/app/lib/mappers/person-mapper', () => ({
 }));
 
 import { getCollection } from '@/mongodb/config';
-import { answerRag, rewriteQuery } from '@/src/rag';
+import { answerRag, rewriteQuery } from '@/rag';
 import {
   classifyQuery,
   handleNonRAGQuery,
