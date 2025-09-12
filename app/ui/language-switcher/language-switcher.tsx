@@ -4,17 +4,25 @@ import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { localeFlags, localeNames } from '@/app/i18n/settings';
 import { ActionIcon, Group, Menu, Text } from '@mantine/core';
 import { IconLanguage } from '@tabler/icons-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import styles from './language-switcher.module.css';
 
 export function LanguageSwitcher() {
   const { locale, otherLocales, changeLocale } = useTranslations();
   const [opened, setOpened] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  // Avoid SSR/client hydration ID mismatch by rendering only after mount
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleLocaleChange = (newLocale: string) => {
     changeLocale(newLocale as any);
     setOpened(false);
   };
+
+  if (!mounted) return null;
 
   return (
     <Menu
