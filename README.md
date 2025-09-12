@@ -4,23 +4,36 @@ Online collection platform for Kunsthaus Zürich's digitized collection. Gazing 
 
 ## Features
 
-- Fast, searchable interface for artwork metadata
-- Tools for curators and staff to explore, validate, and manage the collection
-- Integration with Zetcom's API for data access
+- **AI-Powered Search**: RAG system with GPT-4o-mini and semantic search
+- **Multilingual Support**: German and English interfaces and content
+- **Museum Collection Browser**: Fast, searchable interface for artwork metadata
+- **Hybrid Search**: Combines vector embeddings with traditional text search
+- **Intelligent Chat**: Context-aware conversations about artworks and artists
+- **Integration with Zetcom**: Museum collection management system API
+- **Real-time Data**: MongoDB with Elasticsearch indexing
+- **External Sources**: Wikipedia and cultural heritage authority files (GND, ULAN)
 
 ## Tech Stack
 
-- Node.js
-- Next.js
-- Mantine UI
+- Node.js 24+
+- Next.js 15.5+
+- React 19+
+- Mantine UI 8.2+
+- TypeScript 5.7
+- MongoDB with Docker
+- Elasticsearch for search
+- OpenAI API (GPT-4o-mini, text-embedding-3-small)
+- TanStack React Query
 - Zetcom API integration
 
 ## Getting Started
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18+ recommended)
-- [pnpm](https://pnpm.io/) (recommended package manager)
+- [Node.js](https://nodejs.org/) (v20+ recommended, v24+ preferred)
+- [pnpm](https://pnpm.io/) (required package manager)
+- [Docker](https://docker.com/) (for MongoDB)
+- [Elasticsearch](https://www.elastic.co/) (for RAG search)
 
 ### Installation
 
@@ -68,6 +81,16 @@ Online collection platform for Kunsthaus Zürich's digitized collection. Gazing 
 
 - `RAG_DEBUG=1` - Enable debug logging for retrieval diagnostics in server logs
 
+### RAG System
+
+The project includes a sophisticated Retrieval-Augmented Generation (RAG) system for intelligent conversations about the museum collection:
+
+- **Hybrid Search**: Combines semantic vector search with keyword matching
+- **Context-Aware Responses**: Adapts answers based on current artwork/person being viewed
+- **Source Attribution**: All responses include numbered citations to original sources
+- **Multilingual Processing**: Handles German and English content seamlessly
+- **External Integration**: Incorporates Wikipedia and authority file data
+
 ### RAG Reindexing
 
 After changing build-doc types, mappings, or chunk structure, reindex the RAG data:
@@ -106,18 +129,21 @@ curl -s http://localhost:3000/api/rag/answer/artwork/2114 \
 
 ## Project Structure
 
-- `app/` — Next.js application files
-- `app/api/` — API routes (to be updated for Zetcom integration)
-- `app/ui/` — UI components
-- `app/lib/` — Utility functions and types
-- `mongodb/` — MongoDB configuration, scripts, and initialization
-  - `mongodb/config/` — MongoDB client and configuration
-  - `mongodb/scripts/` — Database management and seeding scripts
-  - `mongodb/init/` — Database initialization scripts
+- **`app/`** — Next.js 15+ App Router application with internationalization
+- **`ingest/`** — Data ingestion tools for MongoDB and Zetcom API integration
+- **`llm/`** — OpenAI API client for chat completions
+- **`prompts/`** — RAG prompt engineering and context formatting utilities
+- **`public/`** — Static assets (logos, images, social media assets)
+- **`rag/`** — Complete RAG system with hybrid search and conversation management
+- **`scripts/`** — Utility scripts for document building, indexing, and database management
+- **`transform/`** — Data transformation pipeline for searchable document chunks
+- **`types/`** — Global TypeScript type declarations
+
+Each directory contains a detailed README.md explaining its contents and functionality.
 
 ## MongoDB Setup
 
-The project includes a complete MongoDB setup with Docker. See [mongodb/README.md](ingest/mongodb/README.mdADME.md) for detailed documentation.
+The project includes a complete MongoDB setup with Docker. See [ingest/README.md](ingest/README.md) for detailed documentation.
 
 ### Quick MongoDB Commands
 
