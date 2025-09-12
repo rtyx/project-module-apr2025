@@ -1,9 +1,10 @@
 import { Box } from '@mantine/core';
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { ArtworkCardArtwork } from './artwork-card';
 import { ArtworkMasonry } from './artwork-masonry';
 import { ArtworkTable } from './artwork-table';
 import { IIIFViewerProvider } from './iiif-viewer-provider';
+import { useIntersectionLoadMore } from '../shared/use-intersection-load-more';
 
 interface ArtworkInfiniteListProps {
   artworks: ArtworkCardArtwork[];
@@ -20,29 +21,10 @@ export function ArtworkInfiniteList({
   isFetchingNextPage,
   onLoadMore,
 }: ArtworkInfiniteListProps) {
-  const sentinelRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!hasNextPage || isFetchingNextPage) return;
-
-    const observer = new IntersectionObserver(
-      entries => {
-        if (entries[0].isIntersecting) {
-          onLoadMore();
-        }
-      },
-      {
-        rootMargin: '1000px', // Very large buffer to start loading early
-        threshold: 0.1,
-      }
-    );
-
-    if (sentinelRef.current) {
-      observer.observe(sentinelRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [hasNextPage, isFetchingNextPage, onLoadMore]);
+  const { sentinelRef } = useIntersectionLoadMore({
+    enabled: hasNextPage && !isFetchingNextPage,
+    onIntersect: onLoadMore,
+  });
 
   return (
     <IIIFViewerProvider>

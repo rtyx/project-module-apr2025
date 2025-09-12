@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import { PersonsTable } from './table';
 import { PersonsGrid } from './persons-grid';
 import type { Person } from '@/app/types/person';
+import { useIntersectionLoadMore } from '../shared/use-intersection-load-more';
 
 interface PersonsInfiniteListProps {
   persons: Person[];
@@ -21,29 +22,10 @@ export function PersonsInfiniteList({
   isFetchingNextPage,
   onLoadMore,
 }: PersonsInfiniteListProps) {
-  const sentinelRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!hasNextPage || isFetchingNextPage) return;
-
-    const observer = new IntersectionObserver(
-      entries => {
-        if (entries[0].isIntersecting) {
-          onLoadMore();
-        }
-      },
-      {
-        rootMargin: '1000px', // Very large buffer to start loading early
-        threshold: 0.1,
-      }
-    );
-
-    if (sentinelRef.current) {
-      observer.observe(sentinelRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [hasNextPage, isFetchingNextPage, onLoadMore]);
+  const { sentinelRef } = useIntersectionLoadMore({
+    enabled: hasNextPage && !isFetchingNextPage,
+    onIntersect: onLoadMore,
+  });
 
   return (
     <div>
