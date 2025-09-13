@@ -127,6 +127,30 @@ curl -s http://localhost:3000/api/rag/answer/artwork/2114 \
    - **MongoDB**: http://localhost:27017
    - **Mongo Express**: http://localhost:8081 (admin/password123)
 
+### Docker (App + Services)
+
+The repository includes a production-ready Docker setup for the Next.js app along with MongoDB and Elasticsearch.
+
+Build and run the full stack:
+
+```bash
+docker compose up --build -d
+```
+
+Environment is passed via `docker-compose.yml`. To override, create a `.env` file and reference variables there, or edit the `web` service `environment` block. For local dev, keep using `pnpm dev`.
+
+Useful endpoints:
+
+- App: http://localhost:3000
+- Mongo Express: http://localhost:8081
+- Elasticsearch: http://localhost:9200
+
+Rebuild after changes:
+
+```bash
+docker compose build web && docker compose up -d web
+```
+
 ## Project Structure
 
 - **`app/`** — Next.js 15+ App Router application with internationalization
