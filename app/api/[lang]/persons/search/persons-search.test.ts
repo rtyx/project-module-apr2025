@@ -367,6 +367,7 @@ describe('/api/[lang]/persons/search/route', () => {
       // Verify projection includes only necessary fields
       expect(mockCollection.find).toHaveBeenCalledWith(expect.any(Object), {
         projection: {
+          _id: 0,
           Id: 1,
           PerPersonTxt_de: 1,
           PerPersonTxt_en: 1,
