@@ -3,6 +3,8 @@ import { getNestedTranslation, getTranslations } from '../../i18n/utils';
 import type { Locale } from '../../i18n/settings';
 import type { Metadata } from 'next';
 
+export const dynamic = 'force-dynamic';
+
 type Props = {
   params: Promise<{ lang: string }>;
 };

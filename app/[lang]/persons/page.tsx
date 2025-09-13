@@ -1,5 +1,7 @@
 'use client';
 
+export const dynamic = 'force-dynamic';
+
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { usePageTitle } from '@/app/lib/hooks/use-page-title';
 import { SearchChip } from '@/app/ui/artworks/search-chip';

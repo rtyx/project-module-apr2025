@@ -4,6 +4,8 @@ import { getNestedTranslation, getTranslations } from '../i18n/utils';
 import { HomePage } from '../ui/homepage';
 import type { Metadata } from 'next';
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({
   params,
 }: {

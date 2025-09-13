@@ -7,6 +7,8 @@ import { defaultLocale, Locale, locales } from '../i18n/settings';
 import { AppShellWrapper } from '../ui/app-shell-wrapper';
 import { LocaleProvider } from './locale-provider';
 
+export const dynamic = 'force-dynamic';
+
 export async function generateStaticParams() {
   return locales.map(locale => ({ lang: locale }));
 }

@@ -1,5 +1,7 @@
 'use client';
 
+export const dynamic = 'force-dynamic';
+
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { useFavorites } from '@/app/lib/hooks/use-favorites';
 import { usePageTitle } from '@/app/lib/hooks/use-page-title';
