@@ -100,3 +100,4 @@ pnpm-lock.yaml
 
 # Test fixtures
 __tests__/fixtures/
+ingest/mongodb/init/
