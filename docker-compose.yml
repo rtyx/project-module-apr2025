@@ -91,6 +91,12 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY}
       LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
       EMBED_MODEL: ${EMBED_MODEL:-text-embedding-3-small}
+      # Zetcom configuration
+      ZETCOM_HOST: ${ZETCOM_HOST}
+      ZETCOM_USERNAME: ${ZETCOM_USERNAME}
+      ZETCOM_PASSWORD: ${ZETCOM_PASSWORD}
+      ZETCOM_APPLICATION: ${ZETCOM_APPLICATION}
+      NEXT_PUBLIC_ZETCOM_HOST: ${NEXT_PUBLIC_ZETCOM_HOST}
     depends_on:
       - mongodb
       - elasticsearch
