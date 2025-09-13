@@ -75,6 +75,26 @@ services:
       timeout: 10s
       retries: 5
 
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gazing-head-web
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    environment:
+      NEXTAUTH_URL: 'http://localhost:3000'
+      MONGODB_URI: 'mongodb://admin:password123@mongodb:27017/gazing_head?authSource=admin'
+      ES_URL: 'http://elasticsearch:9200'
+      NODE_ENV: 'production'
+      # OPENAI_API_KEY: ''
+    depends_on:
+      - mongodb
+      - elasticsearch
+    networks:
+      - gazing-head-network
+
 volumes:
   mongodb_data:
     driver: local
