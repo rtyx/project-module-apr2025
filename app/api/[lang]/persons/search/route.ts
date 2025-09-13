@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
     const q = searchParams.get('q') || '';
     const limit = parseInt(searchParams.get('limit') || '20');
 
-    const collection = await getCollection('persons');
+    const collection = await getCollection<RawPersonData>('persons');
 
     // Build MongoDB query
     let query: any = {};
@@ -30,6 +30,7 @@ export async function GET(request: NextRequest) {
     const persons = await collection
       .find(query, {
         projection: {
+          _id: 0,
           Id: 1,
           PerPersonTxt_de: 1,
           PerPersonTxt_en: 1,
@@ -47,7 +48,7 @@ export async function GET(request: NextRequest) {
       .toArray();
 
     // Transform MongoDB persons to lightweight format for autocomplete
-    const transformedPersons = persons.map((person: RawPersonData) => {
+    const transformedPersons = persons.map(person => {
       // Create display name
       let displayName = '';
       if (person.PerFirstNameTxt && person.PerLastNameTxt) {
