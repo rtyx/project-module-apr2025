@@ -27,10 +27,8 @@ global.console = {
 
 global.fetch = jest.fn();
 global.Buffer = Buffer;
-global.setInterval = jest.fn();
-global.clearInterval = jest.fn();
-global.setTimeout = jest.fn();
-global.clearTimeout = jest.fn();
+// Do not mock Node timers; some libraries (e.g., Elasticsearch client)
+// rely on timer handles supporting .unref().
 
 // Mock Next.js router
 jest.mock('next/navigation', () => ({

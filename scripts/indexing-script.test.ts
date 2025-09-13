@@ -21,14 +21,7 @@ jest.mock('mongodb', () => ({
   })),
 }));
 
-// Mock Elasticsearch
-jest.mock('@elastic/elasticsearch', () => ({
-  Client: jest.fn().mockImplementation(() => ({
-    ping: jest.fn().mockResolvedValue({}),
-    index: jest.fn().mockResolvedValue({}),
-    bulk: jest.fn().mockResolvedValue({ errors: false, items: [] }),
-  })),
-}));
+// Use real Elasticsearch client for integration checks; availability is probed in beforeAll
 
 // Mock the build-docs functions to avoid external dependencies
 jest.mock('./build-docs', () => ({
@@ -55,6 +48,11 @@ describe('Indexing Script Tests', () => {
   let mongoClient: MongoClient;
   let esClient: Client;
   let db: any;
+
+  // Normalize ES client responses across versions (handle both with/without body)
+  function body<T = any>(res: any): T {
+    return res && res.body ? (res.body as T) : (res as T);
+  }
 
   beforeAll(async () => {
     // Skip tests if MongoDB is not available
@@ -84,6 +82,7 @@ describe('Indexing Script Tests', () => {
       console.log(
         'Elasticsearch not available for testing, skipping integration tests'
       );
+      console.error('ES ping error:', (error as Error)?.message);
       return;
     }
   });
@@ -129,7 +128,7 @@ describe('Indexing Script Tests', () => {
       expect(testPersons.length).toBeGreaterThan(0);
 
       // Verify we found the expected artists
-      const foundIds = testPersons.map(p => p.Id);
+      const foundIds = testPersons.map((p: any) => p.Id);
       expect(foundIds).toContain(942); // Giacometti
       expect(foundIds).toContain(1492); // Picasso
     });
@@ -158,7 +157,7 @@ describe('Indexing Script Tests', () => {
           },
         });
 
-        const buckets = response.body.aggregations?.langs?.buckets || [];
+        const buckets = body(response).aggregations?.langs?.buckets || [];
         const languages = buckets.map((b: any) => b.key);
 
         // Should have both English and German
@@ -167,6 +166,7 @@ describe('Indexing Script Tests', () => {
       } catch (error) {
         // Index might not exist, that's okay for this test
         console.log('Elasticsearch index not available for testing');
+        console.error('ES search error:', (error as Error)?.message);
         // Skip this test if Elasticsearch is not available
         return;
       }
@@ -203,11 +203,12 @@ describe('Indexing Script Tests', () => {
         });
 
         // Should have artwork documents in both languages
-        expect(enArtworkCount.body.count).toBeGreaterThan(0);
-        expect(deArtworkCount.body.count).toBeGreaterThan(0);
+        expect(body(enArtworkCount).count).toBeGreaterThan(0);
+        expect(body(deArtworkCount).count).toBeGreaterThan(0);
       } catch (error) {
         // Index might not exist, that's okay for this test
         console.log('Elasticsearch index not available for testing');
+        console.error('ES count error:', (error as Error)?.message);
         // Skip this test if Elasticsearch is not available
         return;
       }
@@ -249,22 +250,23 @@ describe('Indexing Script Tests', () => {
         });
 
         if (
-          enArtwork.body.hits.hits.length > 0 &&
-          deArtwork.body.hits.hits.length > 0
+          body(enArtwork).hits.hits.length > 0 &&
+          body(deArtwork).hits.hits.length > 0
         ) {
-          const enContent = enArtwork.body.hits.hits[0]._source.chunk;
-          const deContent = deArtwork.body.hits.hits[0]._source.chunk;
+          const enContent = body(enArtwork).hits.hits[0]._source.chunk;
+          const deContent = body(deArtwork).hits.hits[0]._source.chunk;
 
           // Content should be different
           expect(enContent).not.toBe(deContent);
 
           // Verify language indicators
-          expect(enArtwork.body.hits.hits[0]._source.lang).toBe('en');
-          expect(deArtwork.body.hits.hits[0]._source.lang).toBe('de');
+          expect(body(enArtwork).hits.hits[0]._source.lang).toBe('en');
+          expect(body(deArtwork).hits.hits[0]._source.lang).toBe('de');
         }
       } catch (error) {
         // Index might not exist, that's okay for this test
         console.log('Elasticsearch index not available for testing');
+        console.error('ES search error:', (error as Error)?.message);
         // Skip this test if Elasticsearch is not available
         return;
       }
@@ -288,8 +290,8 @@ describe('Indexing Script Tests', () => {
           },
         });
 
-        if (response.body.hits.hits.length > 0) {
-          const doc = response.body.hits.hits[0]._source;
+        if (body(response).hits.hits.length > 0) {
+          const doc = body(response).hits.hits[0]._source;
 
           // Check required fields
           expect(doc).toHaveProperty('id');
@@ -317,6 +319,7 @@ describe('Indexing Script Tests', () => {
       } catch (error) {
         // Index might not exist, that's okay for this test
         console.log('Elasticsearch index not available for testing');
+        console.error('ES search error:', (error as Error)?.message);
         // Skip this test if Elasticsearch is not available
         return;
       }
@@ -357,15 +360,15 @@ describe('Indexing Script Tests', () => {
         });
 
         // Should find documents in both languages
-        expect(enSearch.body.hits.total.value).toBeGreaterThan(0);
-        expect(deSearch.body.hits.total.value).toBeGreaterThan(0);
+        expect(body(enSearch).hits.total.value).toBeGreaterThan(0);
+        expect(body(deSearch).hits.total.value).toBeGreaterThan(0);
 
         // All results should be in the correct language
-        enSearch.body.hits.hits.forEach((hit: any) => {
+        body(enSearch).hits.hits.forEach((hit: any) => {
           expect(hit._source.lang).toBe('en');
         });
 
-        deSearch.body.hits.hits.forEach((hit: any) => {
+        body(deSearch).hits.hits.forEach((hit: any) => {
           expect(hit._source.lang).toBe('de');
         });
       } catch (error) {
@@ -409,15 +412,15 @@ describe('Indexing Script Tests', () => {
         });
 
         // Should find both artwork and person documents
-        expect(artworkSearch.body.hits.total.value).toBeGreaterThan(0);
-        expect(personSearch.body.hits.total.value).toBeGreaterThan(0);
+        expect(body(artworkSearch).hits.total.value).toBeGreaterThan(0);
+        expect(body(personSearch).hits.total.value).toBeGreaterThan(0);
 
         // All results should be of the correct type
-        artworkSearch.body.hits.hits.forEach((hit: any) => {
+        body(artworkSearch).hits.hits.forEach((hit: any) => {
           expect(hit._source.type).toBe('artwork');
         });
 
-        personSearch.body.hits.hits.forEach((hit: any) => {
+        body(personSearch).hits.hits.forEach((hit: any) => {
           expect(hit._source.type).toBe('person');
         });
       } catch (error) {
