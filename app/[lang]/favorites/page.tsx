@@ -3,7 +3,7 @@ import { getNestedTranslation, getTranslations } from '../../i18n/utils';
 import type { Locale } from '../../i18n/settings';
 import type { Metadata } from 'next';
 
-export const dynamic = 'force-dynamic';
+import { Suspense } from 'react';
 
 type Props = {
   params: Promise<{ lang: string }>;
@@ -38,8 +38,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function FavoritesPage() {
   return (
-    <Container>
-      <Text>Favorites page - Zetcom API integration coming soon</Text>
-    </Container>
+    <Suspense
+      fallback={
+        <Container>
+          <Text>Loading…</Text>
+        </Container>
+      }
+    >
+      <Container>
+        <Text>Favorites page - Zetcom API integration coming soon</Text>
+      </Container>
+    </Suspense>
   );
 }

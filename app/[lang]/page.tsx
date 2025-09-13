@@ -3,8 +3,7 @@ import { defaultLocale, type Locale } from '../i18n/settings';
 import { getNestedTranslation, getTranslations } from '../i18n/utils';
 import { HomePage } from '../ui/homepage';
 import type { Metadata } from 'next';
-
-export const dynamic = 'force-dynamic';
+import { Suspense } from 'react';
 
 export async function generateMetadata({
   params,
@@ -44,5 +43,9 @@ export default async function LocalePage({
     redirect(`/${defaultLocale}`);
   }
 
-  return <HomePage />;
+  return (
+    <Suspense fallback={null}>
+      <HomePage />
+    </Suspense>
+  );
 }

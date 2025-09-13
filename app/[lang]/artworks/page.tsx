@@ -1,6 +1,6 @@
 'use client';
 
-export const dynamic = 'force-dynamic';
+import { Suspense } from 'react';
 
 import { ArtworkInfiniteList } from '@/app/ui/artworks/artwork-infinite-list';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
@@ -69,101 +69,103 @@ export default function Page() {
   };
 
   return (
-    <Box>
-      {/* Sticky Header with Search Chip, Filters, and View Selector */}
-      <Box
-        style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 100,
-          padding: '8px 8px',
-        }}
-      >
-        <Group justify="space-between">
-          <Box>
-            <Group gap="xs">
-              {search && (
-                <SearchChip
-                  searchTerm={search}
-                  resultCount={total}
-                  onClear={() => setSearch('')}
+    <Suspense fallback={<ArtworkMasonrySkeleton />}>
+      <Box>
+        {/* Sticky Header with Search Chip, Filters, and View Selector */}
+        <Box
+          style={{
+            position: 'sticky',
+            top: 0,
+            zIndex: 100,
+            padding: '8px 8px',
+          }}
+        >
+          <Group justify="space-between">
+            <Box>
+              <Group gap="xs">
+                {search && (
+                  <SearchChip
+                    searchTerm={search}
+                    resultCount={total}
+                    onClear={() => setSearch('')}
+                  />
+                )}
+                <YearChip
+                  fromYear={fromYear}
+                  toYear={toYear}
+                  onClear={() => {
+                    setFromYear(null);
+                    setToYear(null);
+                  }}
                 />
-              )}
-              <YearChip
+                <PersonChip personId={person} onClear={() => setArtist(null)} />
+                <CategoriesChip
+                  categories={categories}
+                  onClear={() => setCategories([])}
+                />
+                <KeywordsChip
+                  keywords={keywords}
+                  onClear={() => setKeywords([])}
+                />
+                <ArtisticMovementsChip
+                  artisticMovements={artisticMovements}
+                  onClear={() => setArtisticMovements([])}
+                />
+                <ProvenanceStatusesChip
+                  provenanceStatuses={provenanceStatuses}
+                  onClear={() => setProvenanceStatuses([])}
+                />
+              </Group>
+            </Box>
+            <Group>
+              <FiltersModal
                 fromYear={fromYear}
                 toYear={toYear}
-                onClear={() => {
-                  setFromYear(null);
-                  setToYear(null);
-                }}
-              />
-              <PersonChip personId={person} onClear={() => setArtist(null)} />
-              <CategoriesChip
+                onYearRangeChange={handleYearRangeChange}
+                person={person}
+                onArtistChange={setArtist}
                 categories={categories}
-                onClear={() => setCategories([])}
-              />
-              <KeywordsChip
+                onCategoriesChange={setCategories}
                 keywords={keywords}
-                onClear={() => setKeywords([])}
-              />
-              <ArtisticMovementsChip
+                onKeywordsChange={setKeywords}
                 artisticMovements={artisticMovements}
-                onClear={() => setArtisticMovements([])}
-              />
-              <ProvenanceStatusesChip
+                onArtisticMovementsChange={setArtisticMovements}
                 provenanceStatuses={provenanceStatuses}
-                onClear={() => setProvenanceStatuses([])}
+                onProvenanceStatusesChange={setProvenanceStatuses}
+              />
+              <ViewSelector
+                value={viewType}
+                onChange={value => setViewType(value)}
               />
             </Group>
-          </Box>
-          <Group>
-            <FiltersModal
-              fromYear={fromYear}
-              toYear={toYear}
-              onYearRangeChange={handleYearRangeChange}
-              person={person}
-              onArtistChange={setArtist}
-              categories={categories}
-              onCategoriesChange={setCategories}
-              keywords={keywords}
-              onKeywordsChange={setKeywords}
-              artisticMovements={artisticMovements}
-              onArtisticMovementsChange={setArtisticMovements}
-              provenanceStatuses={provenanceStatuses}
-              onProvenanceStatusesChange={setProvenanceStatuses}
-            />
-            <ViewSelector
-              value={viewType}
-              onChange={value => setViewType(value)}
-            />
           </Group>
-        </Group>
-      </Box>
+        </Box>
 
-      {(!artworks || artworks.length === 0) && !loading && (
-        <Center h={300}>
-          <Stack>
-            Keine Resultate gefunden
-            <Button onClick={handleFilterReset}>Filter zurücksetzen</Button>
-          </Stack>
-        </Center>
-      )}
-      {(!artworks || artworks.length === 0) &&
-        loading &&
-        (viewType === 'table' ? (
-          <ArtworkTableSkeleton></ArtworkTableSkeleton>
-        ) : (
-          <ArtworkMasonrySkeleton></ArtworkMasonrySkeleton>
-        ))}
-      {artworks && artworks.length > 0 && (
-        <ArtworkInfiniteList
-          artworks={artworks}
-          viewType={viewType || 'grid'}
-          hasNextPage={hasNextPage}
-          isFetchingNextPage={isFetchingNextPage}
-          onLoadMore={fetchNextPage}
-        />
-      )}
-    </Box>
+        {(!artworks || artworks.length === 0) && !loading && (
+          <Center h={300}>
+            <Stack>
+              Keine Resultate gefunden
+              <Button onClick={handleFilterReset}>Filter zurücksetzen</Button>
+            </Stack>
+          </Center>
+        )}
+        {(!artworks || artworks.length === 0) &&
+          loading &&
+          (viewType === 'table' ? (
+            <ArtworkTableSkeleton></ArtworkTableSkeleton>
+          ) : (
+            <ArtworkMasonrySkeleton></ArtworkMasonrySkeleton>
+          ))}
+        {artworks && artworks.length > 0 && (
+          <ArtworkInfiniteList
+            artworks={artworks}
+            viewType={viewType || 'grid'}
+            hasNextPage={hasNextPage}
+            isFetchingNextPage={isFetchingNextPage}
+            onLoadMore={fetchNextPage}
+          />
+        )}
+      </Box>
+    </Suspense>
   );
 }

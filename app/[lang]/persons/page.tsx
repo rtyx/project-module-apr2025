@@ -1,6 +1,6 @@
 'use client';
 
-export const dynamic = 'force-dynamic';
+import { Suspense } from 'react';
 
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { usePageTitle } from '@/app/lib/hooks/use-page-title';
@@ -41,68 +41,70 @@ export default function Page() {
   } = usePersonsInfiniteSearch();
 
   return (
-    <Box>
-      {/* Sticky Header with Search Chip and View Selector */}
-      <Box
-        style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 100,
-          padding: '8px 8px',
-        }}
-      >
-        <Group justify="space-between">
-          <Box>
-            <Group gap="xs">
-              {search && (
-                <SearchChip
-                  searchTerm={search}
-                  resultCount={total}
-                  onClear={() => setSearch('')}
-                />
-              )}
-            </Group>
-          </Box>
-          <Group>
-            <PersonsFiltersModal sort={sort} onSortChange={setSort} />
-            <ViewSelector
-              value={viewType}
-              onChange={value => setViewType(value)}
-            />
-          </Group>
-        </Group>
-      </Box>
-
+    <Suspense fallback={<PersonsMasonrySkeleton />}>
       <Box>
-        <Group justify="space-between" mb="xl">
-          <Box>{!search ? null : <Title>{total} Resultate</Title>}</Box>
-        </Group>
+        {/* Sticky Header with Search Chip and View Selector */}
+        <Box
+          style={{
+            position: 'sticky',
+            top: 0,
+            zIndex: 100,
+            padding: '8px 8px',
+          }}
+        >
+          <Group justify="space-between">
+            <Box>
+              <Group gap="xs">
+                {search && (
+                  <SearchChip
+                    searchTerm={search}
+                    resultCount={total}
+                    onClear={() => setSearch('')}
+                  />
+                )}
+              </Group>
+            </Box>
+            <Group>
+              <PersonsFiltersModal sort={sort} onSortChange={setSort} />
+              <ViewSelector
+                value={viewType}
+                onChange={value => setViewType(value)}
+              />
+            </Group>
+          </Group>
+        </Box>
+
+        <Box>
+          <Group justify="space-between" mb="xl">
+            <Box>{!search ? null : <Title>{total} Resultate</Title>}</Box>
+          </Group>
+        </Box>
+        <Space h={12} />
+        {(!persons || persons.length === 0) && !loading && (
+          <Center h={300}>
+            <Stack>
+              Keine Resultate gefunden
+              <Button onClick={handleFilterReset}>Filter zurücksetzen</Button>
+            </Stack>
+          </Center>
+        )}
+        {(!persons || persons.length === 0) &&
+          loading &&
+          (viewType === 'table' ? (
+            <PersonsTableSkeleton></PersonsTableSkeleton>
+          ) : (
+            <PersonsMasonrySkeleton></PersonsMasonrySkeleton>
+          ))}
+        {persons && persons.length > 0 && (
+          <PersonsInfiniteList
+            persons={persons}
+            viewType={viewType || 'table'}
+            hasNextPage={hasNextPage}
+            isFetchingNextPage={isFetchingNextPage}
+            onLoadMore={fetchNextPage}
+          />
+        )}
       </Box>
-      <Space h={12} />
-      {(!persons || persons.length === 0) && !loading && (
-        <Center h={300}>
-          <Stack>
-            Keine Resultate gefunden
-            <Button onClick={handleFilterReset}>Filter zurücksetzen</Button>
-          </Stack>
-        </Center>
-      )}
-      {(!persons || persons.length === 0) &&
-        loading &&
-        (viewType === 'table' ? (
-          <PersonsTableSkeleton></PersonsTableSkeleton>
-        ) : (
-          <PersonsMasonrySkeleton></PersonsMasonrySkeleton>
-        ))}
-      {persons && persons.length > 0 && (
-        <PersonsInfiniteList
-          persons={persons}
-          viewType={viewType || 'table'}
-          hasNextPage={hasNextPage}
-          isFetchingNextPage={isFetchingNextPage}
-          onLoadMore={fetchNextPage}
-        />
-      )}
-    </Box>
+    </Suspense>
   );
 }
