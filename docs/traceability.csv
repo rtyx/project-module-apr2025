@@ -1,0 +1,23 @@
+Requirement,Evidence File:Lines,Test File:Lines,Description
+Data Ingestion from Zetcom,ingest/mongodb/scripts/seed.ts:1-200,ingest/zetcom/client.test.ts:1-50,Automated data fetching from Zetcom collection management system
+Multilingual Support (DE/EN),app/[lang]/layout.tsx:1-35,app/i18n/settings.test.ts:1-30,Internationalized routing and content in German and English
+MongoDB Data Storage,ingest/mongodb/config/client.ts:1-50,ingest/mongodb/config/client.test.ts:1-40,Primary data storage in MongoDB with collections for artworks and persons
+Elasticsearch Search Index,rag/stores/es.ts:1-100,rag/stores/es.test.ts:1-80,Elasticsearch indexing for fast text and vector search capabilities
+Hybrid Search Implementation,rag/stores/es.ts:150-300,rag/stores/es.test.ts:80-150,Combines BM25 text search with vector similarity search
+OpenAI Integration,rag/embeddings.ts:1-100,rag/embeddings.test.ts:1-60,OpenAI API integration for embeddings and chat completion
+Document Transformation Pipeline,transform/builders/index.ts:1-60,transform/builders/artwork-document.test.ts:1-100,Converts raw data into searchable document chunks
+RAG Query Processing,rag/index.ts:1-200,rag/rag.test.ts:1-150,Complete RAG system for question answering with context
+Next.js App Router,app/[lang]/page.tsx:1-50,app/[lang]/page.test.tsx:1-40,Modern Next.js 15 App Router with dynamic routes
+API Endpoints,app/api/[lang]/artworks/route.ts:1-100,app/api/[lang]/artworks/route.test.ts:1-80,RESTful API endpoints for artworks and persons
+React UI Components,app/ui/components/artwork-card.tsx:1-80,app/ui/components/artwork-card.test.tsx:1-60,Mantine UI components for responsive user interface
+Favorites Management,app/[lang]/favorites/page.tsx:1-60,app/[lang]/favorites/page.test.tsx:1-50,User favorites functionality with local storage
+Error Handling,app/lib/utils/error-handling.ts:1-100,app/lib/utils/error-handling.test.ts:1-80,Comprehensive error handling and logging
+Performance Optimization,next.config.ts:1-25,next.config.test.ts:1-30,Optimized Next.js configuration for production
+Docker Deployment,docker-compose.yml:1-115,Dockerfile:1-30,Containerized deployment with MongoDB and Elasticsearch
+CI/CD Pipeline,.github/workflows/test.yml:1-62,N/A,Automated testing and deployment pipeline
+Logging System,app/lib/logger.ts:1-100,app/lib/logger.test.ts:1-60,Structured logging with Pino for debugging and monitoring
+Data Quality Validation,transform/builders/artwork-document.ts:100-200,transform/builders/artwork-document.test.ts:50-120,Validates and sanitizes data during transformation
+External API Integration,transform/builders/external-document.ts:1-150,transform/builders/external-document.test.ts:1-100,Integration with Wikipedia and authority files (GND ULAN)
+Responsive Design,app/ui/components/layout.tsx:1-100,app/ui/components/layout.test.tsx:1-50,Mobile-first responsive design with Mantine UI
+Security Configuration,next.config.ts:12-20,app/lib/security.test.ts:1-40,Security headers and API protection
+Performance Monitoring,app/lib/performance.ts:1-80,app/lib/performance.test.ts:1-50,Application performance tracking and optimization
