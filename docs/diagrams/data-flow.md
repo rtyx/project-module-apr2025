@@ -25,7 +25,7 @@ flowchart TD
     %% Storage Layer
     subgraph "Data Storage"
         MongoDB[(🍃 MongoDB<br/>Authoritative data storage)]
-        ArtworkCollection[(🎨 Artwork Collection<br/>30k+ artworks)]
+        ArtworkCollection[(🎨 Artwork Collection<br/>4k+ artworks)]
         PersonCollection[(👥 Person Collection<br/>Artists & people)]
 
         Elasticsearch[(🔍 Elasticsearch<br/>Search & vector index)]
@@ -183,7 +183,7 @@ Data Changes → Background Processing → Index Updates → Cache Invalidation 
 
 ### Volume & Scale
 
-- **30,000+ artworks** in MongoDB collection
+- **4,000+ artworks** in MongoDB collection
 - **Hundreds of thousands** of searchable chunks in Elasticsearch
 - **1536-dimensional vectors** for semantic search
 - **Multiple languages** (German/English) with full localization
