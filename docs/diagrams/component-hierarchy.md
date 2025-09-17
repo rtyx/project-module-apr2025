@@ -11,7 +11,7 @@ graph TD
     Providers[🔧 Providers<br/>React Query, Mantine]
 
     %% Language Layout
-    LangLayout[🌐 Language Layout<br/>app/[lang]/layout.tsx]
+    LangLayout[🌐 Language Layout<br/>app/\[lang\]/layout.tsx]
     LocaleProvider[🗣️ Locale Provider<br/>i18n context]
 
     %% App Shell
@@ -22,12 +22,12 @@ graph TD
 
     %% Page Components
     subgraph "Page Components"
-        HomePage[🏡 Home Page<br/>app/[lang]/page.tsx]
-        ArtworksPage[🎨 Artworks Page<br/>app/[lang]/artworks/page.tsx]
-        ArtworkDetailPage[🖼️ Artwork Detail<br/>app/[lang]/artworks/[id]/page.tsx]
-        PersonsPage[👥 Persons Page<br/>app/[lang]/persons/page.tsx]
-        PersonDetailPage[👤 Person Detail<br/>app/[lang]/persons/[id]/page.tsx]
-        FavoritesPage[⭐ Favorites Page<br/>app/[lang]/favorites/page.tsx]
+        HomePage[🏡 Home Page<br/>app/\[lang\]/page.tsx]
+        ArtworksPage[🎨 Artworks Page<br/>app/\[lang\]/artworks/page.tsx]
+        ArtworkDetailPage[🖼️ Artwork Detail<br/>app/\[lang\]/artworks/\[id\]/page.tsx]
+        PersonsPage[👥 Persons Page<br/>app/\[lang\]/persons/page.tsx]
+        PersonDetailPage[👤 Person Detail<br/>app/\[lang\]/persons/\[id\]/page.tsx]
+        FavoritesPage[⭐ Favorites Page<br/>app/\[lang\]/favorites/page.tsx]
     end
 
     %% Homepage Components
