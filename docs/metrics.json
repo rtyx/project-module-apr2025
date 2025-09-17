@@ -1,0 +1,45 @@
+{
+  "codebase_metrics": {
+    "total_typescript_files": 208,
+    "total_test_files": 67,
+    "modules": {
+      "app": 89,
+      "ingest": 8,
+      "transform": 12,
+      "rag": 7,
+      "scripts": 7,
+      "types": 3,
+      "prompts": 4,
+      "llm": 2
+    },
+    "routes": {
+      "page_routes": 8,
+      "api_routes": 17,
+      "special_files": 13
+    },
+    "database": {
+      "mongodb_collections": 4,
+      "elasticsearch_indices": 1
+    },
+    "external_integrations": {
+      "zetcom_api": 1,
+      "openai_api": 1,
+      "wikipedia_api": 1,
+      "gnd_api": 1,
+      "ulan_api": 1
+    },
+    "test_coverage": {
+      "unit_tests": 45,
+      "integration_tests": 15,
+      "snapshot_tests": 7
+    },
+    "scripts": {
+      "data_ingestion": 3,
+      "indexing": 2,
+      "testing": 3,
+      "database_management": 8
+    }
+  },
+  "generated_at": "2025-09-15T12:00:00Z",
+  "repository": "project-module-apr2025-rtyx"
+}
