@@ -1,0 +1,73 @@
+graph TB
+    %% C4 Context Diagram - System Context Level
+
+    subgraph "External Systems"
+        ZETCOM[Zetcom Collection<br/>Management System]
+        OPENAI[OpenAI API<br/>GPT-4o-mini & Embeddings]
+        WIKI[Wikipedia<br/>External Knowledge]
+        GND[GND Authority Files<br/>Cultural Heritage]
+        ULAN[ULAN Authority Files<br/>Getty Vocabulary]
+    end
+
+    subgraph "Users"
+        VISITOR[Museum Visitor<br/>Browse & Search]
+        CURATOR[Museum Curator<br/>Collection Management]
+        RESEARCHER[Academic Researcher<br/>Deep Analysis]
+    end
+
+    subgraph "Gazing Head System"
+        WEB[Next.js Web Application<br/>React 19, Mantine UI]
+        API[API Layer<br/>REST Endpoints]
+        RAG[RAG System<br/>Hybrid Search & Generation]
+
+        subgraph "Data Layer"
+            MONGO[(MongoDB<br/>Source of Truth)]
+            ES[(Elasticsearch<br/>Search & Vectors)]
+        end
+
+        subgraph "Processing Layer"
+            INGEST[Data Ingestion<br/>Zetcom → MongoDB]
+            TRANSFORM[Document Transform<br/>Chunking & Enrichment]
+            INDEX[Vector Indexing<br/>OpenAI Embeddings]
+        end
+    end
+
+    %% User Interactions
+    VISITOR --> WEB
+    CURATOR --> WEB
+    RESEARCHER --> WEB
+
+    %% Web Application Flow
+    WEB --> API
+    API --> RAG
+    API --> MONGO
+
+    %% RAG System Flow
+    RAG --> ES
+    RAG --> OPENAI
+
+    %% Data Processing Flow
+    ZETCOM --> INGEST
+    INGEST --> MONGO
+    MONGO --> TRANSFORM
+    TRANSFORM --> INDEX
+    INDEX --> ES
+    INDEX --> OPENAI
+
+    %% External Knowledge Integration
+    WIKI --> TRANSFORM
+    GND --> TRANSFORM
+    ULAN --> TRANSFORM
+
+    %% Styling
+    classDef user fill:#e1f5fe
+    classDef external fill:#fff3e0
+    classDef system fill:#e8f5e8
+    classDef data fill:#f3e5f5
+    classDef process fill:#fce4ec
+
+    class VISITOR,CURATOR,RESEARCHER user
+    class ZETCOM,OPENAI,WIKI,GND,ULAN external
+    class WEB,API,RAG system
+    class MONGO,ES data
+    class INGEST,TRANSFORM,INDEX process

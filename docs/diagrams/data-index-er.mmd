@@ -1,0 +1,85 @@
+erDiagram
+    %% Data Model & Index Design
+
+    ARTWORKS {
+        ObjectId _id PK
+        string objectNumber UK "Inventory number"
+        string encodedId UK "Zetcom ID"
+        object titleMultipleRef "Multilingual titles"
+        object personRef "Artist references"
+        object personMultipleRef "Multiple artists"
+        object categoryRef "Category classification"
+        object materialRef "Materials used"
+        object dimensionsRef "Physical dimensions"
+        object dateRef "Creation dates"
+        object provenanceRef "Ownership history"
+        object literatureRef "Literature references"
+        object locationRef "Current location"
+        object exhibitionRef "Exhibition history"
+        object imageRef "Media references"
+        Date createdAt
+        Date updatedAt
+        string lang "Document language"
+    }
+
+    PERSONS {
+        ObjectId _id PK
+        string encodedId UK "Zetcom Person ID"
+        object nameRef "Name variations"
+        object addressRef "Address history"
+        object dateRef "Life dates"
+        object placeRef "Geographic locations"
+        object exhibitionRef "Exhibition participations"
+        object literatureRef "Literature mentions"
+        object personRef "Related persons"
+        Date createdAt
+        Date updatedAt
+        string lang "Document language"
+    }
+
+    CATEGORIES {
+        ObjectId _id PK
+        string name
+        object nameRef "Multilingual names"
+        string lang "Language variant"
+    }
+
+    MOVEMENTS {
+        ObjectId _id PK
+        string name
+        object nameRef "Multilingual names"
+        string lang "Language variant"
+    }
+
+    %% Elasticsearch Index Structure
+    ES_CHUNKS {
+        string id PK "Unique chunk identifier"
+        string type "artwork|person|external"
+        string sourceId "Source document ID"
+        string sourceType "mongodb|wikipedia|gnd|ulan"
+        string section "description|facts|provenance|etc"
+        text content "Searchable text content"
+        vector embedding "1536-dim OpenAI embedding"
+        string lang "en|de"
+        array entities "Extracted entity names"
+        number priority "Search ranking priority"
+        number boost "Relevance boost factor"
+        string sourceUrl "External source URL"
+        Date extractedAt "Processing timestamp"
+        Date indexedAt "Index timestamp"
+    }
+
+    %% Relationships
+    ARTWORKS ||--o{ PERSONS : "created_by"
+    ARTWORKS ||--|| CATEGORIES : "belongs_to"
+    ARTWORKS ||--o{ MOVEMENTS : "associated_with"
+    PERSONS ||--o{ ARTWORKS : "creates"
+
+    %% Index Relationships
+    ARTWORKS ||--o{ ES_CHUNKS : "generates_chunks"
+    PERSONS ||--o{ ES_CHUNKS : "generates_chunks"
+
+    %% External Data Flow
+    EXTERNAL_WIKIPEDIA ||--o{ ES_CHUNKS : "enriches"
+    EXTERNAL_GND ||--o{ ES_CHUNKS : "enriches"
+    EXTERNAL_ULAN ||--o{ ES_CHUNKS : "enriches"
