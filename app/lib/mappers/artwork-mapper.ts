@@ -1,4 +1,6 @@
-import * as _ from 'lodash';
+import get from 'lodash/get.js';
+import map from 'lodash/map.js';
+import sortBy from 'lodash/sortBy.js';
 import { Artwork, Vocab } from '../../types/artwork';
 import {
   createLangField,
@@ -63,7 +65,7 @@ export function transformArtwork(
  * Helper function to safely get nested values with proper typing
  */
 function safeGet<T>(obj: any, path: string, defaultValue?: T): T {
-  return _.get(obj, path, defaultValue);
+  return get(obj, path, defaultValue) as T;
 }
 
 /**
@@ -317,7 +319,7 @@ function transformReferenceStructures(raw: RawArtworkData, lang: Lang) {
         MAGIC_VALUES.MODULE_OBJECT_GROUP
       ),
       totalSizeLnu: safeGet(raw.ObjObjectGroupRef, FIELD_NAMES.TOTAL_SIZE, 0),
-      items: _.map(
+      items: map(
         safeGet(raw.ObjObjectGroupRef, FIELD_NAMES.ITEMS, []),
         (item: any) => ({
           referencedId: safeGet(item, FIELD_NAMES.REFERENCED_ID, 0),
@@ -352,9 +354,9 @@ function createModuleRef(moduleData: any, defaultModule: string) {
  * Transform multimedia items with proper typing
  */
 function transformMultimediaItems(items: RawMultimediaItem[] = [], lang: Lang) {
-  return _.map(items, item => ({
+  return map(items, item => ({
     referencedId: item.ReferencedId || 0,
-    thumbnails: _.map(item.Thumbnails || [], thumb => ({
+    thumbnails: map(item.Thumbnails || [], thumb => ({
       default: thumb.DefaultBoo || false,
       lastModified: thumb.__lastModified,
       sizes: {
@@ -384,7 +386,7 @@ function transformMultimediaItems(items: RawMultimediaItem[] = [], lang: Lang) {
  * Transform person reference items with proper typing
  */
 function transformPersonItems(items: RawPersonItem[] = [], lang: Lang) {
-  return _.map(items, item => ({
+  return map(items, item => ({
     perDate: pickLangField(item, FIELD_NAMES.PER_DATE, lang, '') || '',
     linkLabel: pickLangField(item, FIELD_NAMES.LINK_LABEL, lang, '') || '',
     referencedId: item.ReferencedId || 0,
@@ -400,14 +402,12 @@ function transformOwnership(items: RawOwnership[] = []) {
     return [];
   }
 
-  return _.chain(items)
-    .map(item => ({
-      provenance: item.ObjProvenanceTxt || '',
-      source: item.ObjSourceTxt || null,
-      sort: item.ObjSortLnu || 0,
-    }))
-    .sortBy('sort')
-    .value();
+  const mapped = map(items, item => ({
+    provenance: item.ObjProvenanceTxt || '',
+    source: item.ObjSourceTxt || null,
+    sort: item.ObjSortLnu || 0,
+  }));
+  return sortBy(mapped, 'sort');
 }
 
 /**
@@ -421,7 +421,7 @@ function transformContentDescription(
     return [];
   }
 
-  return _.map(items, item => ({
+  return map(items, item => ({
     artisticCurrencVoc: transformVocab(item.ObjArtisticCurrencVoc, lang),
     keyWordVoc: transformVocab(item.ObjKeyWordVoc, lang),
     placeGNDVoc: transformVocab(item.ObjPlaceGNDVoc, lang),
@@ -455,7 +455,7 @@ function transformOwnershipStatus(
     return [];
   }
 
-  return _.map(items, item => ({
+  return map(items, item => ({
     categoryVoc: transformVocab(item.CategoryVoc, lang),
   }));
 }

@@ -8,7 +8,8 @@ import {
   RawPersonRelationItem,
   RawThumbnail,
 } from '@/ingest/mongodb/types/person';
-import * as _ from 'lodash';
+import get from 'lodash/get.js';
+import map from 'lodash/map.js';
 import {
   createLangField,
   FIELD_NAMES,
@@ -53,7 +54,7 @@ export function transformPerson(
  * Helper function to safely get nested values with proper typing
  */
 function safePersonGet<T>(obj: any, path: string, defaultValue?: T): T {
-  return _.get(obj, path, defaultValue);
+  return get(obj, path, defaultValue) as T;
 }
 
 /**
@@ -252,12 +253,12 @@ function transformPersonPersonsRef(raw: RawPersonData, lang: Lang) {
  * Transform object items (artworks by this person)
  */
 function transformPersonObjectItems(items: RawObjectItem[] = [], lang: Lang) {
-  return _.map(items, item => ({
+  return map(items, item => ({
     referencedId: item.ReferencedId || 0,
     dateYear: item.ObjDateYearFromTxt,
     onView: item.ObjOnViewBoo || false,
     title: pickPersonLangField(item, FIELD_NAMES.LINK_LABEL, lang, '') || '',
-    thumbnails: _.map(item.Thumbnails || [], thumb =>
+    thumbnails: map(item.Thumbnails || [], thumb =>
       transformPersonThumbnail(thumb)
     ),
   }));
@@ -270,7 +271,7 @@ function transformPersonRelationItems(
   items: RawPersonRelationItem[] = [],
   lang: Lang
 ) {
-  return _.map(items, item => ({
+  return map(items, item => ({
     referencedId: item.ReferencedId || 0,
     name: pickPersonLangField(item, FIELD_NAMES.LINK_LABEL, lang, '') || '',
     relation: pickPersonLangField(item, FIELD_NAMES.RELATION, lang) as
