@@ -229,9 +229,9 @@ classDiagram
     }
 
     %% Relationships
-    ArtworkDocument ||--o{ ChunkDoc : "generates"
-    ArtistDocument ||--o{ ChunkDoc : "generates"
-    ArtworkDocument }o--|| ArtistDocument : "created by"
+    ArtworkDocument "1" -- "0..*" ChunkDoc : "generates"
+    ArtistDocument "1" -- "0..*" ChunkDoc : "generates"
+    ArtworkDocument "0..*" -- "1" ArtistDocument : "created by"
 
     CulturalHeritageSearchEngine o-- SearchStrategy : "uses"
     SearchStrategy <|.. LexicalSearchStrategy
