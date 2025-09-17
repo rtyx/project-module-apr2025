@@ -175,7 +175,16 @@ export async function buildArtworkDoc(
 
     return finalChunks;
   } catch (error) {
-    ragLogger.error({ error }, 'Error building artwork document');
+    const e = error as any;
+    ragLogger.error(
+      {
+        error: e?.message || e,
+        stack: e?.stack,
+        rawId: (raw as any)?.Id,
+        lang,
+      },
+      'Error building artwork document'
+    );
     return [];
   }
 }
@@ -231,7 +240,16 @@ export async function buildPersonDoc(
 
     return finalChunks;
   } catch (error) {
-    ragLogger.error({ error }, 'Error building person document');
+    const e = error as any;
+    ragLogger.error(
+      {
+        error: e?.message || e,
+        stack: e?.stack,
+        rawId: (raw as any)?.Id,
+        lang,
+      },
+      'Error building person document'
+    );
     return [];
   }
 }
@@ -325,7 +343,16 @@ export async function buildExternalPersonDoc(
 
     return finalChunks;
   } catch (error) {
-    ragLogger.error({ error }, 'Error building external person document');
+    const e = error as any;
+    ragLogger.error(
+      {
+        error: e?.message || e,
+        stack: e?.stack,
+        rawId: (raw as any)?.Id,
+        lang,
+      },
+      'Error building external person document'
+    );
     return [];
   }
 }

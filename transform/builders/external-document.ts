@@ -7,7 +7,11 @@ import type { Lang } from '@/rag/types';
 import { CheerioWebBaseLoader } from '@langchain/community/document_loaders/web/cheerio';
 import { HtmlToTextTransformer } from '@langchain/community/document_transformers/html_to_text';
 import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
-import * as _ from 'lodash';
+import memoize from 'lodash/memoize.js';
+import isArray from 'lodash/isArray.js';
+import isString from 'lodash/isString.js';
+import chain from 'lodash/chain.js';
+import escapeRegExp from 'lodash/escapeRegExp.js';
 import type { InternalChunkDoc } from '../types';
 
 // ============================================================================
@@ -35,7 +39,7 @@ const splitter = new RecursiveCharacterTextSplitter({
 });
 const MIN_CONTENT_LENGTH = 100;
 
-const getHeaders = _.memoize((lang: Lang) => ({
+const getHeaders = memoize((lang: Lang) => ({
   'User-Agent': 'KHZ-RAG/1.0',
   Accept: 'text/html,application/xhtml+xml,application/ld+json,*/*;q=0.8',
   'Accept-Language':
@@ -96,22 +100,22 @@ async function extractJsonLd(
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
   const data = await res.json();
-  const graph = _.isArray(data['@graph']) ? data['@graph'] : [data];
+  const graph = isArray(data['@graph']) ? data['@graph'] : [data];
   const node =
     graph.find((n: any) => n._label || n.prefLabel || n.name) ?? graph[0];
 
   if (!node) throw new Error('No content found');
 
-  const firstOf = (...vals: any[]) => vals.find(v => _.isString(v) && v.trim());
+  const firstOf = (...vals: any[]) => vals.find(v => isString(v) && v.trim());
   const name = firstOf(node._label, node.prefLabel, node.name);
   const bio = firstOf(node.biographyNote, node.scopeNote, node.description);
-  const aka = _.chain(node.identified_by || [])
+  const aka = chain(node.identified_by || [])
     .filter((x: any) => x?.type === 'Name' && x.content && x.content !== name)
     .map('content')
     .take(5)
     .value();
 
-  return _.chain([
+  return chain([
     name,
     bio,
     aka.length ? `Also known as: ${aka.join(', ')}` : '',
@@ -133,7 +137,7 @@ function stripWikiNoise(text: string): string {
     'Jump to navigation',
     'Jump to search',
   ];
-  const regex = new RegExp(`\\b(${noise.map(_.escapeRegExp).join('|')})\\b`);
+  const regex = new RegExp(`\\b(${noise.map(escapeRegExp).join('|')})\\b`);
   return text
     .split('\n')
     .filter(l => l.trim() && !regex.test(l))
