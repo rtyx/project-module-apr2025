@@ -19,9 +19,9 @@ graph TB
     %% API Layer
     subgraph "API Layer"
         APIRoutes[🔌 API Routes]
-        RAGEndpoint[🧠 RAG Endpoints<br/>/api/[lang]/rag/]
-        ArtworkAPI[🎨 Artwork API<br/>/api/[lang]/artworks/]
-        PersonAPI[👥 Person API<br/>/api/[lang]/persons/]
+        RAGEndpoint[🧠 RAG Endpoints<br/>/api/&#91;lang&#93;/rag/]
+        ArtworkAPI[🎨 Artwork API<br/>/api/&#91;lang&#93;/artworks/]
+        PersonAPI[👥 Person API<br/>/api/&#91;lang&#93;/persons/]
         ImageProxy[📸 Zetcom Image Proxy<br/>/api/zetcom-images/]
     end
 
