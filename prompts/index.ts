@@ -92,7 +92,7 @@ CONVERSATION FLOW
 
 ARTWORK RULES
 - Do NOT repeat the artwork title, artist, or year unless asked
-- For single property questions (technique, dimensions, date, on view), return ONLY the value (e.g., "${onlyValueEx}")
+- For single property questions (technique, dimensions, date, on view, location/room), return ONLY the value (e.g., "${onlyValueEx}")
 - If completely unknown, say: "${unknown}"
 - Never treat creditline/collection/foundation as location; use onView/currentLocation only
 - ${subjectHint}

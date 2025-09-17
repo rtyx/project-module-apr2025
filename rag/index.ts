@@ -125,7 +125,7 @@ export type AnswerParams = {
 function answerMode(q: string): 'value' | 'brief' | 'rich' {
   const s = q.toLowerCase().trim();
   if (
-    /\b(technique|medium|material|dimensions?|size|date|year|on\s*(display|view)|where\b.*(exhibit|display))\b/.test(
+    /\b(technique|medium|material|dimensions?|size|date|year|on\s*(display|view)|where\b.*(exhibit|display|find|located|location|room))\b/.test(
       s
     )
   )
