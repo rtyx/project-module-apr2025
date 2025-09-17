@@ -267,14 +267,28 @@ classDiagram
     classDef ragPipeline fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
     classDef service fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
     classDef dto fill:#ffebee,stroke:#c62828,stroke-width:2px
-    classDef interface fill:#f1f8e9,stroke:#558b2f,stroke-width:2px,stroke-dasharray: 5 5
+    classDef interface fill:#f1f8e9,stroke:#558b2f,stroke-width:2px
 
-    class ArtworkDocument,ArtistDocument,ChunkDoc domainModel
-    class CulturalHeritageSearchEngine,LexicalSearchStrategy,VectorSearchStrategy,HybridSearchStrategy searchEngine
-    class CulturalHeritageRAG,QueryAnalyzer,ContextSelector ragPipeline
-    class OpenAIService,OpenAIEmbeddingService,CulturalContextAnalyzer,CulturalContentValidator service
-    class SearchResult,RagRequest,RagResponse,AnalyzedQuery dto
-    class SearchStrategy,EmbeddingService interface
+    class ArtworkDocument domainModel
+    class ArtistDocument domainModel
+    class ChunkDoc domainModel
+    class CulturalHeritageSearchEngine searchEngine
+    class LexicalSearchStrategy searchEngine
+    class VectorSearchStrategy searchEngine
+    class HybridSearchStrategy searchEngine
+    class CulturalHeritageRAG ragPipeline
+    class QueryAnalyzer ragPipeline
+    class ContextSelector ragPipeline
+    class OpenAIService service
+    class OpenAIEmbeddingService service
+    class CulturalContextAnalyzer service
+    class CulturalContentValidator service
+    class SearchResult dto
+    class RagRequest dto
+    class RagResponse dto
+    class AnalyzedQuery dto
+    class SearchStrategy interface
+    class EmbeddingService interface
 ```
 
 ## Class Diagram Overview
