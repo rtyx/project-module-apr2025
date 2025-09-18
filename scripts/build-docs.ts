@@ -24,7 +24,6 @@ import type { ChunkDoc, Lang } from '@/rag/types';
 // Import the specialized document builders
 import { optimizeChunks } from '@/transform/builders';
 import { buildArtworkDocument } from '@/transform/builders/artwork-document';
-import { buildExternalPersonChunks } from '@/transform/builders/external-document';
 import { buildPersonDocument } from '@/transform/builders/person-document';
 import type { InternalChunkDoc } from '@/transform/types';
 
@@ -291,6 +290,10 @@ export async function buildExternalPersonDoc(
     );
 
     // Build external document chunks using the modular system
+    // Lazy-load heavy dependency to avoid importing LangChain in unrelated tests
+    const { buildExternalPersonChunks } = await import(
+      '@/transform/builders/external-document'
+    );
     const internalChunks = await buildExternalPersonChunks(
       personId,
       personName,
