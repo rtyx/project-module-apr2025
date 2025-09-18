@@ -5,6 +5,10 @@ import {
   assertUniqueIdsContainLang,
 } from './test-helpers';
 
+jest.mock('@langchain/community/document_transformers/html_to_text');
+
+jest.mock('@langchain/community/document_transformers/html_to_text');
+
 // Mock MongoDB Client
 const mockDb = {
   collection: jest.fn().mockReturnValue({
