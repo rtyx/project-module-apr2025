@@ -117,8 +117,3 @@ export function useArtworksSearch(
  * - Category and keyword exploration
  * - Artist-specific artwork listings
  */
-
-/**
- * Type exports for external usage
- */
-export type { ArtworksSearchParams };
