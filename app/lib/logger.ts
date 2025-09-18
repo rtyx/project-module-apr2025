@@ -81,5 +81,37 @@ export const esLogger = createTypedModuleLogger('ELASTICSEARCH');
 export const favoritesLogger = createTypedModuleLogger('FAVORITES');
 export const uiLogger = createTypedModuleLogger('UI');
 
+/**
+ * Common logging patterns and examples:
+ *
+ * ```typescript
+ * import { apiLogger, ragLogger, artworkLogger } from '@/app/lib/logger';
+ *
+ * // API request logging
+ * apiLogger.info({
+ *   method: 'GET',
+ *   path: '/api/artworks',
+ *   duration: 123,
+ *   status: 200
+ * }, 'API request completed');
+ *
+ * // Error logging with context
+ * apiLogger.error({
+ *   error: err.message,
+ *   stack: err.stack,
+ *   userId: req.user?.id,
+ *   endpoint: req.path
+ * }, 'Request failed');
+ *
+ * // RAG operation logging
+ * ragLogger.debug({
+ *   query: 'impressionist paintings',
+ *   model: 'gpt-4',
+ *   tokensUsed: 1250,
+ *   responseTime: 2300
+ * }, 'RAG query processed');
+ * ```
+ */
+
 // Export types for external use
 export type { LogLevel, ModuleName };
