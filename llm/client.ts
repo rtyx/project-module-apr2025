@@ -1,3 +1,29 @@
+/**
+ * OpenAI LLM client wrapper for chat completions
+ *
+ * Provides a simplified interface to the OpenAI Chat Completions API
+ * with environment-based configuration defaults.
+ *
+ * @param messages - Array of messages with role ('system' | 'user') and content
+ * @param opts - Optional configuration overrides
+ * @param opts.model - LLM model to use (defaults to env.LLM_MODEL or 'gpt-4o-mini')
+ * @param opts.max_output_tokens - Maximum tokens in response (defaults to env.LLM_MAX_OUTPUT_TOKENS or 512)
+ * @param opts.temperature - Sampling temperature 0-1 (defaults to 0.2)
+ *
+ * @returns Promise resolving to the generated text content
+ *
+ * @throws Error if OPENAI_API_KEY environment variable is missing
+ * @throws Error if the OpenAI API request fails
+ *
+ * @example
+ * ```typescript
+ * const response = await chatComplete([
+ *   { role: 'system', content: 'You are a helpful assistant.' },
+ *   { role: 'user', content: 'What is the capital of France?' }
+ * ]);
+ * console.log(response); // "Paris is the capital of France."
+ * ```
+ */
 export async function chatComplete(
   messages: Array<{ role: 'system' | 'user'; content: string }>,
   opts?: {
