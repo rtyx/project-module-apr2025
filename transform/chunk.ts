@@ -53,6 +53,7 @@ export async function chunkText(
 /**
  * Estimate token count (rough approximation)
  */
-export function roughTokens(s: string): number {
-  return Math.ceil(((s as any) || '').length / 4);
+export function roughTokens(s: string | null | undefined): number {
+  const input = typeof s === 'string' ? s : '';
+  return Math.ceil(input.length / 4);
 }
