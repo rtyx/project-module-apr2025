@@ -64,43 +64,53 @@ export async function GET(_request: NextRequest) {
       db.collection<MovementDocument>('artistic_movements');
     const artworksCollection = db.collection('artworks');
 
-    // Fetch all available artistic movements
+    // Fetch all movements
     const movements = await movementsCollection.find({}).toArray();
 
-    // Calculate artwork counts for each movement
-    const movementsWithCounts = await Promise.all(
+    if (!Array.isArray(movements) || movements.length === 0) {
+      const emptyResponse = NextResponse.json({ data: [] });
+      emptyResponse.headers.set(
+        'Cache-Control',
+        'public, max-age=3600, s-maxage=7200'
+      );
+      emptyResponse.headers.set('ETag', `artistic-movements-${Date.now()}`);
+      return emptyResponse;
+    }
+
+    // Count artworks per movement using German label as the filter
+    const counts = await Promise.all(
       movements.map(async movement => {
-        // Count artworks that reference this movement in their content description
+        const nameDe = (movement as any).name_de;
         const count = await artworksCollection.countDocuments({
           ObjContentDescriptionGrp: {
             $elemMatch: {
-              'ObjArtisticCurrencVoc.LabelTxt_de': movement.name_de,
+              'ObjArtisticCurrencVoc.LabelTxt_de': nameDe,
             },
           },
         });
 
         return {
-          id: movement.nodeId || movement.name_de, // Use nodeId if available, fallback to German name
-          name: movement.name_de, // Primary display name in German
-          count: count,
-        };
+          id: movement.nodeId ?? nameDe,
+          name: nameDe,
+          count,
+        } as { id: string; name: string | undefined; count: number };
       })
     );
 
-    // Sort movements by popularity (count) then alphabetically
-    const sortedMovements = movementsWithCounts.sort((a, b) => {
-      if (b.count !== a.count) {
-        return b.count - a.count; // Higher counts first
-      }
-      return a.name.localeCompare(b.name); // Alphabetical as secondary sort
+    // Sort by count desc, then name asc (alphabetical). Handle undefined names safely
+    counts.sort((a, b) => {
+      if (b.count !== a.count) return b.count - a.count;
+      const nameA = a.name ?? '';
+      const nameB = b.name ?? '';
+      return nameA.localeCompare(nameB);
     });
 
-    const response = NextResponse.json({ data: sortedMovements });
+    const response = NextResponse.json({ data: counts });
 
     // Set aggressive caching since artistic movements change infrequently
     response.headers.set(
       'Cache-Control',
-      'public, max-age=3600, s-maxage=7200' // 1 hour browser, 2 hours CDN
+      'public, max-age=3600, s-maxage=7200'
     );
     response.headers.set('ETag', `artistic-movements-${Date.now()}`);
 
