@@ -1,3 +1,20 @@
+/**
+ * Core RAG (Retrieval-Augmented Generation) request handler
+ *
+ * This module provides the base functionality for handling RAG queries in the context
+ * of specific artworks or persons. It includes query classification, context building,
+ * and response generation using hybrid search and LLM synthesis.
+ *
+ * Key features:
+ * - Query classification to determine if RAG is needed
+ * - Context-aware query rewriting with artwork/person metadata
+ * - Hybrid search across artwork, person, and external documents
+ * - Pinned document system for high-priority context
+ * - Multilingual support (German/English)
+ *
+ * @module RAGBaseHandler
+ */
+
 import { apiLogger } from '@/app/lib/logger';
 import { getCollection } from '@/ingest/mongodb/config';
 import { answerRag, rewriteQuery } from '@/rag';
@@ -5,6 +22,9 @@ import type { Lang } from '@/rag/types';
 import { NextRequest } from 'next/server';
 import { classifyQuery, handleNonRAGQuery } from './shared';
 
+/**
+ * Base interface for RAG request contexts
+ */
 export interface RAGContext {
   id: number;
   lang: Lang;
@@ -13,19 +33,45 @@ export interface RAGContext {
   maxContextTokens?: number;
 }
 
+/**
+ * Context for artwork-specific RAG queries
+ */
 export interface ArtworkContext extends RAGContext {
   type: 'artwork';
+  /** Transformed artwork data from MongoDB */
   artwork: any;
+  /** IDs of persons associated with this artwork */
   personIds: number[];
 }
 
+/**
+ * Context for person-specific RAG queries
+ */
 export interface PersonContext extends RAGContext {
   type: 'person';
+  /** Transformed person data from MongoDB */
   person: any;
 }
 
+/**
+ * Union type for all supported RAG contexts
+ */
 export type Context = ArtworkContext | PersonContext;
 
+/**
+ * Main entry point for handling RAG requests
+ *
+ * Processes incoming requests, classifies queries, and routes to appropriate
+ * handlers based on context type (artwork vs person). Includes query validation,
+ * language detection, and error handling.
+ *
+ * @param req - The Next.js request object containing query and parameters
+ * @param context - Either ArtworkContext or PersonContext with relevant data
+ * @returns Promise<Response> - JSON response with answer, citations, and metadata
+ *
+ * @throws Returns 400 for empty queries
+ * @throws Returns 500 for internal processing errors
+ */
 export async function handleRAGRequest(
   req: NextRequest,
   context: Context
@@ -93,6 +139,21 @@ export async function handleRAGRequest(
   }
 }
 
+/**
+ * Handle RAG queries specific to artworks
+ *
+ * Processes queries in the context of a specific artwork, building rich metadata
+ * context and performing hybrid search with artwork-specific filtering and boosting.
+ * Includes special handling for current location information and artwork metadata.
+ *
+ * @param context - Artwork context with transformed data and person associations
+ * @param q - User query string
+ * @param lang - Language code ('en' | 'de')
+ * @param history - Previous conversation messages for context
+ * @param k - Number of search results to retrieve (optional)
+ * @param maxContextTokens - Maximum tokens for context budget (optional)
+ * @returns Promise<Response> - JSON response with RAG answer and citations
+ */
 async function handleArtworkRAG(
   context: ArtworkContext,
   q: string,
@@ -176,6 +237,21 @@ async function handleArtworkRAG(
   return Response.json(result);
 }
 
+/**
+ * Handle RAG queries specific to persons/artists
+ *
+ * Processes queries in the context of a specific person, building person-centric
+ * metadata and performing hybrid search across person, artwork, and external documents.
+ * Uses natural search ranking without pinned documents for optimal relevance.
+ *
+ * @param context - Person context with transformed data
+ * @param q - User query string
+ * @param lang - Language code ('en' | 'de')
+ * @param history - Previous conversation messages for context
+ * @param k - Number of search results to retrieve (optional)
+ * @param maxContextTokens - Maximum tokens for context budget (optional)
+ * @returns Promise<Response> - JSON response with RAG answer and citations
+ */
 async function handlePersonRAG(
   context: PersonContext,
   q: string,
@@ -272,6 +348,18 @@ export async function createArtworkContext(
   };
 }
 
+/**
+ * Create a person context for RAG processing
+ *
+ * Fetches person data from MongoDB, transforms it using the person mapper,
+ * and prepares it for RAG query processing. Includes biographical information
+ * and related metadata.
+ *
+ * @param id - Person ID as string
+ * @param lang - Language preference ('en' | 'de'), defaults to 'en'
+ * @returns Promise<PersonContext> - Complete person context for RAG
+ * @throws Error if person is not found in database
+ */
 export async function createPersonContext(
   id: string,
   lang: string = 'en'
