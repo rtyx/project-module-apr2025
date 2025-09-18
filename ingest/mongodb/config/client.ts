@@ -1,40 +1,60 @@
 import { Db, Document, MongoClient } from 'mongodb';
 
-if (!process.env.MONGODB_URI) {
-  throw new Error('Please add your Mongo URI to .env or .env.local');
-}
+const options = {} as any;
 
-const uri = process.env.MONGODB_URI;
-const options = {};
+let client: MongoClient | undefined;
+let clientPromise: Promise<MongoClient> | undefined;
 
-let client: MongoClient;
-let clientPromise: Promise<MongoClient>;
-
-if (process.env.NODE_ENV === 'development') {
-  // In development mode, use a global variable so that the value
-  // is preserved across module reloads caused by HMR (Hot Module Replacement).
-  let globalWithMongo = global as typeof globalThis & {
-    _mongoClientPromise?: Promise<MongoClient>;
-  };
-
-  if (!globalWithMongo._mongoClientPromise) {
-    client = new MongoClient(uri, options);
-    globalWithMongo._mongoClientPromise = client.connect();
+function ensureEnv() {
+  if (!process.env.MONGODB_URI) {
+    throw new Error('Please add your Mongo URI to .env or .env.local');
   }
-  clientPromise = globalWithMongo._mongoClientPromise;
-} else {
-  // In production mode, it's best to not use a global variable.
-  client = new MongoClient(uri, options);
-  clientPromise = client.connect();
 }
 
-// Export a module-scoped MongoClient promise. By doing this in a
-// separate module, the client can be shared across functions.
-export default clientPromise;
+function initClient(): Promise<MongoClient> {
+  ensureEnv();
+  const uri = process.env.MONGODB_URI as string;
+
+  if (process.env.NODE_ENV === 'development') {
+    const globalWithMongo = global as typeof globalThis & {
+      _mongoClientPromise?: Promise<MongoClient>;
+    };
+    if (!globalWithMongo._mongoClientPromise) {
+      const c = new (MongoClient as any)(uri, options) as MongoClient;
+      globalWithMongo._mongoClientPromise =
+        typeof (c as any).connect === 'function'
+          ? (c as any).connect()
+          : Promise.resolve(c);
+      client = c;
+    }
+    return globalWithMongo._mongoClientPromise!;
+  }
+
+  const c = new (MongoClient as any)(uri, options) as MongoClient;
+  client = c;
+  return typeof (c as any).connect === 'function'
+    ? (c as any).connect()
+    : Promise.resolve(c);
+}
+
+function getClientPromiseInternal(): Promise<MongoClient> {
+  if (!clientPromise) {
+    clientPromise = initClient();
+  }
+  return clientPromise;
+}
+
+// Thenable default export for lazy initialization
+const thenable: Promise<MongoClient> = {
+  then: (resolve: any, reject: any) =>
+    getClientPromiseInternal().then(resolve, reject),
+} as any;
+
+export default thenable;
 
 export async function getDb(): Promise<Db> {
-  const client = await clientPromise;
-  return client.db(process.env.MONGODB_DB_NAME || 'gazing_head');
+  const c = await getClientPromiseInternal();
+  return c.db(process.env.MONGODB_DB_NAME || 'gazing_head');
 }
 
 export async function getCollection<T extends Document>(
