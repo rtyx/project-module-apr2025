@@ -1,5 +1,15 @@
 'use client';
 
+/**
+ * @fileoverview Reusable chat container component
+ *
+ * Provides a complete chat interface with message history, loading states,
+ * citations, and configurable composer rendering. Used across different
+ * chat contexts in the application.
+ *
+ * @module ui/shared/chat-container
+ */
+
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { buildApiUrl } from '@/app/lib/utils/api-url';
 import React, { useMemo, useState } from 'react';
@@ -9,16 +19,54 @@ import { ThreadViewport } from '../artworks/thread-viewport';
 import { TurnArticle } from '../artworks/turn-article';
 import type { ChatMessage, Citation, Turn } from '../artworks/types';
 
+/**
+ * Props for the ChatContainer component
+ */
 interface ChatContainerProps {
+  /** API endpoint path for chat requests */
   endpointPath: string;
+  /** Function that renders the message composer component */
   renderComposer: (args: {
+    /** Function to send a new message */
     ask: (content: string) => void;
+    /** Whether a request is currently in progress */
     isLoading: boolean;
   }) => React.ReactNode;
+  /** Optional CSS class for the wrapper */
   wrapperClassName?: string;
+  /** Optional inline styles for the wrapper */
   wrapperStyle?: React.CSSProperties;
 }
 
+/**
+ * Reusable chat container component with message history and composer.
+ *
+ * Features:
+ * - Message history with user/assistant turns
+ * - Loading states with localized "thinking" messages
+ * - Citation display for assistant responses
+ * - Configurable composer rendering
+ * - Error handling and display
+ * - Conversation history tracking (last 8 messages)
+ *
+ * @param props - Component properties
+ * @returns JSX element containing the complete chat interface
+ *
+ * @example
+ * ```tsx
+ * <ChatContainer
+ *   endpointPath="/api/chat/artworks"
+ *   renderComposer={({ ask, isLoading }) => (
+ *     <MessageComposer
+ *       onSubmit={ask}
+ *       disabled={isLoading}
+ *       placeholder="Ask about this artwork..."
+ *     />
+ *   )}
+ *   wrapperClassName="chat-wrapper"
+ * />
+ * ```
+ */
 export function ChatContainer({
   endpointPath,
   renderComposer,
@@ -55,6 +103,12 @@ export function ChatContainer({
     [messages, isChatLoading, loadingStage]
   );
 
+  /**
+   * Sends a user message and fetches AI response.
+   * Manages loading states, error handling, and message history.
+   *
+   * @param content - The user's message content
+   */
   async function ask(content: string) {
     const userMessage: ChatMessage = {
       id: crypto.randomUUID(),
