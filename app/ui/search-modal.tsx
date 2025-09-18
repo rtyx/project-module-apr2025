@@ -1,3 +1,13 @@
+/**
+ * @fileoverview Global search modal component
+ *
+ * Provides a centralized search interface that can be triggered from anywhere in the app.
+ * Intelligently routes searches to the appropriate listing page (artworks or persons)
+ * based on current location and context.
+ *
+ * @module ui/search-modal
+ */
+
 import { Modal, TextInput } from '@mantine/core';
 import { IconSearch } from '@tabler/icons-react';
 import { parseAsString, useQueryState } from 'next-usequerystate';
@@ -6,11 +16,44 @@ import React, { useCallback, useEffect, useState } from 'react';
 import styles from './search-modal.module.css';
 import { useModalBackdrop } from './shared/modal-backdrop';
 
+/**
+ * Props for the SearchModal component
+ */
 interface SearchModalProps {
+  /** Whether the modal is currently open */
   opened: boolean;
+  /** Callback fired when the modal should be closed */
   onClose: () => void;
 }
 
+/**
+ * Global search modal component with intelligent routing.
+ *
+ * Features:
+ * - Context-aware search routing (artworks vs persons)
+ * - URL state synchronization
+ * - Language prefix preservation
+ * - Keyboard navigation (Enter to search, Escape to close)
+ * - Responsive backdrop styling
+ *
+ * @param props - Component properties
+ * @returns JSX element containing the search modal
+ *
+ * @example
+ * ```tsx
+ * const [isSearchOpen, setIsSearchOpen] = useState(false);
+ *
+ * return (
+ *   <>
+ *     <button onClick={() => setIsSearchOpen(true)}>Search</button>
+ *     <SearchModal
+ *       opened={isSearchOpen}
+ *       onClose={() => setIsSearchOpen(false)}
+ *     />
+ *   </>
+ * );
+ * ```
+ */
 export function SearchModal({ opened, onClose }: SearchModalProps) {
   const [searchValue, setSearchValue] = useState('');
   const router = useRouter();
@@ -37,6 +80,10 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
     setSearchValue(value);
   }, []);
 
+  /**
+   * Handles search execution with intelligent routing based on current page context.
+   * Preserves language prefixes and relevant URL parameters while navigating.
+   */
   const handleSearch = useCallback(() => {
     if (searchValue.trim()) {
       // Determine current page and search target
@@ -97,6 +144,10 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
     onClose();
   }, [searchValue, router, searchParams, onClose]);
 
+  /**
+   * Handles keyboard interactions in the search input.
+   * Enter: Execute search, Escape: Close modal
+   */
   const handleKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === 'Enter') {
       event.preventDefault();
@@ -106,7 +157,10 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
     }
   };
 
-  // Get placeholder text based on current page
+  /**
+   * Returns context-appropriate placeholder text based on current page.
+   * Provides specific hints for persons vs general search.
+   */
   const getPlaceholderText = () => {
     if (typeof window === 'undefined') {
       return 'Suchen...';
