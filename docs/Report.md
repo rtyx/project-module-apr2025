@@ -220,7 +220,27 @@ _Flow_: User asks clarifying questions → System provides culturally-sensitive 
 
 ### 4.1 Overall Architecture
 
-![System Architecture](./diagrams/images/system-architecture.png)
+```mermaid
+C4Context
+    title System Architecture of Gazing Head
+
+    Person(user, "User", "Museum visitors, professionals, researchers")
+
+    System(frontend, "Gazing Head Frontend", "Next.js 15 App Router (React 19) - Presentation Layer")
+    System(backend, "Gazing Head Backend", "Node.js Services - Business Logic Layer (Search, RAG, Integrations)")
+    System(mongodb, "MongoDB", "Document Database - Data Persistence")
+    System(elasticsearch, "Elasticsearch", "Search Engine - Search Optimization")
+    System(openai, "OpenAI API", "External Service - Embeddings & LLM Completion")
+    System(iiif, "IIIF Servers", "External Service - High-resolution Image Delivery")
+
+    Rel(user, frontend, "Uses", "HTTPS")
+    Rel(frontend, backend, "Requests data from", "HTTPS/API")
+    Rel(backend, mongodb, "Stores/Retrieves data from")
+    Rel(backend, elasticsearch, "Indexes/Queries data from")
+    Rel(backend, openai, "Calls for embeddings & LLM")
+    Rel(frontend, iiif, "Displays images from")
+```
+
 _Figure 4.1: High-level system architecture showing component interaction and data flow_
 
 The Gazing Head platform employs a microservices architecture with clear separation between presentation, business logic, and data layers:
@@ -247,7 +267,78 @@ _Figure 4.2: React component hierarchy and relationship structure_
 
 ### 4.3 Database Design
 
-![Database Schema](./diagrams/images/database-schema.png)
+```mermaid
+ERD
+    title Database Schema Visualization
+
+    %% MongoDB Collections
+    ARTWORKS {
+        string _id PK "Unique artwork ID"
+        string title_de "German title"
+        string title_en "English title"
+        string description_de "German description"
+        string description_en "English description"
+        string artist_id FK "Reference to Artist"
+        string cultural_context_de
+        string cultural_context_en
+        string iiif_manifest_url
+        string [other_metadata]
+    }
+
+    ARTISTS {
+        string _id PK "Unique artist ID"
+        string name "Artist's name"
+        string bio_de "German biography"
+        string bio_en "English biography"
+        string authority_id "External authority file ID (e.g., GND, ULAN)"
+        string [other_metadata]
+    }
+
+    CHUNKS {
+        string _id PK "Unique chunk ID"
+        string parent_id FK "Reference to Artwork or Artist"
+        string parent_type "artwork | artist"
+        string content_de "German chunk content"
+        string content_en "English chunk content"
+        string embedding_de "Vector embedding (German)"
+        string embedding_en "Vector embedding (English)"
+        string source_ref "Source reference"
+        string [metadata]
+    }
+
+    %% Elasticsearch Indices (conceptual representation)
+    ELASTICSEARCH_ARTWORKS {
+        string _id PK "Artwork ID"
+        string title_de
+        string title_en
+        string description_de
+        string description_en
+        string artist_name
+        string cultural_context_de
+        string cultural_context_en
+        vector embedding_de
+        vector embedding_en
+        string [analyzed_fields]
+    }
+
+    ELASTICSEARCH_ARTISTS {
+        string _id PK "Artist ID"
+        string name
+        string bio_de
+        string bio_en
+        vector embedding_de
+        vector embedding_en
+        string [analyzed_fields]
+    }
+
+    ARTWORKS ||--o{ ARTISTS : "created by"
+    ARTWORKS ||--o{ CHUNKS : "has chunks"
+    ARTISTS ||--o{ CHUNKS : "has chunks"
+
+    ELASTICSEARCH_ARTWORKS }|--|| ARTWORKS : "indexed from"
+    ELASTICSEARCH_ARTISTS }|--|| ARTISTS : "indexed from"
+```
+
 _Figure 4.3: MongoDB and Elasticsearch schema design_
 
 **MongoDB Collections:**
@@ -264,7 +355,43 @@ _Figure 4.3: MongoDB and Elasticsearch schema design_
 
 ### 4.4 API Design
 
-![API Routes and Data Flow](./diagrams/images/api-routes.png)
+```mermaid
+C4Component
+    title Component Interaction Diagram
+
+    Container(frontend, "Frontend Application", "Next.js App Router", "User Interface")
+    Container(backend, "Backend Services", "Node.js Services", "API Gateway, Business Logic, RAG Orchestration")
+    Container(mongodb, "MongoDB", "Document Database", "Artwork, Artist, Chunk Storage")
+    Container(elasticsearch, "Elasticsearch", "Search Engine", "Hybrid Search Index")
+    Container(openai, "OpenAI API", "External Service", "LLM Completion, Embeddings")
+
+    Component(api_rag_answer, "/api/[lang]/rag/answer", "REST Endpoint", "RAG Query Processing")
+    Component(api_search, "/api/[lang]/search", "REST Endpoint", "Direct Hybrid Search")
+    Component(api_artworks_id, "/api/artworks/[id]", "REST Endpoint", "Individual Artwork Retrieval")
+    Component(api_persons_id, "/api/persons/[id]", "REST Endpoint", "Artist/Person Information")
+
+    Rel(frontend, api_rag_answer, "Queries", "HTTPS")
+    Rel(frontend, api_search, "Queries", "HTTPS")
+    Rel(frontend, api_artworks_id, "Fetches", "HTTPS")
+    Rel(frontend, api_persons_id, "Fetches", "HTTPS")
+
+    Rel(api_rag_answer, backend, "Routes to", "Internal API")
+    Rel(api_search, backend, "Routes to", "Internal API")
+    Rel(api_artworks_id, backend, "Routes to", "Internal API")
+    Rel(api_persons_id, backend, "Routes to", "Internal API")
+
+    Rel(backend, elasticsearch, "Performs Hybrid Search", "Query/Index")
+    Rel(backend, mongodb, "Retrieves/Stores Data", "CRUD")
+    Rel(backend, openai, "Calls for LLM/Embeddings", "API Call")
+
+    Boundary(backend_boundary, "Backend API Endpoints")
+    Rel(api_rag_answer, backend_boundary, "Contains")
+    Rel(api_search, backend_boundary, "Contains")
+    Rel(api_artworks_id, backend_boundary, "Contains")
+    Rel(api_persons_id, backend_boundary, "Contains")
+
+```
+
 _Figure 4.4: API architecture and request routing patterns_
 
 **REST API Endpoints:**
@@ -276,7 +403,41 @@ _Figure 4.4: API architecture and request routing patterns_
 
 ### 4.5 RAG Pipeline Architecture
 
-![RAG Pipeline](./diagrams/images/rag-pipeline.png)
+```mermaid
+flowchart TD
+    A[User Query] --> B{Query Analysis}
+    B --> C[Intent Detection & Entity Extraction]
+    C --> D[Cultural Context Analysis]
+
+    D --> E{Hybrid Retrieval}
+    E --> F[Lexical Search (BM25)]
+    E --> G[Vector Search (Embeddings)]
+    F --> H[Score Fusion]
+    G --> H
+
+    H --> I{Context Selection}
+    I --> J[Intelligent Filtering & Ranking]
+    J --> K[Optimal Content Selection (Token Limits)]
+
+    K --> L{Response Generation}
+    L --> M[LLM Completion (OpenAI)]
+    M --> N[Culturally-aware Response]
+
+    N --> O{Validation}
+    O --> P[Factual Accuracy Check]
+    O --> Q[Cultural Sensitivity Check]
+    O --> R[Citation Verification]
+
+    R --> S[Final Answer]
+
+    subgraph Caching
+        T[Embedding Cache] -- LRU Eviction --> G
+    end
+
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style S fill:#f9f,stroke:#333,stroke-width:2px
+```
+
 _Figure 4.5: Detailed RAG pipeline showing query processing and response generation_
 
 **Pipeline Stages:**
