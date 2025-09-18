@@ -83,7 +83,12 @@ const getIndexMappings = (dims: number) => ({
   },
 });
 
-// Error handling
+/**
+ * Custom error class for Elasticsearch operations
+ *
+ * Provides structured error handling with operation context and debugging information.
+ * Includes the specific ES operation that failed and additional context data.
+ */
 class ESError extends Error {
   constructor(
     message: string,
@@ -141,6 +146,22 @@ function validateEnvironment(): void {
 // Client singleton with proper configuration
 let _esClient: Client | null = null;
 
+/**
+ * Get or create the Elasticsearch client instance
+ *
+ * Implements singleton pattern to ensure single ES client instance across the application.
+ * Supports multiple authentication methods (API key, username/password).
+ * Includes proper timeout and retry configuration for production use.
+ *
+ * @returns Configured Elasticsearch client instance
+ * @throws ESError when required environment variables are missing
+ *
+ * @example
+ * ```typescript
+ * const client = esClient();
+ * const result = await client.search({ index: 'my-index' });
+ * ```
+ */
 export function esClient(): Client {
   if (!_esClient) {
     validateEnvironment();
@@ -201,6 +222,25 @@ async function withESOperation<T>(
   }
 }
 
+/**
+ * Build Elasticsearch filter clauses from structured filter parameters
+ *
+ * Converts high-level filter parameters into Elasticsearch bool query must clauses.
+ * Handles array and single values, with automatic null filtering.
+ *
+ * @param filters - Filter parameters for search refinement
+ * @returns Array of Elasticsearch terms queries for use in bool.must clause
+ *
+ * @example
+ * ```typescript
+ * const clauses = buildFilterClauses({
+ *   type: ['artwork', 'person'],
+ *   lang: 'en',
+ *   sourceId: [123, 456]
+ * });
+ * // Returns: [{ terms: { type: ['artwork', 'person'] }}, ...]
+ * ```
+ */
 export function buildFilterClauses(filters?: ESFilters) {
   const must: any[] = [];
   if (!filters) return must;
@@ -293,6 +333,22 @@ async function createIndexWithMappings(
   );
 }
 
+/**
+ * Ensure Elasticsearch index exists with proper mappings and settings
+ *
+ * Creates the index if it doesn't exist, or optionally recreates it entirely.
+ * Configures custom analyzers, field mappings, and dense vector settings for embeddings.
+ *
+ * @param dims - Dimensionality of the embedding vectors (e.g., 1536 for OpenAI embeddings)
+ * @param forceRecreate - Whether to delete and recreate existing index
+ * @throws ESError on index creation failures
+ *
+ * @example
+ * ```typescript
+ * await ensureIndex(1536); // Create index if not exists
+ * await ensureIndex(1536, true); // Force recreate with new settings
+ * ```
+ */
 export async function ensureIndex(
   dims: number,
   forceRecreate = false
@@ -318,6 +374,27 @@ export async function ensureIndex(
   );
 }
 
+/**
+ * Perform bulk insert/update operations on Elasticsearch index
+ *
+ * Efficiently indexes multiple documents with automatic chunking for large datasets.
+ * Handles error reporting and provides detailed failure diagnostics.
+ *
+ * @param docs - Array of chunk documents to index
+ * @param refresh - Whether to refresh index after operation (impacts performance)
+ * @returns Object containing the number of successfully indexed items
+ * @throws ESError when bulk operation encounters errors
+ *
+ * @example
+ * ```typescript
+ * const docs = [
+ *   { id: '1', type: 'artwork', chunk: 'Description...', embedding: [...] },
+ *   { id: '2', type: 'person', chunk: 'Biography...', embedding: [...] }
+ * ];
+ * const result = await bulkUpsert(docs, true);
+ * console.log(`Indexed ${result.items} documents`);
+ * ```
+ */
 export async function bulkUpsert(
   docs: ChunkDoc[],
   refresh = false
@@ -392,6 +469,27 @@ export async function bulkUpsert(
   );
 }
 
+/**
+ * Perform BM25-based lexical search on cultural heritage content
+ *
+ * Executes multi-field text search with custom field boosting optimized for museum content.
+ * Prioritizes chunk content, titles, categories, and systematic classifications.
+ * Includes section-based boosting and priority ranking features.
+ *
+ * @param q - Search query string
+ * @param k - Maximum number of results to return (default: 50)
+ * @param filters - Optional filters to refine search results
+ * @returns Search response with scored hits and highlighting
+ *
+ * @example
+ * ```typescript
+ * const results = await lexicalSearch('impressionist paintings', 20, {
+ *   type: 'artwork',
+ *   lang: 'en'
+ * });
+ * console.log(`Found ${results.hits.length} matching artworks`);
+ * ```
+ */
 export async function lexicalSearch(
   q: string,
   k = 50,
@@ -471,6 +569,27 @@ export async function lexicalSearch(
   );
 }
 
+/**
+ * Perform k-nearest neighbor vector similarity search
+ *
+ * Searches for semantically similar content using dense vector embeddings.
+ * Uses cosine similarity with optimized candidate selection for performance.
+ * Automatically adjusts candidate pool size based on requested results.
+ *
+ * @param embedding - Query embedding vector (typically 1536 dimensions for OpenAI)
+ * @param k - Number of nearest neighbors to retrieve (default: 50)
+ * @param filters - Optional filters to constrain search space
+ * @returns Search response with similarity-scored hits
+ *
+ * @example
+ * ```typescript
+ * const queryEmbedding = await openai.embeddings.create({
+ *   model: 'text-embedding-3-small',
+ *   input: 'Renaissance paintings'
+ * });
+ * const results = await knnSearch(queryEmbedding.data[0].embedding, 10);
+ * ```
+ */
 export async function knnSearch(
   embedding: number[],
   k = 50,
@@ -511,7 +630,27 @@ export async function knnSearch(
   );
 }
 
-// Simplified weighted merge (replaces complex RRF)
+/**
+ * Merge vector and lexical search results using weighted score combination
+ *
+ * Combines semantic (vector) and lexical (BM25) search results with configurable weights.
+ * Normalizes scores to [0,1] range for fair combination and handles duplicate documents.
+ * Replaces complex Reciprocal Rank Fusion (RRF) with simpler weighted approach.
+ *
+ * @param vectorResults - KNN search results or null
+ * @param lexicalResults - BM25 search results or null
+ * @param options - Merge configuration with weights and result limits
+ * @returns Combined and sorted search results with hybrid scores
+ *
+ * @example
+ * ```typescript
+ * const combined = weightedMerge(vectorResults, lexicalResults, {
+ *   vectorWeight: 0.7,
+ *   lexicalWeight: 0.3,
+ *   maxResults: 20
+ * });
+ * ```
+ */
 export function weightedMerge(
   vectorResults: SearchResponse | null,
   lexicalResults: SearchResponse | null,
@@ -570,7 +709,31 @@ export function weightedMerge(
     .slice(0, maxResults);
 }
 
-// Unified hybrid search function
+/**
+ * Perform unified hybrid search combining lexical and vector approaches
+ *
+ * Executes parallel BM25 and k-NN searches, then merges results using weighted combination.
+ * This is the primary search interface for the RAG system, providing both keyword matching
+ * and semantic similarity in a single operation.
+ *
+ * @param query - User search query string
+ * @param embedding - Query embedding vector for semantic search
+ * @param k - Number of final results to return (searches 2*k from each method)
+ * @param filters - Optional search filters
+ * @param options - Merge options for combining results
+ * @returns Hybrid search results sorted by combined score
+ *
+ * @example
+ * ```typescript
+ * const results = await hybridSearch(
+ *   'impressionist landscape paintings',
+ *   queryEmbedding,
+ *   10,
+ *   { type: 'artwork', lang: 'en' },
+ *   { vectorWeight: 0.6, lexicalWeight: 0.4 }
+ * );
+ * ```
+ */
 export async function hybridSearch(
   query: string,
   embedding: number[],
