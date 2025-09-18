@@ -1,3 +1,13 @@
+/**
+ * @fileoverview RAG query transformation module
+ *
+ * Transforms user queries into optimized search queries for the RAG system.
+ * Uses LangChain and OpenAI to intelligently expand queries, resolve pronouns,
+ * and add relevant search terms for better retrieval results.
+ *
+ * @module rag/query-transform
+ */
+
 import { AIMessage, BaseMessage, HumanMessage } from '@langchain/core/messages';
 import { StringOutputParser } from '@langchain/core/output_parsers';
 import {
@@ -6,14 +16,20 @@ import {
 } from '@langchain/core/prompts';
 import { ChatOpenAI } from '@langchain/openai';
 
-// Create the LLM instance
+/**
+ * OpenAI model instance configured for query transformation.
+ * Uses low temperature for consistent, focused transformations.
+ */
 const model = new ChatOpenAI({
   modelName: process.env.LLM_MODEL || 'gpt-4o-mini',
   temperature: 0.1,
   maxTokens: 100,
 });
 
-// Create the query transformation prompt following LangChain best practices
+/**
+ * LangChain prompt template for query transformation.
+ * Includes conversation context and specific rules for art/museum queries.
+ */
 const queryTransformPrompt = ChatPromptTemplate.fromMessages([
   new MessagesPlaceholder('messages'),
   [
@@ -36,11 +52,49 @@ Only respond with the transformed query, nothing else.`,
   ],
 ]);
 
-// Create the transformation chain
+/**
+ * LangChain transformation chain that processes queries through the prompt and model.
+ */
 export const queryTransformChain = queryTransformPrompt
   .pipe(model)
   .pipe(new StringOutputParser());
 
+/**
+ * Transforms a user query into an optimized search query for RAG retrieval.
+ *
+ * Uses LangChain and OpenAI to:
+ * - Resolve pronouns using conversation context
+ * - Expand generic terms ("artwork" → "painting sculpture artwork")
+ * - Add location-specific terms for artwork searches
+ * - Preserve proper nouns and artistic terminology
+ *
+ * @param originalQuery - The raw user query to transform
+ * @param context - Entity context (person or artwork information)
+ * @param context.personId - ID of person being discussed
+ * @param context.name - Name of person being discussed
+ * @param context.dates - Birth/death dates of person
+ * @param context.artworkId - ID of artwork being discussed
+ * @param context.title - Title of artwork being discussed
+ * @param context.artist - Artist of artwork being discussed
+ * @param history - Recent conversation history for context
+ * @returns Promise resolving to the transformed query string
+ *
+ * @example
+ * ```typescript
+ * const context = { name: "Pablo Picasso", dates: "1881-1973" };
+ * const history = [
+ *   { role: "user", content: "Tell me about Pablo Picasso" },
+ *   { role: "assistant", content: "Pablo Picasso was a Spanish painter..." }
+ * ];
+ *
+ * const transformed = await transformQuery(
+ *   "Does he have any artwork in Chicago?",
+ *   context,
+ *   history
+ * );
+ * // Returns: "Pablo Picasso artwork sculpture Chicago"
+ * ```
+ */
 export async function transformQuery(
   originalQuery: string,
   context: {
