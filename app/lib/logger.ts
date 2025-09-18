@@ -1,7 +1,13 @@
 import pino from 'pino';
 
-// Environment type definitions for better type safety
+/**
+ * Defines the possible environment types for the application.
+ */
 type NodeEnv = 'development' | 'production' | 'test';
+
+/**
+ * Defines the available logging levels.
+ */
 type LogLevel =
   | 'fatal'
   | 'error'
@@ -17,9 +23,13 @@ const isTest = NODE_ENV === 'test';
 const isRagDebug = process.env.RAG_DEBUG === '1';
 const isBrowser = typeof window !== 'undefined';
 
-// Logger configuration interface
+/**
+ * Interface for configuring the Pino logger.
+ */
 interface LoggerConfig {
+  /** The minimum level for logs to be recorded. */
   level: LogLevel;
+  /** Optional transport configuration for pretty printing in development. */
   transport?: {
     target: string;
     options: {
@@ -31,9 +41,13 @@ interface LoggerConfig {
   };
 }
 
-// Backend: Pino with pretty printing for readability
-// Frontend: Regular Pino (structured JSON for browser console)
-// Test: Simple logger without transport to avoid worker threads
+/**
+ * Configuration for the Pino logger.
+ * - In `test` environment, logging is `silent`.
+ * - In `development` or when `RAG_DEBUG` is enabled, logging is `debug`.
+ * - Otherwise, logging is `info`.
+ * - Uses `pino-pretty` for transport in development environments (non-browser).
+ */
 const loggerConfig: LoggerConfig = {
   level: isTest ? 'silent' : isDevelopment || isRagDebug ? 'debug' : 'info',
   transport:
@@ -50,14 +64,23 @@ const loggerConfig: LoggerConfig = {
       : undefined,
 };
 
+/**
+ * The main application logger instance, configured with Pino.
+ */
 export const logger = pino(loggerConfig);
 
-// Type-safe module logger creator
+/**
+ * Creates a type-safe child logger for a specific module.
+ * @param module The name of the module to create a logger for.
+ * @returns A Pino logger instance scoped to the given module.
+ */
 export const createModuleLogger = (module: string): pino.Logger => {
   return logger.child({ module });
 };
 
-// Pre-configured module loggers with typed modules
+/**
+ * Defines the recognized module names for creating typed loggers.
+ */
 type ModuleName =
   | 'ARTWORK_BUILDER'
   | 'PERSON_BUILDER'
@@ -68,6 +91,11 @@ type ModuleName =
   | 'FAVORITES'
   | 'UI';
 
+/**
+ * Creates a child logger with a predefined, type-safe module name.
+ * @param module The predefined module name.
+ * @returns A Pino logger instance scoped to the given module.
+ */
 function createTypedModuleLogger(module: ModuleName): pino.Logger {
   return logger.child({ module });
 }
