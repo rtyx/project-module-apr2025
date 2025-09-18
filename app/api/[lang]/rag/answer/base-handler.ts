@@ -17,7 +17,7 @@
 
 import { apiLogger } from '@/app/lib/logger';
 import { getCollection } from '@/ingest/mongodb/config';
-import { answerRag, rewriteQuery } from '@/rag';
+import { answerRag } from '@/rag';
 import type { Lang } from '@/rag/types';
 import { NextRequest } from 'next/server';
 import { classifyQuery, handleNonRAGQuery } from './shared';
@@ -162,74 +162,33 @@ async function handleArtworkRAG(
   k?: number,
   maxContextTokens?: number
 ): Promise<Response> {
-  const { artwork, personIds } = context;
+  const { artwork } = context;
 
   // Extract artwork metadata for query rewrite
   const artworkTitle = artwork?.title;
   const primaryArtist = artwork?.personListLabel;
 
-  // Rewrite query to be self-contained with context
-  const standalone = await rewriteQuery(q, history, {
-    artworkId: context.id,
-    title: artworkTitle,
-    artist: primaryArtist,
-    lang,
-  });
-
-  if (process.env.RAG_DEBUG === '1') {
-    apiLogger.info({ original: q, standalone }, 'RAG query rewrite');
-  }
-
-  // Use broad search filters - let ranking find relevant content
   const filters = {
     lang,
     type: ['artwork', 'person', 'external'],
-    // Don't restrict sourceId - let search find what's actually relevant
   };
 
-  // Build metadata note
-  const onView = artwork?.onView;
-  const metaBits: string[] = [];
-  if (typeof onView === 'boolean')
-    metaBits.push(
-      onView
-        ? lang === 'de'
-          ? 'Ausgestellt: Ja'
-          : 'On view: Yes'
-        : lang === 'de'
-          ? 'Ausgestellt: Nein'
-          : 'On view: No'
-    );
-  if (artwork?.dimensions)
-    metaBits.push(
-      (lang === 'de' ? 'Masse: ' : 'Dimensions: ') + artwork.dimensions
-    );
-  const hasImage = !!artwork?.multimediaMainImageRef?.items?.length;
-  if (hasImage)
-    metaBits.push(
-      lang === 'de'
-        ? 'Bild online verfügbar: Ja'
-        : 'Image available online: Yes'
-    );
-  const metaNote = metaBits.length
-    ? (lang === 'de' ? 'Meta:\n' : 'Meta:\n') + metaBits.join('\n') + '\n\n'
-    : '';
+  const pinned: string[] = [];
 
-  // Build context info about current artwork to include in prompt
   const artworkContext = {
     id: context.id,
-    title: artworkTitle,
-    artist: primaryArtist,
-    metadata: metaNote,
+    title: artworkTitle || '',
+    artist: primaryArtist || '',
+    metadata: createArtworkMetadata(artwork, lang),
   };
 
   const result = await answerRag({
-    q: standalone,
+    q: q,
     lang,
     k,
     maxContextTokens,
     filters,
-    pinned: [], // Remove pinned docs - let natural search ranking work
+    pinned,
     history,
     metaNote: '', // Clear metaNote since it's now in artworkContext
     currentArtwork: artworkContext, // Pass artwork context to be included in prompt
@@ -266,37 +225,20 @@ async function handlePersonRAG(
   const personName = person.name;
   const personDates = person.dates;
 
-  // Rewrite query to be self-contained with context
-  const standalone = await rewriteQuery(q, history, {
-    personId: context.id,
-    name: personName,
-    dates: personDates,
-    lang,
-  });
-
-  if (process.env.RAG_DEBUG === '1') {
-    apiLogger.info({ original: q, standalone }, 'RAG query rewrite');
-  }
-
-  // Use broad search filters - let ranking find relevant content
   const filters = {
     lang,
     type: ['person', 'artwork', 'external'],
-    // Don't restrict sourceId - let search find what's actually relevant
   };
 
-  // No pinned documents - let natural search ranking work
-
-  // Build context info about current person to include in prompt
   const personContext = {
     id: context.id,
-    name: personName,
-    dates: personDates,
-    metadata: person.gndLink ? 'GND Link: Available\n' : '',
+    name: personName || '',
+    dates: personDates || '',
+    metadata: createPersonMetadata(person, lang),
   };
 
   const result = await answerRag({
-    q: standalone,
+    q: q,
     lang,
     k,
     maxContextTokens,
@@ -309,6 +251,72 @@ async function handlePersonRAG(
   return Response.json(result);
 }
 
+/**
+ * Create artwork metadata string for display
+ */
+function createArtworkMetadata(artwork: any, lang: Lang): string {
+  const labels = {
+    en: {
+      onView: 'On view',
+      dimensions: 'Dimensions',
+      imageAvailable: 'Image available online',
+    },
+    de: {
+      onView: 'Ausgestellt',
+      dimensions: 'Masse',
+      imageAvailable: 'Bild online verfügbar',
+    },
+  };
+
+  const l = labels[lang] || labels.en;
+  let metadata = 'Meta:\n';
+
+  if (artwork?.onView !== undefined) {
+    metadata += `${l.onView}: ${artwork.onView ? (lang === 'de' ? 'Ja' : 'Yes') : lang === 'de' ? 'Nein' : 'No'}\n`;
+  }
+
+  if (artwork?.dimensions) {
+    metadata += `${l.dimensions}: ${artwork.dimensions}\n`;
+  }
+
+  const hasImageFromItems = Array.isArray(
+    artwork?.multimediaMainImageRef?.items
+  )
+    ? artwork.multimediaMainImageRef.items.length > 0
+    : false;
+  const hasImage =
+    typeof artwork?.hasImage === 'boolean'
+      ? artwork.hasImage
+      : hasImageFromItems;
+  if (hasImage) {
+    metadata += `${l.imageAvailable}: ${lang === 'de' ? 'Ja' : 'Yes'}\n`;
+  }
+
+  return metadata + '\n';
+}
+
+/**
+ * Create person metadata string for display
+ */
+function createPersonMetadata(person: any, lang: Lang): string {
+  if (person?.gndLink) {
+    return 'GND Link: Available\n';
+  }
+  return '';
+}
+
+/**
+ * Create an artwork context for RAG processing
+ *
+ * Fetches artwork data from MongoDB, transforms it using the artwork mapper,
+ * and prepares it for RAG query processing. Includes person associations
+ * and metadata extraction.
+ *
+ * @param id - Artwork ID as string
+ * @param lang - Language preference ('en' | 'de'), defaults to 'en'
+ * @returns Promise<ArtworkContext> - Complete artwork context for RAG
+ * @throws Error if artwork is not found in database
+ */
 export async function createArtworkContext(
   id: string,
   lang: string = 'en'
