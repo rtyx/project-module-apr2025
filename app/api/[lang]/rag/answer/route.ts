@@ -1,7 +1,7 @@
 import { answerRag } from '@/rag';
 import type { Lang } from '@/rag/types';
 import 'dotenv/config';
-import { NextRequest } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
 
@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json().catch(() => ({}) as any);
     const q = String(body?.q ?? '').trim();
     if (!q)
-      return new Response(JSON.stringify({ error: 'Empty query' }), {
+      return new NextResponse(JSON.stringify({ error: 'Empty query' }), {
         status: 400,
       });
 
@@ -33,9 +33,9 @@ export async function POST(req: NextRequest) {
     }
 
     const result = await answerRag({ q, lang, k, maxContextTokens, filters });
-    return Response.json(result);
+    return NextResponse.json(result);
   } catch (err: any) {
-    return new Response(
+    return new NextResponse(
       JSON.stringify({ error: err?.message || 'Internal error' }),
       { status: 400 }
     );
