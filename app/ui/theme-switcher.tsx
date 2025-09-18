@@ -1,10 +1,39 @@
 'use client';
 
+/**
+ * @fileoverview Theme switcher component for dark/light mode toggle
+ *
+ * Provides a button to switch between light and dark themes using Mantine's
+ * color scheme system. Includes hydration-safe rendering and accessibility features.
+ *
+ * @module ui/theme-switcher
+ */
+
 import { ActionIcon, Tooltip, useMantineColorScheme } from '@mantine/core';
 import { IconMoon, IconSun } from '@tabler/icons-react';
 import { useEffect, useState } from 'react';
 import styles from './theme-switcher.module.css';
 
+/**
+ * Theme switcher component with hydration-safe rendering.
+ *
+ * Features:
+ * - Toggle between light and dark modes
+ * - Hydration mismatch prevention
+ * - Accessible tooltip labels (German)
+ * - Icon changes based on current theme
+ * - Loading state during SSR/hydration
+ *
+ * @returns JSX element containing the theme switcher button
+ *
+ * @example
+ * ```tsx
+ * <header>
+ *   <nav>...</nav>
+ *   <ThemeSwitcher />
+ * </header>
+ * ```
+ */
 export function ThemeSwitcher() {
   const { colorScheme, toggleColorScheme } = useMantineColorScheme();
   const [mounted, setMounted] = useState(false);
