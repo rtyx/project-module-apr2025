@@ -1,8 +1,21 @@
+/**
+ * Shared utilities for RAG query processing
+ *
+ * Provides common functionality for query classification, non-RAG query handling,
+ * and document pinning across different RAG endpoints. Includes caching for
+ * performance optimization and pattern-based query routing.
+ *
+ * @module RAGShared
+ */
+
 import { chatComplete } from '@/llm/client';
 import { ES_INDEX, esClient } from '@/rag/stores/es';
 import type { Lang } from '@/rag/types';
 import { NextRequest } from 'next/server';
 
+/**
+ * Categories for query classification
+ */
 export type QueryCategory =
   | 'greeting'
   | 'gratitude'
@@ -13,6 +26,24 @@ export type QueryCategory =
 // Cache for query classification to avoid repeated API calls
 const classificationCache = new Map<string, QueryCategory>();
 
+/**
+ * Classify user queries to determine appropriate handling
+ *
+ * Uses pattern matching to categorize queries and route them to the appropriate handler.
+ * Includes caching to avoid repeated classification of identical queries.
+ *
+ * Classification categories:
+ * - greeting: Simple greetings requiring no RAG
+ * - gratitude: Thank you messages
+ * - general_knowledge: Generic art history questions
+ * - artwork_specific/person_specific: Context-specific queries needing RAG
+ *
+ * @param query - User query string
+ * @param lang - Language code
+ * @param history - Conversation history (currently unused)
+ * @param contextType - Whether in artwork or person context
+ * @returns Promise<QueryCategory> - Classified category
+ */
 export async function classifyQuery(
   query: string,
   lang: string,
@@ -75,6 +106,19 @@ export async function classifyQuery(
   return specificCategory;
 }
 
+/**
+ * Handle queries that don't require RAG processing
+ *
+ * Provides direct responses for greetings, gratitude, and general knowledge
+ * questions without needing to search the document corpus. Uses LLM for
+ * general knowledge questions and predefined responses for social interactions.
+ *
+ * @param query - User query string
+ * @param category - Query category from classification
+ * @param lang - Language code for response
+ * @param contextType - Whether in artwork or person context
+ * @returns Promise<any> - Formatted response object
+ */
 export async function handleNonRAGQuery(
   query: string,
   category: string,
@@ -173,8 +217,20 @@ export function pickLang(req: NextRequest, bodyLang?: Lang): Lang {
 }
 
 /**
- * Pin N documents for a given entity + section, preferring higher priority.
- * Requires ES mapping to have `section.keyword` and `priority` (rank_feature).
+ * Fetch pinned documents for a specific entity and section
+ *
+ * Retrieves high-priority documents from Elasticsearch for a given entity
+ * (artwork or person) and section. Uses rank_feature scoring to prioritize
+ * documents with higher priority values.
+ *
+ * @param id - Entity ID (artwork or person)
+ * @param lang - Language code for filtering
+ * @param type - Entity type ('artwork' | 'person')
+ * @param section - Document section to retrieve
+ * @param size - Maximum number of documents to return (default: 3)
+ * @returns Promise<any[]> - Array of pinned document sources
+ *
+ * @requires Elasticsearch mapping with `section.keyword` and `priority` (rank_feature)
  */
 export async function fetchPinnedMany(
   id: number,
