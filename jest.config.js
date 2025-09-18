@@ -1,11 +1,9 @@
 import nextJest from 'next/jest.js';
 
 const createJestConfig = nextJest({
-  // Provide the path to your Next.js app to load next.config.js and .env files
   dir: './',
 });
 
-// Add any custom config to be passed to Jest
 const customJestConfig = {
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   testEnvironment: 'node',
@@ -26,11 +24,10 @@ const customJestConfig = {
     customExportConditions: [''],
   },
   moduleDirectories: ['node_modules', '<rootDir>/'],
-  testTimeout: 10000, // 10 seconds timeout per test
-  forceExit: true, // Force Jest to exit after tests complete
-  detectOpenHandles: true, // Detect open handles that prevent Jest from exiting
-  maxWorkers: 1, // Run tests serially to avoid resource conflicts
+  testTimeout: 10000,
+  forceExit: true,
+  detectOpenHandles: true,
+  maxWorkers: 1,
 };
 
-// createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
 export default createJestConfig(customJestConfig);
