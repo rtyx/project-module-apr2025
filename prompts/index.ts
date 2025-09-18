@@ -20,7 +20,8 @@ export interface ContextDoc {
 }
 
 export function sanitizeQuestion(q: string): string {
-  return q.replace(/\s+/g, ' ').trim();
+  const s = typeof q === 'string' ? q : '';
+  return s.replace(/\s+/g, ' ').trim();
 }
 
 export function systemPrompt(
@@ -57,8 +58,10 @@ export function systemPrompt(
     ? `\n\nCURRENT ARTWORK CONTEXT:\nYou are currently viewing: "${currentArtwork.title || 'Untitled'}" by ${currentArtwork.artist || 'Unknown Artist'} (ID: ${currentArtwork.id})\n${currentArtwork.metadata || ''}\n`
     : '';
 
+  const personLabel = currentPerson?.name || 'Unknown Person';
+  const personDates = currentPerson?.dates ? ` (${currentPerson.dates})` : '';
   const personInfo = currentPerson
-    ? `\n\nCURRENT PERSON CONTEXT:\nYou are currently viewing: ${currentPerson.name || 'Unknown Person'} ${currentPerson.dates ? '(' + currentPerson.dates + ')' : ''} (ID: ${currentPerson.id})\n${currentPerson.metadata || ''}\n`
+    ? `\n\nCURRENT PERSON CONTEXT:\nYou are currently viewing: ${personLabel}${personDates} (ID: ${currentPerson.id})\n${currentPerson?.metadata || ''}\n`
     : '';
 
   const contextInfo =
