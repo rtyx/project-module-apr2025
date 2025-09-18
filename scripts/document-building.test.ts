@@ -5,6 +5,8 @@ import {
   assertUniqueIdsContainLang,
 } from './test-helpers';
 
+jest.mock('@langchain/community/document_transformers/html_to_text');
+
 // Mock data for testing
 const mockArtwork = {
   Id: 9999,
