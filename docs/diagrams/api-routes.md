@@ -23,7 +23,6 @@ graph TB
         %% Global routes
         subgraph "Global Routes (/api/)"
             ImageProxy[📸 Image Proxy<br/>/zetcom-images/[...params]]
-            LangDetect[🌐 Language Detection<br/>/detect-language]
         end
     end
 
@@ -65,7 +64,6 @@ graph TB
     Client --> CategoryRoutes
     Client --> ProvenanceRoutes
     Client --> ImageProxy
-    Client --> LangDetect
 
     %% Artwork API Flow
     ArtworkRoutes --> MongoService
@@ -108,7 +106,7 @@ graph TB
     classDef external fill:#f1f8e9
 
     class Client client
-    class ArtworkRoutes,PersonRoutes,RAGRoutes,CategoryRoutes,ProvenanceRoutes,ImageProxy,LangDetect routes
+    class ArtworkRoutes,PersonRoutes,RAGRoutes,CategoryRoutes,ProvenanceRoutes,ImageProxy routes
     class MongoService,ESService,ZetcomService,DataMappers,ChunkBuilders services
     class EmbeddingService,LLMService ai
     class MongoDB,Elasticsearch,ZetcomAPI data
@@ -154,10 +152,6 @@ All main API routes support language-specific access with `lang` parameter (`en`
 #### Image Proxy
 
 - `GET /api/zetcom-images/[...params]` - Secure proxy for Zetcom images
-
-#### Language Detection
-
-- `POST /api/detect-language` - Automatic language detection for queries
 
 ## Data Flow Patterns
 
