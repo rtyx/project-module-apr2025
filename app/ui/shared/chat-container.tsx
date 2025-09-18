@@ -28,7 +28,7 @@ export function ChatContainer({
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isChatLoading, setIsChatLoading] = useState(false);
   const [loadingStage, setLoadingStage] = useState<string>('');
-  const { locale } = useTranslations();
+  const { locale, t } = useTranslations();
 
   const turns: Turn[] = useMemo(
     () => [
@@ -44,7 +44,7 @@ export function ChatContainer({
               role: 'assistant' as const,
               message: {
                 id: 'loading',
-                content: loadingStage || 'Thinking…',
+                content: loadingStage || t('common.thinking', 'Thinking…'),
                 isUser: false,
                 timestamp: new Date(),
               } as ChatMessage,
@@ -64,18 +64,14 @@ export function ChatContainer({
     };
     setMessages(prev => [...prev, userMessage]);
     setIsChatLoading(true);
-    setLoadingStage('Processing your question...');
 
     const currentLang = locale;
-    setLoadingStage('Searching for relevant information...');
 
     try {
       const history = messages.slice(-8).map(m => ({
         role: m.isUser ? 'user' : 'assistant',
         content: m.content,
       }));
-
-      setLoadingStage('Generating response...');
 
       const res = await fetch(buildApiUrl(endpointPath, currentLang), {
         method: 'POST',
