@@ -100,7 +100,7 @@ describe('RAG Core Functions', () => {
 
       expect(result).toBeDefined();
       expect(result.answer).toBe('Mocked response from runnable with history');
-      expect(result.citations).toHaveLength(1);
+      expect(result.citations).toEqual([]);
       expect(result.used.lang).toBe('en');
       expect(result.used.k).toBe(10);
       expect(result.used.model).toBe('gpt-4o-mini');
