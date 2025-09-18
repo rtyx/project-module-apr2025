@@ -556,7 +556,31 @@ As AI technologies continue to evolve, this work provides a methodological frame
 
 ## 9. References
 
-[References 1-36 from original report - all legitimate academic sources]
+Cleveland Museum of Art. (2025). "Our Redesigned Website: Digital Innovations." Cleveland Museum of Art. https://www.clevelandart.org/digital-innovations/our-redesigned-website
+
+Flitto Localization. (2023). "Multilingual website best practices: the ultimate guide." Medium. https://medium.com/flitto-localization/multilingual-website-best-practices-the-ultimate-guide-584580d90fbf
+
+IIIF Consortium. (2019). "Why IIIF? International Image Interoperability Framework." https://iiif.io/get-started/why-iiif/
+
+Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... & Kiela, D. (2020). "Retrieval-augmented generation for knowledge-intensive NLP tasks." Advances in Neural Information Processing Systems, 33, 9459-9474.
+
+MacDonald, C. M. (2015). "Assessing the user experience (UX) of online museum collections: Perspectives from design and museum professionals." MW2015: Museums and the Web 2015. https://es.slideshare.net/slideshow/mac-donald-assessing-the-ux-of-online-museum-collections/46822196
+
+Optimal Workshop Ltd. (2023). "The Role of Usability Metrics in User-Centered Design." https://www.optimalworkshop.com/blog/usability-metrics
+
+Ramos Varela, S. (2025). "Context or retrieval? evaluating RAG methods for art and museum QA system." Proceedings of the 15th International Workshop on Spoken Dialogue Systems Technology. ACL Anthology. https://aclanthology.org/2025.iwsds-1.10.pdf
+
+Research Data Alliance. (2018). "LIDO (Lightweight Information Describing Objects) – Metadata Standards Catalog." https://rdamsc.bath.ac.uk/msc/m109
+
+Ross, C., & Terras, M. (2011). "Scholarly Information-Seeking Behaviour in the British Museum Online Collection." Museums and the Web 2011: Proceedings. https://www.museumsandtheweb.com/mw2011/papers/scholarly_information_seeking_behaviour_in_the.html
+
+Schmidt, C. M. (2019). "Visualizing Collections Using Generous Interfaces." Medium. https://medium.com/schemadesignstudio/gist-visualizing-collections-using-generous-interfaces-b9da44341c66
+
+Silva, A. L., & Terra, A. L. (2024). "Cultural heritage on the Semantic Web: The Europeana Data Model." IFLA Journal, 50(1), 93-108. https://journals.sagepub.com/doi/10.1177/03400352231202506
+
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., ... & Polosukhin, I. (2017). "Attention is all you need." Advances in Neural Information Processing Systems, 30.
+
+Watkins, G. (2024). "Experiment to plug Te Papa collections into ChatGPT." Museum of New Zealand Te Papa Tongarewa. https://blog.tepapa.govt.nz/2024/08/22/experiment-to-plug-te-papa-collections-into-chatgpt/
 
 ---
 
