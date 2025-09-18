@@ -7,7 +7,7 @@ import {
 } from '@/app/api/[lang]/rag/answer/base-handler';
 import { NextRequest } from 'next/server';
 import { getCollection } from '@/ingest/mongodb/config';
-import { answerRag, rewriteQuery } from '@/rag';
+import { answerRag } from '@/rag';
 import {
   classifyQuery,
   handleNonRAGQuery,
@@ -27,7 +27,6 @@ jest.mock('@/ingest/mongodb/config', () => ({
 
 jest.mock('@/rag', () => ({
   answerRag: jest.fn(),
-  rewriteQuery: jest.fn(),
 }));
 
 jest.mock('@/app/api/[lang]/rag/answer/shared', () => ({
@@ -45,7 +44,7 @@ jest.mock('@/app/lib/mappers/person-mapper', () => ({
 
 const mockGetCollection = jest.mocked(getCollection);
 const mockAnswerRag = jest.mocked(answerRag);
-const mockRewriteQuery = jest.mocked(rewriteQuery);
+
 const mockClassifyQuery = jest.mocked(classifyQuery);
 const mockHandleNonRAGQuery = jest.mocked(handleNonRAGQuery);
 const mockTransformArtwork = jest.mocked(transformArtwork);
@@ -68,6 +67,7 @@ describe('RAG Answer Base Handler', () => {
         onView: true,
         dimensions: '100 x 200 cm',
         multimediaMainImageRef: { items: [{}] },
+        hasImage: true,
       },
       personIds: [456],
     };
@@ -159,7 +159,6 @@ describe('RAG Answer Base Handler', () => {
 
     it('should handle artwork-specific RAG queries', async () => {
       mockClassifyQuery.mockResolvedValue('artwork_specific');
-      mockRewriteQuery.mockResolvedValue('What is this artwork about?');
       mockAnswerRag.mockResolvedValue({
         answer: 'This artwork depicts...',
         citations: [
@@ -192,18 +191,8 @@ describe('RAG Answer Base Handler', () => {
 
       expect(response.status).toBe(200);
       expect(data.answer).toBe('This artwork depicts...');
-      expect(mockRewriteQuery).toHaveBeenCalledWith(
-        'What is this artwork?',
-        [],
-        {
-          artworkId: 123,
-          title: 'Test Artwork',
-          artist: 'Test Artist',
-          lang: 'en',
-        }
-      );
       expect(mockAnswerRag).toHaveBeenCalledWith({
-        q: 'What is this artwork about?',
+        q: 'What is this artwork?',
         lang: 'en',
         k: 16,
         maxContextTokens: 4000,
@@ -226,7 +215,6 @@ describe('RAG Answer Base Handler', () => {
 
     it('should handle person-specific RAG queries', async () => {
       mockClassifyQuery.mockResolvedValue('person_specific');
-      mockRewriteQuery.mockResolvedValue('Tell me about this artist');
       mockAnswerRag.mockResolvedValue({
         answer: 'This artist was known for...',
         citations: [
@@ -257,14 +245,8 @@ describe('RAG Answer Base Handler', () => {
 
       expect(response.status).toBe(200);
       expect(data.answer).toBe('This artist was known for...');
-      expect(mockRewriteQuery).toHaveBeenCalledWith('Who is this artist?', [], {
-        personId: 456,
-        name: 'Test Artist',
-        dates: '1881-1973',
-        lang: 'en',
-      });
       expect(mockAnswerRag).toHaveBeenCalledWith({
-        q: 'Tell me about this artist',
+        q: 'Who is this artist?',
         lang: 'en',
         k: undefined,
         maxContextTokens: undefined,
@@ -286,7 +268,6 @@ describe('RAG Answer Base Handler', () => {
 
     it('should handle artwork metadata correctly when onView is false', async () => {
       mockClassifyQuery.mockResolvedValue('artwork_specific');
-      mockRewriteQuery.mockResolvedValue('What is this artwork about?');
       mockAnswerRag.mockResolvedValue({
         answer: 'Test',
         citations: [],
@@ -299,6 +280,7 @@ describe('RAG Answer Base Handler', () => {
           ...mockArtworkContext.artwork,
           onView: false,
           multimediaMainImageRef: null, // No image
+          hasImage: false,
         },
       };
 
@@ -323,7 +305,6 @@ describe('RAG Answer Base Handler', () => {
 
     it('should handle German language correctly', async () => {
       mockClassifyQuery.mockResolvedValue('artwork_specific');
-      mockRewriteQuery.mockResolvedValue('Was ist dieses Kunstwerk?');
       mockAnswerRag.mockResolvedValue({
         answer: 'Dieses Kunstwerk...',
         citations: [],
@@ -374,7 +355,6 @@ describe('RAG Answer Base Handler', () => {
 
     it('should handle errors from answerRag', async () => {
       mockClassifyQuery.mockResolvedValue('artwork_specific');
-      mockRewriteQuery.mockResolvedValue('What is this artwork about?');
       mockAnswerRag.mockRejectedValue(new Error('RAG service failed'));
 
       const mockRequest = new NextRequest(
@@ -394,7 +374,6 @@ describe('RAG Answer Base Handler', () => {
 
     it('should handle undefined numeric parameters', async () => {
       mockClassifyQuery.mockResolvedValue('artwork_specific');
-      mockRewriteQuery.mockResolvedValue('What is this artwork about?');
       mockAnswerRag.mockResolvedValue({
         answer: 'Test',
         citations: [],
@@ -426,7 +405,6 @@ describe('RAG Answer Base Handler', () => {
 
     it('should pass history correctly', async () => {
       mockClassifyQuery.mockResolvedValue('artwork_specific');
-      mockRewriteQuery.mockResolvedValue('What is this artwork about?');
       mockAnswerRag.mockResolvedValue({
         answer: 'Test',
         citations: [],
@@ -725,7 +703,6 @@ describe('RAG Answer Base Handler', () => {
   describe('Language handling', () => {
     it('should default to English for invalid language', async () => {
       mockClassifyQuery.mockResolvedValue('artwork_specific');
-      mockRewriteQuery.mockResolvedValue('What is this artwork about?');
       mockAnswerRag.mockResolvedValue({
         answer: 'Test',
         citations: [],
