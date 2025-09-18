@@ -574,7 +574,6 @@ function filterReferencedCitations(
       if (!isNaN(num)) referencedNumbers.add(num);
     }
   }
-  // If no explicit references, return all citations by default
-  if (referencedNumbers.size === 0) return allCitations;
+  if (referencedNumbers.size === 0) return [];
   return allCitations.filter(c => referencedNumbers.has(c.n));
 }
