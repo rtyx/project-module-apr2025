@@ -78,3 +78,47 @@ export function useArtworksSearch(
     placeholderData: previousData => previousData,
   });
 }
+
+/**
+ * Hook behavior and performance characteristics:
+ *
+ * **Caching Strategy**:
+ * - 8-minute stale time balances freshness with performance
+ * - 15-minute garbage collection prevents memory bloat
+ * - Parameter normalization improves cache hit rates
+ * - Stable query keys prevent unnecessary invalidations
+ *
+ * **Parameter Processing**:
+ * - Empty strings and arrays normalized to undefined
+ * - Array parameters joined with commas for API compatibility
+ * - Date range parameters mapped from fromYear/toYear to from/to
+ * - Default image size applied automatically
+ *
+ * **Optimistic UI**:
+ * - Previous data shown during refetches
+ * - Prevents loading spinners during navigation
+ * - Smooth transitions between different search parameters
+ *
+ * **Error Handling**:
+ * - 2 retry attempts with exponential backoff
+ * - Detailed error messages for debugging
+ * - Graceful degradation for network issues
+ *
+ * **Performance Optimizations**:
+ * - Query disabled for invalid parameters
+ * - Localized API endpoints for faster responses
+ * - Optimized payload sizes with configurable image sizes
+ * - Efficient parameter serialization
+ *
+ * **Common Use Cases**:
+ * - Artwork collection browsing
+ * - Search results pagination
+ * - Advanced filtering interfaces
+ * - Category and keyword exploration
+ * - Artist-specific artwork listings
+ */
+
+/**
+ * Type exports for external usage
+ */
+export type { ArtworksSearchParams };
