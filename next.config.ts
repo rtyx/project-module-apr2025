@@ -1,5 +1,26 @@
+/**
+ * @fileoverview Next.js configuration for the museum application
+ *
+ * Configures Next.js for standalone deployment with Docker support,
+ * webpack customizations for server-side logging, and dependency externals.
+ *
+ * @module next.config
+ */
+
 import type { NextConfig } from 'next';
 
+/**
+ * Next.js configuration with Docker and logging optimizations.
+ *
+ * Features:
+ * - Standalone output for Docker deployment
+ * - External packages for Pino logging compatibility
+ * - Webpack fallbacks for server-only modules
+ * - External dependencies for bundle optimization
+ *
+ * The standalone output creates a self-contained build that includes
+ * only the necessary files, ideal for containerized deployments.
+ */
 const nextConfig: NextConfig = {
   output: 'standalone',
   serverExternalPackages: [
