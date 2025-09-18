@@ -8,8 +8,14 @@ export async function chunkText(
   text: string,
   opts: { size?: number; overlap?: number } = {}
 ): Promise<string[]> {
-  const size = opts.size ?? 800;
-  const overlap = opts.overlap ?? 100;
+  const size = Math.max(
+    1,
+    Number.isFinite(opts.size as number) ? (opts.size as number) : 800
+  );
+  const overlap = Math.max(
+    0,
+    Number.isFinite(opts.overlap as number) ? (opts.overlap as number) : 100
+  );
 
   if (!text || text.trim().length === 0) return [];
 
@@ -36,7 +42,9 @@ export async function chunkText(
     keepSeparator: true,
   });
 
-  const chunks = await splitter.splitText(text);
+  const chunks = await splitter.splitText(text).catch((err: any) => {
+    throw err;
+  });
   return chunks
     .map((chunk: string) => chunk.trim())
     .filter((chunk: string) => chunk.length > 0);
@@ -46,5 +54,5 @@ export async function chunkText(
  * Estimate token count (rough approximation)
  */
 export function roughTokens(s: string): number {
-  return Math.ceil((s || '').length / 4);
+  return Math.ceil(((s as any) || '').length / 4);
 }
