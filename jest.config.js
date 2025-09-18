@@ -48,7 +48,7 @@ const customJestConfig = {
   ],
 
   /** Module path mapping to match Next.js aliases */
-  moduleNameMapping: {
+  moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/$1', // Support @/ imports
   },
 
