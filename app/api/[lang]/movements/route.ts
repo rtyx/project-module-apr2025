@@ -1,28 +1,76 @@
+/**
+ * @fileoverview Artistic movements API endpoint.
+ *
+ * This API route provides a list of artistic movements/currents with their
+ * associated artwork counts. It fetches data from both the artistic_movements
+ * collection and counts related artworks in the main artworks collection.
+ *
+ * Features:
+ * - Retrieves all artistic movements from MongoDB
+ * - Counts associated artworks for each movement
+ * - Sorts by artwork count (descending) then alphabetically
+ * - Includes aggressive caching for performance
+ * - Uses German names as primary identifiers
+ *
+ * @example
+ * ```typescript
+ * // GET /api/en/movements
+ * const response = await fetch('/api/en/movements');
+ * const { data } = await response.json();
+ * // Returns: [{ id: 'Impressionismus', name: 'Impressionismus', count: 42 }, ...]
+ * ```
+ */
 import { apiLogger } from '@/app/lib/logger';
 import { getDb } from '@/ingest/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
 
+/** Document structure for artistic movements in MongoDB */
 interface MovementDocument {
+  /** MongoDB document ID */
   _id?: any;
+  /** English name of the artistic movement */
   name_en: string;
+  /** German name of the artistic movement */
   name_de: string;
+  /** Optional node identifier from vocabulary system */
   nodeId?: string;
 }
 
+/**
+ * Retrieves artistic movements with artwork counts.
+ *
+ * Fetches all artistic movements from the database and calculates the number
+ * of artworks associated with each movement. Results are sorted by artwork
+ * count (highest first) and then alphabetically by name.
+ *
+ * @param _request - Next.js request object (not used but required for route signature)
+ * @returns JSON response with movements data and caching headers
+ *
+ * Response format:
+ * ```json
+ * {
+ *   "data": [
+ *     { "id": "Impressionismus", "name": "Impressionismus", "count": 42 },
+ *     { "id": "Expressionismus", "name": "Expressionismus", "count": 28 }
+ *   ]
+ * }
+ * ```
+ */
 export async function GET(_request: NextRequest) {
   try {
-    // Get artistic movements from MongoDB
+    // Connect to MongoDB and get collections
     const db = await getDb();
     const movementsCollection =
       db.collection<MovementDocument>('artistic_movements');
     const artworksCollection = db.collection('artworks');
 
-    // Get all artistic movements
+    // Fetch all available artistic movements
     const movements = await movementsCollection.find({}).toArray();
 
-    // Get count of artworks for each movement
+    // Calculate artwork counts for each movement
     const movementsWithCounts = await Promise.all(
       movements.map(async movement => {
+        // Count artworks that reference this movement in their content description
         const count = await artworksCollection.countDocuments({
           ObjContentDescriptionGrp: {
             $elemMatch: {
@@ -32,32 +80,33 @@ export async function GET(_request: NextRequest) {
         });
 
         return {
-          id: movement.nodeId || movement.name_de,
-          name: movement.name_de,
+          id: movement.nodeId || movement.name_de, // Use nodeId if available, fallback to German name
+          name: movement.name_de, // Primary display name in German
           count: count,
         };
       })
     );
 
-    // Sort by count descending, then by name
+    // Sort movements by popularity (count) then alphabetically
     const sortedMovements = movementsWithCounts.sort((a, b) => {
       if (b.count !== a.count) {
-        return b.count - a.count;
+        return b.count - a.count; // Higher counts first
       }
-      return a.name.localeCompare(b.name);
+      return a.name.localeCompare(b.name); // Alphabetical as secondary sort
     });
 
     const response = NextResponse.json({ data: sortedMovements });
 
-    // Add caching headers since artistic movements rarely change
+    // Set aggressive caching since artistic movements change infrequently
     response.headers.set(
       'Cache-Control',
-      'public, max-age=3600, s-maxage=7200'
-    ); // 60 min browser, 2 hours CDN
+      'public, max-age=3600, s-maxage=7200' // 1 hour browser, 2 hours CDN
+    );
     response.headers.set('ETag', `artistic-movements-${Date.now()}`);
 
     return response;
   } catch (error) {
+    // Log error for debugging and monitoring
     apiLogger.error(
       { error },
       'Error fetching artistic movements from MongoDB'
