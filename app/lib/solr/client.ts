@@ -7,9 +7,31 @@ import type {
 
 /**
  * Solr Client for Kunsthaus Zürich Collection
- * Based on the Solr endpoint: https://collection.kunsthaus.ch/solr/published/select
+ *
+ * Provides a high-level interface to the Kunsthaus Zürich Solr search engine.
+ * Handles artwork and person searches with faceting, filtering, and pagination.
+ * Based on the public Solr endpoint at collection.kunsthaus.ch.
+ *
+ * Key features:
+ * - Artwork search with rich filtering (categories, keywords, dates, etc.)
+ * - Person/artist search with biographical data
+ * - Faceted search results for dynamic filtering UIs
+ * - Automatic query parameter handling and URL encoding
+ * - Error handling and logging integration
+ *
+ * @class SolrClient
+ * @example
+ * ```typescript
+ * const client = new SolrClient();
+ * const results = await client.searchArtworks({
+ *   query: 'impressionist paintings',
+ *   pageSize: 20,
+ *   categories: ['Painting'],
+ *   dateFrom: 1860,
+ *   dateTo: 1920
+ * });
+ * ```
  */
-
 export class SolrClient {
   private baseUrl: string;
 
@@ -18,7 +40,25 @@ export class SolrClient {
   }
 
   /**
-   * Search artworks using Solr
+   * Search artworks using Solr with comprehensive filtering
+   *
+   * Performs a full-text search against the artwork collection with support for
+   * faceted filtering, date ranges, and complex query parameters. Results include
+   * artwork metadata, thumbnails, and facet counts for building dynamic UIs.
+   *
+   * @param params - Search parameters and filters
+   * @returns Promise<SolrSearchResponse> - Search results with artworks and facets
+   *
+   * @example
+   * ```typescript
+   * const results = await client.searchArtworks({
+   *   query: 'van gogh sunflowers',
+   *   pageSize: 12,
+   *   categories: ['Painting'],
+   *   withImages: 'true',
+   *   sort: 'date_n desc'
+   * });
+   * ```
    */
   async searchArtworks(params: SolrSearchParams): Promise<SolrSearchResponse> {
     const searchParams = new URLSearchParams();
@@ -137,7 +177,10 @@ export class SolrClient {
   }
 
   /**
-   * Get artwork by ID
+   * Retrieve a single artwork by its unique ID
+   *
+   * @param id - The artwork's unique identifier
+   * @returns Promise<SolrArtwork | null> - The artwork data or null if not found
    */
   async getArtworkById(id: string): Promise<SolrArtwork | null> {
     const params: SolrSearchParams = {
@@ -151,7 +194,14 @@ export class SolrClient {
   }
 
   /**
-   * Search persons using Solr
+   * Search persons/artists using Solr
+   *
+   * Performs full-text search against the person collection, including biographical
+   * data, birth/death years, and associated artworks. Returns facets for birth/death
+   * years to enable temporal filtering in UIs.
+   *
+   * @param params - Search parameters (query, pagination, etc.)
+   * @returns Promise<SolrSearchResponse> - Search results with person data and facets
    */
   async searchPersons(params: SolrSearchParams): Promise<SolrSearchResponse> {
     const searchParams = new URLSearchParams();
@@ -216,7 +266,14 @@ export class SolrClient {
   }
 
   /**
-   * Parse Solr response into our standard format
+   * Parse Solr response into standardized format
+   *
+   * Transforms raw Solr response data into our application's standard format,
+   * mapping field names, processing facets, and constructing proper URLs.
+   *
+   * @param solrData - Raw response from Solr API
+   * @returns SolrSearchResponse - Normalized response with artworks and facets
+   * @private
    */
   private parseSolrResponse(solrData: any): SolrSearchResponse {
     const response = solrData.response;
@@ -331,7 +388,14 @@ export class SolrClient {
   }
 
   /**
-   * Parse Solr facet array format [value1, count1, value2, count2, ...]
+   * Parse Solr facet array format into structured data
+   *
+   * Solr returns facets as flat arrays: [value1, count1, value2, count2, ...]
+   * This method converts them to objects with value/count properties.
+   *
+   * @param facetArray - Raw facet array from Solr
+   * @returns Array of facet objects with value and count properties
+   * @private
    */
   private parseFacetArray(
     facetArray: any[]
