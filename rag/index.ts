@@ -1,3 +1,23 @@
+/**
+ * Main RAG (Retrieval-Augmented Generation) Engine
+ *
+ * This module provides the core RAG functionality for the Kunsthaus Zürich collection,
+ * combining hybrid search (vector + lexical) with LLM-based answer synthesis.
+ *
+ * Key components:
+ * - Hybrid search across artwork, person, and external documents
+ * - Query classification and enhancement
+ * - Context selection and token budget management
+ * - LLM conversation chains with message history
+ * - Citation extraction and filtering
+ * - Embedding caching for performance
+ *
+ * The system supports both artwork-specific and person-specific contexts,
+ * with automatic query rewriting and metadata injection.
+ *
+ * @module RAG
+ */
+
 import 'dotenv/config';
 
 import { ragLogger } from '@/app/lib/logger';
@@ -33,7 +53,16 @@ const RAG_DEBUG = process.env.RAG_DEBUG === '1';
 const embeddingCache = new Map<string, number[]>();
 const CACHE_MAX_SIZE = 1000;
 
-// Simple embedding cache with LRU eviction
+/**
+ * Get cached embedding for query with LRU eviction
+ *
+ * Maintains an in-memory cache of embeddings to avoid redundant API calls.
+ * Uses simple LRU eviction when cache reaches maximum size.
+ *
+ * @param query - Query string to embed
+ * @param embeddings - OpenAI embeddings client
+ * @returns Promise<number[]> - Embedding vector
+ */
 function getCachedEmbedding(
   query: string,
   embeddings: LCOpenAIEmbeddings
@@ -99,21 +128,34 @@ function createRunnableChain(
   });
 }
 
+/**
+ * Parameters for RAG answer generation
+ */
 export type AnswerParams = {
+  /** User query string */
   q: string;
-  lang?: Lang; // "en" | "de"
-  k?: number; // results to fuse
-  maxContextTokens?: number; // budget for context packing
-  filters?: Record<string, any>; // ES filters: { lang, type, sourceId, onView, category }
-  pinned?: any[]; // pinned documents to always include in context
+  /** Language code ("en" | "de") */
+  lang?: Lang;
+  /** Number of search results to retrieve and fuse */
+  k?: number;
+  /** Maximum tokens to use for context (budget management) */
+  maxContextTokens?: number;
+  /** Elasticsearch filters: { lang, type, sourceId, onView, category } */
+  filters?: Record<string, any>;
+  /** Documents to always include in context (high priority) */
+  pinned?: any[];
+  /** Previous conversation messages for context */
   history?: Array<{ role: 'user' | 'assistant'; content: string }>;
+  /** Additional metadata note to include in context */
   metaNote?: string;
+  /** Current artwork context for artwork-specific queries */
   currentArtwork?: {
     id: number;
     title?: string;
     artist?: string;
     metadata?: string;
   };
+  /** Current person context for person-specific queries */
   currentPerson?: {
     id: number;
     name?: string;
@@ -122,47 +164,108 @@ export type AnswerParams = {
   };
 };
 
+/**
+ * Determine the appropriate answer mode based on query characteristics
+ *
+ * Analyzes the query to determine whether to provide:
+ * - 'value': Single property answers (dimensions, date, etc.)
+ * - 'brief': Short 1-2 sentence responses
+ * - 'rich': Detailed 2-4 sentence responses with context
+ *
+ * @param q - User query string
+ * @returns Answer mode for response length guidance
+ */
 function answerMode(q: string): 'value' | 'brief' | 'rich' {
   const s = q.toLowerCase().trim();
+  // Detect complex questions first
   if (
-    /\b(technique|medium|material|dimensions?|size|date|year|on\s*(display|view)|where\b.*(exhibit|display|find|located|location|room))\b/.test(
+    /\b(what\b.*(about|depict|mean|signify|context)|why\b|how\b.*(relate|develop|choose|chosen))\b/.test(
       s
     )
-  )
-    return 'value';
-  if (
-    /\b(what\b.*(about|depict|mean|signify|context)|why\b|how\b.*(relate|develop))\b/.test(
-      s
-    )
-  )
+  ) {
     return 'rich';
+  }
+  // Then detect single-property value queries
+  if (
+    /(^|\s)(what\s*(is|are)\b)?\s*\b(technique|medium|material|dimensions?|size|date|year|on\s*(display|view)|where\b.*(exhibit|display|find|located|location|room))\b/.test(
+      s
+    )
+  ) {
+    return 'value';
+  }
   if (s.length > 80) return 'rich';
   return 'brief';
 }
 
+/**
+ * Result structure for RAG answer generation
+ */
 export type AnswerResult = {
+  /** Generated answer text */
   answer: string;
+  /** Source citations referenced in the answer */
   citations: Array<{
+    /** Citation number for reference */
     n: number;
+    /** Unique document ID */
     id: string;
+    /** Document type */
     type: 'artwork' | 'person' | 'external';
+    /** Source entity ID */
     sourceId: number;
+    /** Language code */
     lang: Lang;
+    /** Document title */
     title?: string;
+    /** Search relevance score */
     score?: number;
+    /** External source type */
     sourceType?: 'wikipedia' | 'gnd' | 'ulan' | 'other';
+    /** External source URL */
     sourceUrl?: string;
+    /** When external content was extracted */
     extractedAt?: Date;
   }>;
+  /** Metadata about the generation process */
   used: {
+    /** Language used */
     lang: Lang;
+    /** Number of documents retrieved */
     k: number;
+    /** Context token budget */
     ctxBudget: number;
+    /** Recall parameter used */
     recall: number;
+    /** LLM model used */
     model: string;
   };
 };
 
+/**
+ * Main RAG answer generation function
+ *
+ * Orchestrates the complete RAG pipeline:
+ * 1. Query analysis and enhancement
+ * 2. Embedding generation with caching
+ * 3. Hybrid search across document collections
+ * 4. Context selection and token budget management
+ * 5. LLM answer synthesis with conversation history
+ * 6. Citation extraction and filtering
+ *
+ * @param params - Complete parameter set for RAG generation
+ * @returns Promise<AnswerResult> - Generated answer with citations and metadata
+ *
+ * @example
+ * ```typescript
+ * const result = await answerRag({
+ *   q: "What technique did Van Gogh use in this painting?",
+ *   lang: "en",
+ *   currentArtwork: { id: 123, title: "Sunflowers", artist: "Van Gogh" },
+ *   k: 16,
+ *   maxContextTokens: 4000
+ * });
+ * ```
+ */
 export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
   const q = sanitizeQuestion(params.q || '');
   if (!q) throw new Error('Empty query');
@@ -428,23 +531,6 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
       model: process.env.LLM_MODEL || 'gpt-4o-mini',
     },
   };
-}
-
-export async function rewriteQuery(
-  q: string,
-  history: Array<{ role: 'user' | 'assistant'; content: string }> = [],
-  meta: {
-    artworkId?: number;
-    title?: string;
-    artist?: string;
-    personId?: number;
-    name?: string;
-    dates?: string;
-    lang?: string;
-  } = {}
-): Promise<string> {
-  // Skip query transformation for maximum speed
-  return q;
 }
 
 function filterReferencedCitations(
