@@ -49,3 +49,86 @@ jest.mock('next/navigation', () => ({
     return '/';
   },
 }));
+
+// Ensure Elasticsearch client is mocked before any tests import modules that depend on it
+jest.mock('@elastic/elasticsearch', () => ({
+  Client: jest.fn(),
+}));
+
+// Mock LangChain text splitter
+jest.mock('langchain/text_splitter', () => ({
+  RecursiveCharacterTextSplitter: jest.fn().mockImplementation(() => ({
+    splitText: jest.fn(async text => [text]),
+    splitDocuments: jest.fn(async docs => docs),
+  })),
+}));
+
+// Mock LangChain OpenAI classes for tests
+jest.mock('@langchain/openai', () => {
+  const ChatOpenAI = jest.fn().mockImplementation(() => ({
+    invoke: jest
+      .fn()
+      .mockResolvedValue({ content: 'Mocked response from ChatOpenAI' }),
+    pipe: jest.fn().mockReturnThis(),
+    bind: jest.fn().mockReturnThis(),
+  }));
+  const OpenAIEmbeddings = jest.fn().mockImplementation(() => ({
+    embedQuery: jest.fn().mockResolvedValue(new Array(1536).fill(0.1)),
+    embedDocuments: jest.fn().mockResolvedValue([new Array(1536).fill(0.1)]),
+  }));
+  return { ChatOpenAI, OpenAIEmbeddings };
+});
+
+// Lightweight mocks for LangChain core to avoid loading heavy tracer/runtime
+jest.mock('@langchain/core/prompts', () => {
+  const ChatPromptTemplate = {
+    fromMessages: jest.fn(() => ({
+      pipe: jest.fn().mockImplementation(llm => llm),
+    })),
+  };
+  const SystemMessagePromptTemplate = {
+    fromTemplate: jest.fn(t => t),
+  };
+  const HumanMessagePromptTemplate = {
+    fromTemplate: jest.fn(t => t),
+  };
+  return {
+    ChatPromptTemplate,
+    HumanMessagePromptTemplate,
+    SystemMessagePromptTemplate,
+  };
+});
+
+jest.mock('@langchain/core/runnables', () => {
+  class RunnableWithMessageHistory {
+    constructor() {}
+    invoke = jest.fn(async () => ({
+      content: 'Mocked response from runnable with history',
+    }));
+  }
+  return { RunnableWithMessageHistory };
+});
+
+jest.mock('@langchain/core/chat_history', () => ({
+  InMemoryChatMessageHistory: class {
+    constructor() {
+      this.messages = [];
+    }
+    addMessage() {}
+    getMessages() {
+      return this.messages;
+    }
+    clear() {
+      this.messages = [];
+    }
+  },
+}));
+
+jest.mock('@langchain/core/documents', () => ({
+  Document: class {
+    constructor({ pageContent, metadata }) {
+      this.pageContent = pageContent;
+      this.metadata = metadata || {};
+    }
+  },
+}));
