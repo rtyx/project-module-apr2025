@@ -1,18 +1,48 @@
+/**
+ * @fileoverview Zetcom image proxy API endpoint.
+ *
+ * This API route serves as a proxy for accessing images from the Zetcom system.
+ * It handles authentication with Zetcom using Basic Auth and forwards image requests
+ * with appropriate caching headers. The route uses catch-all parameters to handle
+ * arbitrary Zetcom image paths.
+ *
+ * @example
+ * ```
+ * // Fetch an image through the proxy
+ * GET /api/zetcom-images/path/to/image.jpg?size=medium
+ * // Proxies to: https://zetcom-host/path/to/image.jpg?size=medium
+ * ```
+ */
 import { NextRequest, NextResponse } from 'next/server';
 import { apiLogger } from '@/app/lib/logger';
 
+/**
+ * Proxies image requests to the Zetcom system with authentication.
+ *
+ * Handles dynamic paths through catch-all parameters, authenticates with Zetcom
+ * using Basic Auth, and returns images with appropriate caching headers.
+ * Includes error handling and logging for debugging proxy issues.
+ *
+ * @param request - Next.js request object with URL and headers
+ * @param params - Route parameters containing the Zetcom image path
+ * @returns Image response with appropriate headers or error response
+ *
+ * @example
+ * // URL: /api/zetcom-images/folder/subfolder/image.jpg
+ * // Constructs: https://zetcom-host/folder/subfolder/image.jpg
+ */
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ params: string[] }> }
 ) {
   let pathParams: string[] | undefined;
   try {
-    // Reconstruct the Zetcom URL path
+    // Reconstruct the Zetcom URL path from catch-all parameters
     const resolvedParams = await params;
     pathParams = resolvedParams.params;
     const zetcomPath = pathParams.join('/');
 
-    // Get Zetcom credentials from environment
+    // Validate Zetcom credentials from environment variables
     const zetcomUsername = process.env.ZETCOM_USERNAME;
     const zetcomPassword = process.env.ZETCOM_PASSWORD;
     const zetcomHost = process.env.ZETCOM_HOST;
@@ -24,15 +54,15 @@ export async function GET(
       );
     }
 
-    // Construct the full Zetcom URL
+    // Construct the full Zetcom URL with path
     const zetcomUrl = `${zetcomHost}/${zetcomPath}`;
 
-    // Get query parameters from the request
+    // Preserve query parameters from the original request
     const { searchParams } = new URL(request.url);
     const queryString = searchParams.toString();
     const fullUrl = queryString ? `${zetcomUrl}?${queryString}` : zetcomUrl;
 
-    // Fetch the image from Zetcom with authentication
+    // Fetch the image from Zetcom with Basic Authentication
     const response = await fetch(fullUrl, {
       headers: {
         Authorization: `Basic ${Buffer.from(`${zetcomUsername}:${zetcomPassword}`).toString('base64')}`,
@@ -48,20 +78,21 @@ export async function GET(
       );
     }
 
-    // Get the image data and content type
+    // Extract image data and preserve content type
     const imageBuffer = await response.arrayBuffer();
     const contentType = response.headers.get('content-type') || 'image/jpeg';
 
-    // Return the image with appropriate headers
+    // Return the proxied image with caching and CORS headers
     return new NextResponse(imageBuffer, {
       status: 200,
       headers: {
         'Content-Type': contentType,
         'Cache-Control': 'public, max-age=3600', // Cache for 1 hour
-        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Origin': '*', // Allow cross-origin requests
       },
     });
   } catch (error) {
+    // Log proxy errors for debugging
     apiLogger.error(
       { error, zetcomPath: pathParams?.join('/') },
       'Error proxying Zetcom image'
