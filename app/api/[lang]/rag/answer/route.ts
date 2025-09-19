@@ -2,6 +2,7 @@ import { answerRag } from '@/rag';
 import type { Lang } from '@/rag/types';
 import 'dotenv/config';
 import { NextRequest, NextResponse } from 'next/server';
+import { cache } from '@/app/lib/cache';
 
 export const runtime = 'nodejs';
 
@@ -32,7 +33,13 @@ export async function POST(req: NextRequest) {
       filters.sourceId = Number(body.scope.artworkId);
     }
 
+    // Simple server-side cache to reduce p95 latency for repeated queries
+    const key = `rag:answer:${lang}:${JSON.stringify({ q, k, maxContextTokens, filters })}`;
+    const cached = cache.get<any>(key);
+    if (cached) return NextResponse.json(cached);
+
     const result = await answerRag({ q, lang, k, maxContextTokens, filters });
+    cache.set(key, result, 60 * 1000); // 60s TTL to balance freshness and performance
     return NextResponse.json(result);
   } catch (err: any) {
     return new NextResponse(
