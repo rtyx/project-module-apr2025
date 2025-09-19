@@ -1,0 +1,66 @@
+
+erDiagram
+    subgraph MongoDB (Source of Truth)
+        ARTWORKS {
+            ObjectId _id
+            Number Id PK "Zetcom ID"
+            String ObjTitleTxt_de
+            String ObjTitleTxt_en
+            String ObjCategoryVoc
+            String ObjMaterialTechniqueTxt_de
+            String ObjMaterialTechniqueTxt_en
+            Array ObjContentDescriptionGrp
+        }
+
+        PERSONS {
+            ObjectId _id
+            Number Id PK "Zetcom ID"
+            String NameTxt
+            String DisplayName_de
+            String DisplayName_en
+            Array PerObjectRef
+        }
+
+        CATEGORIES {
+            ObjectId _id
+            String name_de
+            String name_en
+            Number nodeId
+        }
+
+        ARTISTIC_MOVEMENTS {
+            ObjectId _id
+            String name_de
+            String name_en
+            Number nodeId
+        }
+
+        KEYWORDS {
+            ObjectId _id
+            String name_de
+            String name_en
+            Number nodeId
+        }
+    end
+
+    subgraph Elasticsearch (Search Index)
+        RAG_INDEX {
+            String id PK "Unique chunk ID"
+            String type "'artwork', 'person', 'external'"
+            Number sourceId "FK to Mongo Collection ID"
+            String lang "'de' or 'en'"
+            String title
+            String chunk "Text content"
+            vector embedding "1536 dims"
+            String section "e.g., 'title', 'description'"
+        }
+    end
+
+    RAG_INDEX }o--|| ARTWORKS : "Indexes"
+    RAG_INDEX }o--|| PERSONS : "Indexes"
+
+    %% Notes
+    %% - MongoDB collections are seeded from Zetcom data via scripts in /ingest/mongodb/.
+    %% - The RAG_INDEX in Elasticsearch is built from MongoDB data via /scripts/build-index.ts.
+    %% - Elasticsearch is the query target for the RAG pipeline, providing hybrid search capabilities.
+    %% - Relationships from other collections (CATEGORIES, etc.) to ARTWORKS are implied but not explicitly modeled here.

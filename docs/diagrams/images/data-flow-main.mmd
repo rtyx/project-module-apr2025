@@ -1,0 +1,48 @@
+
+
+flowchart LR
+    subgraph "External Source"
+        zetcom["Zetcom/MuseumPlus API"]
+    end
+
+    subgraph "Ingestion Pipeline"
+        subgraph "Step 1: Fetch & Stage"
+            A["pnpm fetch (seed.ts)"]
+            B[fa:fa-file-alt Staged JSON Files]
+            A -- "Fetches data via API" --> zetcom
+            zetcom -- "Returns JSON" --> A
+            A -- "Writes to" --> B
+        end
+
+        subgraph "Step 2: Seed to MongoDB"
+            C["pnpm seed (seed.ts)"]
+            D[fa:fa-database MongoDB Collections]
+            C -- "Reads from" --> B
+            C -- "Writes to" --> D
+        end
+
+        subgraph "Step 3: Index to Elasticsearch"
+            E["pnpm rag:index (build-index.ts)"]
+            F[fa:fa-cogs Text Chunker]
+            G[fa:fa-brain OpenAI Embeddings API]
+            H[fa:fa-search Elasticsearch Index]
+            I[fa:fa-globe External Websites]
+            J[fa:fa-file-code HTML Documents]
+
+            E -- "Reads from" --> D
+            E -- "Fetches from" --> I
+            I -- "Returns HTML" --> J
+            E -- "Processes" --> J
+            E -- "Chunks text using" --> F
+            E -- "Generates embeddings via" --> G
+            E -- "Bulk upserts docs to" --> H
+        end
+    end
+
+    %% Notes
+    %% - This diagram shows the complete data ingestion flow from the external source to the search index.
+    %% - Step 1 is a manual/scheduled job to fetch raw data.
+    %% - Step 2 populates the primary MongoDB database.
+    %% - Step 3 processes data from MongoDB and external websites, chunks it, creates embeddings, and indexes it into Elasticsearch for the RAG pipeline.
+    %% - Sources: /ingest/mongodb/scripts/seed.ts, /scripts/build-index.ts
+

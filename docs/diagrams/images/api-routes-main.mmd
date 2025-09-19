@@ -1,0 +1,84 @@
+
+graph TD
+    subgraph "API Route Tree"
+        A("/api")
+
+        subgraph "Zetcom Proxy"
+            A -- "/zetcom-images" --> ZI
+            ZI[ImageProxy] --> ZI_GET[GET_image_path]
+        end
+
+        subgraph "Language-Specific Routes: /[lang]"
+            A -- "/[lang]" --> L
+
+            subgraph "Artworks"
+                L -- "/artworks" --> AW
+                AW("artworks") --> AW_GET["GET / (list with filters)"]
+                AW -- "/:id" --> AW_ID
+                AW_ID(":id") --> AW_ID_GET["GET /:id (fetch one)"]
+                AW -- "/by-ids" --> AW_BY_IDS
+                AW_BY_IDS("by-ids") --> AW_BY_IDS_POST["POST / (fetch many)"]
+                AW -- "/count" --> AW_COUNT
+                AW_COUNT("count") --> AW_COUNT_GET["GET / (count with filters)"]
+            end
+
+            subgraph "Persons"
+                L -- "/persons" --> P
+                P("persons") --> P_GET["GET / (list with filters)"]
+                P -- "/:id" --> P_ID
+                P_ID(":id") --> P_ID_GET["GET /:id (fetch one)"]
+                P_ID -- "/name" --> P_ID_NAME
+                P_ID_NAME("name") --> P_ID_NAME_GET["GET /:id/name (fetch name only)"]
+                P -- "/search" --> P_SEARCH
+                P_SEARCH("search") --> P_SEARCH_GET["GET /?q=... (search by name)"]
+            end
+
+            subgraph "Taxonomies"
+                L -- "/categories" --> C
+                C("categories") --> C_GET["GET / (list all)"]
+                L -- "/keywords" --> K
+                K("keywords") --> K_GET["GET / (list all)"]
+                L -- "/movements" --> M
+                M("movements") --> M_GET["GET / (list all)"]
+                L -- "/provenance-statuses" --> PS
+                PS("provenance-statuses") --> PS_GET["GET / (list all)"]
+            end
+
+            subgraph "RAG Engine"
+                L -- "/rag" --> RAG
+                RAG -- "/query" --> RAG_Q
+                RAG_Q("query") --> RAG_Q_POST["POST / (transform user query)"]
+                RAG -- "/answer" --> RAG_A
+                RAG_A("answer") --> RAG_A_POST["POST / (get generic answer)"]
+                RAG_A -- "/artwork/:id" --> RAG_A_ART
+                RAG_A_ART("artwork/:id") --> RAG_A_ART_POST["POST / (answer in artwork context)"]
+                RAG_A -- "/person/:id" --> RAG_A_PER
+                RAG_A_PER("person/:id") --> RAG_A_PER_POST["POST / (answer in person context)"]
+            end
+        end
+    end
+
+    classDef endpoint fill:#f9f,stroke:#333,stroke-width:2px;
+    class ZI_GET endpoint
+    class AW_GET endpoint
+    class AW_ID_GET endpoint
+    class AW_BY_IDS_POST endpoint
+    class AW_COUNT_GET endpoint
+    class P_GET endpoint
+    class P_ID_GET endpoint
+    class P_ID_NAME_GET endpoint
+    class P_SEARCH_GET endpoint
+    class C_GET endpoint
+    class K_GET endpoint
+    class M_GET endpoint
+    class PS_GET endpoint
+    class RAG_Q_POST endpoint
+    class RAG_A_POST endpoint
+    class RAG_A_ART_POST endpoint
+    class RAG_A_PER_POST endpoint
+
+    %% Notes
+    %% - This tree is generated from the file structure under /app/api/.
+    %% - All routes are RESTful JSON endpoints.
+    %% - The [lang] parameter supports 'de' and 'en'.
+    %% - Source: `glob` on app/api/**/route.ts

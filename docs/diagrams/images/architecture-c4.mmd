@@ -1,0 +1,81 @@
+graph TB
+    %% C4 Context + Container Diagram for Gazing Head
+    %% Based on actual codebase analysis
+
+    subgraph "External Systems"
+        ZETCOM[Zetcom MuseumPlus<br/>Collection Management<br/>REST API + XML Export]
+        OPENAI[OpenAI API<br/>GPT-4o-mini + text-embedding-3-small<br/>HTTPS REST]
+        SOLR[Kunsthaus Solr<br/>collection.kunsthaus.ch<br/>HTTPS REST]
+    end
+
+    subgraph "Users"
+        VISITOR[Public Visitor<br/>Browse & Search Collection]
+        CURATOR[Museum Curator<br/>Collection Management]
+    end
+
+    subgraph "Gazing Head System"
+        WEB[Next.js Web Application<br/>React 19 + Mantine UI<br/>App Router + i18n DE/EN]
+        
+        subgraph "Data Stores"
+            MONGO[(MongoDB<br/>Source of Truth<br/>Collections: artworks, persons)]
+            ES[(Elasticsearch<br/>Search & Vectors<br/>Index: khz-chunks)]
+        end
+
+        subgraph "Processing"
+            INGEST[Data Ingestion<br/>Zetcom → MongoDB<br/>JSON Transform]
+            RAG[RAG Pipeline<br/>Hybrid Search + LLM<br/>Citation Generation]
+        end
+    end
+
+    subgraph "Infrastructure"
+        DOCKER[Docker Compose<br/>Multi-container deployment]
+        MONGOEXPRESS[Mongo Express<br/>Database Admin UI]
+        KIBANA[Kibana<br/>Elasticsearch Admin UI]
+    end
+
+    %% User interactions
+    VISITOR -->|HTTPS| WEB
+    CURATOR -->|HTTPS| WEB
+
+    %% Web app internal flow
+    WEB -->|REST API calls| WEB
+    WEB -->|Query MongoDB| MONGO
+    WEB -->|Search + RAG| RAG
+
+    %% RAG system flow
+    RAG -->|Vector + Lexical search| ES
+    RAG -->|Generate embeddings| OPENAI
+    RAG -->|Generate answers| OPENAI
+
+    %% Data ingestion flow
+    ZETCOM -->|Export XML/JSON| INGEST
+    INGEST -->|Transform & store| MONGO
+    MONGO -->|Build search chunks| RAG
+    RAG -->|Index with embeddings| ES
+
+    %% External search integration
+    WEB -->|Native search| SOLR
+
+    %% Infrastructure
+    DOCKER -.->|Orchestrates| WEB
+    DOCKER -.->|Orchestrates| MONGO
+    DOCKER -.->|Orchestrates| ES
+    MONGO -.->|Admin UI| MONGOEXPRESS
+    ES -.->|Admin UI| KIBANA
+
+    %% Styling
+    classDef user fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef external fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    classDef system fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
+    classDef data fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef process fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    classDef infra fill:#f1f8e9,stroke:#558b2f,stroke-width:2px
+
+    class VISITOR,CURATOR user
+    class ZETCOM,OPENAI,SOLR external
+    class WEB system
+    class MONGO,ES data
+    class INGEST,RAG process
+    class DOCKER,MONGOEXPRESS,KIBANA infra
+
+    end

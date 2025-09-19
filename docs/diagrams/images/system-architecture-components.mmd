@@ -1,0 +1,121 @@
+graph TB
+    %% High-level Component Diagram
+    %% Based on actual codebase structure
+
+    subgraph "Next.js Web Application"
+        direction TB
+
+        subgraph "Routing Layer"
+            APP_ROUTER[App Router<br/>/lang/* routes]
+            API_ROUTER[API Router<br/>/api/lang/* routes]
+        end
+
+        subgraph "Page Components"
+            HOMEPAGE[HomePage<br/>Collection overview]
+            ARTWORK_PAGES[Artwork Pages<br/>List, Detail, Favorites]
+            PERSON_PAGES[Person Pages<br/>List, Detail, Search]
+        end
+
+        subgraph "UI Components"
+            MANTAIN_UI[Mantine UI Components<br/>@mantine/core, @mantine/hooks]
+            CUSTOM_UI[Custom Components<br/>Search, Filters, Chat]
+            IIIF_VIEWER[IIIF Viewer<br/>OpenSeadragon integration]
+        end
+
+        subgraph "API Handlers"
+            ARTWORK_API[Artwork API<br/>/api/[lang]/artworks/*]
+            PERSON_API[Person API<br/>/api/[lang]/persons/*]
+            RAG_API[RAG API<br/>/api/[lang]/rag/*]
+            IMAGE_PROXY[Image Proxy<br/>/api/zetcom-images/*]
+            METADATA_API[Metadata API<br/>/api/[lang]/{categories,movements,keywords}]
+        end
+
+        subgraph "Services"
+            RAG_SERVICE[RAGService<br/>Hybrid search + LLM]
+            SEARCH_SERVICE[SearchService<br/>Elasticsearch queries]
+            DATA_SERVICE[DataService<br/>MongoDB queries]
+            ZETCOM_SERVICE[ZetcomService<br/>External API client]
+        end
+
+        subgraph "Repositories/Adapters"
+            MONGO_REPO[MongoRepo<br/>MongoDB operations]
+            ES_ADAPTER[ESAdapter<br/>Elasticsearch operations]
+            SOLR_CLIENT[SolrClient<br/>External Solr queries]
+        end
+
+        subgraph "Utilities"
+            I18N[I18n Layer<br/>German/English support]
+            CACHE[Cache Layer<br/>In-memory caching]
+            LOGGER[Logger<br/>Pino logging]
+            MAPPERS[Data Mappers<br/>Raw → App models]
+        end
+    end
+
+    subgraph "External Dependencies"
+        MONGODB[(MongoDB<br/>Source of truth)]
+        ELASTICSEARCH[(Elasticsearch<br/>Search index)]
+        ZETCOM_API[Zetcom API<br/>Museum data]
+        OPENAI_API[OpenAI API<br/>LLM + Embeddings]
+        SOLR_API[Solr API<br/>collection.kunsthaus.ch]
+    end
+
+    %% Component dependencies
+    APP_ROUTER --> HOMEPAGE
+    APP_ROUTER --> ARTWORK_PAGES
+    APP_ROUTER --> PERSON_PAGES
+
+    API_ROUTER --> ARTWORK_API
+    API_ROUTER --> PERSON_API
+    API_ROUTER --> RAG_API
+    API_ROUTER --> IMAGE_PROXY
+    API_ROUTER --> METADATA_API
+
+    HOMEPAGE --> MANTAIN_UI
+    ARTWORK_PAGES --> MANTAIN_UI
+    ARTWORK_PAGES --> CUSTOM_UI
+    ARTWORK_PAGES --> IIIF_VIEWER
+    PERSON_PAGES --> MANTAIN_UI
+    PERSON_PAGES --> CUSTOM_UI
+
+    ARTWORK_API --> DATA_SERVICE
+    PERSON_API --> DATA_SERVICE
+    PERSON_API --> SEARCH_SERVICE
+    RAG_API --> RAG_SERVICE
+    IMAGE_PROXY --> ZETCOM_SERVICE
+    METADATA_API --> DATA_SERVICE
+
+    RAG_SERVICE --> SEARCH_SERVICE
+    RAG_SERVICE --> OPENAI_API
+    SEARCH_SERVICE --> ES_ADAPTER
+    DATA_SERVICE --> MONGO_REPO
+    ZETCOM_SERVICE --> ZETCOM_API
+
+    MONGO_REPO --> MONGODB
+    ES_ADAPTER --> ELASTICSEARCH
+    SOLR_CLIENT --> SOLR_API
+
+    %% Utility dependencies
+    RAG_SERVICE --> CACHE
+    RAG_SERVICE --> LOGGER
+    DATA_SERVICE --> MAPPERS
+    ARTWORK_PAGES --> I18N
+    PERSON_PAGES --> I18N
+
+    %% Styling
+    classDef routing fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef pages fill:#e8f5e8,stroke:#388e3c,stroke-width:2px
+    classDef ui fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef api fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef service fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    classDef repo fill:#f1f8e9,stroke:#689f38,stroke-width:2px
+    classDef util fill:#e0f2f1,stroke:#00695c,stroke-width:2px
+    classDef external fill:#ffebee,stroke:#d32f2f,stroke-width:2px
+
+    class APP_ROUTER,API_ROUTER routing
+    class HOMEPAGE,ARTWORK_PAGES,PERSON_PAGES pages
+    class MANTAIN_UI,CUSTOM_UI,IIIF_VIEWER ui
+    class ARTWORK_API,PERSON_API,RAG_API,IMAGE_PROXY,METADATA_API api
+    class RAG_SERVICE,SEARCH_SERVICE,DATA_SERVICE,ZETCOM_SERVICE service
+    class MONGO_REPO,ES_ADAPTER,SOLR_CLIENT repo
+    class I18N,CACHE,LOGGER,MAPPERS util
+    class MONGODB,ELASTICSEARCH,ZETCOM_API,OPENAI_API,SOLR_API external

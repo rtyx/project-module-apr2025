@@ -1,89 +1,76 @@
 graph TB
-    %% External Systems
-    User[👤 User Browser]
-    Zetcom[🏛️ Zetcom Museum API]
-    OpenAI[🤖 OpenAI API<br/>GPT-4o-mini & Embeddings]
+    %% System Architecture - Deployment/Runtime View
+    %% Based on docker-compose.yml and actual deployment
 
-    %% Frontend Layer
-    subgraph "Frontend Layer"
-        NextJS[⚛️ Next.js 15 App Router<br/>React 19<br/>Mantine UI]
-        I18N[🌐 i18n Support<br/>German/English]
-        IIIF[🖼️ IIIF Viewer<br/>OpenSeadragon]
+    subgraph "Client Layer"
+        BROWSER[Web Browser<br/>Chrome, Firefox, Safari]
     end
 
-    %% API Layer
-    subgraph "API Layer"
-        APIRoutes[🔌 API Routes]
-        RAGEndpoint["🧠 RAG Endpoints<br/>/api/(lang)/rag/"]
-        ArtworkAPI["🎨 Artwork API<br/>/api/(lang)/artworks/"]
-        PersonAPI["👥 Person API<br/>/api/(lang)/persons/"]
-        ImageProxy[📸 Zetcom Image Proxy<br/>/api/zetcom-images/]
+    subgraph "Application Layer"
+        NEXTJS[Next.js Application<br/>Container: gazing-head-web<br/>Port 3000<br/>Node.js Runtime]
     end
 
-    %% Business Logic Layer
-    subgraph "Business Logic Layer"
-        RAGPipeline[🔄 RAG Pipeline]
-        DataMappers[📊 Data Mappers]
-        Transformers[⚙️ Content Transformers]
-        ChunkBuilders[📄 Document Chunk Builders]
+    subgraph "Data Layer"
+        MONGODB[(MongoDB<br/>Container: gazing-head-mongodb<br/>Port 27017<br/>Database: gazing_head)]
+        ELASTICSEARCH[(Elasticsearch<br/>Container: gazing-head-elasticsearch<br/>Port 9200/9300<br/>Index: khz-chunks)]
     end
 
-    %% Data Layer
-    subgraph "Data Storage Layer"
-        MongoDB[(🍃 MongoDB<br/>Collection Data)]
-        Elasticsearch[(🔍 Elasticsearch<br/>Search Index & Vectors)]
+    subgraph "Admin Tools"
+        MONGOEXPRESS[Mongo Express<br/>Container: gazing-head-mongo-express<br/>Port 8081<br/>Database Admin UI]
+        KIBANA[Kibana<br/>Container: gazing-head-kibana<br/>Port 5601<br/>Elasticsearch Admin UI]
     end
 
-    %% Infrastructure Layer
+    subgraph "External Services"
+        ZETCOM[Zetcom MuseumPlus API<br/>External HTTPS<br/>Collection Data Source]
+        OPENAI[OpenAI API<br/>External HTTPS<br/>LLM + Embeddings]
+        SOLR[Kunsthaus Solr<br/>collection.kunsthaus.ch<br/>External HTTPS]
+    end
+
     subgraph "Infrastructure"
-        Docker[🐳 Docker Compose]
-        MongoExpress[📊 Mongo Express]
-        Kibana[📈 Kibana]
+        DOCKER[Docker Compose<br/>gazing-head-network<br/>Bridge Network]
+        VOLUMES[Persistent Volumes<br/>mongodb_data<br/>elasticsearch_data]
     end
 
-    %% Data Flow Connections
-    User --> NextJS
-    NextJS --> I18N
-    NextJS --> IIIF
-    NextJS --> APIRoutes
+    %% Client connections
+    BROWSER -->|HTTP| NEXTJS
 
-    APIRoutes --> RAGEndpoint
-    APIRoutes --> ArtworkAPI
-    APIRoutes --> PersonAPI
-    APIRoutes --> ImageProxy
+    %% Application data flow
+    NEXTJS -->|MongoDB queries| MONGODB
+    NEXTJS -->|RAG hybrid search| ELASTICSEARCH
+    NEXTJS -->|RAG requests| OPENAI
+    NEXTJS -->|Image requests| ZETCOM
+    NEXTJS -->|Artwork/Person search| SOLR
 
-    RAGEndpoint --> RAGPipeline
-    ArtworkAPI --> DataMappers
-    PersonAPI --> DataMappers
-    ImageProxy --> Zetcom
-
-    RAGPipeline --> OpenAI
-    RAGPipeline --> Elasticsearch
-    DataMappers --> MongoDB
-    Transformers --> ChunkBuilders
-    ChunkBuilders --> Elasticsearch
-
-    %% External integrations
-    Zetcom -.-> MongoDB
-    MongoDB -.-> Transformers
+    %% Admin tool connections
+    MONGOEXPRESS -->|Admin access| MONGODB
+    KIBANA -->|Admin access| ELASTICSEARCH
 
     %% Infrastructure connections
-    Docker -.-> MongoDB
-    Docker -.-> Elasticsearch
-    MongoDB -.-> MongoExpress
-    Elasticsearch -.-> Kibana
+    DOCKER -.->|Orchestrates| NEXTJS
+    DOCKER -.->|Orchestrates| MONGODB
+    DOCKER -.->|Orchestrates| ELASTICSEARCH
+    DOCKER -.->|Orchestrates| MONGOEXPRESS
+    DOCKER -.->|Orchestrates| KIBANA
+
+    %% Volume persistence
+    MONGODB -.->|Persists to| VOLUMES
+    ELASTICSEARCH -.->|Persists to| VOLUMES
 
     %% Styling
-    classDef external fill:#e1f5fe
-    classDef frontend fill:#f3e5f5
-    classDef api fill:#e8f5e8
-    classDef logic fill:#fff3e0
-    classDef data fill:#ffebee
-    classDef infra fill:#f1f8e9
+    classDef client fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef app fill:#e8f5e8,stroke:#388e3c,stroke-width:2px
+    classDef data fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef admin fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef external fill:#ffebee,stroke:#d32f2f,stroke-width:2px
+    classDef infra fill:#f1f8e9,stroke:#689f38,stroke-width:2px
 
-    class User,Zetcom,OpenAI external
-    class NextJS,I18N,IIIF frontend
-    class APIRoutes,RAGEndpoint,ArtworkAPI,PersonAPI,ImageProxy api
-    class RAGPipeline,DataMappers,Transformers,ChunkBuilders logic
-    class MongoDB,Elasticsearch data
-    class Docker,MongoExpress,Kibana infra
+    class BROWSER client
+    class NEXTJS app
+    class MONGODB,ELASTICSEARCH data
+    class MONGOEXPRESS,KIBANA admin
+    class ZETCOM,OPENAI,SOLR external
+    class DOCKER,VOLUMES infra
+
+    %% Notes
+    NOTE1[Note: Horizontal scaling supported<br/>via Docker Compose replicas]
+    NOTE2[Note: Data persistence via<br/>Docker volumes]

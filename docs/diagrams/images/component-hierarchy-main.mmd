@@ -1,0 +1,160 @@
+
+graph TD
+    subgraph "UI Component Hierarchy"
+        A[RootLayout]
+        A --> B[Providers]
+        B --> C[LocaleLayout]
+        C --> D[AppShellWrapper]
+
+        subgraph "Pages"
+            P1[HomePage]
+            P2[ArtworksPage]
+            P3[PersonsPage]
+            P4[ArtworkDetailPage]
+            P5[PersonDetailPage]
+        end
+
+        D --> P1
+        D --> P2
+        D --> P3
+        D --> P4
+        D --> P5
+
+        subgraph "App Shell Components"
+            AS1[Sidebar]
+            AS2[SearchModal]
+            AS3[IIIFViewerProvider]
+        end
+
+        D --> AS1
+        D --> AS2
+        D --> AS3
+
+        subgraph "Homepage Components"
+            H1[HeroSection]
+            H2[HeroImage]
+            H3[FavoritesSection]
+            H4[ThemesGrid]
+            H5[Footer]
+            H6[CloudBackground]
+        end
+
+        P1 --> H1
+        P1 --> H2
+        P1 --> H3
+        P1 --> H4
+        P1 --> H5
+        P1 --> H6
+
+        subgraph "Artworks Components"
+            AR1[ArtworkInfiniteList]
+            AR2[ArtworkCard]
+            AR3[ArtworkMasonry]
+            AR4[ArtworkTable]
+            AR5[ViewSelector]
+            AR6[FiltersModal]
+            AR7[SearchChip]
+            AR8[YearChip]
+            AR9[PersonChip]
+            AR10[CategoriesChip]
+            AR11[KeywordsChip]
+            AR12[ArtisticMovementsChip]
+            AR13[ProvenanceStatusesChip]
+            AR14[FavoriteButton]
+            AR15[IIIFViewerButton]
+            AR16[IIIFViewerModal]
+        end
+
+        P2 --> AR1
+        P2 --> AR5
+        P2 --> AR6
+        P2 --> AR7
+        P2 --> AR8
+        P2 --> AR9
+        P2 --> AR10
+        P2 --> AR11
+        P2 --> AR12
+        P2 --> AR13
+
+        AR1 --> AR2
+        AR1 --> AR3
+        AR1 --> AR4
+        AR2 --> AR14
+        AR2 --> AR15
+        AR15 --> AR16
+
+        subgraph "Persons Components"
+            PE1[PersonsInfiniteList]
+            PE2[PersonsGrid]
+            PE3[PersonsTable]
+            PE4[PersonsFiltersModal]
+        end
+
+        P3 --> PE1
+        P3 --> PE4
+        PE1 --> PE2
+        PE1 --> PE3
+
+        subgraph "Shared Components"
+            SH1[FilterChip]
+            SH2[ChatContainer]
+            SH3[LanguageSwitcher]
+            SH4[ThemeSwitcher]
+            SH5[Skeletons]
+        end
+
+        AS1 --> SH3
+        AS1 --> SH4
+        P2 --> SH1
+        P3 --> SH1
+
+        subgraph "Mantine UI Components"
+            M1[AppShell]
+            M2[Button]
+            M3[TextInput]
+            M4[Card]
+            M5[Grid]
+            M6[Modal]
+            M7[Group]
+            M8[Stack]
+            M9[Box]
+            M10[Image]
+            M11[Text]
+            M12[Title]
+            M13[Container]
+            M14[Center]
+            M15[Space]
+            M16[Tooltip]
+            M17[Link]
+        end
+
+        %% Mantine components used throughout
+        D --> M1
+        AS1 --> M2
+        AS1 --> M7
+        AS1 --> M8
+        AS1 --> M9
+        AS1 --> M10
+        AS1 --> M11
+        AS1 --> M16
+        AS1 --> M17
+        AS2 --> M6
+        AS2 --> M3
+        AR2 --> M4
+        AR2 --> M10
+        AR2 --> M11
+        H1 --> M12
+        H1 --> M11
+        H1 --> M13
+        H1 --> M8
+    end
+
+    %% Notes
+    %% - This hierarchy is based on actual inspection of the codebase structure
+    %% - RootLayout contains Providers (MantineProvider, QueryClientProvider)
+    %% - LocaleLayout wraps AppShellWrapper with internationalization
+    %% - AppShellWrapper provides the main layout with Sidebar and IIIFViewerProvider
+    %% - Pages are organized by feature (Homepage, Artworks, Persons)
+    %% - Components are grouped by functionality and reusability
+    %% - Mantine UI components are used throughout for consistent styling
+    %% - Source: /app directory structure and component analysis

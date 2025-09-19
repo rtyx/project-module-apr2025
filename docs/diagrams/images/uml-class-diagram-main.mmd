@@ -1,0 +1,69 @@
+
+classDiagram
+    direction LR
+
+    interface Embeddings {
+        +dims: number
+        +embed(texts: string[]): Promise~number[][]~
+    }
+
+    class OpenAIEmbeddings {
+        +dims: number
+        +apiKey: string
+        +model: string
+        +embed(texts: string[]): Promise~number[][]~
+    }
+    OpenAIEmbeddings ..|> Embeddings
+
+    class RAGService {
+        <<Service>>
+        +answerRag(params: AnswerParams): Promise~AnswerResult~
+    }
+    RAGService ..> Embeddings : uses
+
+    class AnswerParams {
+        <<Data Transfer Object>>
+        +q: string
+        +lang: Lang
+        +history: object[]
+        +currentArtwork?: object
+        +currentPerson?: object
+    }
+
+    class AnswerResult {
+        <<Data Transfer Object>>
+        +answer: string
+        +citations: object[]
+    }
+    RAGService -- AnswerParams
+    RAGService -- AnswerResult
+
+    class Artwork {
+        <<Domain Model>>
+        +id: number
+        +title: string
+        +artist: string
+        +metadata: string
+    }
+
+    class Person {
+        <<Domain Model>>
+        +id: number
+        +name: string
+        +dates: string
+        +metadata: string
+    }
+
+    class DataAccess {
+        <<Repository>>
+        +getArtworkById(id: string): Promise~Artwork~
+        +getPersonById(id: string): Promise~Person~
+    }
+    RAGService ..> DataAccess : uses
+
+    %% Notes
+    %% - This diagram shows key interfaces and classes representing core domain models and services.
+    %% - RAGService is a conceptual representation of the logic in /rag/index.ts.
+    %% - DataAccess represents the functions in /app/lib/data-access/.
+    %% - Artwork and Person are simplified representations of the data structures used in the application.
+    %% - Sources: /rag/index.ts, /rag/embeddings.ts, /app/lib/data-access/*

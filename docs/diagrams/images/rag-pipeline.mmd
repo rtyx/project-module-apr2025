@@ -1,93 +1,98 @@
-flowchart TD
-    %% User Input
-    UserQuery[👤 User Query<br/>Natural Language Question]
+graph TB
+    %% RAG Pipeline Dataflow
+    %% Based on actual RAG implementation in /rag/index.ts
 
-    %% Language Detection
-    LangDetect[🌐 Language Detection<br/>German/English]
-
-    %% Query Processing
     subgraph "Query Processing"
-        QueryParse[📝 Query Parsing<br/>Extract filters & scope]
-        EmbedGen[🔢 Embedding Generation<br/>OpenAI text-embedding-3-small]
+        QUERY_INPUT[User Query Input<br/>Natural language question]
+        QUERY_SANITIZE[Query Sanitization<br/>Clean and normalize]
+        QUERY_ENHANCE[Query Enhancement<br/>Add context terms]
+        LANG_DETECT[Language Detection<br/>DE/EN classification]
     end
 
-    %% Hybrid Search
-    subgraph "Hybrid Search in Elasticsearch"
-        LexicalSearch[📚 Lexical Search<br/>BM25 + Multi-field matching]
-        VectorSearch[🎯 Vector Search<br/>KNN + Cosine similarity]
-        ScoreMerge[⚖️ Score Merging<br/>Weighted combination]
+    subgraph "Embedding Generation"
+        EMBED_CACHE[Embedding Cache<br/>LRU cache for performance]
+        OPENAI_EMBED[OpenAI Embeddings<br/>text-embedding-3-small<br/>1536 dimensions]
     end
 
-    %% Context Selection
+    subgraph "Hybrid Search"
+        VECTOR_SEARCH[Vector Search<br/>KNN similarity search<br/>Cosine similarity]
+        LEXICAL_SEARCH[Lexical Search<br/>BM25 text search<br/>Multi-field matching]
+        SCORE_MERGE[Score Fusion<br/>Weighted combination<br/>Vector: 0.6, Lexical: 0.4]
+    end
+
     subgraph "Context Selection"
-        RelevanceScore[📊 Relevance Scoring<br/>Priority + Section boost]
-        ContextFilter[🎛️ Context Filtering<br/>Token limits & deduplication]
-        ContextRank[📈 Context Ranking<br/>Final selection]
+        RESULT_FILTER[Result Filtering<br/>Apply type/source filters]
+        CONTEXT_SELECT[Context Selection<br/>Token budget management<br/>Max 4000 tokens]
+        EXTERNAL_BOOST[External Content Boost<br/>+20% score for external docs]
     end
 
-    %% Response Generation
-    subgraph "Response Generation"
-        PromptBuild[📋 Prompt Construction<br/>System + Context + Query]
-        LLMCall[🤖 LLM Generation<br/>OpenAI GPT-4o-mini]
-        ResponseFormat[📄 Response Formatting<br/>Citations + cleanup]
+    subgraph "LLM Generation"
+        PROMPT_BUILD[Prompt Construction<br/>System + User prompts<br/>Context formatting]
+        CONVERSATION[Conversation History<br/>In-memory chat history<br/>Session-based]
+        OPENAI_LLM[OpenAI LLM<br/>GPT-4o-mini<br/>Temperature: 0.1]
     end
 
-    %% Data Sources
+    subgraph "Post-processing"
+        CITATION_EXTRACT[Citation Extraction<br/>Extract 1, 2 references]
+        CITATION_FILTER[Citation Filtering<br/>Keep only referenced citations]
+        RESPONSE_FORMAT[Response Formatting<br/>Answer + citations + metadata]
+    end
+
     subgraph "Data Sources"
-        ArtworkChunks["🎨 Artwork Chunks<br/>Descriptions, Facts, Provenance"]
-        PersonChunks["👥 Person Chunks<br/>Biographies, Works"]
-        ExternalChunks["🌐 External Chunks<br/>Wikipedia, GND, ULAN"]
+        ELASTICSEARCH[(Elasticsearch<br/>khz-chunks index<br/>Vector + text search)]
+        MONGODB[(MongoDB<br/>Source documents<br/>Artworks, Persons)]
+        EXTERNAL_DOCS[External Documents<br/>Wikipedia, GND, ULAN<br/>Authority files]
     end
 
-    %% Output
-    FinalResponse[✅ Final Response<br/>Answer + Sources + Citations]
+    %% Pipeline flow
+    QUERY_INPUT --> QUERY_SANITIZE
+    QUERY_SANITIZE --> QUERY_ENHANCE
+    QUERY_ENHANCE --> LANG_DETECT
 
-    %% Flow Connections
-    UserQuery --> LangDetect
-    LangDetect --> QueryParse
-    QueryParse --> EmbedGen
+    LANG_DETECT --> EMBED_CACHE
+    EMBED_CACHE -->|Cache miss| OPENAI_EMBED
+    OPENAI_EMBED --> EMBED_CACHE
 
-    %% Parallel search execution
-    EmbedGen --> LexicalSearch
-    EmbedGen --> VectorSearch
+    EMBED_CACHE --> VECTOR_SEARCH
+    QUERY_ENHANCE --> LEXICAL_SEARCH
 
-    %% Search execution
-    LexicalSearch --> ArtworkChunks
-    LexicalSearch --> PersonChunks
-    LexicalSearch --> ExternalChunks
+    VECTOR_SEARCH --> ELASTICSEARCH
+    LEXICAL_SEARCH --> ELASTICSEARCH
 
-    VectorSearch --> ArtworkChunks
-    VectorSearch --> PersonChunks
-    VectorSearch --> ExternalChunks
+    VECTOR_SEARCH --> SCORE_MERGE
+    LEXICAL_SEARCH --> SCORE_MERGE
 
-    %% Score merging
-    LexicalSearch --> ScoreMerge
-    VectorSearch --> ScoreMerge
+    SCORE_MERGE --> RESULT_FILTER
+    RESULT_FILTER --> EXTERNAL_BOOST
+    EXTERNAL_BOOST --> CONTEXT_SELECT
 
-    %% Context processing
-    ScoreMerge --> RelevanceScore
-    RelevanceScore --> ContextFilter
-    ContextFilter --> ContextRank
+    CONTEXT_SELECT --> PROMPT_BUILD
+    PROMPT_BUILD --> CONVERSATION
+    CONVERSATION --> OPENAI_LLM
 
-    %% Response generation
-    ContextRank --> PromptBuild
-    PromptBuild --> LLMCall
-    LLMCall --> ResponseFormat
-    ResponseFormat --> FinalResponse
+    OPENAI_LLM --> CITATION_EXTRACT
+    CITATION_EXTRACT --> CITATION_FILTER
+    CITATION_FILTER --> RESPONSE_FORMAT
+
+    %% Data source connections
+    ELASTICSEARCH -.->|Indexed from| MONGODB
+    ELASTICSEARCH -.->|Indexed from| EXTERNAL_DOCS
 
     %% Styling
-    classDef input fill:#e1f5fe
-    classDef process fill:#e8f5e8
-    classDef search fill:#fff3e0
-    classDef context fill:#f3e5f5
-    classDef generation fill:#ffebee
-    classDef data fill:#f1f8e9
-    classDef output fill:#e0f2f1
+    classDef input fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef process fill:#e8f5e8,stroke:#388e3c,stroke-width:2px
+    classDef search fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef llm fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef output fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    classDef data fill:#f1f8e9,stroke:#689f38,stroke-width:2px
 
-    class UserQuery,LangDetect input
-    class QueryParse,EmbedGen process
-    class LexicalSearch,VectorSearch,ScoreMerge search
-    class RelevanceScore,ContextFilter,ContextRank context
-    class PromptBuild,LLMCall,ResponseFormat generation
-    class ArtworkChunks,PersonChunks,ExternalChunks data
-    class FinalResponse output
+    class QUERY_INPUT input
+    class QUERY_SANITIZE,QUERY_ENHANCE,LANG_DETECT,EMBED_CACHE,OPENAI_EMBED process
+    class VECTOR_SEARCH,LEXICAL_SEARCH,SCORE_MERGE,RESULT_FILTER,CONTEXT_SELECT,EXTERNAL_BOOST search
+    class PROMPT_BUILD,CONVERSATION,OPENAI_LLM llm
+    class CITATION_EXTRACT,CITATION_FILTER,RESPONSE_FORMAT output
+    class ELASTICSEARCH,MONGODB,EXTERNAL_DOCS data
+
+    %% Configuration notes
+    NOTE1[Configuration:<br/>• Vector weight: 0.6<br/>• Lexical weight: 0.4<br/>• Max context: 4000 tokens<br/>• Recall: 20 documents]
+    NOTE2[Performance:<br/>• Embedding cache: 1000 items<br/>• Session-based history<br/>• 60s response cache]

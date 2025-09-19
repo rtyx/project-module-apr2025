@@ -1,0 +1,70 @@
+
+graph TD
+    subgraph "MongoDB Schema (gazing_head)"
+        direction LR
+
+        A[artworks]
+        B[persons]
+        C[categories]
+        D[artistic_movements]
+        E[keywords]
+
+        subgraph A_details [artworks Collection]
+            direction TB
+            A1("**Id**: Number (PK, from Zetcom)")
+            A2("**ObjTitleTxt_de**: String")
+            A3("**ObjTitleTxt_en**: String")
+            A4("**ObjMaterialTechniqueTxt_de**: String")
+            A5("**ObjMaterialTechniqueTxt_en**: String")
+            A6("**ObjDateTxt**: String")
+            A7("...")
+        end
+
+        subgraph B_details [persons Collection]
+            direction TB
+            B1("**Id**: Number (PK, from Zetcom)")
+            B2("**NameTxt**: String")
+            B3("**DisplayName_de**: String")
+            B4("**DisplayName_en**: String")
+            B5("**PerObjectRef**: Array of Object Refs")
+            B6("...")
+        end
+
+        subgraph C_details [categories Collection]
+            direction TB
+            C1("**nodeId**: Number (PK)")
+            C2("**name_de**: String")
+            C3("**name_en**: String")
+        end
+
+        subgraph D_details [artistic_movements Collection]
+            direction TB
+            D1("**nodeId**: Number (PK)")
+            D2("**name_de**: String")
+            D3("**name_en**: String")
+        end
+
+        subgraph E_details [keywords Collection]
+            direction TB
+            E1("**nodeId**: Number (PK)")
+            E2("**name_de**: String")
+            E3("**name_en**: String")
+        end
+
+        A --- A_details
+        B --- B_details
+        C --- C_details
+        D --- D_details
+        E --- E_details
+    end
+
+    style A_details fill:#fff,stroke:#333,stroke-width:0px
+    style B_details fill:#fff,stroke:#333,stroke-width:0px
+    style C_details fill:#fff,stroke:#333,stroke-width:0px
+    style D_details fill:#fff,stroke:#333,stroke-width:0px
+    style E_details fill:#fff,stroke:#333,stroke-width:0px
+
+    %% Notes
+    %% - This diagram provides a quick overview of the main MongoDB collections.
+    %% - The schema is derived from the data seeding script in /ingest/mongodb/scripts/seed.ts.
+    %% - These collections serve as the primary source of truth before data is processed and indexed into Elasticsearch.

@@ -1,0 +1,162 @@
+graph LR
+    %% UI Component Hierarchy
+    %% Based on actual component structure in /app/ui/
+
+    subgraph "App Layout"
+        ROOT_LAYOUT[Root Layout<br/>app/layout.tsx<br/>Providers + Theme]
+        LANG_LAYOUT[Language Layout<br/>app/lang/layout.tsx<br/>i18n Provider]
+    end
+
+    subgraph "Page Components"
+        HOMEPAGE[HomePage<br/>app/lang/page.tsx]
+        ARTWORKS_PAGE[ArtworksPage<br/>app/lang/artworks/page.tsx]
+        ARTWORK_DETAIL[ArtworkDetail<br/>app/lang/artworks/id/page.tsx]
+        PERSONS_PAGE[PersonsPage<br/>app/lang/persons/page.tsx]
+        PERSON_DETAIL[PersonDetail<br/>app/lang/persons/id/page.tsx]
+        FAVORITES_PAGE[FavoritesPage<br/>app/lang/favorites/page.tsx]
+    end
+
+    subgraph "Layout Components"
+        APP_SHELL[AppShellWrapper<br/>app/ui/app-shell-wrapper.tsx<br/>Mantine AppShell]
+        SIDEBAR[Sidebar<br/>app/ui/sidebar/sidebar.tsx<br/>Navigation + Filters]
+        LANGUAGE_SWITCHER[LanguageSwitcher<br/>app/ui/language-switcher/<br/>DE/EN toggle]
+        THEME_SWITCHER[ThemeSwitcher<br/>app/ui/theme-switcher/<br/>Dark/Light mode]
+    end
+
+    subgraph "Homepage Components"
+        HERO_SECTION[HeroSection<br/>app/ui/homepage/hero-section.tsx]
+        HERO_IMAGE[HeroImage<br/>app/ui/homepage/hero-image.tsx<br/>OpenSeadragon integration]
+        THEMES_GRID[ThemesGrid<br/>app/ui/homepage/themes-grid.tsx]
+        FAVORITES_SECTION[FavoritesSection<br/>app/ui/homepage/favorites-section.tsx]
+        FOOTER[Footer<br/>app/ui/homepage/footer.tsx]
+    end
+
+    subgraph "Artwork Components"
+        ARTWORKS_GRID[ArtworksGrid<br/>app/ui/artworks/artworks-grid.tsx]
+        ARTWORK_CARD[ArtworkCard<br/>app/ui/artworks/artwork-card.tsx]
+        ARTWORK_FILTERS[ArtworkFilters<br/>app/ui/artworks/artwork-filters.tsx]
+        ARTWORK_DETAIL_VIEW[ArtworkDetailView<br/>app/ui/artworks/artwork-detail-view.tsx]
+        ARTWORK_METADATA[ArtworkMetadata<br/>app/ui/artworks/artwork-metadata.tsx]
+        ARTWORK_IIIF[ArtworkIIIFViewer<br/>app/ui/artworks/artwork-iiif-viewer.tsx]
+        ARTWORK_CHAT[ArtworkChatContainer<br/>app/ui/artworks/artwork-chat-container.tsx]
+        FAVORITES_BUTTON[FavoritesButton<br/>app/ui/artworks/favorites-button.tsx]
+    end
+
+    subgraph "Person Components"
+        PERSONS_GRID[PersonsGrid<br/>app/ui/persons/persons-grid.tsx]
+        PERSON_CARD[PersonCard<br/>app/ui/persons/person-card.tsx]
+        PERSON_FILTERS[PersonFilters<br/>app/ui/persons/persons-filters.tsx]
+        PERSON_DETAIL_VIEW[PersonDetailView<br/>app/ui/persons/person-detail-view.tsx]
+        PERSON_ARTWORKS[PersonArtworksSection<br/>app/ui/persons/person-artworks-section.tsx]
+        PERSON_CHAT[PersonChatContainer<br/>app/ui/persons/person-chat-container.tsx]
+        PERSONS_TABLE[PersonsTable<br/>app/ui/persons/table.tsx]
+        PERSONS_INFINITE[PersonsInfiniteList<br/>app/ui/persons/persons-infinite-list.tsx]
+    end
+
+    subgraph "Shared Components"
+        SEARCH_MODAL[SearchModal<br/>app/ui/search-modal.tsx<br/>Global search interface]
+        FILTER_CHIP[FilterChip<br/>app/ui/shared/filter-chip.tsx<br/>Reusable filter component]
+        CHAT_CONTAINER[ChatContainer<br/>app/ui/shared/chat-container.tsx<br/>RAG chat interface]
+        SKELETONS[Skeletons<br/>app/ui/skeletons.tsx<br/>Loading states]
+        BUTTON[Button<br/>app/ui/button.tsx<br/>Custom button component]
+    end
+
+    subgraph "Hooks & Utilities"
+        USE_ARTWORKS[useArtworksInfinite<br/>app/lib/hooks/use-artworks-infinite.ts]
+        USE_PERSONS[usePersonsInfinite<br/>app/lib/hooks/use-persons-infinite.ts]
+        USE_RAG[useRAG<br/>app/lib/hooks/use-rag.ts]
+        USE_FAVORITES[useFavorites<br/>app/lib/hooks/use-favorites.ts]
+        USE_IIIF[useIIIFViewer<br/>app/hooks/use-iiif-viewer.ts]
+        USE_TRANSLATIONS[useTranslations<br/>app/i18n/hooks/use-translations.ts]
+    end
+
+    subgraph "External Dependencies"
+        MANTAIN_CORE[mantine/core<br/>UI Components]
+        MANTAIN_HOOKS[mantine/hooks<br/>React Hooks]
+        MANTAIN_DATES[mantine/dates<br/>Date Components]
+        OPENSEADRAGON[OpenSeadragon<br/>IIIF Viewer]
+        REACT_QUERY[tanstack/react-query<br/>Data Fetching]
+    end
+
+    %% Component hierarchy
+    ROOT_LAYOUT --> LANG_LAYOUT
+    LANG_LAYOUT --> HOMEPAGE
+    LANG_LAYOUT --> ARTWORKS_PAGE
+    LANG_LAYOUT --> ARTWORK_DETAIL
+    LANG_LAYOUT --> PERSONS_PAGE
+    LANG_LAYOUT --> PERSON_DETAIL
+    LANG_LAYOUT --> FAVORITES_PAGE
+
+    LANG_LAYOUT --> APP_SHELL
+    APP_SHELL --> SIDEBAR
+    APP_SHELL --> LANGUAGE_SWITCHER
+    APP_SHELL --> THEME_SWITCHER
+
+    HOMEPAGE --> HERO_SECTION
+    HOMEPAGE --> THEMES_GRID
+    HOMEPAGE --> FAVORITES_SECTION
+    HOMEPAGE --> FOOTER
+    HERO_SECTION --> HERO_IMAGE
+
+    ARTWORKS_PAGE --> ARTWORKS_GRID
+    ARTWORKS_PAGE --> ARTWORK_FILTERS
+    ARTWORKS_GRID --> ARTWORK_CARD
+
+    ARTWORK_DETAIL --> ARTWORK_DETAIL_VIEW
+    ARTWORK_DETAIL_VIEW --> ARTWORK_METADATA
+    ARTWORK_DETAIL_VIEW --> ARTWORK_IIIF
+    ARTWORK_DETAIL_VIEW --> ARTWORK_CHAT
+    ARTWORK_DETAIL_VIEW --> FAVORITES_BUTTON
+
+    PERSONS_PAGE --> PERSONS_GRID
+    PERSONS_PAGE --> PERSON_FILTERS
+    PERSONS_GRID --> PERSON_CARD
+    PERSONS_PAGE --> PERSONS_TABLE
+    PERSONS_PAGE --> PERSONS_INFINITE
+
+    PERSON_DETAIL --> PERSON_DETAIL_VIEW
+    PERSON_DETAIL_VIEW --> PERSON_ARTWORKS
+    PERSON_DETAIL_VIEW --> PERSON_CHAT
+
+    %% Shared components used across pages
+    ARTWORKS_PAGE --> SEARCH_MODAL
+    PERSONS_PAGE --> SEARCH_MODAL
+    ARTWORK_FILTERS --> FILTER_CHIP
+    PERSON_FILTERS --> FILTER_CHIP
+    ARTWORK_CHAT --> CHAT_CONTAINER
+    PERSON_CHAT --> CHAT_CONTAINER
+
+    %% Hooks used by components
+    ARTWORKS_GRID --> USE_ARTWORKS
+    PERSONS_GRID --> USE_PERSONS
+    ARTWORK_CHAT --> USE_RAG
+    PERSON_CHAT --> USE_RAG
+    FAVORITES_BUTTON --> USE_FAVORITES
+    ARTWORK_IIIF --> USE_IIIF
+    LANGUAGE_SWITCHER --> USE_TRANSLATIONS
+
+    %% External dependencies
+    APP_SHELL --> MANTAIN_CORE
+    ARTWORK_CARD --> MANTAIN_CORE
+    PERSON_CARD --> MANTAIN_CORE
+    ARTWORK_FILTERS --> MANTAIN_HOOKS
+    PERSON_FILTERS --> MANTAIN_HOOKS
+    ARTWORK_IIIF --> OPENSEADRAGON
+    USE_ARTWORKS --> REACT_QUERY
+    USE_PERSONS --> REACT_QUERY
+    USE_RAG --> REACT_QUERY
+
+    %% Styling
+    classDef layout fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef page fill:#e8f5e8,stroke:#388e3c,stroke-width:2px
+    classDef component fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef shared fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef hook fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    classDef external fill:#f1f8e9,stroke:#689f38,stroke-width:2px
+
+    class ROOT_LAYOUT,LANG_LAYOUT,APP_SHELL,SIDEBAR,LANGUAGE_SWITCHER,THEME_SWITCHER layout
+    class HOMEPAGE,ARTWORKS_PAGE,ARTWORK_DETAIL,PERSONS_PAGE,PERSON_DETAIL,FAVORITES_PAGE page
+    class HERO_SECTION,ARTWORKS_GRID,ARTWORK_CARD,PERSONS_GRID,PERSON_CARD component
+    class SEARCH_MODAL,FILTER_CHIP,CHAT_CONTAINER,SKELETONS,BUTTON shared
+    class USE_ARTWORKS,USE_PERSONS,USE_RAG,USE_FAVORITES,USE_IIIF,USE_TRANSLATIONS hook
+    class MANTAIN_CORE,MANTAIN_HOOKS,MANTAIN_DATES,OPENSEADRAGON,REACT_QUERY external

@@ -1,0 +1,224 @@
+classDiagram
+    %% UML Class Diagram - Core TypeScript types and services
+    %% Based on actual codebase analysis
+
+    %% Core Domain Models
+    class Artwork {
+        +number id
+        +boolean onView
+        +string title
+        +string titleFurther
+        +string titleDate
+        +string date
+        +string dateSort
+        +string personSort
+        +string briefDescription
+        +string materialTechnique
+        +string dimensions
+        +string creditline
+        +string objectNumber
+        +string acquisitionYear
+        +string literature
+        +string currentLocationLabel
+        +boolean recentAcquisition
+        +string personListLabel
+        +boolean multiplePersons
+        +string duration
+        +string objectWorksCount
+        +string personWorksCount
+        +string provenanceWithoutDate
+        +string aboutProvenance
+        +string encodedId
+        +string bernerAmpel
+        +number locationCount
+        +string lastModified
+        +MultimediaRef multimediaRef
+        +PersonRef personRef
+        +ContentDescriptionItem[] contentDescription
+        +OwnershipItem[] ownership
+        +OwnershipStatusItem[] ownershipStatus
+    }
+
+    class Person {
+        +number id
+        +string lastModified
+        +string name
+        +string nameSort
+        +string firstName
+        +string lastName
+        +string dates
+        +number birthYear
+        +number deathYear
+        +string birthDate
+        +string deathDate
+        +string birthPlace
+        +string deathPlace
+        +string biography
+        +string nationality
+        +string profession
+        +string title
+        +string gndLink
+        +ExternalUrl[] externalUrls
+        +ArtworkRef artworksRef
+        +PersonRef personsRef
+    }
+
+    class ChunkDoc {
+        +string id
+        +string type
+        +number sourceId
+        +string lang
+        +string chunk
+        +number tokens
+        +string title
+        +string yearFrom
+        +boolean onView
+        +string personSort
+        +number[] personIds
+        +string[] categories
+        +string[] systematics
+        +string section
+        +string[] entities
+        +string currentLocation
+        +string creditline
+        +string materialTechnique
+        +string dimensions
+        +string date
+        +string titleDate
+        +number[] embedding
+        +number priority
+        +string sourceType
+        +string sourceUrl
+        +Date extractedAt
+    }
+
+    %% Service Interfaces
+    class RAGService {
+        +answerRag(params: AnswerParams) AnswerResult
+        -getCachedEmbedding(query: string, embeddings: LCOpenAIEmbeddings) Promise
+        -answerMode(q: string) string
+        -createRunnableChain(llm: ChatOpenAI, lang: Lang) RunnableWithMessageHistory
+        -filterReferencedCitations(answer: string, citations: Citation[]) Citation[]
+    }
+
+    class SearchService {
+        +hybridSearch(query: string, embedding: number[], k: number, filters?: ESFilters) Promise
+        +lexicalSearch(q: string, k: number, filters?: ESFilters) Promise
+        +knnSearch(embedding: number[], k: number, filters?: ESFilters) Promise
+        +weightedMerge(vectorResults: SearchResponse, lexicalResults: SearchResponse, options: MergeOptions) SearchResult[]
+    }
+
+    class DataService {
+        +getArtworks(filters: ArtworkFilters) Promise
+        +getArtworkById(id: number) Promise
+        +getPersons(filters: PersonFilters) Promise
+        +getPersonById(id: number) Promise
+        +getCategories() Promise
+        +getMovements() Promise
+        +getKeywords() Promise
+    }
+
+    class ZetcomService {
+        +searchModule(moduleName: string, searchQuery: string) Promise
+        +getArtworkById(id: string) Promise
+        +getObjectExport(id: string, exportId?: string) Promise
+        +getPersonExport(id: string, exportId?: string) Promise
+        +exportMultipleObjects(exportId?: string, searchQuery: string) Promise
+        +exportMultiplePersons(exportId?: string, searchQuery: string) Promise
+        +validateConfig() ValidationResult
+    }
+
+    class SolrClient {
+        +searchArtworks(params: SolrSearchParams) Promise
+        +getArtworkById(id: string) Promise
+        +searchPersons(params: SolrSearchParams) Promise
+        +getArtistById(id: string) Promise
+        -parseSolrResponse(solrData: any) SolrSearchResponse
+        -parseSolrArtistResponse(solrData: any) SolrSearchResponse
+        -parseFacetArray(facetArray: any[]) FacetItem[]
+    }
+
+    %% Repository Interfaces
+    class MongoRepo {
+        +getCollection(collectionName: string) Promise
+        +getDb() Promise
+        +clientPromise Promise
+    }
+
+    class ESAdapter {
+        +ensureIndex(dims: number, forceRecreate?: boolean) Promise
+        +bulkUpsert(docs: ChunkDoc[], refresh?: boolean) Promise
+        +hybridSearch(query: string, embedding: number[], k: number, filters?: ESFilters) Promise
+        +lexicalSearch(q: string, k: number, filters?: ESFilters) Promise
+        +knnSearch(embedding: number[], k: number, filters?: ESFilters) Promise
+        +refreshIndex() Promise
+        +forceRecreateIndex(dims: number) Promise
+    }
+
+    %% Data Transfer Objects
+    class AnswerParams {
+        +string q
+        +Lang lang
+        +number k
+        +number maxContextTokens
+        +Record~string, any~ filters
+        +any[] pinned
+        +Message[] history
+        +string metaNote
+        +ArtworkContext currentArtwork
+        +PersonContext currentPerson
+    }
+
+    class AnswerResult {
+        +string answer
+        +Citation[] citations
+        +UsedMetadata used
+    }
+
+    class Citation {
+        +number n
+        +string id
+        +string type
+        +number sourceId
+        +Lang lang
+        +string title
+        +number score
+        +string sourceType
+        +string sourceUrl
+        +Date extractedAt
+    }
+
+    %% Relationships
+    RAGService --> AnswerParams : uses
+    RAGService --> AnswerResult : returns
+    RAGService --> SearchService : uses
+    RAGService --> ChunkDoc : processes
+
+    SearchService --> ChunkDoc : searches
+    SearchService --> ESAdapter : uses
+
+    DataService --> Artwork : manages
+    DataService --> Person : manages
+    DataService --> MongoRepo : uses
+
+    ZetcomService --> Artwork : imports
+    ZetcomService --> Person : imports
+
+    SolrClient --> Artwork : searches
+    SolrClient --> Person : searches
+
+    MongoRepo --> Artwork : stores
+    MongoRepo --> Person : stores
+
+    ESAdapter --> ChunkDoc : indexes
+
+    %% Styling
+    classDef domain fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef service fill:#e8f5e8,stroke:#388e3c,stroke-width:2px
+    classDef repo fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef dto fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+
+    class Artwork,Person,ChunkDoc domain
+    class RAGService,SearchService,DataService,ZetcomService,SolrClient service
+    class MongoRepo,ESAdapter repo
+    class AnswerParams,AnswerResult,Citation dto

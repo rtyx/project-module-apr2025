@@ -1,0 +1,87 @@
+sequenceDiagram
+    %% Sequence Diagram 2: Semantic Search Request
+    %% Based on actual RAG implementation with Elasticsearch
+
+    participant User as 👤 User
+    participant Browser as 🌐 Browser
+    participant NextJS as ⚛️ Next.js
+    participant RAGAPI as 🧠 RAG API
+    participant RAGService as 🔄 RAG Service
+    participant OpenAI as 🤖 OpenAI API
+    participant Elasticsearch as 🔍 Elasticsearch
+
+    Note over User, Elasticsearch: Semantic Search Flow
+
+    User->>Browser: Ask question "What artistic movements influenced Van Gogh?"
+    Browser->>NextJS: POST /api/en/rag/answer<br/>{"q": "What artistic movements influenced Van Gogh?", "lang": "en"}
+    
+    NextJS->>RAGAPI: Route handler processes request
+    RAGAPI->>RAGAPI: Parse request body<br/>q, lang, k, maxContextTokens
+    
+    RAGAPI->>RAGService: answerRag({<br/>  q: "What artistic movements influenced Van Gogh?",<br/>  lang: "en",<br/>  k: 12<br/>})
+    
+    Note over RAGService: Query Processing
+    RAGService->>RAGService: Sanitize query<br/>"What artistic movements influenced Van Gogh?"
+    RAGService->>RAGService: Detect language: "en"
+    RAGService->>RAGService: Enhance query<br/>"What artistic movements influenced Van Gogh? Van Gogh artwork description"
+    
+    Note over RAGService: Embedding Generation
+    RAGService->>RAGService: Check embedding cache
+    RAGService->>OpenAI: POST /v1/embeddings<br/>{"model": "text-embedding-3-small", "input": "What artistic movements influenced Van Gogh? Van Gogh artwork description"}
+    
+    OpenAI->>OpenAI: Generate embedding vector<br/>1536 dimensions
+    OpenAI-->>RAGService: EmbeddingResponse<br/>{"data": [{"embedding": [0.1, 0.2, ...]}]}
+    
+    RAGService->>RAGService: Cache embedding<br/>LRU cache (1000 items)
+    
+    Note over RAGService: Hybrid Search
+    par Vector Search
+        RAGService->>Elasticsearch: POST /khz-chunks/_search<br/>{<br/>  "knn": {<br/>    "field": "embedding",<br/>    "query_vector": [0.1, 0.2, ...],<br/>    "k": 24,<br/>    "num_candidates": 288<br/>  },<br/>  "filter": {"bool": {"must": [{"term": {"lang": "en"}}]}}<br/>}
+        Elasticsearch-->>RAGService: Vector results (24 docs)
+    and Lexical Search
+        RAGService->>Elasticsearch: POST /khz-chunks/_search<br/>{<br/>  "query": {<br/>    "bool": {<br/>      "must": [{"multi_match": {<br/>        "query": "What artistic movements influenced Van Gogh?",<br/>        "fields": ["chunk^4", "title^2", "categories", "systematics"]<br/>      }}],<br/>      "filter": [{"term": {"lang": "en"}}]<br/>    }<br/>  },<br/>  "size": 24<br/>}
+        Elasticsearch-->>RAGService: Lexical results (24 docs)
+    end
+    
+    RAGService->>RAGService: Merge search results<br/>• Normalize scores to [0,1]<br/>• Vector weight: 0.6<br/>• Lexical weight: 0.4<br/>• Combine scores
+    
+    RAGService->>RAGService: Apply filters and boost<br/>• Filter by type, sourceId, lang<br/>• Boost external content (+20%)<br/>• Select top 12 results
+    
+    RAGService->>RAGService: Context selection<br/>• Token budget: 4000 tokens<br/>• Prioritize overview, description sections<br/>• Format context with citations
+    
+    Note over RAGService: LLM Generation
+    RAGService->>RAGService: Build prompts<br/>• System prompt with context<br/>• User prompt with question<br/>• Conversation history
+    
+    RAGService->>OpenAI: POST /v1/chat/completions<br/>{"model": "gpt-4o-mini", "messages": [...], "temperature": 0.1}
+    
+    OpenAI->>OpenAI: Generate answer<br/>Using context + conversation history
+    OpenAI-->>RAGService: ChatCompletion<br/>{"choices": [{"message": {"content": "Van Gogh was influenced by Impressionism, Post-Impressionism, and Japanese art..."}}]}
+    
+    RAGService->>RAGService: Post-processing<br/>• Extract citations [1], [2], [3]<br/>• Filter referenced citations only<br/>• Format response
+    
+    RAGService-->>RAGAPI: AnswerResult<br/>{<br/>  answer: "Van Gogh was influenced by Impressionism...",<br/>  citations: [...],<br/>  used: {lang: "en", k: 12, model: "gpt-4o-mini"}<br/>}
+    
+    RAGAPI->>RAGAPI: Cache result<br/>60 second TTL
+    RAGAPI-->>NextJS: JSON Response
+    NextJS->>NextJS: Update chat interface<br/>• Display answer<br/>• Show citations<br/>• Update conversation history
+    
+    NextJS-->>Browser: Updated chat UI
+    Browser-->>User: Display answer with citations<br/>"Van Gogh was influenced by Impressionism, Post-Impressionism, and Japanese art... [1] [2] [3]"
+
+    Note over User, Elasticsearch: Error Handling
+
+    alt No Context Found
+        RAGService->>RAGService: No relevant documents found
+        RAGService-->>RAGAPI: Empty context response
+        RAGAPI-->>NextJS: "I don't have enough information..."
+        NextJS-->>Browser: No information message
+        Browser-->>User: "I don't have enough information in the corpus to answer that."
+    end
+
+    alt OpenAI API Error
+        OpenAI-->>RAGService: API error
+        RAGService-->>RAGAPI: Error response
+        RAGAPI-->>NextJS: 400 Bad Request
+        NextJS-->>Browser: Error message
+        Browser-->>User: "Unable to generate answer"
+    end

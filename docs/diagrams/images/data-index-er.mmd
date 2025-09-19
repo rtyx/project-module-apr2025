@@ -1,0 +1,138 @@
+erDiagram
+    %% Data Model - MongoDB Collections and Elasticsearch Index
+    %% Based on actual schema analysis from codebase
+
+    %% MongoDB Collections (Source of Truth)
+    ARTWORKS {
+        ObjectId _id PK
+        number Id UK "Zetcom Object ID"
+        string ObjTitleTxt "Artwork title"
+        string ObjDateTxt_en "Creation date (EN)"
+        string ObjDateTxt_de "Creation date (DE)"
+        string ObjBriefDescriptionTxt_en "Brief description (EN)"
+        string ObjBriefDescriptionTxt_de "Brief description (DE)"
+        string ObjMaterialTechniqueTxt_en "Material/technique (EN)"
+        string ObjMaterialTechniqueTxt_de "Material/technique (DE)"
+        string ObjDimensionsTxt_en "Dimensions (EN)"
+        string ObjDimensionsTxt_de "Dimensions (DE)"
+        string ObjCreditlineTxt_en "Credit line (EN)"
+        string ObjCreditlineTxt_de "Credit line (DE)"
+        string ObjObjectNumberTxt "Object number"
+        string ObjAcquisitionYearTxt "Acquisition year"
+        string ObjLiteratureTxt "Literature references"
+        boolean ObjRecentAcquisitionBoo "Recent acquisition flag"
+        string ObjEncodedIdTxt "Encoded ID"
+        string ObjOtherNumberTxt "Other number"
+        string ObjProvenanceWithoutDateTxt_en "Provenance (EN)"
+        string ObjProvenanceWithoutDateTxt_de "Provenance (DE)"
+        string ObjAboutProvenanceTxt_en "About provenance (EN)"
+        string ObjAboutProvenanceTxt_de "About provenance (DE)"
+        boolean ObjProvenanceInternetPublicBoo "Public provenance flag"
+        string ObjBernerAmpelTxt_en "Berner Ampel (EN)"
+        string ObjBernerAmpelTxt_en "Berner Ampel (DE)"
+        number ObjLocationCountTxt "Location count"
+        string __lastModified "Last modified timestamp"
+    }
+
+    PERSONS {
+        ObjectId _id PK
+        number Id UK "Zetcom Person ID"
+        string PerPersonTxt_en "Person name (EN)"
+        string PerPersonTxt_de "Person name (DE)"
+        string PerDateTxt_en "Life dates (EN)"
+        string PerDateTxt_de "Life dates (DE)"
+        string PerPersonSortTxt "Sort name"
+        number PerBirthYearTxt "Birth year"
+        string PerGNDLinkTxt "GND authority link"
+        string __lastModified "Last modified timestamp"
+    }
+
+    %% Elasticsearch Index (Search & Vectors)
+    ELASTICSEARCH_CHUNKS {
+        string id PK "Document ID"
+        string type "Document type: artwork|person|external"
+        number sourceId "Source entity ID"
+        string lang "Language: en|de"
+        string chunk "Searchable text content"
+        number tokens "Token count"
+        string title "Document title"
+        string yearFrom "Year from"
+        boolean onView "On view flag"
+        string personSort "Person sort name"
+        string[] personIds "Associated person IDs"
+        string[] categories "Artwork categories"
+        string[] systematics "Systematic classifications"
+        string section "Content section"
+        string[] entities "Named entities"
+        string currentLocation "Current location"
+        string creditline "Credit line"
+        string materialTechnique "Material/technique"
+        string dimensions "Dimensions"
+        string date "Date"
+        string titleDate "Title with date"
+        number[] embedding "Dense vector (1536 dims)"
+        number priority "Search priority"
+        string sourceType "External source type"
+        string sourceUrl "External source URL"
+        datetime extractedAt "Extraction timestamp"
+    }
+
+    %% Vocabulary/Reference Collections
+    CATEGORIES {
+        ObjectId _id PK
+        number NodeId UK "Category node ID"
+        string LabelTxt_en "Category label (EN)"
+        string LabelTxt_de "Category label (DE)"
+        string LabelTxt_aa "Category label (AA)"
+        string LabelTxt_ab "Category label (AB)"
+    }
+
+    SYSTEMATICS {
+        ObjectId _id PK
+        number NodeId UK "Systematic node ID"
+        string LabelTxt_en "Systematic label (EN)"
+        string LabelTxt_de "Systematic label (DE)"
+    }
+
+    %% Relationships
+    ARTWORKS ||--o{ ELASTICSEARCH_CHUNKS : "chunked into"
+    PERSONS ||--o{ ELASTICSEARCH_CHUNKS : "chunked into"
+    
+    ARTWORKS }o--|| CATEGORIES : "categorized by"
+    ARTWORKS }o--|| SYSTEMATICS : "classified by"
+    
+    PERSONS ||--o{ ARTWORKS : "created"
+    ARTWORKS }o--o{ PERSONS : "created by"
+
+    %% External Data Sources
+    ZETCOM_API {
+        string baseUrl "Zetcom MuseumPlus API"
+        string objectExportId "Object export ID: 100344066"
+        string personExportId "Person export ID: 100344067"
+    }
+
+    OPENAI_API {
+        string model "text-embedding-3-small"
+        number dimensions "1536"
+        string llmModel "gpt-4o-mini"
+    }
+
+    SOLR_API {
+        string baseUrl "collection.kunsthaus.ch/solr/published/select"
+        string objectType "Object"
+        string personType "Person"
+    }
+
+    %% Data Flow Relationships
+    ZETCOM_API ||--o{ ARTWORKS : "exports to"
+    ZETCOM_API ||--o{ PERSONS : "exports to"
+    
+    OPENAI_API ||--o{ ELASTICSEARCH_CHUNKS : "generates embeddings for"
+    
+    SOLR_API ||--o{ ARTWORKS : "indexes"
+    SOLR_API ||--o{ PERSONS : "indexes"
+
+    %% Notes
+    NOTE1[Note: MongoDB is source of truth<br/>Elasticsearch is search index]
+    NOTE2[Note: Chunks are created from<br/>MongoDB documents for search]
+    NOTE3[Note: External sources provide<br/>authority data and enrichment]

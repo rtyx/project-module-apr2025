@@ -1,0 +1,104 @@
+graph TB
+    %% Data Flow - ETL/Ingestion Pipeline
+    %% Based on actual ingestion scripts and data flow
+
+    subgraph "External Data Sources"
+        ZETCOM[Zetcom MuseumPlus API<br/>Collection Management System<br/>XML/JSON Export]
+        WIKIPEDIA[Wikipedia API<br/>Authority Data<br/>JSON]
+        GND[GND Authority Files<br/>German National Library<br/>JSON]
+        ULAN[ULAN Authority Files<br/>Getty Vocabulary<br/>JSON]
+    end
+
+    subgraph "Data Ingestion Layer"
+        ZETCOM_CLIENT[Zetcom Client<br/>REST API calls<br/>Export endpoints]
+        FETCH_SCRIPT[Fetch Script<br/>scripts/seed.ts<br/>--fetch flag]
+        EXPORT_OBJECTS[Export Objects<br/>Export ID: 100344066<br/>Bulk export]
+        EXPORT_PERSONS[Export Persons<br/>Export ID: 100344067<br/>Bulk export]
+    end
+
+    subgraph "Data Transformation"
+        JSON_PARSER[JSON Parser<br/>Parse Zetcom exports]
+        DATA_MAPPERS[Data Mappers<br/>Raw → App models<br/>artwork-mapper.ts<br/>person-mapper.ts]
+        CONTENT_TRANSFORM[Content Transformers<br/>Chunk building<br/>Section extraction]
+        ENRICHMENT[External Enrichment<br/>Wikipedia/GND/ULAN<br/>Authority data merge]
+    end
+
+    subgraph "Data Storage"
+        MONGODB[(MongoDB<br/>Source of Truth<br/>Collections: artworks, persons)]
+        JSON_FILES[JSON Files<br/>ingest/mongodb/init/<br/>eMP_Object_Export.json<br/>eMP_Person_Export.json]
+    end
+
+    subgraph "Search Indexing"
+        INDEX_SCRIPT[Index Script<br/>scripts/build-index.ts<br/>RAG indexing]
+        CHUNK_BUILDERS[Chunk Builders<br/>build-docs.ts<br/>Document chunking]
+        EMBEDDING_SERVICE[Embedding Service<br/>OpenAI text-embedding-3-small<br/>1536 dimensions]
+        ES_INDEXING[ES Indexing<br/>bulkUpsert to khz-chunks<br/>Vector + text fields]
+    end
+
+    subgraph "Search Infrastructure"
+        ELASTICSEARCH[(Elasticsearch<br/>khz-chunks index<br/>Vector + lexical search)]
+        SOLR_INDEX[(Solr Index<br/>collection.kunsthaus.ch<br/>External search)]
+    end
+
+    subgraph "Quality Assurance"
+        VALIDATION[Data Validation<br/>Schema validation<br/>Required fields check]
+        QUALITY_CHECKS[Quality Checks<br/>Embedding verification<br/>Index health checks]
+    end
+
+    %% Data flow connections
+    ZETCOM --> ZETCOM_CLIENT
+    ZETCOM_CLIENT --> FETCH_SCRIPT
+    FETCH_SCRIPT --> EXPORT_OBJECTS
+    FETCH_SCRIPT --> EXPORT_PERSONS
+
+    EXPORT_OBJECTS --> JSON_PARSER
+    EXPORT_PERSONS --> JSON_PARSER
+    JSON_PARSER --> JSON_FILES
+
+    JSON_FILES --> DATA_MAPPERS
+    DATA_MAPPERS --> MONGODB
+
+    %% External enrichment
+    WIKIPEDIA --> ENRICHMENT
+    GND --> ENRICHMENT
+    ULAN --> ENRICHMENT
+    ENRICHMENT --> CONTENT_TRANSFORM
+
+    %% Search indexing flow
+    MONGODB --> INDEX_SCRIPT
+    INDEX_SCRIPT --> CHUNK_BUILDERS
+    CHUNK_BUILDERS --> CONTENT_TRANSFORM
+    CONTENT_TRANSFORM --> EMBEDDING_SERVICE
+    EMBEDDING_SERVICE --> ES_INDEXING
+    ES_INDEXING --> ELASTICSEARCH
+
+    %% Solr indexing (external)
+    MONGODB -.->|Data sync| SOLR_INDEX
+
+    %% Quality assurance
+    DATA_MAPPERS --> VALIDATION
+    VALIDATION --> MONGODB
+    ES_INDEXING --> QUALITY_CHECKS
+    QUALITY_CHECKS --> ELASTICSEARCH
+
+    %% Styling
+    classDef source fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef ingest fill:#e8f5e8,stroke:#388e3c,stroke-width:2px
+    classDef transform fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef storage fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef index fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    classDef search fill:#f1f8e9,stroke:#689f38,stroke-width:2px
+    classDef quality fill:#e0f2f1,stroke:#00695c,stroke-width:2px
+
+    class ZETCOM,WIKIPEDIA,GND,ULAN source
+    class ZETCOM_CLIENT,FETCH_SCRIPT,EXPORT_OBJECTS,EXPORT_PERSONS ingest
+    class JSON_PARSER,DATA_MAPPERS,CONTENT_TRANSFORM,ENRICHMENT transform
+    class MONGODB,JSON_FILES storage
+    class INDEX_SCRIPT,CHUNK_BUILDERS,EMBEDDING_SERVICE,ES_INDEXING index
+    class ELASTICSEARCH,SOLR_INDEX search
+    class VALIDATION,QUALITY_CHECKS quality
+
+    %% Process notes
+    NOTE1[Process: Scheduled/Manual<br/>• pnpm fetch:artworks<br/>• pnpm fetch:persons<br/>• pnpm seed:artworks<br/>• pnpm seed:persons]
+    NOTE2[Indexing: On-demand<br/>• pnpm rag:index<br/>• Force recreate option<br/>• Test mode available]
+    NOTE3[Languages: DE/EN<br/>• Bilingual processing<br/>• Language-specific chunks<br/>• Separate embedding generation]

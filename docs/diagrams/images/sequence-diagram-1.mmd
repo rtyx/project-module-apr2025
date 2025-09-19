@@ -1,0 +1,61 @@
+sequenceDiagram
+    %% Sequence Diagram 1: Full-text Search Request
+    %% Based on actual Solr search implementation
+
+    participant User as 👤 User
+    participant Browser as 🌐 Browser
+    participant NextJS as ⚛️ Next.js
+    participant ArtworkAPI as 🎨 Artwork API
+    participant SolrClient as 🔍 Solr Client
+    participant SolrAPI as 🏛️ Solr API
+
+    Note over User, SolrAPI: Full-text Search Flow
+
+    User->>Browser: Enter search "impressionist paintings"
+    Browser->>NextJS: GET /api/en/artworks?q=impressionist+paintings&page=1&pageSize=12
+    
+    NextJS->>ArtworkAPI: Route handler processes request
+    ArtworkAPI->>ArtworkAPI: Parse query parameters<br/>q, page, pageSize, filters
+    
+    ArtworkAPI->>SolrClient: searchArtworks({<br/>  query: "impressionist paintings",<br/>  pageSize: 12,<br/>  start: 0,<br/>  filters: {}<br/>})
+    
+    SolrClient->>SolrClient: Build Solr query parameters<br/>• q: "impressionist paintings"<br/>• fq: "type:Object"<br/>• rows: 12<br/>• start: 0<br/>• sort: "last_modified_sml desc"<br/>• facet: true<br/>• facet.field: category_en_s<br/>• facet.field: key_word_de_ss
+    
+    SolrClient->>SolrAPI: POST /solr/published/select<br/>Content-Type: application/x-www-form-urlencoded
+    
+    SolrAPI->>SolrAPI: Execute BM25 search<br/>Multi-field matching:<br/>• title^2<br/>• brief_description<br/>• material_technique<br/>• dimensions
+    
+    SolrAPI->>SolrAPI: Apply faceting<br/>• Categories<br/>• Keywords<br/>• Artistic movements<br/>• Provenance statuses
+    
+    SolrAPI-->>SolrClient: SolrResponse<br/>{<br/>  response: {<br/>    docs: [...],<br/>    numFound: 150,<br/>    start: 0<br/>  },<br/>  facet_counts: {...}<br/>}
+    
+    SolrClient->>SolrClient: Parse Solr response<br/>• Map docs to SolrArtwork[]<br/>• Process facets<br/>• Build image URLs
+    
+    SolrClient-->>ArtworkAPI: SolrSearchResponse<br/>{<br/>  artworks: SolrArtwork[],<br/>  total: 150,<br/>  facets: {...},<br/>  pagination: {...}<br/>}
+    
+    ArtworkAPI->>ArtworkAPI: Transform SolrArtwork to Artwork<br/>• Map field names<br/>• Add computed fields<br/>• Format dates and numbers
+    
+    ArtworkAPI-->>NextJS: JSON Response<br/>{<br/>  artworks: Artwork[],<br/>  total: 150,<br/>  facets: {...},<br/>  pagination: {...}<br/>}
+    
+    NextJS->>NextJS: Update UI components<br/>• Render artwork grid<br/>• Update pagination<br/>• Show facet counts
+    
+    NextJS-->>Browser: Updated page content
+    Browser-->>User: Display 12 impressionist paintings<br/>with filters and pagination
+
+    Note over User, SolrAPI: Error Handling
+
+    alt Solr API Error
+        SolrAPI-->>SolrClient: HTTP 500 Error
+        SolrClient-->>ArtworkAPI: Error response
+        ArtworkAPI-->>NextJS: 500 Internal Server Error
+        NextJS-->>Browser: Error message
+        Browser-->>User: "Search temporarily unavailable"
+    end
+
+    alt No Results
+        SolrAPI-->>SolrClient: Empty results
+        SolrClient-->>ArtworkAPI: {artworks: [], total: 0}
+        ArtworkAPI-->>NextJS: Empty response
+        NextJS-->>Browser: "No artworks found"
+        Browser-->>User: "No results for your search"
+    end

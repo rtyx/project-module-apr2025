@@ -1,0 +1,114 @@
+sequenceDiagram
+    %% Sequence Diagram 3: Ingestion Job Run
+    %% Based on actual ingestion scripts and data flow
+
+    participant Admin as 👨‍💼 Admin
+    participant Script as 📜 Ingestion Script
+    participant ZetcomAPI as 🏛️ Zetcom API
+    participant MongoClient as 🍃 MongoDB Client
+    participant MongoDB as 🍃 MongoDB
+    participant OpenAI as 🤖 OpenAI API
+    participant Elasticsearch as 🔍 Elasticsearch
+
+    Note over Admin, Elasticsearch: Data Ingestion Flow
+
+    Admin->>Script: Run ingestion script<br/>pnpm fetch:artworks && pnpm seed:artworks
+    
+    Note over Script: Fetch Phase
+    Script->>Script: Validate Zetcom configuration<br/>Check environment variables
+    
+    Script->>ZetcomAPI: POST /ria-ws/application/module/Object/export/100344066<br/>Content-Type: application/xml<br/>Authorization: Basic [credentials]
+    
+    ZetcomAPI->>ZetcomAPI: Execute bulk export<br/>• Query all Object records<br/>• Apply export template<br/>• Generate JSON data
+    
+    ZetcomAPI-->>Script: ArrayBuffer response<br/>Binary JSON data
+    
+    Script->>Script: Process export data<br/>• Decode ArrayBuffer to string<br/>• Parse JSON<br/>• Validate data structure
+    
+    Script->>Script: Save to JSON file<br/>ingest/mongodb/init/eMP_Object_Export.json
+    
+    Note over Script: Seed Phase
+    Script->>MongoClient: Connect to MongoDB<br/>mongodb://admin:password123@localhost:27017/gazing_head
+    
+    Script->>MongoDB: Drop existing collections<br/>db.artworks.drop()<br/>db.categories.drop()<br/>db.systematics.drop()
+    
+    Script->>Script: Load JSON data<br/>Read eMP_Object_Export.json
+    
+    Script->>Script: Transform data<br/>• Map Zetcom fields to app schema<br/>• Extract categories and systematics<br/>• Generate derived metadata
+    
+    Script->>MongoDB: Insert artworks<br/>db.artworks.insertMany(artworks)
+    
+    Script->>MongoDB: Insert categories<br/>db.categories.insertMany(categories)
+    
+    Script->>MongoDB: Insert systematics<br/>db.systematics.insertMany(systematics)
+    
+    Script->>MongoDB: Create indexes<br/>db.artworks.createIndex({Id: 1}, {unique: true})<br/>db.artworks.createIndex({ObjObjectNumberTxt: 1})<br/>db.artworks.createIndex({__lastModified: 1})
+    
+    Script-->>Admin: Artworks ingestion completed<br/>✅ 4,000 artworks imported<br/>✅ 50 categories created<br/>✅ 25 systematics created
+
+    Note over Admin, Elasticsearch: RAG Indexing Phase
+
+    Admin->>Script: Run RAG indexing<br/>pnpm rag:index
+    
+    Script->>Script: Initialize RAG indexer<br/>• Load MongoDB connection<br/>• Initialize Elasticsearch client<br/>• Setup OpenAI client
+    
+    Script->>Elasticsearch: Ensure index exists<br/>POST /khz-chunks<br/>Create index with mappings<br/>• Dense vector field (1536 dims)<br/>• Text fields with custom analyzer<br/>• Keyword fields for filtering
+    
+    Script->>MongoDB: Query artworks<br/>db.artworks.find({}).batchSize(100)
+    
+    loop For each artwork batch
+        Script->>Script: Build document chunks<br/>• Extract text content<br/>• Create sections (overview, description, etc.)<br/>• Generate chunk metadata
+        
+        Script->>OpenAI: Generate embeddings<br/>POST /v1/embeddings<br/>{"model": "text-embedding-3-small", "input": ["chunk1", "chunk2", ...]}
+        
+        OpenAI->>OpenAI: Process embeddings<br/>Generate 1536-dim vectors
+        OpenAI-->>Script: EmbeddingResponse<br/>{"data": [{"embedding": [...]}]}
+        
+        Script->>Script: Prepare ES documents<br/>• Add embedding vectors<br/>• Set priority scores<br/>• Format for bulk insert
+        
+        Script->>Elasticsearch: Bulk upsert<br/>POST /_bulk<br/>Index 1000 documents at a time
+        
+        Elasticsearch->>Elasticsearch: Process bulk request<br/>• Index documents<br/>• Update vectors<br/>• Refresh index
+        Elasticsearch-->>Script: Bulk response<br/>{"items": [...], "errors": false}
+    end
+    
+    Script->>MongoDB: Query persons<br/>db.persons.find({}).batchSize(100)
+    
+    loop For each person batch
+        Script->>Script: Build person chunks<br/>• Extract biographical text<br/>• Create person sections<br/>• Link to artworks
+        
+        Script->>OpenAI: Generate person embeddings<br/>POST /v1/embeddings<br/>{"model": "text-embedding-3-small", "input": ["person_chunk1", ...]}
+        
+        OpenAI-->>Script: Person embeddings
+        
+        Script->>Elasticsearch: Bulk upsert person chunks<br/>POST /_bulk
+        Elasticsearch-->>Script: Bulk response
+    end
+    
+    Script->>Elasticsearch: Refresh index<br/>POST /khz-chunks/_refresh<br/>Make changes searchable
+    
+    Script-->>Admin: RAG indexing completed<br/>✅ 500,000 chunks indexed<br/>✅ Vector embeddings generated<br/>✅ Index ready for search
+
+    Note over Admin, Elasticsearch: Error Handling
+
+    alt Zetcom API Error
+        ZetcomAPI-->>Script: HTTP 401 Unauthorized
+        Script-->>Admin: ❌ Zetcom authentication failed<br/>Check credentials
+    end
+
+    alt MongoDB Connection Error
+        MongoDB-->>Script: Connection refused
+        Script-->>Admin: ❌ MongoDB connection failed<br/>Check database status
+    end
+
+    alt OpenAI API Error
+        OpenAI-->>Script: Rate limit exceeded
+        Script->>Script: Implement exponential backoff<br/>Retry with delay
+        Script->>OpenAI: Retry embedding request
+        OpenAI-->>Script: Success
+    end
+
+    alt Elasticsearch Error
+        Elasticsearch-->>Script: Index creation failed
+        Script-->>Admin: ❌ Elasticsearch setup failed<br/>Check ES configuration
+    end

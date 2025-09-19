@@ -1,0 +1,113 @@
+sequenceDiagram
+    %% Sequence Diagram 4: Chat Follow-up with Citations Memory
+    %% Based on actual RAG conversation implementation
+
+    participant User as 👤 User
+    participant Browser as 🌐 Browser
+    participant NextJS as ⚛️ Next.js
+    participant RAGAPI as 🧠 RAG API
+    participant RAGService as 🔄 RAG Service
+    participant ChatHistory as 💬 Chat History
+    participant OpenAI as 🤖 OpenAI API
+    participant Elasticsearch as 🔍 Elasticsearch
+
+    Note over User, Elasticsearch: Chat Follow-up with Memory
+
+    %% Initial Question
+    User->>Browser: Ask initial question<br/>"What technique did Van Gogh use?"
+    Browser->>NextJS: POST /api/en/rag/answer/artwork/123<br/>{"q": "What technique did Van Gogh use?", "currentArtwork": {...}}
+    
+    NextJS->>RAGAPI: Process initial question
+    RAGAPI->>RAGService: answerRag({q, currentArtwork: {...}})
+    
+    RAGService->>Elasticsearch: Hybrid search for technique info
+    Elasticsearch-->>RAGService: Search results with technique details
+    RAGService->>OpenAI: Generate answer with context
+    OpenAI-->>RAGService: "Van Gogh used oil painting technique with thick impasto brushstrokes... [1] [2]"
+    
+    RAGService->>ChatHistory: Store conversation<br/>Session: "khz:en:123"<br/>Messages: [<br/>  {role: "user", content: "What technique did Van Gogh use?"},<br/>  {role: "assistant", content: "Van Gogh used oil painting..."}<br/>]
+    
+    RAGService-->>RAGAPI: AnswerResult with citations
+    RAGAPI-->>NextJS: Initial answer
+    NextJS-->>Browser: Display answer with citations
+    Browser-->>User: "Van Gogh used oil painting technique with thick impasto brushstrokes... [1] [2]"
+
+    %% Follow-up Question 1
+    User->>Browser: Ask follow-up<br/>"When was this painted?"
+    Browser->>NextJS: POST /api/en/rag/answer/artwork/123<br/>{"q": "When was this painted?", "history": [...]}
+    
+    NextJS->>RAGAPI: Process follow-up with history
+    RAGAPI->>RAGService: answerRag({<br/>  q: "When was this painted?",<br/>  currentArtwork: {...},<br/>  history: [<br/>    {role: "user", content: "What technique did Van Gogh use?"},<br/>    {role: "assistant", content: "Van Gogh used oil painting..."}<br/>  ]<br/>})
+    
+    RAGService->>RAGService: Enhance query with context<br/>"When was this painted? Van Gogh artwork date creation year"
+    
+    RAGService->>Elasticsearch: Search for date information<br/>KNN + BM25 with artwork context
+    Elasticsearch-->>RAGService: Date-related search results
+    
+    RAGService->>RAGService: Build conversation context<br/>Previous conversation:<br/>User: What technique did Van Gogh use?<br/>Assistant: Van Gogh used oil painting...<br/><br/>Current question: When was this painted?
+    
+    RAGService->>OpenAI: Generate contextual answer<br/>{"messages": [<br/>  {"role": "system", "content": "You are helping with Van Gogh artwork..."},<br/>  {"role": "user", "content": "Previous: What technique did Van Gogh use? Answer: Van Gogh used oil painting... Current: When was this painted?"}<br/>]}
+    
+    OpenAI->>OpenAI: Generate answer with conversation context<br/>Consider previous discussion about technique
+    OpenAI-->>RAGService: "This painting was created in 1888, during Van Gogh's time in Arles... [3]"
+    
+    RAGService->>ChatHistory: Update conversation<br/>Add new messages:<br/>[<br/>  {role: "user", content: "When was this painted?"},<br/>  {role: "assistant", content: "This painting was created in 1888..."}<br/>]
+    
+    RAGService-->>RAGAPI: AnswerResult with context
+    RAGAPI-->>NextJS: Follow-up answer
+    NextJS-->>Browser: Display contextual answer
+    Browser-->>User: "This painting was created in 1888, during Van Gogh's time in Arles... [3]"
+
+    %% Follow-up Question 2
+    User->>Browser: Ask another follow-up<br/>"What influenced his style?"
+    Browser->>NextJS: POST /api/en/rag/answer/artwork/123<br/>{"q": "What influenced his style?", "history": [...]}
+    
+    NextJS->>RAGAPI: Process with full history
+    RAGAPI->>RAGService: answerRag({<br/>  q: "What influenced his style?",<br/>  currentArtwork: {...},<br/>  history: [<br/>    {role: "user", content: "What technique did Van Gogh use?"},<br/>    {role: "assistant", content: "Van Gogh used oil painting..."},<br/>    {role: "user", content: "When was this painted?"},<br/>    {role: "assistant", content: "This painting was created in 1888..."}<br/>  ]<br/>})
+    
+    RAGService->>ChatHistory: Retrieve full conversation<br/>Session: "khz:en:123"<br/>All previous messages
+    
+    RAGService->>Elasticsearch: Search for style influences<br/>Query: "Van Gogh style influences artistic movements"
+    Elasticsearch-->>RAGService: Influence-related results
+    
+    RAGService->>RAGService: Build comprehensive context<br/>Full conversation history + search results<br/>• Previous technique discussion<br/>• Previous date discussion<br/>• Current influence question
+    
+    RAGService->>OpenAI: Generate comprehensive answer<br/>{"messages": [<br/>  {"role": "system", "content": "You are discussing Van Gogh's artwork..."},<br/>  {"role": "user", "content": "Full conversation history + current question about influences"}<br/>]}
+    
+    OpenAI->>OpenAI: Generate answer considering full context<br/>Reference previous answers about technique and date
+    OpenAI-->>RAGService: "Van Gogh's style was influenced by Impressionism, Japanese prints, and Post-Impressionist techniques. Building on the oil painting technique we discussed earlier, his 1888 works like this one show these influences... [4] [5]"
+    
+    RAGService->>ChatHistory: Update with new exchange<br/>Complete conversation history maintained
+    
+    RAGService-->>RAGAPI: AnswerResult with full context
+    RAGAPI-->>NextJS: Comprehensive answer
+    NextJS-->>Browser: Display contextual answer
+    Browser-->>User: "Van Gogh's style was influenced by Impressionism, Japanese prints, and Post-Impressionist techniques. Building on the oil painting technique we discussed earlier, his 1888 works like this one show these influences... [4] [5]"
+
+    %% Session Management
+    Note over ChatHistory: Session Management
+    ChatHistory->>ChatHistory: Maintain session state<br/>• Session ID: "khz:en:123"<br/>• In-memory storage<br/>• Automatic cleanup after inactivity
+    
+    Note over User, Elasticsearch: Error Handling
+
+    alt Conversation History Lost
+        ChatHistory-->>RAGService: Session not found
+        RAGService->>RAGService: Create new session
+        RAGService->>OpenAI: Generate answer without context
+        OpenAI-->>RAGService: Standalone answer
+        RAGService-->>RAGAPI: Answer without conversation history
+    end
+
+    alt Context Too Long
+        RAGService->>RAGService: Truncate conversation history<br/>Keep last 10 messages
+        RAGService->>OpenAI: Generate with truncated context
+        OpenAI-->>RAGService: Answer with recent context only
+    end
+
+    alt No Relevant Context
+        RAGService->>Elasticsearch: Search returns no results
+        Elasticsearch-->>RAGService: Empty search results
+        RAGService-->>RAGAPI: "I don't have enough information..."
+        RAGAPI-->>NextJS: No information response
+        NextJS-->>Browser: "I don't have enough information in the corpus to answer that."
+    end
