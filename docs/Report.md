@@ -235,26 +235,7 @@ _Flow_: User asks clarifying questions → System provides culturally-sensitive 
 
 ### 4.1 Overall Architecture
 
-```mermaid
-C4Context
-    title System Architecture of Gazing Head
-
-    Person(user, "User", "Museum visitors, professionals, researchers")
-
-    System(frontend, "Gazing Head Frontend", "Next.js 15 App Router (React 19) - Presentation Layer")
-    System(backend, "Gazing Head Backend", "Node.js Services - Business Logic Layer (Search, RAG, Integrations)")
-    System(mongodb, "MongoDB", "Document Database - Data Persistence")
-    System(elasticsearch, "Elasticsearch", "Search Engine - Search Optimization")
-    System(openai, "OpenAI API", "External Service - Embeddings & LLM Completion")
-    System(iiif, "IIIF Servers", "External Service - High-resolution Image Delivery")
-
-    Rel(user, frontend, "Uses", "HTTPS")
-    Rel(frontend, backend, "Requests data from", "HTTPS/API")
-    Rel(backend, mongodb, "Stores/Retrieves data from")
-    Rel(backend, elasticsearch, "Indexes/Queries data from")
-    Rel(backend, openai, "Calls for embeddings & LLM")
-    Rel(frontend, iiif, "Displays images from")
-```
+![System Architecture](./diagrams/images/system-architecture.png)
 
 _Figure 4.1: High-level system architecture showing component interaction and data flow_
 
@@ -282,77 +263,7 @@ _Figure 4.2: React component hierarchy and relationship structure_
 
 ### 4.3 Database Design
 
-```mermaid
-ERD
-    title Database Schema Visualization
-
-    %% MongoDB Collections
-    ARTWORKS {
-        string _id PK "Unique artwork ID"
-        string title_de "German title"
-        string title_en "English title"
-        string description_de "German description"
-        string description_en "English description"
-        string artist_id FK "Reference to Artist"
-        string cultural_context_de
-        string cultural_context_en
-        string iiif_manifest_url
-        string [other_metadata]
-    }
-
-    ARTISTS {
-        string _id PK "Unique artist ID"
-        string name "Artist's name"
-        string bio_de "German biography"
-        string bio_en "English biography"
-        string authority_id "External authority file ID (e.g., GND, ULAN)"
-        string [other_metadata]
-    }
-
-    CHUNKS {
-        string _id PK "Unique chunk ID"
-        string parent_id FK "Reference to Artwork or Artist"
-        string parent_type "artwork | artist"
-        string content_de "German chunk content"
-        string content_en "English chunk content"
-        string embedding_de "Vector embedding (German)"
-        string embedding_en "Vector embedding (English)"
-        string source_ref "Source reference"
-        string [metadata]
-    }
-
-    %% Elasticsearch Indices (conceptual representation)
-    ELASTICSEARCH_ARTWORKS {
-        string _id PK "Artwork ID"
-        string title_de
-        string title_en
-        string description_de
-        string description_en
-        string artist_name
-        string cultural_context_de
-        string cultural_context_en
-        vector embedding_de
-        vector embedding_en
-        string [analyzed_fields]
-    }
-
-    ELASTICSEARCH_ARTISTS {
-        string _id PK "Artist ID"
-        string name
-        string bio_de
-        string bio_en
-        vector embedding_de
-        vector embedding_en
-        string [analyzed_fields]
-    }
-
-    ARTWORKS ||--o{ ARTISTS : "created by"
-    ARTWORKS ||--o{ CHUNKS : "has chunks"
-    ARTISTS ||--o{ CHUNKS : "has chunks"
-
-    ELASTICSEARCH_ARTWORKS }|--|| ARTWORKS : "indexed from"
-    ELASTICSEARCH_ARTISTS }|--|| ARTISTS : "indexed from"
-```
+![Database Schema](./diagrams/images/database-schema.png)
 
 _Figure 4.3: MongoDB and Elasticsearch schema design_
 
@@ -370,42 +281,7 @@ _Figure 4.3: MongoDB and Elasticsearch schema design_
 
 ### 4.4 API Design
 
-```mermaid
-C4Component
-    title Component Interaction Diagram
-
-    Container(frontend, "Frontend Application", "Next.js App Router", "User Interface")
-    Container(backend, "Backend Services", "Node.js Services", "API Gateway, Business Logic, RAG Orchestration")
-    Container(mongodb, "MongoDB", "Document Database", "Artwork, Artist, Chunk Storage")
-    Container(elasticsearch, "Elasticsearch", "Search Engine", "Hybrid Search Index")
-    Container(openai, "OpenAI API", "External Service", "LLM Completion, Embeddings")
-
-    Component(api_rag_answer, "/api/[lang]/rag/answer", "REST Endpoint", "RAG Query Processing")
-    Component(api_search, "/api/[lang]/search", "REST Endpoint", "Direct Hybrid Search")
-    Component(api_artworks_id, "/api/artworks/[id]", "REST Endpoint", "Individual Artwork Retrieval")
-    Component(api_persons_id, "/api/persons/[id]", "REST Endpoint", "Artist/Person Information")
-
-    Rel(frontend, api_rag_answer, "Queries", "HTTPS")
-    Rel(frontend, api_search, "Queries", "HTTPS")
-    Rel(frontend, api_artworks_id, "Fetches", "HTTPS")
-    Rel(frontend, api_persons_id, "Fetches", "HTTPS")
-
-    Rel(api_rag_answer, backend, "Routes to", "Internal API")
-    Rel(api_search, backend, "Routes to", "Internal API")
-    Rel(api_artworks_id, backend, "Routes to", "Internal API")
-    Rel(api_persons_id, backend, "Routes to", "Internal API")
-
-    Rel(backend, elasticsearch, "Performs Hybrid Search", "Query/Index")
-    Rel(backend, mongodb, "Retrieves/Stores Data", "CRUD")
-    Rel(backend, openai, "Calls for LLM/Embeddings", "API Call")
-
-    Boundary(backend_boundary, "Backend API Endpoints")
-    Rel(api_rag_answer, backend_boundary, "Contains")
-    Rel(api_search, backend_boundary, "Contains")
-    Rel(api_artworks_id, backend_boundary, "Contains")
-    Rel(api_persons_id, backend_boundary, "Contains")
-
-```
+![API Routes](./diagrams/images/api-routes.png)
 
 _Figure 4.4: API architecture and request routing patterns_
 
@@ -418,40 +294,7 @@ _Figure 4.4: API architecture and request routing patterns_
 
 ### 4.5 RAG Pipeline Architecture
 
-```mermaid
-flowchart TD
-    A[User Query] --> B{Query Analysis}
-    B --> C[Intent Detection & Entity Extraction]
-    C --> D[Cultural Context Analysis]
-
-    D --> E{Hybrid Retrieval}
-    E --> F[Lexical Search (BM25)]
-    E --> G[Vector Search (Embeddings)]
-    F --> H[Score Fusion]
-    G --> H
-
-    H --> I{Context Selection}
-    I --> J[Intelligent Filtering & Ranking]
-    J --> K[Optimal Content Selection (Token Limits)]
-
-    K --> L{Response Generation}
-    L --> M[LLM Completion (OpenAI)]
-    M --> N[Culturally-aware Response]
-
-    N --> O{Validation}
-    O --> P[Factual Accuracy Check]
-    O --> Q[Cultural Sensitivity Check]
-    O --> R[Citation Verification]
-
-    R --> S[Final Answer]
-
-    subgraph Caching
-        T[Embedding Cache] -- LRU Eviction --> G
-    end
-
-    style A fill:#f9f,stroke:#333,stroke-width:2px
-    style S fill:#f9f,stroke:#333,stroke-width:2px
-```
+![RAG Pipeline](./diagrams/images/rag-pipeline.png)
 
 _Figure 4.5: Detailed RAG pipeline showing query processing and response generation_
 
@@ -532,7 +375,7 @@ export async function hybridSearch(
 
 - **Vector Search (k-NN)**: O(log n) average case using Elasticsearch's HNSW (Hierarchical Navigable Small World) index with `num_candidates` optimization (k _ 6 to k _ 12)
 - **Lexical Search (BM25)**: O(n) worst case for term frequency calculation across all documents, O(log n) average case with inverted index optimization
-- **Hybrid Search Fusion**: O(k₁ + k₂) where k₁ and k₂ are result set sizes from vector and lexical searches respectively
+- **Hybrid Search Fusion**: O(k_1 + k_2) where k_1 and k_2 are result set sizes from vector and lexical searches respectively
 - **Score Normalization**: O(k) for finding max score and normalizing
 - **Result Deduplication**: O(k) using HashMap for unique document tracking
 
@@ -546,9 +389,14 @@ export async function hybridSearch(
 
 **Database Scale:**
 
-- **MongoDB**: 4,160 artwork documents
-- **Elasticsearch**: 129,748 chunk documents (2.4 GB index size)
-- **Document-to-Chunk Ratio**: ~31 chunks per artwork (semantic segmentation)
+MongoDB
+: 4,160 artwork documents
+
+Elasticsearch
+: 129,748 chunk documents (2.4 GB index size)
+
+Document-to-Chunk Ratio
+: ~31 chunks per artwork (semantic segmentation)
 
 **Measured Performance:**
 
@@ -765,17 +613,17 @@ Following initial performance analysis, optimizations were implemented for the `
 
 **Test Outcome Summary (from k6-rag-results.json):**
 
-| Scenario        | Endpoint                | p(95) Response Time (Target) | p(95) Response Time (Actual) | Status  | Notes                                  |
-| :-------------- | :---------------------- | :--------------------------- | :--------------------------- | :------ | :------------------------------------- |
-| `artworkBrowse` | `/api/en/artworks`      | < 1000ms                     | 1180.06ms                    | ❌ FAIL | p(95) exceeded due to a 2.21s outlier. |
-| `movementsList` | `/api/en/movements`     | < 2000ms                     | 183.30ms                     | ✅ PASS | Within target.                         |
-| `personBrowse`  | `/api/en/persons`       | < 1000ms                     | 175.75ms                     | ✅ PASS | Within target.                         |
-| `artworkDetail` | `/api/en/artworks/[id]` | < 500ms                      | 99.82ms                      | ✅ PASS | Validated IDs in setup.                |
-| `ragLoad`       | `/api/en/rag/answer`    | < 2000ms                     | 4145.10ms                    | ❌ FAIL | Exceeded; includes OpenAI+ES latency.  |
+| Scenario        | Endpoint                | p(95) Response Time (Target) | p(95) Response Time (Actual) | Status | Notes                                  |
+| :-------------- | :---------------------- | :--------------------------- | :--------------------------- | :----- | :------------------------------------- |
+| `artworkBrowse` | `/api/en/artworks`      | < 1000ms                     | 1180.06ms                    | [FAIL] | p(95) exceeded due to a 2.21s outlier. |
+| `movementsList` | `/api/en/movements`     | < 2000ms                     | 183.30ms                     | [PASS] | Within target.                         |
+| `personBrowse`  | `/api/en/persons`       | < 1000ms                     | 175.75ms                     | [PASS] | Within target.                         |
+| `artworkDetail` | `/api/en/artworks/[id]` | < 500ms                      | 99.82ms                      | [PASS] | Validated IDs in setup.                |
+| `ragLoad`       | `/api/en/rag/answer`    | < 2000ms                     | 4145.10ms                    | [FAIL] | Exceeded; includes OpenAI+ES latency.  |
 
 **Observations:**
 
-- Thresholds failed for `artworkBrowse` (long tail outlier) and `ragLoad` (p95 ≈ 4.15s). Others passed.
+- Thresholds failed for `artworkBrowse` (long tail outlier) and `ragLoad` (p95 ~= 4.15s). Others passed.
 - Next steps: warm caches, verify `OPENAI_API_KEY` quota, tune `k` and context size, and retry.
 
 **Next Steps for Optimization:**
@@ -810,7 +658,7 @@ Raw outputs should be stored alongside `k6-results.json` and summarized in `eval
 We will evaluate retrieval relevance using NDCG@5 across methods and fusion settings:
 
 - Methods: BM25 (lexical), k-NN (vector), Hybrid (weighted fusion), RRF (reciprocal rank fusion)
-- Hybrid weights grid: lexicalWeight ∈ {0.2, 0.5, 0.8}; vectorWeight = 1 − lexicalWeight
+- Hybrid weights grid: lexicalWeight in {0.2, 0.5, 0.8}; vectorWeight = 1 - lexicalWeight
 - Dataset: queries matched to the indexed corpus with manual relevance judgments
 - Statistics: mean NDCG@5 with 95% CIs; paired tests vs baseline (BM25)
 
@@ -892,7 +740,7 @@ The evaluation framework was successfully executed with the following quantitati
 
 **Performance Metrics:**
 
-- See `evaluation-results/evaluation-summary-2025-09-19T07-21-35-183Z.json` and `evaluation-report-2025-09-19T07-21-35-183Z.txt` for measured values (e.g., method NDCG@5 = 0.0000, avg embedding similarity ≈ 0.733). We avoid restating derived aggregates here to prevent drift; refer to the artifacts directly.
+- See `evaluation-results/evaluation-summary-2025-09-19T07-21-35-183Z.json` and `evaluation-report-2025-09-19T07-21-35-183Z.txt` for measured values (e.g., method NDCG@5 = 0.0000, avg embedding similarity ~= 0.733). We avoid restating derived aggregates here to prevent drift; refer to the artifacts directly.
 
 **RAG System Performance:**
 
@@ -986,7 +834,7 @@ The approximate memory (in bytes) required for storing embeddings can be estimat
 
 For example, if you have 100,000 documents, each generating one embedding of 1536 dimensions, and each dimension is stored as a 32-bit float (4 bytes):
 
-`100,000 embeddings × 1536 dimensions/embedding × 4 bytes/dimension = 614,400,000 bytes ≈ 0.61 GB`
+`100,000 embeddings × 1536 dimensions/embedding × 4 bytes/dimension = 614,400,000 bytes ~= 0.61 GB`
 
 This calculation provides a baseline. Actual memory usage might be higher due to overhead from the vector database (e.g., Elasticsearch's Lucene index, metadata, internal data structures, replication factors).
 
@@ -1120,11 +968,11 @@ Remove per-query leaderboards until measured; maintain only methodology.
 
 **Cross-Language Quality Assessment:**
 
-✅ **Strengths:**
+**Strengths:**
 
 - Strengths to be summarized after bilingual artifacts are produced.
 
-⚠️ **Areas for Improvement:**
+**Areas for Improvement:**
 
 - To be detailed with measured figures once bilingual evaluation is completed.
 
@@ -1245,13 +1093,13 @@ Bilingual query pair analysis reveals semantic preservation characteristics:
 
 **Cross-Language Quality Assessment:**
 
-✅ **Strengths:**
+**Strengths:**
 
 - Excellent system reliability (100% success rate both languages)
 - Good cross-language semantic preservation (0.77 similarity)
 - Balanced relevance scoring between languages
 
-⚠️ **Areas for Improvement:**
+**Areas for Improvement:**
 
 - Moderate content alignment between languages (13% overlap)
 - English queries perform 12% faster than German
@@ -1372,24 +1220,24 @@ Confidence score distributions will be reported after establishing relevance jud
 
 **Identified Bias Patterns:**
 
-❌ **Cultural Bias:**
+**Cultural Bias:**
 
 - Over-representation of Western European artistic traditions
 - Limited non-European cultural perspectives in collection
 - German-centric cultural framing in content organization
 
-❌ **Temporal Bias:**
+**Temporal Bias:**
 
 - Historical art periods over-represented compared to contemporary works
 - Traditional media (painting, sculpture) favored over new media art
 
-❌ **Language Processing Bias:**
+**Language Processing Bias:**
 
 - English queries processed 12% faster than German
 - Better semantic understanding for English art terminology
 - Cross-language result inconsistency (13% overlap)
 
-✅ **Gender Representation:**
+**Gender Representation:**
 
 - Limited assessment possible with current data structure
 - Artist attribution includes both male and female creators
