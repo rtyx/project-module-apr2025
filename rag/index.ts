@@ -279,13 +279,16 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
         : 'Answer in 2–4 compact sentences using the description plus any clearly relevant facts.';
 
   const lang = params.lang === 'de' ? 'de' : 'en';
+  // Allow tuning via environment with safe bounds
+  const defaultK = Number(process.env.RAG_DEFAULT_K || 12);
   const k = Number.isFinite(params.k)
     ? Math.max(8, Math.min(24, params.k as number))
-    : 16;
+    : Math.max(8, Math.min(24, defaultK));
   const recall = 20; // Slightly higher recall for better coverage
+  const defaultCtx = Number(process.env.RAG_DEFAULT_CTX || 2500);
   const ctxBudget = Number.isFinite(params.maxContextTokens)
     ? Math.max(1200, Math.min(7000, params.maxContextTokens as number))
-    : 4000; // Increased context budget for better answers
+    : Math.max(1200, Math.min(7000, defaultCtx));
 
   const filters: Record<string, any> = { ...(params.filters || {}) };
   if (!filters.lang) filters.lang = lang;

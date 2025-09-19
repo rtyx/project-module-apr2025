@@ -133,8 +133,8 @@ describe('RAG Core Functions', () => {
       const result = await answerRag({ q: 'test query' });
 
       expect(result.used.lang).toBe('en'); // Default language
-      expect(result.used.k).toBe(16); // Default k value
-      expect(result.used.ctxBudget).toBe(4000); // Default context budget
+      expect(result.used.k).toBe(12); // Default k value
+      expect(result.used.ctxBudget).toBe(2500); // Default context budget
     });
 
     it('should respect parameter limits', async () => {
