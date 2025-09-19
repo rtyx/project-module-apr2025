@@ -122,32 +122,14 @@ export default async function PersonPage({ params }: PersonPageProps) {
                 <Text>Weiterführende Informationen</Text>
                 {person.gndLink && (
                   <Box>
-                    <Text>
-                      {(() => {
-                        // Extract URL and text from HTML if present
-                        const urlMatch = person.gndLink.match(/href="([^"]+)"/);
-                        const url = urlMatch?.[1];
-                        const textMatch = person.gndLink.match(/>([^<]+)</);
-                        const text = textMatch?.[1];
-
-                        if (url) {
-                          return (
-                            <a
-                              href={url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              style={{
-                                color: 'inherit',
-                                textDecoration: 'underline',
-                              }}
-                            >
-                              {text || 'GND Link'}
-                            </a>
-                          );
-                        }
-                        return person.gndLink;
-                      })()}
-                    </Text>
+                    <Text
+                      dangerouslySetInnerHTML={{
+                        __html: person.gndLink,
+                      }}
+                      style={{
+                        color: 'inherit',
+                      }}
+                    />
                   </Box>
                 )}
                 {person.externalUrls && person.externalUrls.length > 0 && (
