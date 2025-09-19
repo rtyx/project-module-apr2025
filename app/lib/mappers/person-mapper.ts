@@ -193,8 +193,20 @@ function transformPersonLinks(raw: RawPersonData, lang: Lang) {
     });
   }
 
+  // Process GND link to ensure proper security attributes
+  let gndLink = raw.PerGNDLinkTxt;
+  if (gndLink && typeof gndLink === 'string') {
+    // Add rel="noopener noreferrer" if target="_blank" is present but rel is missing
+    if (gndLink.includes('target="_blank"') && !gndLink.includes('rel=')) {
+      gndLink = gndLink.replace(
+        'target="_blank"',
+        'target="_blank" rel="noopener noreferrer"'
+      );
+    }
+  }
+
   return {
-    gndLink: raw.PerGNDLinkTxt,
+    gndLink,
     externalUrls,
   };
 }
