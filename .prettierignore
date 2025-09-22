@@ -101,3 +101,7 @@ pnpm-lock.yaml
 # Test fixtures
 __tests__/fixtures/
 ingest/mongodb/init/
+
+# k6 performance test results (JSONL format)
+evaluation/k6/k6-results.json
+evaluation/k6/k6-summary.json
