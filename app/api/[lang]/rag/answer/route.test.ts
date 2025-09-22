@@ -1,18 +1,28 @@
 import { POST } from '@/app/api/[lang]/rag/answer/route';
 import { NextRequest } from 'next/server';
 import { answerRag } from '@/rag';
+import { cache } from '@/app/lib/cache';
 
 jest.mock('@/rag', () => ({
   answerRag: jest.fn(),
 }));
 
+jest.mock('@/app/lib/cache', () => ({
+  cache: {
+    get: jest.fn(),
+    set: jest.fn(),
+  },
+}));
+
 jest.mock('dotenv/config', () => ({}));
 
 const mockAnswerRag = answerRag as jest.MockedFunction<typeof answerRag>;
+const mockCache = cache as jest.Mocked<typeof cache>;
 
 describe('RAG Answer API Route', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockCache.get.mockReturnValue(undefined); // No cached results
   });
 
   describe('POST /api/[lang]/rag/answer', () => {
