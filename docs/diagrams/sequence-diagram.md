@@ -2,7 +2,7 @@
 
 This document contains sequence diagrams showing the flow of operations in the Gazing Head system.
 
-## RAG Query Processing Sequence
+## Complete RAG Query Processing Flow
 
 ```mermaid
 sequenceDiagram
@@ -111,7 +111,7 @@ sequenceDiagram
     API-->>-User: {answer, sources, metadata}
 ```
 
-## Hybrid Search Execution Sequence
+## Hybrid Search Engine Architecture
 
 ```mermaid
 sequenceDiagram
@@ -190,7 +190,7 @@ sequenceDiagram
     SearchEngine-->>-Client: Ranked SearchResult[]
 ```
 
-## User Interaction Sequence for Artwork Detail
+## Artwork Detail Page User Experience
 
 ```mermaid
 sequenceDiagram
@@ -253,7 +253,7 @@ sequenceDiagram
     Browser-->>-User: Artwork added to favorites
 ```
 
-## System Startup and Initialization Sequence
+## System Deployment and Initialization Process
 
 ```mermaid
 sequenceDiagram
