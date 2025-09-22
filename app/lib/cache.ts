@@ -191,9 +191,9 @@ export const cache = new SimpleCache();
  * Server-side automatic cleanup process
  *
  * Runs every 5 minutes to remove expired entries and prevent memory leaks.
- * Only active on server-side (Node.js environment).
+ * Only active on server-side (Node.js environment) and not during tests.
  */
-if (typeof window === 'undefined') {
+if (typeof window === 'undefined' && process.env.NODE_ENV !== 'test') {
   setInterval(
     () => {
       const cleaned = cache.cleanup();
