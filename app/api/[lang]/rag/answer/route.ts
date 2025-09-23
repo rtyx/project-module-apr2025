@@ -42,9 +42,8 @@ export async function POST(req: NextRequest) {
     cache.set(key, result, 60 * 1000); // 60s TTL to balance freshness and performance
     return NextResponse.json(result);
   } catch (err: any) {
-    return new NextResponse(
-      JSON.stringify({ error: err?.message || 'Internal error' }),
-      { status: 400 }
-    );
+    return new NextResponse(JSON.stringify({ error: err?.message || 'Internal error' }), {
+      status: 400,
+    });
   }
 }

@@ -94,9 +94,7 @@ export class PersonRepository {
    * @param options - Find options including IDs and language
    * @returns Promise with persons result
    */
-  async findByIds(
-    options: PersonFindByIdsOptions
-  ): Promise<PersonFindByIdsResult> {
+  async findByIds(options: PersonFindByIdsOptions): Promise<PersonFindByIdsResult> {
     const { ids, lang } = options;
 
     if (ids.length === 0) {
@@ -120,10 +118,7 @@ export class PersonRepository {
           } catch (transformError) {
             apiLogger.warn(
               {
-                error:
-                  transformError instanceof Error
-                    ? transformError.message
-                    : 'Unknown error',
+                error: transformError instanceof Error ? transformError.message : 'Unknown error',
                 personId: rawPerson.Id,
               },
               `Failed to transform person ${rawPerson.Id} in repository`

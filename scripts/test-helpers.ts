@@ -45,10 +45,7 @@ export async function assertArtworkDocsBothLanguages(
   return { enDocs, deDocs };
 }
 
-export async function assertPersonDocsBothLanguages(
-  buildPersonDoc: BuildDocsFn,
-  person: unknown
-) {
+export async function assertPersonDocsBothLanguages(buildPersonDoc: BuildDocsFn, person: unknown) {
   const enDocs = await buildPersonDoc(person, 'en');
   const deDocs = await buildPersonDoc(person, 'de');
 

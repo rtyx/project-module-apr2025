@@ -91,7 +91,7 @@ describe('Fonts Configuration', () => {
   describe('font configuration structure', () => {
     it('should include all weight variants', async () => {
       const mockLocalFont = jest.mocked(await import('next/font/local'));
-      const callArgs = mockLocalFont.mock.calls[0][0];
+      const callArgs = (mockLocalFont as jest.MockedFunction<any>).mock.calls[0][0];
 
       expect(callArgs.src).toHaveLength(8);
 
@@ -105,11 +105,9 @@ describe('Fonts Configuration', () => {
 
     it('should include italic variants', async () => {
       const mockLocalFont = jest.mocked(await import('next/font/local'));
-      const callArgs = mockLocalFont.mock.calls[0][0];
+      const callArgs = (mockLocalFont as jest.MockedFunction<any>).mock.calls[0][0];
 
-      const italicFonts = callArgs.src.filter(
-        (font: any) => font.style === 'italic'
-      );
+      const italicFonts = callArgs.src.filter((font: any) => font.style === 'italic');
       expect(italicFonts).toHaveLength(4);
 
       const italicWeights = italicFonts.map((font: any) => font.weight);
@@ -121,7 +119,7 @@ describe('Fonts Configuration', () => {
 
     it('should have correct file paths', async () => {
       const mockLocalFont = jest.mocked(await import('next/font/local'));
-      const callArgs = mockLocalFont.mock.calls[0][0];
+      const callArgs = (mockLocalFont as jest.MockedFunction<any>).mock.calls[0][0];
 
       callArgs.src.forEach((font: any) => {
         expect(font.path).toMatch(/^\.\/fonts\/KunsthausDIN_OT-.*\.otf$/);
@@ -132,7 +130,7 @@ describe('Fonts Configuration', () => {
 
     it('should maintain consistent naming convention', async () => {
       const mockLocalFont = jest.mocked(await import('next/font/local'));
-      const callArgs = mockLocalFont.mock.calls[0][0];
+      const callArgs = (mockLocalFont as jest.MockedFunction<any>).mock.calls[0][0];
 
       const expectedFiles = [
         './fonts/KunsthausDIN_OT-Bold.otf',

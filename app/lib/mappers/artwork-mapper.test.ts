@@ -27,10 +27,7 @@ import { RawArtworkData } from '@/ingest/mongodb/types/artwork';
 
 describe('Artwork Transformation', () => {
   test('should transform the first artwork correctly (English)', () => {
-    const result = transformArtwork(
-      rawMinimal as unknown as RawArtworkData,
-      'en'
-    );
+    const result = transformArtwork(rawMinimal as unknown as RawArtworkData, 'en');
 
     // Core fields validation
     expect(result.id).toBe(transformedMinimal.id);
@@ -50,9 +47,7 @@ describe('Artwork Transformation', () => {
     // Boolean fields
     expect(result.recentAcquisition).toBe(transformedMinimal.recentAcquisition);
     expect(result.multiplePersons).toBe(transformedMinimal.multiplePersons);
-    expect(result.provenanceInternetPublic).toBe(
-      transformedMinimal.provenanceInternetPublic
-    );
+    expect(result.provenanceInternetPublic).toBe(transformedMinimal.provenanceInternetPublic);
 
     // Numeric fields
     expect(result.locationCount).toBe(transformedMinimal.locationCount);
@@ -74,34 +69,22 @@ describe('Artwork Transformation', () => {
 
     // String fields that should be different from first artwork
     expect(result.titleFurther).toBe(transformedMinimal2.titleFurther);
-    expect(result.materialTechnique).toBe(
-      transformedMinimal2.materialTechnique
-    );
+    expect(result.materialTechnique).toBe(transformedMinimal2.materialTechnique);
     expect(result.dimensions).toBe(transformedMinimal2.dimensions);
     expect(result.creditline).toBe(transformedMinimal2.creditline);
 
     // Test that it's not hardcoded - different values
     expect(result.title).not.toBe(transformedMinimal.title);
-    expect(result.materialTechnique).not.toBe(
-      transformedMinimal.materialTechnique
-    );
-    expect(result.personWorksCount).not.toBe(
-      transformedMinimal.personWorksCount
-    );
+    expect(result.materialTechnique).not.toBe(transformedMinimal.materialTechnique);
+    expect(result.personWorksCount).not.toBe(transformedMinimal.personWorksCount);
 
     console.log('✅ Second artwork transformation test passed');
   });
 
   test('should handle language switching properly', () => {
     const rawData = rawMinimal2[0];
-    const germanResult = transformArtwork(
-      rawData as unknown as RawArtworkData,
-      'de'
-    );
-    const englishResult = transformArtwork(
-      rawData as unknown as RawArtworkData,
-      'en'
-    );
+    const germanResult = transformArtwork(rawData as unknown as RawArtworkData, 'de');
+    const englishResult = transformArtwork(rawData as unknown as RawArtworkData, 'en');
 
     // These should be the same regardless of language
     expect(germanResult.id).toBe(englishResult.id);
@@ -124,12 +107,8 @@ describe('Artwork Transformation', () => {
 
     // Module structures
     expect(result.personRef.module).toBe(transformedMinimal2.personRef.module);
-    expect(result.personRef.totalSizeLnu).toBe(
-      transformedMinimal2.personRef.totalSizeLnu
-    );
-    expect(result.personRef.items.length).toBe(
-      transformedMinimal2.personRef.items.length
-    );
+    expect(result.personRef.totalSizeLnu).toBe(transformedMinimal2.personRef.totalSizeLnu);
+    expect(result.personRef.items.length).toBe(transformedMinimal2.personRef.items.length);
 
     // Person reference validation
     if (result.personRef.items.length > 0) {
@@ -168,12 +147,8 @@ describe('Artwork Transformation', () => {
       expect(item.usage).toBe(expectedItem.usage);
 
       if (item.thumbnails.length > 0) {
-        expect(item.thumbnails[0].default).toBe(
-          expectedItem.thumbnails[0].default
-        );
-        expect(item.thumbnails[0].sizes.largeUri).toBe(
-          expectedItem.thumbnails[0].sizes.largeUri
-        );
+        expect(item.thumbnails[0].default).toBe(expectedItem.thumbnails[0].default);
+        expect(item.thumbnails[0].sizes.largeUri).toBe(expectedItem.thumbnails[0].sizes.largeUri);
       }
     }
 
@@ -208,10 +183,7 @@ describe('Artwork Transformation', () => {
       ObjTitleTxt: 'Test Artwork',
     };
 
-    const result = transformArtwork(
-      minimalRaw as unknown as RawArtworkData,
-      'de'
-    );
+    const result = transformArtwork(minimalRaw as unknown as RawArtworkData, 'de');
 
     expect(result.id).toBe(12345);
     expect(result.lastModified).toBe('2025-08-27 10:00:00');
@@ -252,14 +224,8 @@ describe('Artwork Transformation', () => {
   });
 
   test('should prove no hardcoding by comparing two different artworks', () => {
-    const result1 = transformArtwork(
-      rawMinimal as unknown as RawArtworkData,
-      'de'
-    );
-    const result2 = transformArtwork(
-      rawMinimal2[0] as unknown as RawArtworkData,
-      'de'
-    );
+    const result1 = transformArtwork(rawMinimal as unknown as RawArtworkData, 'de');
+    const result2 = transformArtwork(rawMinimal2[0] as unknown as RawArtworkData, 'de');
 
     // These should be different between artworks (proving no hardcoding)
     expect(result1.id).not.toBe(result2.id);
@@ -281,22 +247,16 @@ describe('Artwork Transformation', () => {
     [rawMinimal8, transformedMinimal8, 'fixture 8'],
     [rawMinimal9, transformedMinimal9, 'fixture 9'],
     [rawMinimal10, transformedMinimal10, 'fixture 10'],
-  ])(
-    'should transform %s correctly',
-    (rawData, expectedTransformed, fixtureName) => {
-      const inputData = Array.isArray(rawData) ? rawData[0] : rawData;
-      const result = transformArtwork(
-        inputData as unknown as RawArtworkData,
-        'en'
-      );
+  ])('should transform %s correctly', (rawData, expectedTransformed, fixtureName) => {
+    const inputData = Array.isArray(rawData) ? rawData[0] : rawData;
+    const result = transformArtwork(inputData as unknown as RawArtworkData, 'en');
 
-      expect(result.id).toBe(expectedTransformed.id);
-      expect(result.title).toBe(expectedTransformed.title);
-      expect(result.lastModified).toBe(expectedTransformed.lastModified);
-      expect(result.encodedId).toBe(expectedTransformed.encodedId);
-      expect(result.onView).toBe(expectedTransformed.onView);
+    expect(result.id).toBe(expectedTransformed.id);
+    expect(result.title).toBe(expectedTransformed.title);
+    expect(result.lastModified).toBe(expectedTransformed.lastModified);
+    expect(result.encodedId).toBe(expectedTransformed.encodedId);
+    expect(result.onView).toBe(expectedTransformed.onView);
 
-      console.log(`✅ ${fixtureName} transformation test passed`);
-    }
-  );
+    console.log(`✅ ${fixtureName} transformation test passed`);
+  });
 });

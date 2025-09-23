@@ -13,9 +13,7 @@ import classes from './favorites-section.module.css';
 export function FavoritesSection() {
   const { getFavoriteIds, isLoaded, removeFavorite } = useFavorites();
   const { locale } = useTranslations();
-  const [favoriteArtworks, setFavoriteArtworks] = useState<
-    ArtworkCardArtwork[]
-  >([]);
+  const [favoriteArtworks, setFavoriteArtworks] = useState<ArtworkCardArtwork[]>([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -48,16 +46,13 @@ export function FavoritesSection() {
         const artworks = await Promise.all(artworkPromises);
 
         // Filter out any null results (failed requests) and ensure artwork has required properties
-        const validArtworks = artworks.filter(
-          artwork => artwork !== null && artwork.id
-        );
+        const validArtworks = artworks.filter(artwork => artwork !== null && artwork.id);
 
         // Transform Artwork objects to ArtworkCardArtwork for the ArtworkCard component
         const transformedArtworks = validArtworks.map(artwork => ({
           id: artwork.id,
           title: artwork.title,
-          imageUrl: artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]
-            ?.sizes?.largeUri
+          imageUrl: artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes?.largeUri
             ? `/api/zetcom-images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.largeUri}`
             : null,
           personsDisplay: artwork.personList,
@@ -89,12 +84,7 @@ export function FavoritesSection() {
             <Title order={2} size="h2" fw={600} ta="left">
               Ihre Favoriten
             </Title>
-            <Anchor
-              component={Link}
-              href={`/${locale}/artworks/favorites`}
-              size="sm"
-              c="dimmed"
-            >
+            <Anchor component={Link} href={`/${locale}/artworks/favorites`} size="sm" c="dimmed">
               Alle Favoriten anzeigen
             </Anchor>
           </Stack>

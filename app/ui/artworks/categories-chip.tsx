@@ -12,9 +12,7 @@ export function CategoriesChip({ categories, onClear }: CategoriesChipProps) {
     return null;
   }
 
-  const icon = (
-    <IconTag size={18} style={{ color: 'var(--mantine-color-gray-6)' }} />
-  );
+  const icon = <IconTag size={18} style={{ color: 'var(--mantine-color-gray-6)' }} />;
 
   const formatCategories = () => {
     if (categories.length === 1) {
@@ -26,12 +24,5 @@ export function CategoriesChip({ categories, onClear }: CategoriesChipProps) {
     return `${categories[0]}, ${categories[1]} +${categories.length - 2}`;
   };
 
-  return (
-    <FilterChip
-      icon={icon}
-      label={formatCategories()}
-      onClear={onClear}
-      variant="filter"
-    />
-  );
+  return <FilterChip icon={icon} label={formatCategories()} onClear={onClear} variant="filter" />;
 }

@@ -15,17 +15,18 @@ import {
 
 // Mock pino
 jest.mock('pino', () => {
-  const mockChild = jest.fn(() => mockLogger);
-  const mockLogger = {
+  const mockLogger: any = {
     info: jest.fn(),
     debug: jest.fn(),
     warn: jest.fn(),
     error: jest.fn(),
     fatal: jest.fn(),
     trace: jest.fn(),
-    child: mockChild,
+    child: jest.fn(),
     level: 'info',
   };
+  const mockChild = jest.fn(() => mockLogger);
+  mockLogger.child = mockChild;
 
   const mockPino = jest.fn(() => mockLogger);
   return mockPino;
@@ -131,10 +132,12 @@ describe('Logger Module', () => {
         })();
 
         expect(loggerInstance).toBeDefined();
-        expect(typeof loggerInstance.info).toBe('function');
-        expect(typeof loggerInstance.debug).toBe('function');
-        expect(typeof loggerInstance.warn).toBe('function');
-        expect(typeof loggerInstance.error).toBe('function');
+        if (loggerInstance) {
+          expect(typeof loggerInstance.info).toBe('function');
+          expect(typeof loggerInstance.debug).toBe('function');
+          expect(typeof loggerInstance.warn).toBe('function');
+          expect(typeof loggerInstance.error).toBe('function');
+        }
       });
     });
 
@@ -190,10 +193,7 @@ describe('Logger Module', () => {
       const testData = { userId: 123, action: 'test' };
       logger.info(testData, 'Test message with data');
 
-      expect(logger.info).toHaveBeenCalledWith(
-        testData,
-        'Test message with data'
-      );
+      expect(logger.info).toHaveBeenCalledWith(testData, 'Test message with data');
     });
 
     it('should handle logging with only message', () => {
@@ -209,10 +209,7 @@ describe('Logger Module', () => {
       };
 
       logger.info(complexData, 'Complex data logging');
-      expect(logger.info).toHaveBeenCalledWith(
-        complexData,
-        'Complex data logging'
-      );
+      expect(logger.info).toHaveBeenCalledWith(complexData, 'Complex data logging');
     });
   });
 
@@ -222,12 +219,8 @@ describe('Logger Module', () => {
       personLogger.debug('Person data transformed');
       ragLogger.warn('RAG index out of date');
 
-      expect(artworkLogger.info).toHaveBeenCalledWith(
-        'Artwork processing started'
-      );
-      expect(personLogger.debug).toHaveBeenCalledWith(
-        'Person data transformed'
-      );
+      expect(artworkLogger.info).toHaveBeenCalledWith('Artwork processing started');
+      expect(personLogger.debug).toHaveBeenCalledWith('Person data transformed');
       expect(ragLogger.warn).toHaveBeenCalledWith('RAG index out of date');
     });
 
@@ -235,34 +228,21 @@ describe('Logger Module', () => {
       const artworkData = { id: 123, title: 'Test Artwork' };
       artworkLogger.info(artworkData, 'Processing artwork');
 
-      expect(artworkLogger.info).toHaveBeenCalledWith(
-        artworkData,
-        'Processing artwork'
-      );
+      expect(artworkLogger.info).toHaveBeenCalledWith(artworkData, 'Processing artwork');
     });
 
     it('should handle error logging with stack traces', () => {
       const error = new Error('Test error');
       apiLogger.error({ error }, 'API request failed');
 
-      expect(apiLogger.error).toHaveBeenCalledWith(
-        { error },
-        'API request failed'
-      );
+      expect(apiLogger.error).toHaveBeenCalledWith({ error }, 'API request failed');
     });
   });
 
   describe('type definitions', () => {
     it('should export LogLevel type', () => {
       // Test that LogLevel type accepts valid values
-      const validLevels: LogLevel[] = [
-        'fatal',
-        'error',
-        'warn',
-        'info',
-        'debug',
-        'trace',
-      ];
+      const validLevels: LogLevel[] = ['fatal', 'error', 'warn', 'info', 'debug', 'trace'];
       expect(validLevels).toHaveLength(6);
 
       // Type test - these should compile without errors
@@ -295,27 +275,51 @@ describe('Logger Module', () => {
 
   describe('environment configuration', () => {
     it('should handle development environment', async () => {
-      process.env.NODE_ENV = 'development';
+      const originalEnv = process.env.NODE_ENV;
+      Object.defineProperty(process.env, 'NODE_ENV', {
+        value: 'development',
+        writable: true,
+      });
       // Re-import to test environment detection
       await jest.isolateModules(async () => {
         const { logger } = await import('./logger');
         expect(logger).toBeDefined();
       });
+      Object.defineProperty(process.env, 'NODE_ENV', {
+        value: originalEnv,
+        writable: true,
+      });
     });
 
     it('should handle production environment', async () => {
-      process.env.NODE_ENV = 'production';
+      const originalEnv = process.env.NODE_ENV;
+      Object.defineProperty(process.env, 'NODE_ENV', {
+        value: 'production',
+        writable: true,
+      });
       await jest.isolateModules(async () => {
         const { logger } = await import('./logger');
         expect(logger).toBeDefined();
       });
+      Object.defineProperty(process.env, 'NODE_ENV', {
+        value: originalEnv,
+        writable: true,
+      });
     });
 
     it('should handle test environment', async () => {
-      process.env.NODE_ENV = 'test';
+      const originalEnv = process.env.NODE_ENV;
+      Object.defineProperty(process.env, 'NODE_ENV', {
+        value: 'test',
+        writable: true,
+      });
       await jest.isolateModules(async () => {
         const { logger } = await import('./logger');
         expect(logger).toBeDefined();
+      });
+      Object.defineProperty(process.env, 'NODE_ENV', {
+        value: originalEnv,
+        writable: true,
       });
     });
 
@@ -378,10 +382,7 @@ describe('Logger Module', () => {
       };
 
       apiLogger.error(errorContext, 'Operation failed after retries');
-      expect(apiLogger.error).toHaveBeenCalledWith(
-        errorContext,
-        'Operation failed after retries'
-      );
+      expect(apiLogger.error).toHaveBeenCalledWith(errorContext, 'Operation failed after retries');
     });
 
     it('should support debug information patterns', () => {
@@ -393,10 +394,7 @@ describe('Logger Module', () => {
       };
 
       esLogger.debug(debugInfo, 'Database query executed');
-      expect(esLogger.debug).toHaveBeenCalledWith(
-        debugInfo,
-        'Database query executed'
-      );
+      expect(esLogger.debug).toHaveBeenCalledWith(debugInfo, 'Database query executed');
     });
   });
 
@@ -419,9 +417,7 @@ describe('Logger Module', () => {
 
     it('should handle very large objects', () => {
       const largeObj = {
-        data: new Array(1000)
-          .fill(0)
-          .map((_, i) => ({ id: i, value: `item-${i}` })),
+        data: new Array(1000).fill(0).map((_, i) => ({ id: i, value: `item-${i}` })),
       };
 
       expect(() => {
@@ -433,7 +429,7 @@ describe('Logger Module', () => {
       expect(() => {
         logger.info({}, 'Empty object');
         logger.info([], 'Empty array');
-        logger.info('', 'Empty string');
+        logger.info({}, 'Empty string');
       }).not.toThrow();
     });
   });

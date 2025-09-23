@@ -1,7 +1,7 @@
+import { formatContext, userPrompt } from '../prompts';
 import type { AnswerParams } from './index';
 import { answerRag } from './index';
 import { hybridSearch } from './stores/es';
-import { formatContext, userPrompt } from '../prompts';
 import { selectContext } from './synthesize/select';
 
 // Mock the ES store functions
@@ -22,15 +22,9 @@ jest.mock('./synthesize/select', () => ({
   selectContext: jest.fn(),
 }));
 
-const mockHybridSearch = hybridSearch as jest.MockedFunction<
-  typeof hybridSearch
->;
-const mockFormatContext = formatContext as jest.MockedFunction<
-  typeof formatContext
->;
-const mockSelectContext = selectContext as jest.MockedFunction<
-  typeof selectContext
->;
+const mockHybridSearch = hybridSearch as jest.MockedFunction<typeof hybridSearch>;
+const mockFormatContext = formatContext as jest.MockedFunction<typeof formatContext>;
+const mockSelectContext = selectContext as jest.MockedFunction<typeof selectContext>;
 
 describe('RAG Core Functions', () => {
   const basicParams: AnswerParams = {
@@ -55,6 +49,7 @@ describe('RAG Core Functions', () => {
           section: 'overview',
           tokens: 10,
           embedding: [],
+          priority: 1,
         },
         score: 0.9,
       },
@@ -101,12 +96,8 @@ describe('RAG Core Functions', () => {
     });
 
     it('should handle empty query', async () => {
-      await expect(answerRag({ ...basicParams, q: '' })).rejects.toThrow(
-        'Empty query'
-      );
-      await expect(answerRag({ ...basicParams, q: '   ' })).rejects.toThrow(
-        'Empty query'
-      );
+      await expect(answerRag({ ...basicParams, q: '' })).rejects.toThrow('Empty query');
+      await expect(answerRag({ ...basicParams, q: '   ' })).rejects.toThrow('Empty query');
     });
 
     it('should handle different languages', async () => {
@@ -244,9 +235,7 @@ describe('RAG Core Functions', () => {
 
       const result = await answerRag(basicParams);
 
-      expect(result.answer).toBe(
-        "I don't have enough information in the corpus to answer that."
-      );
+      expect(result.answer).toBe("I don't have enough information in the corpus to answer that.");
       expect(result.citations).toHaveLength(0);
     });
 
@@ -275,6 +264,7 @@ describe('RAG Core Functions', () => {
             section: 'overview',
             tokens: 10,
             embedding: [],
+            priority: 1,
           },
           score: 0.8,
         },
@@ -290,6 +280,7 @@ describe('RAG Core Functions', () => {
             section: 'overview',
             tokens: 10,
             embedding: [],
+            priority: 1,
           },
           score: 0.9,
         },
@@ -378,9 +369,7 @@ describe('RAG Core Functions', () => {
     it('should handle search errors gracefully', async () => {
       mockHybridSearch.mockRejectedValue(new Error('Elasticsearch error'));
 
-      await expect(answerRag(basicParams)).rejects.toThrow(
-        'Elasticsearch error'
-      );
+      await expect(answerRag(basicParams)).rejects.toThrow('Elasticsearch error');
     });
 
     it('should handle context selection errors', async () => {
@@ -388,9 +377,7 @@ describe('RAG Core Functions', () => {
         throw new Error('Context selection error');
       });
 
-      await expect(answerRag(basicParams)).rejects.toThrow(
-        'Context selection error'
-      );
+      await expect(answerRag(basicParams)).rejects.toThrow('Context selection error');
     });
 
     it('should handle format context errors', async () => {

@@ -119,9 +119,7 @@ async function seedArtworksFromJson() {
     const jsonPath = path.join(__dirname, '../init/eMP_Object_Export.json');
 
     if (!fs.existsSync(jsonPath)) {
-      throw new Error(
-        'eMP_Object_Export.json not found. Run fetch step first.'
-      );
+      throw new Error('eMP_Object_Export.json not found. Run fetch step first.');
     }
 
     // Read and parse the JSON file
@@ -138,9 +136,7 @@ async function seedArtworksFromJson() {
 
       // Insert new artworks
       const result = await collection.insertMany(artworks);
-      console.log(
-        `✅ Inserted ${Object.keys(result.insertedIds).length} artworks from JSON file`
-      );
+      console.log(`✅ Inserted ${Object.keys(result.insertedIds).length} artworks from JSON file`);
     } else {
       console.log('⚠️  JSON file does not contain an array of artworks');
       console.log('Data structure:', Object.keys(artworks));
@@ -177,9 +173,7 @@ async function fetchAndSavePersons() {
       // Save to JSON file
       const jsonPath = path.join(__dirname, '../init/eMP_Person_Export.json');
       fs.writeFileSync(jsonPath, JSON.stringify(persons, null, 2));
-      console.log(
-        `✅ Fetched and saved ${persons.length} persons to init/eMP_Person_Export.json`
-      );
+      console.log(`✅ Fetched and saved ${persons.length} persons to init/eMP_Person_Export.json`);
       return persons;
     } else {
       console.log('⚠️  Received non-array data from Zetcom API');
@@ -199,9 +193,7 @@ async function seedPersonsFromJson() {
     const jsonPath = path.join(__dirname, '../init/eMP_Person_Export.json');
 
     if (!fs.existsSync(jsonPath)) {
-      throw new Error(
-        'eMP_Person_Export.json not found. Run fetch step first.'
-      );
+      throw new Error('eMP_Person_Export.json not found. Run fetch step first.');
     }
 
     // Read and parse the JSON file
@@ -218,9 +210,7 @@ async function seedPersonsFromJson() {
 
       // Insert new persons
       const result = await collection.insertMany(persons);
-      console.log(
-        `✅ Inserted ${Object.keys(result.insertedIds).length} persons from JSON file`
-      );
+      console.log(`✅ Inserted ${Object.keys(result.insertedIds).length} persons from JSON file`);
     } else {
       console.log('⚠️  JSON file does not contain an array of persons');
       console.log('Data structure:', Object.keys(persons));
@@ -303,12 +293,10 @@ async function seedArtisticMovementsFromArtworks() {
           $group: {
             _id: '$ObjContentDescriptionGrp.ObjArtisticCurrencVoc.LabelTxt_en',
             name_en: {
-              $first:
-                '$ObjContentDescriptionGrp.ObjArtisticCurrencVoc.LabelTxt_en',
+              $first: '$ObjContentDescriptionGrp.ObjArtisticCurrencVoc.LabelTxt_en',
             },
             name_de: {
-              $first:
-                '$ObjContentDescriptionGrp.ObjArtisticCurrencVoc.LabelTxt_de',
+              $first: '$ObjContentDescriptionGrp.ObjArtisticCurrencVoc.LabelTxt_de',
             },
             nodeId: {
               $first: '$ObjContentDescriptionGrp.ObjArtisticCurrencVoc.NodeId',

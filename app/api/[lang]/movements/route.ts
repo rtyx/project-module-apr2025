@@ -56,12 +56,11 @@ interface MovementDocument {
  * }
  * ```
  */
-export async function GET() {
+export async function GET(request: Request, { params }: { params: Promise<{ lang: string }> }) {
   try {
     // Connect to MongoDB and get collections
     const db = await getDb();
-    const movementsCollection =
-      db.collection<MovementDocument>('artistic_movements');
+    const movementsCollection = db.collection<MovementDocument>('artistic_movements');
     const artworksCollection = db.collection('artworks');
 
     // Fetch all movements
@@ -69,10 +68,7 @@ export async function GET() {
 
     if (!Array.isArray(movements) || movements.length === 0) {
       const emptyResponse = NextResponse.json({ data: [] });
-      emptyResponse.headers.set(
-        'Cache-Control',
-        'public, max-age=3600, s-maxage=7200'
-      );
+      emptyResponse.headers.set('Cache-Control', 'public, max-age=3600, s-maxage=7200');
       emptyResponse.headers.set('ETag', `artistic-movements-${Date.now()}`);
       return emptyResponse;
     }
@@ -108,22 +104,13 @@ export async function GET() {
     const response = NextResponse.json({ data: counts });
 
     // Set aggressive caching since artistic movements change infrequently
-    response.headers.set(
-      'Cache-Control',
-      'public, max-age=3600, s-maxage=7200'
-    );
+    response.headers.set('Cache-Control', 'public, max-age=3600, s-maxage=7200');
     response.headers.set('ETag', `artistic-movements-${Date.now()}`);
 
     return response;
   } catch (error) {
     // Log error for debugging and monitoring
-    apiLogger.error(
-      { error },
-      'Error fetching artistic movements from MongoDB'
-    );
-    return NextResponse.json(
-      { error: 'Failed to fetch artistic movements' },
-      { status: 500 }
-    );
+    apiLogger.error({ error }, 'Error fetching artistic movements from MongoDB');
+    return NextResponse.json({ error: 'Failed to fetch artistic movements' }, { status: 500 });
   }
 }

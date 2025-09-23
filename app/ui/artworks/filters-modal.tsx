@@ -47,12 +47,8 @@ export function FiltersModal({
   const [localToYear, setLocalToYear] = useState(toYear);
   const [localCategories, setLocalCategories] = useState(categories || []);
   const [localKeywords, setLocalKeywords] = useState(keywords || []);
-  const [localArtisticMovements, setLocalArtisticMovements] = useState(
-    artisticMovements || []
-  );
-  const [localProvenanceStatuses, setLocalProvenanceStatuses] = useState(
-    provenanceStatuses || []
-  );
+  const [localArtisticMovements, setLocalArtisticMovements] = useState(artisticMovements || []);
+  const [localProvenanceStatuses, setLocalProvenanceStatuses] = useState(provenanceStatuses || []);
   const backdropStyles = useModalBackdrop();
 
   useEffect(() => {
@@ -63,15 +59,7 @@ export function FiltersModal({
     setLocalKeywords(keywords || []);
     setLocalArtisticMovements(artisticMovements || []);
     setLocalProvenanceStatuses(provenanceStatuses || []);
-  }, [
-    person,
-    fromYear,
-    toYear,
-    categories,
-    keywords,
-    artisticMovements,
-    provenanceStatuses,
-  ]);
+  }, [person, fromYear, toYear, categories, keywords, artisticMovements, provenanceStatuses]);
 
   const handleYearRangeChange = (value: [Date | null, Date | null]) => {
     const [fromDate, toDate] = value;
@@ -107,14 +95,11 @@ export function FiltersModal({
   const handleApply = () => {
     if (onArtistChange) onArtistChange(localArtist);
     // We no longer need onArtistIdChange since person field now contains the ID
-    if (onYearRangeChange)
-      onYearRangeChange(localFromYear || null, localToYear || null);
+    if (onYearRangeChange) onYearRangeChange(localFromYear || null, localToYear || null);
     if (onCategoriesChange) onCategoriesChange(localCategories);
     if (onKeywordsChange) onKeywordsChange(localKeywords);
-    if (onArtisticMovementsChange)
-      onArtisticMovementsChange(localArtisticMovements);
-    if (onProvenanceStatusesChange)
-      onProvenanceStatusesChange(localProvenanceStatuses);
+    if (onArtisticMovementsChange) onArtisticMovementsChange(localArtisticMovements);
+    if (onProvenanceStatusesChange) onProvenanceStatusesChange(localProvenanceStatuses);
     setOpened(false);
   };
 
@@ -175,10 +160,7 @@ export function FiltersModal({
             <Title order={4} mb="xs">
               Schlagwörter
             </Title>
-            <KeywordFilter
-              value={localKeywords}
-              onChange={handleKeywordsChange}
-            />
+            <KeywordFilter value={localKeywords} onChange={handleKeywordsChange} />
           </div>
 
           <div>

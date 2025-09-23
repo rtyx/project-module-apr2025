@@ -20,18 +20,12 @@ export async function GET() {
     const response = NextResponse.json({ data: categories });
 
     // Add caching headers since categories rarely change
-    response.headers.set(
-      'Cache-Control',
-      'public, max-age=3600, s-maxage=7200'
-    ); // 60 min browser, 2 hours CDN
+    response.headers.set('Cache-Control', 'public, max-age=3600, s-maxage=7200'); // 60 min browser, 2 hours CDN
     response.headers.set('ETag', `categories-${Date.now()}`);
 
     return response;
   } catch (error) {
     apiLogger.error({ error }, 'Error fetching categories from Solr');
-    return NextResponse.json(
-      { error: 'Failed to fetch categories' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Failed to fetch categories' }, { status: 500 });
   }
 }

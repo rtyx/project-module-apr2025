@@ -58,15 +58,11 @@ describe('Indexing Script Tests', () => {
     // Skip tests if MongoDB is not available
     try {
       // Connect to MongoDB
-      mongoClient = new MongoClient(
-        process.env.MONGODB_URI || 'mongodb://localhost:27017'
-      );
+      mongoClient = new MongoClient(process.env.MONGODB_URI || 'mongodb://localhost:27017');
       await mongoClient.connect();
       db = mongoClient.db(process.env.MONGODB_DB_NAME || 'khz');
     } catch (error) {
-      console.log(
-        'MongoDB not available for testing, skipping integration tests'
-      );
+      console.log('MongoDB not available for testing, skipping integration tests');
       return;
     }
 
@@ -79,9 +75,7 @@ describe('Indexing Script Tests', () => {
       // Test the connection
       await esClient.ping();
     } catch (error) {
-      console.log(
-        'Elasticsearch not available for testing, skipping integration tests'
-      );
+      console.log('Elasticsearch not available for testing, skipping integration tests');
       console.error('ES ping error:', (error as Error)?.message);
       return;
     }
@@ -249,10 +243,7 @@ describe('Indexing Script Tests', () => {
           },
         });
 
-        if (
-          body(enArtwork).hits.hits.length > 0 &&
-          body(deArtwork).hits.hits.length > 0
-        ) {
+        if (body(enArtwork).hits.hits.length > 0 && body(deArtwork).hits.hits.length > 0) {
           const enContent = body(enArtwork).hits.hits[0]._source.chunk;
           const deContent = body(deArtwork).hits.hits[0]._source.chunk;
 

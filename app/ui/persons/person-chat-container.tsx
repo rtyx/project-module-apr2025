@@ -9,10 +9,7 @@ interface PersonChatContainerProps {
   personName?: string;
 }
 
-export function PersonChatContainer({
-  personId,
-  personName,
-}: PersonChatContainerProps) {
+export function PersonChatContainer({ personId, personName }: PersonChatContainerProps) {
   return (
     <ChatContainer
       endpointPath={`rag/answer/person/${encodeURIComponent(personId)}`}

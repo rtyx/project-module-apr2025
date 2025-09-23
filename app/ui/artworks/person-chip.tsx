@@ -17,18 +17,9 @@ export function PersonChip({ personId, personName, onClear }: PersonChipProps) {
     return null;
   }
 
-  const icon = (
-    <IconUser size={18} style={{ color: 'var(--mantine-color-gray-6)' }} />
-  );
+  const icon = <IconUser size={18} style={{ color: 'var(--mantine-color-gray-6)' }} />;
 
   const displayName = personName || fetchedPersonName || `Person ${personId}`;
 
-  return (
-    <FilterChip
-      icon={icon}
-      label={displayName}
-      onClear={onClear}
-      variant="filter"
-    />
-  );
+  return <FilterChip icon={icon} label={displayName} onClear={onClear} variant="filter" />;
 }

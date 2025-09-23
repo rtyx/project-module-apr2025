@@ -84,13 +84,7 @@ describe('MongoDB Configuration', () => {
     });
 
     it('should accept valid database names', () => {
-      const validDbNames = [
-        'gazing_head',
-        'test-db',
-        'db123',
-        'my_database',
-        'DB_NAME',
-      ];
+      const validDbNames = ['gazing_head', 'test-db', 'db123', 'my_database', 'DB_NAME'];
 
       validDbNames.forEach(dbName => {
         process.env.MONGODB_URI = 'mongodb://localhost:27017/test';
@@ -171,8 +165,7 @@ describe('MongoDB Configuration', () => {
     });
 
     it('should handle special characters in values', () => {
-      process.env.MONGODB_URI =
-        'mongodb://user:p@ssw0rd!@localhost:27017/test?authSource=admin';
+      process.env.MONGODB_URI = 'mongodb://user:p@ssw0rd!@localhost:27017/test?authSource=admin';
       process.env.MONGODB_DB_NAME = 'test-db_name.with.dots';
 
       expect(() => validateMongoConfig()).not.toThrow();
@@ -224,9 +217,7 @@ describe('MongoDB Configuration', () => {
       validateMongoConfig();
 
       // Should only have added the two variables we set
-      expect(Object.keys(process.env).length).toBe(
-        Object.keys(envBefore).length + 2
-      );
+      expect(Object.keys(process.env).length).toBe(Object.keys(envBefore).length + 2);
     });
   });
 
@@ -249,9 +240,7 @@ describe('MongoDB Configuration', () => {
       } catch (error: any) {
         caught = error;
       }
-      expect(caught.message).toMatch(
-        /^Missing required MongoDB environment variables:/
-      );
+      expect(caught.message).toMatch(/^Missing required MongoDB environment variables:/);
       expect(caught.message).toContain('MONGODB_URI');
       expect(caught.message).toContain('MONGODB_DB_NAME');
     });

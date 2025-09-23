@@ -17,9 +17,7 @@ jest.mock('@/app/lib/logger', () => ({
 }));
 
 describe('/api/[lang]/artworks/[id]/route', () => {
-  const MockedArtworkRepository = ArtworkRepository as jest.MockedClass<
-    typeof ArtworkRepository
-  >;
+  const MockedArtworkRepository = ArtworkRepository as jest.MockedClass<typeof ArtworkRepository>;
   const mockApiLogger = apiLogger as jest.Mocked<typeof apiLogger>;
 
   beforeEach(() => {
@@ -27,9 +25,7 @@ describe('/api/[lang]/artworks/[id]/route', () => {
   });
 
   describe('GET', () => {
-    const createMockRequest = (
-      url = 'http://localhost:3000/api/en/artworks/123'
-    ) => {
+    const createMockRequest = (url = 'http://localhost:3000/api/en/artworks/123') => {
       return new NextRequest(url);
     };
 
@@ -76,10 +72,7 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       });
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -99,13 +92,8 @@ describe('/api/[lang]/artworks/[id]/route', () => {
         found: true,
       });
 
-      const request = createMockRequest(
-        'http://localhost:3000/api/de/artworks/123'
-      );
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'de' })
-      );
+      const request = createMockRequest('http://localhost:3000/api/de/artworks/123');
+      const response = await GET(request, createMockContext({ id: '123', lang: 'de' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -123,26 +111,18 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       });
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '999', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '999', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(404);
       expect(responseData.success).toBe(false);
       expect(responseData.error).toBe('Artwork not found');
-      expect(responseData.message).toBe(
-        'Artwork with ID 999 does not exist in the database'
-      );
+      expect(responseData.message).toBe('Artwork with ID 999 does not exist in the database');
     });
 
     it('should handle missing ID parameter', async () => {
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(400);
@@ -157,18 +137,13 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       MockedArtworkRepository.mockImplementation(() => mockRepository as any);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(500);
       expect(responseData.success).toBe(false);
       expect(responseData.error).toBe('Internal server error');
-      expect(responseData.message).toBe(
-        'An unexpected error occurred while fetching the artwork.'
-      );
+      expect(responseData.message).toBe('An unexpected error occurred while fetching the artwork.');
 
       expect(mockApiLogger.error).toHaveBeenCalledWith(
         { error: transformationError, artworkId: '123' },
@@ -184,10 +159,7 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       MockedArtworkRepository.mockImplementation(() => mockRepository as any);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(503);
@@ -211,10 +183,7 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       MockedArtworkRepository.mockImplementation(() => mockRepository as any);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(503);
@@ -233,18 +202,13 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       MockedArtworkRepository.mockImplementation(() => mockRepository as any);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(408);
       expect(responseData.success).toBe(false);
       expect(responseData.error).toBe('Database timeout');
-      expect(responseData.message).toBe(
-        'Database query timed out. Please try again.'
-      );
+      expect(responseData.message).toBe('Database query timed out. Please try again.');
     });
 
     it('should handle numeric artwork ID correctly', async () => {
@@ -254,10 +218,7 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       });
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '42', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '42', lang: 'en' }));
 
       expect(response.status).toBe(200);
       expect(mockRepository.findById).toHaveBeenCalledWith({
@@ -274,18 +235,13 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       MockedArtworkRepository.mockImplementation(() => mockRepository as any);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(500);
       expect(responseData.success).toBe(false);
       expect(responseData.error).toBe('Internal server error');
-      expect(responseData.message).toBe(
-        'An unexpected error occurred while fetching the artwork.'
-      );
+      expect(responseData.message).toBe('An unexpected error occurred while fetching the artwork.');
 
       expect(mockApiLogger.error).toHaveBeenCalledWith(
         { error: queryError, artworkId: '123' },
@@ -301,18 +257,13 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       MockedArtworkRepository.mockImplementation(() => mockRepository as any);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(500);
       expect(responseData.success).toBe(false);
       expect(responseData.error).toBe('Internal server error');
-      expect(responseData.message).toBe(
-        'An unexpected error occurred while fetching the artwork.'
-      );
+      expect(responseData.message).toBe('An unexpected error occurred while fetching the artwork.');
     });
 
     it('should handle zero ID correctly', async () => {
@@ -322,10 +273,7 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       });
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '0', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '0', lang: 'en' }));
 
       expect(response.status).toBe(200);
       expect(mockRepository.findById).toHaveBeenCalledWith({
@@ -336,10 +284,7 @@ describe('/api/[lang]/artworks/[id]/route', () => {
 
     it('should handle invalid ID format', async () => {
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: 'invalid', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: 'invalid', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(400);

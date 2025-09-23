@@ -142,8 +142,8 @@ export function ArtworkMasonrySkeleton() {
   // Predefined realistic height variations that mimic actual artwork cards
   // These heights include dramatic variations from portrait artworks and varying text content
   const heightVariations = [
-    180, 450, 160, 420, 240, 190, 170, 480, 250, 185, 400, 195, 175, 520, 235,
-    160, 380, 200, 460, 220,
+    180, 450, 160, 420, 240, 190, 170, 480, 250, 185, 400, 195, 175, 520, 235, 160, 380, 200, 460,
+    220,
   ];
 
   const generateSkeletonCards = (count: number, startIndex: number) => {

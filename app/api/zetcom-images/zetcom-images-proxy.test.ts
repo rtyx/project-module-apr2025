@@ -59,9 +59,7 @@ describe('/api/zetcom-images/[...params] API Route', () => {
       expect(response).toBeInstanceOf(NextResponse);
       expect(response.status).toBe(200);
       expect(response.headers.get('Content-Type')).toBe('image/jpeg');
-      expect(response.headers.get('Cache-Control')).toBe(
-        'public, max-age=3600'
-      );
+      expect(response.headers.get('Cache-Control')).toBe('public, max-age=3600');
       expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*');
 
       expect(mockFetch).toHaveBeenCalledWith(
@@ -112,12 +110,7 @@ describe('/api/zetcom-images/[...params] API Route', () => {
       mockFetch.mockResolvedValue(mockResponse as any);
 
       const request = createMockRequest();
-      const params = createMockParams([
-        'collections',
-        '2023',
-        'art',
-        'painting.gif',
-      ]);
+      const params = createMockParams(['collections', '2023', 'art', 'painting.gif']);
 
       const response = await GET(request, params);
 
@@ -285,9 +278,7 @@ describe('/api/zetcom-images/[...params] API Route', () => {
       const mockResponse = {
         ok: true,
         status: 200,
-        arrayBuffer: jest
-          .fn()
-          .mockRejectedValue(new Error('Buffer conversion failed')),
+        arrayBuffer: jest.fn().mockRejectedValue(new Error('Buffer conversion failed')),
         headers: new Map([['content-type', 'image/jpeg']]),
       };
       mockFetch.mockResolvedValue(mockResponse as any);
@@ -351,9 +342,7 @@ describe('/api/zetcom-images/[...params] API Route', () => {
 
       await GET(request, params);
 
-      const expectedAuth = Buffer.from('user@domain.com:p@ssw0rd!').toString(
-        'base64'
-      );
+      const expectedAuth = Buffer.from('user@domain.com:p@ssw0rd!').toString('base64');
       expect(mockFetch).toHaveBeenCalledWith(
         expect.any(String),
         expect.objectContaining({
@@ -382,10 +371,7 @@ describe('/api/zetcom-images/[...params] API Route', () => {
       const response = await GET(request, params);
 
       expect(response.status).toBe(200);
-      expect(mockFetch).toHaveBeenCalledWith(
-        'https://zetcom.example.com/',
-        expect.any(Object)
-      );
+      expect(mockFetch).toHaveBeenCalledWith('https://zetcom.example.com/', expect.any(Object));
     });
 
     it('should handle single path parameter', async () => {
@@ -412,10 +398,7 @@ describe('/api/zetcom-images/[...params] API Route', () => {
 
     it('should handle URL encoding in path parameters', async () => {
       const request = createMockRequest();
-      const params = createMockParams([
-        'folder with spaces',
-        'file%20name.jpg',
-      ]);
+      const params = createMockParams(['folder with spaces', 'file%20name.jpg']);
 
       const imageBuffer = new ArrayBuffer(1024);
       const mockResponse = {

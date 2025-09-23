@@ -1,9 +1,4 @@
-import {
-  Button,
-  MantineSize,
-  Tooltip,
-  useMantineColorScheme,
-} from '@mantine/core';
+import { Button, MantineSize, Tooltip, useMantineColorScheme } from '@mantine/core';
 import { IconLayoutGrid, IconListDetails } from '@tabler/icons-react';
 
 interface ViewSelectorProps {
@@ -13,12 +8,7 @@ interface ViewSelectorProps {
   className?: string;
 }
 
-export function ViewSelector({
-  value,
-  onChange,
-  size = 'md',
-  className,
-}: ViewSelectorProps) {
+export function ViewSelector({ value, onChange, size = 'md', className }: ViewSelectorProps) {
   const { colorScheme } = useMantineColorScheme();
 
   // Show the icon for the opposite view (what will be selected when clicked)
@@ -42,19 +32,12 @@ export function ViewSelector({
             backgroundColor: colorScheme === 'dark' ? theme.black : theme.white,
             color: colorScheme === 'dark' ? theme.white : theme.black,
             '&:hover': {
-              backgroundColor:
-                colorScheme === 'dark'
-                  ? theme.colors.gray[8]
-                  : theme.colors.gray[1],
+              backgroundColor: colorScheme === 'dark' ? theme.colors.gray[8] : theme.colors.gray[1],
             },
           },
         })}
       >
-        {value === 'grid' ? (
-          <IconListDetails size={18} />
-        ) : (
-          <IconLayoutGrid size={18} />
-        )}
+        {value === 'grid' ? <IconListDetails size={18} /> : <IconLayoutGrid size={18} />}
       </Button>
     </Tooltip>
   );

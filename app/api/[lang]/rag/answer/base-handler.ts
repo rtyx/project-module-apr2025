@@ -71,10 +71,7 @@ export type Context = ArtworkContext | PersonContext;
  * @throws Returns 400 for empty queries
  * @throws Returns 500 for internal processing errors
  */
-export async function handleRAGRequest(
-  req: NextRequest,
-  context: Context
-): Promise<Response> {
+export async function handleRAGRequest(req: NextRequest, context: Context): Promise<Response> {
   try {
     const body = await req.json().catch(() => ({}) as any);
     const q = String(body?.q ?? '').trim();
@@ -94,15 +91,9 @@ export async function handleRAGRequest(
     const queryCategory = await classifyQuery(q, lang, history, context.type);
 
     // Handle non-RAG queries directly
-    const specificCategory =
-      context.type === 'artwork' ? 'artwork_specific' : 'person_specific';
+    const specificCategory = context.type === 'artwork' ? 'artwork_specific' : 'person_specific';
     if (queryCategory !== specificCategory) {
-      const result = await handleNonRAGQuery(
-        q,
-        queryCategory,
-        lang,
-        context.type
-      );
+      const result = await handleNonRAGQuery(q, queryCategory, lang, context.type);
       return Response.json(result);
     }
 
@@ -121,20 +112,12 @@ export async function handleRAGRequest(
         maxContextTokens
       );
     } else {
-      return await handlePersonRAG(
-        context as PersonContext,
-        q,
-        lang,
-        history,
-        k,
-        maxContextTokens
-      );
+      return await handlePersonRAG(context as PersonContext, q, lang, history, k, maxContextTokens);
     }
   } catch (err: any) {
-    return new Response(
-      JSON.stringify({ error: err?.message || 'Internal error' }),
-      { status: 500 }
-    );
+    return new Response(JSON.stringify({ error: err?.message || 'Internal error' }), {
+      status: 500,
+    });
   }
 }
 
@@ -278,15 +261,10 @@ function createArtworkMetadata(artwork: any, lang: Lang): string {
     metadata += `${l.dimensions}: ${artwork.dimensions}\n`;
   }
 
-  const hasImageFromItems = Array.isArray(
-    artwork?.multimediaMainImageRef?.items
-  )
+  const hasImageFromItems = Array.isArray(artwork?.multimediaMainImageRef?.items)
     ? artwork.multimediaMainImageRef.items.length > 0
     : false;
-  const hasImage =
-    typeof artwork?.hasImage === 'boolean'
-      ? artwork.hasImage
-      : hasImageFromItems;
+  const hasImage = typeof artwork?.hasImage === 'boolean' ? artwork.hasImage : hasImageFromItems;
   if (hasImage) {
     metadata += `${l.imageAvailable}: ${lang === 'de' ? 'Ja' : 'Yes'}\n`;
   }
@@ -367,10 +345,7 @@ export async function createArtworkContext(
  * @returns Promise<PersonContext> - Complete person context for RAG
  * @throws Error if person is not found in database
  */
-export async function createPersonContext(
-  id: string,
-  lang: string = 'en'
-): Promise<PersonContext> {
+export async function createPersonContext(id: string, lang: string = 'en'): Promise<PersonContext> {
   const numId = Number(id);
   const personsCollection = await getCollection('persons');
   const rawData = (await personsCollection.findOne({ Id: numId })) as any;

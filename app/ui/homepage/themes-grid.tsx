@@ -2,16 +2,7 @@
 
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
-import {
-  Anchor,
-  Card,
-  Container,
-  Image,
-  SimpleGrid,
-  Stack,
-  Text,
-  Title,
-} from '@mantine/core';
+import { Anchor, Card, Container, Image, SimpleGrid, Stack, Text, Title } from '@mantine/core';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import classes from './themes-grid.module.css';
@@ -46,10 +37,7 @@ function ThemeCard({ theme }: ThemeCardProps) {
           setLoading(false);
         })
         .catch(error => {
-          console.error(
-            `Failed to fetch image for theme ${theme.title}:`,
-            error
-          );
+          console.error(`Failed to fetch image for theme ${theme.title}:`, error);
           setLoading(false);
         });
     }
@@ -100,8 +88,7 @@ const themes: Theme[] = [
   {
     id: '1',
     title: 'Glacier Dreams',
-    description:
-      'Künstlerische Darstellungen von Gletscherlandschaften und Klimawandel',
+    description: 'Künstlerische Darstellungen von Gletscherlandschaften und Klimawandel',
     artworkId: 3882,
     href: '/artworks',
   },

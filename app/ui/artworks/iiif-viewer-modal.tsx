@@ -5,16 +5,7 @@ import { apiLogger } from '@/app/lib/logger';
 import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
 import type { Artwork } from '@/app/types/artwork';
 import type { ArtworkResponse, ErrorResponse } from '@/app/types/api-responses';
-import {
-  ActionIcon,
-  Alert,
-  Box,
-  Group,
-  LoadingOverlay,
-  Modal,
-  Stack,
-  Text,
-} from '@mantine/core';
+import { ActionIcon, Alert, Box, Group, LoadingOverlay, Modal, Stack, Text } from '@mantine/core';
 import { IconX } from '@tabler/icons-react';
 import { useEffect, useState } from 'react';
 import { IIIFViewer } from './iiif-viewer';
@@ -35,11 +26,7 @@ function hasHighResolutionImage(artwork: Artwork): boolean {
   );
 }
 
-export function IIIFViewerModal({
-  opened,
-  onClose,
-  artworkId,
-}: IIIFViewerModalProps) {
+export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalProps) {
   const { locale } = useTranslations();
   const [artwork, setArtwork] = useState<Artwork | null>(null);
   const [loading, setLoading] = useState(true);
@@ -54,9 +41,7 @@ export function IIIFViewerModal({
         setLoading(true);
         setError(null);
 
-        const response = await fetch(
-          buildApiUrl(`artworks/${artworkId}`, getSafeLocale(locale))
-        );
+        const response = await fetch(buildApiUrl(`artworks/${artworkId}`, getSafeLocale(locale)));
         if (!response.ok) {
           throw new Error('Failed to fetch artwork');
         }
@@ -73,8 +58,7 @@ export function IIIFViewerModal({
           setError('Artwork not found');
         }
       } catch (err) {
-        const errorMessage =
-          err instanceof Error ? err.message : 'Unknown error';
+        const errorMessage = err instanceof Error ? err.message : 'Unknown error';
         apiLogger.error(
           {
             error: errorMessage,
@@ -143,10 +127,7 @@ export function IIIFViewerModal({
         }}
       >
         <Box className={styles.loadingContainer}>
-          <LoadingOverlay
-            visible={true}
-            overlayProps={{ backgroundOpacity: 0.8 }}
-          />
+          <LoadingOverlay visible={true} overlayProps={{ backgroundOpacity: 0.8 }} />
         </Box>
       </Modal>
     );
@@ -190,8 +171,7 @@ export function IIIFViewerModal({
             <Stack gap="sm">
               <Text>{error || 'Artwork not found'}</Text>
               <Text size="sm" c="dimmed">
-                Please check the browser console for more details and try
-                refreshing the page.
+                Please check the browser console for more details and try refreshing the page.
               </Text>
             </Stack>
           </Alert>
@@ -237,12 +217,8 @@ export function IIIFViewerModal({
               Schließen
             </Text>
           </Group>
-          <Alert
-            color="yellow"
-            title="Keine hochauflösende Abbildung verfügbar"
-          >
-            Für dieses Kunstwerk ist keine hochauflösende Abbildung für die
-            IIIF-Ansicht verfügbar.
+          <Alert color="yellow" title="Keine hochauflösende Abbildung verfügbar">
+            Für dieses Kunstwerk ist keine hochauflösende Abbildung für die IIIF-Ansicht verfügbar.
           </Alert>
         </Box>
       </Modal>
@@ -286,9 +262,7 @@ export function IIIFViewerModal({
               </Text>
               {artwork.personRef && (
                 <Text size="xs" className={styles.artistText}>
-                  {artwork.personRef.items
-                    ?.map(person => person.linkLabel)
-                    .join(', ')}
+                  {artwork.personRef.items?.map(person => person.linkLabel).join(', ')}
                 </Text>
               )}
             </Stack>
@@ -303,8 +277,7 @@ export function IIIFViewerModal({
           showControls={true}
           showFullscreenButton={false} // Already fullscreen
           fallbackImageUrl={
-            artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes
-              ?.extraLargeUri
+            artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes?.extraLargeUri
               ? `/api/zetcom-images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.extraLargeUri}`
               : undefined
           }

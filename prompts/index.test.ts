@@ -45,8 +45,7 @@ describe('Prompts Module', () => {
     });
 
     it('should handle long text with multiple space issues', () => {
-      const input =
-        '  This   is\ta\n\nlong    text  with   many\tspacing\n  issues  ';
+      const input = '  This   is\ta\n\nlong    text  with   many\tspacing\n  issues  ';
       const expected = 'This is a long text with many spacing issues';
       expect(sanitizeQuestion(input)).toBe(expected);
     });
@@ -82,9 +81,7 @@ describe('Prompts Module', () => {
       const prompt = systemPrompt('en', artworkContext);
 
       expect(prompt).toContain('CURRENT ARTWORK CONTEXT');
-      expect(prompt).toContain(
-        '"The Starry Night" by Vincent van Gogh (ID: 123)'
-      );
+      expect(prompt).toContain('"The Starry Night" by Vincent van Gogh (ID: 123)');
       expect(prompt).toContain('On view: Yes');
       expect(prompt).toContain('Dimensions: 73.7 cm × 92.1 cm');
     });
@@ -162,9 +159,7 @@ describe('Prompts Module', () => {
       const prompt = systemPrompt('en', artworkContext);
 
       expect(prompt).toContain('IMPORTANT: When asked about people');
-      expect(prompt).toContain(
-        'always mention their specific relationship to the current artwork'
-      );
+      expect(prompt).toContain('always mention their specific relationship to the current artwork');
     });
 
     it('should not include context-specific rules when no context provided', () => {
@@ -293,9 +288,7 @@ describe('Prompts Module', () => {
       expect(result.citations).toHaveLength(2); // Two groups
       expect(result.formatted).toContain('[1] artwork:123 en');
       expect(result.formatted).toContain('[2] person:456 en');
-      expect(result.formatted).toContain(
-        'First chunk\n\n-----\n\nSecond chunk'
-      );
+      expect(result.formatted).toContain('First chunk\n\n-----\n\nSecond chunk');
     });
 
     it('should handle documents without titles', () => {
@@ -398,9 +391,7 @@ describe('Prompts Module', () => {
 
       expect(result.citations).toHaveLength(2);
       expect(result.formatted).toContain('[1] artwork:123 de — Kunstwerk');
-      expect(result.formatted).toContain(
-        '[2] person:456 en — Artist Biography'
-      );
+      expect(result.formatted).toContain('[2] person:456 en — Artist Biography');
       expect(result.formatted).toContain('===== GROUP BREAK =====');
     });
 
@@ -487,9 +478,7 @@ describe('Prompts Module', () => {
       const prompt = userPrompt(question, context);
 
       expect(prompt).toContain('Question: What is this artwork?');
-      expect(prompt).toContain(
-        'Context:\n[1] artwork:123 en\nThis is a test artwork.'
-      );
+      expect(prompt).toContain('Context:\n[1] artwork:123 en\nThis is a test artwork.');
       expect(prompt).toContain('IMPORTANT:');
       expect(prompt).toContain('For questions about this specific artwork');
       expect(prompt).toContain('Always cite your sources with [1], [2], etc.');
@@ -536,16 +525,13 @@ Van Gogh was a Dutch post-impressionist painter.`;
     });
 
     it('should handle special characters in question and context', () => {
-      const question =
-        'What technique was used in "La Liberté guidant le peuple"?';
+      const question = 'What technique was used in "La Liberté guidant le peuple"?';
       const context =
         '[1] artwork:789 fr — La Liberté guidant le peuple\nTechnique: Huile sur toile';
 
       const prompt = userPrompt(question, context);
 
-      expect(prompt).toContain(
-        'What technique was used in "La Liberté guidant le peuple"?'
-      );
+      expect(prompt).toContain('What technique was used in "La Liberté guidant le peuple"?');
       expect(prompt).toContain('Technique: Huile sur toile');
     });
 
@@ -558,15 +544,12 @@ Van Gogh was a Dutch post-impressionist painter.`;
       expect(prompt).toContain('For questions about this specific artwork');
       expect(prompt).toContain('For general questions about the artist');
       expect(prompt).toContain('Always cite your sources');
-      expect(prompt).toContain(
-        'If specific information about this artwork is not in the context'
-      );
+      expect(prompt).toContain('If specific information about this artwork is not in the context');
     });
 
     it('should handle very long questions and context', () => {
       const longQuestion = 'This is a very long question '.repeat(20);
-      const longContext =
-        '[1] artwork:123 en\n' + 'Very long context content. '.repeat(100);
+      const longContext = '[1] artwork:123 en\n' + 'Very long context content. '.repeat(100);
 
       const prompt = userPrompt(longQuestion, longContext);
 
@@ -648,9 +631,7 @@ Van Gogh was a Dutch post-impressionist painter.`;
       expect(germanQuestion).toBe('Was ist das für ein Kunstwerk?');
       expect(formatted).toContain('[1] artwork:123 de — Die Sternennacht');
       expect(systemPromptText).toContain('Im Datensatz nicht angegeben');
-      expect(userPromptText).toContain(
-        'Question: Was ist das für ein Kunstwerk?'
-      );
+      expect(userPromptText).toContain('Question: Was ist das für ein Kunstwerk?');
     });
   });
 

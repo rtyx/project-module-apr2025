@@ -13,8 +13,8 @@ describe('Context Selection Module', () => {
     jest.clearAllMocks();
 
     // Default mock implementation
-    mockRoughTokens.mockImplementation((text: string) => {
-      return Math.max(40, Math.ceil(text.length / 4));
+    mockRoughTokens.mockImplementation((text: string | null | undefined) => {
+      return text ? Math.max(40, Math.ceil(text.length / 4)) : 0;
     });
   });
 
@@ -48,7 +48,8 @@ describe('Context Selection Module', () => {
       ];
 
       // Mock token counts
-      mockRoughTokens.mockImplementation((text: string) => {
+      mockRoughTokens.mockImplementation((text: string | null | undefined) => {
+        if (!text) return 0;
         const counts: Record<string, number> = {
           'Short text': 50,
           'Another short text': 60,
@@ -139,7 +140,8 @@ describe('Context Selection Module', () => {
         createMockDoc('doc3', 'Third document', 0.7),
       ];
 
-      mockRoughTokens.mockImplementation((text: string) => {
+      mockRoughTokens.mockImplementation((text: string | null | undefined) => {
+        if (!text) return 0;
         const counts: Record<string, number> = {
           'First document': 60,
           'Second document': 70,
@@ -171,14 +173,12 @@ describe('Context Selection Module', () => {
     });
 
     it('should convert input format to output format correctly', () => {
-      const docs = [
-        createMockDoc('test-id', 'Test chunk content', 0.95, 'artwork'),
-      ];
+      const docs = [createMockDoc('test-id', 'Test chunk content', 0.95, 'artwork')];
 
       docs[0].sourceId = 123;
-      docs[0].lang = 'de';
+      docs[0].lang = 'en';
       docs[0].title = 'Test Artwork Title';
-      docs[0].metadata = { onView: false, categories: ['painting'] };
+      (docs[0].metadata as any) = { onView: false, categories: ['painting'] };
 
       mockRoughTokens.mockReturnValue(50);
 
@@ -215,9 +215,7 @@ describe('Context Selection Module', () => {
     });
 
     it('should handle very tight token budget', () => {
-      const docs = [
-        createMockDoc('doc1', 'Long content that exceeds budget', 0.9),
-      ];
+      const docs = [createMockDoc('doc1', 'Long content that exceeds budget', 0.9)];
 
       mockRoughTokens.mockReturnValue(150);
 

@@ -4,14 +4,8 @@ import { usePersonsInfinite } from '@/app/lib/hooks/use-persons-infinite';
 import { parseAsString, useQueryState } from 'next-usequerystate';
 
 export function usePersonsInfiniteSearch() {
-  const [viewType, setViewType] = useQueryState(
-    'view',
-    parseAsString.withDefault('table')
-  );
-  const [pageSize, setPageSize] = useQueryState(
-    'pageSize',
-    parseAsString.withDefault('20')
-  );
+  const [viewType, setViewType] = useQueryState('view', parseAsString.withDefault('table'));
+  const [pageSize, setPageSize] = useQueryState('pageSize', parseAsString.withDefault('20'));
 
   // Filter states - use URL state management like artworks page
   const [search, setSearch] = useQueryState(
@@ -70,7 +64,6 @@ export function usePersonsInfiniteSearch() {
 
     // Filter actions
     setSearch: (value: string) => setSearch(value === '' ? null : value),
-    setSort: (value: string) =>
-      setSort(value === 'last_modified_sml desc' ? null : value),
+    setSort: (value: string) => setSort(value === 'last_modified_sml desc' ? null : value),
   };
 }

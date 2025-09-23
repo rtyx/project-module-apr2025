@@ -25,16 +25,22 @@ describe('/api/[lang]/provenance-statuses/route', () => {
   });
 
   describe('GET', () => {
-    const createMockRequest = (
-      url = 'http://localhost:3000/api/en/provenance-statuses'
-    ) => {
+    const createMockRequest = (url = 'http://localhost:3000/api/en/provenance-statuses') => {
       return new Request(url);
     };
+
+    const createMockContext = (lang: string) => ({
+      params: Promise.resolve({ lang }),
+    });
 
     const mockSolrResponse = {
       artworks: [], // We only need facets, not actual results
       total: 0,
+      start: 0,
+      pageSize: 20,
       facets: {
+        artisticMovements: [],
+        categories: [],
         provenanceCategories: [
           { value: 'Unproblematic', count: 150 },
           { value: 'Problematic', count: 45 },
@@ -42,6 +48,11 @@ describe('/api/[lang]/provenance-statuses/route', () => {
           { value: 'Returned', count: 12 },
           { value: 'Unknown', count: 8 },
         ],
+        keywords: [],
+        locations: [],
+        systematics: [],
+        birthYears: [],
+        deathYears: [],
       },
     };
 
@@ -49,7 +60,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
 
       const request = createMockRequest();
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -74,10 +85,8 @@ describe('/api/[lang]/provenance-statuses/route', () => {
     it('should handle German language route', async () => {
       mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
 
-      const request = createMockRequest(
-        'http://localhost:3000/api/de/provenance-statuses'
-      );
-      const response = await GET(request);
+      const request = createMockRequest('http://localhost:3000/api/de/provenance-statuses');
+      const response = await GET(request, createMockContext('en'));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -89,15 +98,24 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       const emptySolrResponse = {
         artworks: [],
         total: 0,
+        start: 0,
+        pageSize: 20,
         facets: {
+          artisticMovements: [],
+          categories: [],
           provenanceCategories: [],
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
         },
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(emptySolrResponse);
 
       const request = createMockRequest();
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -109,15 +127,24 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       const singleStatusResponse = {
         artworks: [],
         total: 0,
+        start: 0,
+        pageSize: 20,
         facets: {
+          artisticMovements: [],
+          categories: [],
           provenanceCategories: [{ value: 'Unproblematic', count: 100 }],
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
         },
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(singleStatusResponse);
 
       const request = createMockRequest();
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -133,19 +160,28 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       const zeroCountResponse = {
         artworks: [],
         total: 0,
+        start: 0,
+        pageSize: 20,
         facets: {
+          artisticMovements: [],
+          categories: [],
           provenanceCategories: [
             { value: 'Unproblematic', count: 150 },
             { value: 'Problematic', count: 0 },
             { value: 'Unknown', count: 5 },
           ],
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
         },
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(zeroCountResponse);
 
       const request = createMockRequest();
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -159,7 +195,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockRejectedValue(connectionError);
 
       const request = createMockRequest();
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const responseData = await response.json();
 
       expect(response.status).toBe(500);
@@ -175,7 +211,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockRejectedValue(serviceError);
 
       const request = createMockRequest();
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const responseData = await response.json();
 
       expect(response.status).toBe(500);
@@ -190,13 +226,24 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       const malformedResponse = {
         artworks: [],
         total: 0,
-        // Missing facets property
+        start: 0,
+        pageSize: 20,
+        facets: {
+          artisticMovements: [],
+          categories: [],
+          provenanceCategories: [],
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
+        },
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(malformedResponse as any);
 
       const request = createMockRequest();
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const data = await response.json();
 
       expect(response.status).toBe(500);
@@ -207,17 +254,24 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       const missingCategoriesResponse = {
         artworks: [],
         total: 0,
+        start: 0,
+        pageSize: 20,
         facets: {
-          // Missing provenanceCategories
+          artisticMovements: [],
+          categories: [],
+          provenanceCategories: [],
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
         },
       };
 
-      mockSolrClient.searchArtworks.mockResolvedValue(
-        missingCategoriesResponse as any
-      );
+      mockSolrClient.searchArtworks.mockResolvedValue(missingCategoriesResponse as any);
 
       const request = createMockRequest();
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const data = await response.json();
 
       expect(response.status).toBe(500);
@@ -228,18 +282,27 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       const largeFacetResponse = {
         artworks: [],
         total: 0,
+        start: 0,
+        pageSize: 20,
         facets: {
+          artisticMovements: [],
+          categories: [],
           provenanceCategories: Array.from({ length: 50 }, (_, i) => ({
             value: `Status ${i + 1}`,
             count: Math.floor(Math.random() * 100) + 1,
           })),
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
         },
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(largeFacetResponse);
 
       const request = createMockRequest();
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -251,20 +314,29 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       const specialCharResponse = {
         artworks: [],
         total: 0,
+        start: 0,
+        pageSize: 20,
         facets: {
+          artisticMovements: [],
+          categories: [],
           provenanceCategories: [
             { value: 'Unproblematic (verified)', count: 120 },
             { value: 'Under investigation - priority', count: 30 },
             { value: 'Returned/Restituted', count: 15 },
             { value: 'Unknown/Incomplete', count: 8 },
           ],
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
         },
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(specialCharResponse);
 
       const request = createMockRequest();
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -280,7 +352,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockRejectedValue(timeoutError);
 
       const request = createMockRequest();
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const responseData = await response.json();
 
       expect(response.status).toBe(500);
@@ -295,7 +367,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
 
       const request = createMockRequest();
-      await GET(request);
+      await GET(request, createMockContext('en'));
 
       expect(mockSolrClient.searchArtworks).toHaveBeenCalledTimes(1);
       expect(mockSolrClient.searchArtworks).toHaveBeenCalledWith({

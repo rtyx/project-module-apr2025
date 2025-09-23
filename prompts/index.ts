@@ -40,10 +40,7 @@ export function systemPrompt(
   }
 ) {
   const L = lang === 'de' ? 'de' : 'en';
-  const unknown =
-    L === 'de'
-      ? 'Im Datensatz nicht angegeben.'
-      : 'Not specified in this record.';
+  const unknown = L === 'de' ? 'Im Datensatz nicht angegeben.' : 'Not specified in this record.';
   const noInfo =
     L === 'de'
       ? 'Dazu habe ich keine Informationen in den verfügbaren Daten.'

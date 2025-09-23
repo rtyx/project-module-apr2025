@@ -31,9 +31,7 @@ export function ArtworkInfiniteList({
         {viewType === 'grid' ? (
           <Box>
             <ArtworkMasonry artworks={artworks} />
-            {hasNextPage && (
-              <Box ref={sentinelRef} h={20} style={{ visibility: 'hidden' }} />
-            )}
+            {hasNextPage && <Box ref={sentinelRef} h={20} style={{ visibility: 'hidden' }} />}
           </Box>
         ) : (
           <ArtworkTable artworks={artworks} />

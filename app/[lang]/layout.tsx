@@ -18,9 +18,7 @@ export default async function LocaleLayout({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  const locale = locales.includes(lang as Locale)
-    ? (lang as Locale)
-    : defaultLocale;
+  const locale = locales.includes(lang as Locale) ? (lang as Locale) : defaultLocale;
 
   return (
     <LocaleProvider locale={locale}>

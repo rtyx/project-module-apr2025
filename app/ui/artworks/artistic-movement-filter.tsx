@@ -8,16 +8,11 @@ interface ArtisticMovementFilterProps {
   onChange: (value: string[]) => void;
 }
 
-export function ArtisticMovementFilter({
-  value,
-  onChange,
-}: ArtisticMovementFilterProps) {
+export function ArtisticMovementFilter({ value, onChange }: ArtisticMovementFilterProps) {
   const { locale } = useTranslations();
   const { data: movements, isLoading: _isLoading } = useMovements(locale);
 
-  const options =
-    movements?.data?.map((movement: any) => movement?.name).filter(Boolean) ||
-    [];
+  const options = movements?.data?.map((movement: any) => movement?.name).filter(Boolean) || [];
 
   return (
     <MultiSelect

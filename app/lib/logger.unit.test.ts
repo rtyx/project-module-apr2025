@@ -1,10 +1,4 @@
-import {
-  apiLogger,
-  artworkLogger,
-  createModuleLogger,
-  logger,
-  ragLogger,
-} from './logger';
+import { apiLogger, artworkLogger, createModuleLogger, logger, ragLogger } from './logger';
 
 describe('Logger', () => {
   describe('basic logger functionality', () => {

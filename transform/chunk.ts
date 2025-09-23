@@ -8,10 +8,7 @@ export async function chunkText(
   text: string,
   opts: { size?: number; overlap?: number } = {}
 ): Promise<string[]> {
-  const size = Math.max(
-    1,
-    Number.isFinite(opts.size as number) ? (opts.size as number) : 800
-  );
+  const size = Math.max(1, Number.isFinite(opts.size as number) ? (opts.size as number) : 800);
   const overlap = Math.max(
     0,
     Number.isFinite(opts.overlap as number) ? (opts.overlap as number) : 100
@@ -45,9 +42,7 @@ export async function chunkText(
   const chunks = await splitter.splitText(text).catch((err: any) => {
     throw err;
   });
-  return chunks
-    .map((chunk: string) => chunk.trim())
-    .filter((chunk: string) => chunk.length > 0);
+  return chunks.map((chunk: string) => chunk.trim()).filter((chunk: string) => chunk.length > 0);
 }
 
 /**

@@ -57,8 +57,7 @@ export async function POST(req: NextRequest) {
         sourceId: src.sourceId,
         lang: src.lang,
         title: src.title,
-        snippet:
-          typeof src.chunk === 'string' ? src.chunk.slice(0, 400) : undefined,
+        snippet: typeof src.chunk === 'string' ? src.chunk.slice(0, 400) : undefined,
         score: Number(x.score),
         highlights: x.hi?.chunk ?? undefined,
         metadata: {
@@ -70,9 +69,7 @@ export async function POST(req: NextRequest) {
       };
     });
 
-    const payload = debug
-      ? { results: fused, debug: { k, recall, filters } }
-      : { results: fused };
+    const payload = debug ? { results: fused, debug: { k, recall, filters } } : { results: fused };
 
     return Response.json(payload);
   } catch (err: any) {

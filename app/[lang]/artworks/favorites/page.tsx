@@ -7,10 +7,7 @@ import { useFavorites } from '@/app/lib/hooks/use-favorites';
 import { usePageTitle } from '@/app/lib/hooks/use-page-title';
 import { apiLogger } from '@/app/lib/logger';
 import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
-import type {
-  ArtworksResponse,
-  ErrorResponse,
-} from '@/app/types/api-responses';
+import type { ArtworksResponse, ErrorResponse } from '@/app/types/api-responses';
 import type { Artwork } from '@/app/types/artwork';
 import type { ArtworkCardArtwork } from '@/app/ui/artworks/artwork-card';
 import { ArtworkMasonry } from '@/app/ui/artworks/artwork-masonry';
@@ -46,22 +43,15 @@ export default function FavoritesPage() {
         setError(null);
 
         const response = await fetch(
-          buildApiUrl(
-            `artworks?ids=${favoriteIds.join(',')}`,
-            getSafeLocale(locale)
-          )
+          buildApiUrl(`artworks?ids=${favoriteIds.join(',')}`, getSafeLocale(locale))
         );
 
         if (!response.ok) {
           const errorText = await response.text();
-          throw new Error(
-            `Failed to fetch favorites: ${response.status} ${errorText}`
-          );
+          throw new Error(`Failed to fetch favorites: ${response.status} ${errorText}`);
         }
 
-        const data = (await response.json()) as
-          | ArtworksResponse
-          | ErrorResponse;
+        const data = (await response.json()) as ArtworksResponse | ErrorResponse;
 
         // Type guard to check if it's an error response
         if ('error' in data) {
@@ -73,20 +63,17 @@ export default function FavoritesPage() {
         }
 
         // Transform Artwork objects to ArtworkCardArtwork for the ArtworkCard component
-        const transformedArtworks: ArtworkCardArtwork[] = data.artworks.map(
-          (artwork: Artwork) => ({
-            id: artwork.id,
-            title: artwork.title,
-            imageUrl: artwork.imageUrl,
-            personsDisplay: artwork.personsDisplay,
-            movements: artwork.movements,
-          })
-        );
+        const transformedArtworks: ArtworkCardArtwork[] = data.artworks.map((artwork: Artwork) => ({
+          id: artwork.id,
+          title: artwork.title,
+          imageUrl: artwork.imageUrl,
+          personsDisplay: artwork.personsDisplay,
+          movements: artwork.movements,
+        }));
 
         setArtworks(transformedArtworks);
       } catch (error) {
-        const errorMessage =
-          error instanceof Error ? error.message : 'Unknown error occurred';
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
 
         apiLogger.error(
           {
@@ -129,8 +116,7 @@ export default function FavoritesPage() {
               {error}
             </Text>
             <Text size="xs" c="dimmed">
-              Bitte versuchen Sie es später erneut oder kontaktieren Sie den
-              Support.
+              Bitte versuchen Sie es später erneut oder kontaktieren Sie den Support.
             </Text>
           </Stack>
         </Center>
@@ -147,8 +133,7 @@ export default function FavoritesPage() {
           <Stack align="center">
             <Text size="lg">Keine Favoriten gefunden</Text>
             <Text size="sm" c="dimmed" ta="center">
-              Fügen Sie Kunstwerke zu Ihren Favoriten hinzu, um sie hier zu
-              sehen
+              Fügen Sie Kunstwerke zu Ihren Favoriten hinzu, um sie hier zu sehen
             </Text>
           </Stack>
         </Center>

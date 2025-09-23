@@ -66,11 +66,7 @@ function pickPersonLangField<T>(
   lang: Lang,
   defaultValue?: T
 ): T | undefined {
-  const primaryField = safePersonGet(
-    obj,
-    createLangField(fieldPrefix, lang),
-    defaultValue
-  );
+  const primaryField = safePersonGet(obj, createLangField(fieldPrefix, lang), defaultValue);
   if (primaryField !== undefined && primaryField !== '') {
     return primaryField;
   }
@@ -135,27 +131,16 @@ function transformPersonDates(raw: RawPersonData, lang: Lang) {
  */
 function transformPersonBio(raw: RawPersonData, lang: Lang) {
   return {
-    biography: pickPersonLangField(
-      raw,
-      FIELD_NAMES.BIOGRAPHY,
-      lang,
-      undefined
-    ) as string | undefined,
-    nationality: pickPersonLangField(
-      raw,
-      FIELD_NAMES.NATIONALITY,
-      lang,
-      undefined
-    ) as string | undefined,
-    profession: pickPersonLangField(
-      raw,
-      FIELD_NAMES.PROFESSION,
-      lang,
-      undefined
-    ) as string | undefined,
-    title: pickPersonLangField(raw, FIELD_NAMES.TITLE, lang, undefined) as
+    biography: pickPersonLangField(raw, FIELD_NAMES.BIOGRAPHY, lang, undefined) as
       | string
       | undefined,
+    nationality: pickPersonLangField(raw, FIELD_NAMES.NATIONALITY, lang, undefined) as
+      | string
+      | undefined,
+    profession: pickPersonLangField(raw, FIELD_NAMES.PROFESSION, lang, undefined) as
+      | string
+      | undefined,
+    title: pickPersonLangField(raw, FIELD_NAMES.TITLE, lang, undefined) as string | undefined,
   };
 }
 
@@ -168,12 +153,7 @@ function transformPersonLinks(raw: RawPersonData, lang: Lang) {
   // Process URL group if present
   if (raw.PerURLGrp && Array.isArray(raw.PerURLGrp)) {
     raw.PerURLGrp.forEach(urlItem => {
-      const urlText = pickPersonLangField(
-        urlItem,
-        FIELD_NAMES.OBJ_ADDRESS,
-        lang,
-        ''
-      ) as string;
+      const urlText = pickPersonLangField(urlItem, FIELD_NAMES.OBJ_ADDRESS, lang, '') as string;
       if (urlText && typeof urlText === 'string') {
         // Extract URL and label from HTML link
         const match = urlText.match(/<a[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/);
@@ -198,10 +178,7 @@ function transformPersonLinks(raw: RawPersonData, lang: Lang) {
   if (gndLink && typeof gndLink === 'string') {
     // Add rel="noopener noreferrer" if target="_blank" is present but rel is missing
     if (gndLink.includes('target="_blank"') && !gndLink.includes('rel=')) {
-      gndLink = gndLink.replace(
-        'target="_blank"',
-        'target="_blank" rel="noopener noreferrer"'
-      );
+      gndLink = gndLink.replace('target="_blank"', 'target="_blank" rel="noopener noreferrer"');
     }
   }
 
@@ -228,16 +205,9 @@ function transformPersonArtworksRef(raw: RawPersonData, lang: Lang) {
   const objectRef = raw.PerObjectRef;
 
   return {
-    module: safePersonGet(
-      objectRef,
-      FIELD_NAMES.MODULE,
-      MAGIC_VALUES.MODULE_OBJECT
-    ),
+    module: safePersonGet(objectRef, FIELD_NAMES.MODULE, MAGIC_VALUES.MODULE_OBJECT),
     totalSizeLnu: safePersonGet(objectRef, FIELD_NAMES.TOTAL_SIZE, 0),
-    items: transformPersonObjectItems(
-      safePersonGet(objectRef, FIELD_NAMES.ITEMS, []),
-      lang
-    ),
+    items: transformPersonObjectItems(safePersonGet(objectRef, FIELD_NAMES.ITEMS, []), lang),
   };
 }
 
@@ -248,16 +218,9 @@ function transformPersonPersonsRef(raw: RawPersonData, lang: Lang) {
   const personRef = raw.PerPersonRef;
 
   return {
-    module: safePersonGet(
-      personRef,
-      FIELD_NAMES.MODULE,
-      MAGIC_VALUES.MODULE_PERSON
-    ),
+    module: safePersonGet(personRef, FIELD_NAMES.MODULE, MAGIC_VALUES.MODULE_PERSON),
     totalSizeLnu: safePersonGet(personRef, FIELD_NAMES.TOTAL_SIZE, 0),
-    items: transformPersonRelationItems(
-      safePersonGet(personRef, FIELD_NAMES.ITEMS, []),
-      lang
-    ),
+    items: transformPersonRelationItems(safePersonGet(personRef, FIELD_NAMES.ITEMS, []), lang),
   };
 }
 
@@ -270,25 +233,18 @@ function transformPersonObjectItems(items: RawObjectItem[] = [], lang: Lang) {
     dateYear: item.ObjDateYearFromTxt,
     onView: item.ObjOnViewBoo || false,
     title: pickPersonLangField(item, FIELD_NAMES.LINK_LABEL, lang, '') || '',
-    thumbnails: map(item.Thumbnails || [], thumb =>
-      transformPersonThumbnail(thumb)
-    ),
+    thumbnails: map(item.Thumbnails || [], thumb => transformPersonThumbnail(thumb)),
   }));
 }
 
 /**
  * Transform person relation items
  */
-function transformPersonRelationItems(
-  items: RawPersonRelationItem[] = [],
-  lang: Lang
-) {
+function transformPersonRelationItems(items: RawPersonRelationItem[] = [], lang: Lang) {
   return map(items, item => ({
     referencedId: item.ReferencedId || 0,
     name: pickPersonLangField(item, FIELD_NAMES.LINK_LABEL, lang, '') || '',
-    relation: pickPersonLangField(item, FIELD_NAMES.RELATION, lang) as
-      | string
-      | undefined,
+    relation: pickPersonLangField(item, FIELD_NAMES.RELATION, lang) as string | undefined,
   }));
 }
 
@@ -300,19 +256,13 @@ function transformPersonThumbnail(thumb: RawThumbnail) {
     default: thumb.DefaultBoo || false,
     lastModified: thumb.__lastModified,
     sizes: {
-      extraSmallUri: safePersonGet(
-        thumb.Sizes,
-        FIELD_NAMES.EXTRA_SMALL_URI,
-        ''
-      ),
+      extraSmallUri: safePersonGet(thumb.Sizes, FIELD_NAMES.EXTRA_SMALL_URI, ''),
       smallUri: safePersonGet(thumb.Sizes, FIELD_NAMES.SMALL_URI, ''),
       mediumUri: safePersonGet(thumb.Sizes, FIELD_NAMES.MEDIUM_URI, ''),
       largeUri: safePersonGet(thumb.Sizes, FIELD_NAMES.LARGE_URI, ''),
-      extraLargeUri: safePersonGet(
-        thumb.Sizes,
-        FIELD_NAMES.EXTRA_LARGE_URI,
-        undefined
-      ) as string | undefined,
+      extraLargeUri: safePersonGet(thumb.Sizes, FIELD_NAMES.EXTRA_LARGE_URI, undefined) as
+        | string
+        | undefined,
     },
   };
 }

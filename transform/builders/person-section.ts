@@ -18,9 +18,7 @@ import type { PersonSections, ProcessingResult } from '../types';
  * @param person - Transformed person data
  * @returns A ProcessingResult containing PersonSections or errors
  */
-export function buildPersonSections(
-  person: Person
-): ProcessingResult<PersonSections> {
+export function buildPersonSections(person: Person): ProcessingResult<PersonSections> {
   try {
     // Build biographical section
     const bioParts: string[] = [];

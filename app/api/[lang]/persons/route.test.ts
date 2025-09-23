@@ -42,9 +42,7 @@ describe('/api/[lang]/persons/route', () => {
     };
 
     it('should return persons successfully with default parameters', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue(
-        createSinglePersonResponse()
-      );
+      mockSolrClient.searchPersons.mockResolvedValue(createSinglePersonResponse());
 
       const request = createMockRequest();
       const response = await GET(request);
@@ -71,9 +69,7 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should handle search query parameter', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue(
-        createSinglePersonResponse()
-      );
+      mockSolrClient.searchPersons.mockResolvedValue(createSinglePersonResponse());
 
       const request = createMockRequest({ q: 'Picasso' });
       const response = await GET(request);
@@ -87,9 +83,7 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should handle empty search query', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue(
-        createSinglePersonResponse()
-      );
+      mockSolrClient.searchPersons.mockResolvedValue(createSinglePersonResponse());
 
       const request = createMockRequest({ q: '' });
       const response = await GET(request);
@@ -103,9 +97,7 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should handle pagination with page parameter', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue(
-        createSinglePersonResponse({}, 50)
-      );
+      mockSolrClient.searchPersons.mockResolvedValue(createSinglePersonResponse({}, 50));
 
       const request = createMockRequest({ page: '3' });
       const response = await GET(request);
@@ -127,9 +119,7 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should handle pagination with pageSize parameter', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue(
-        createSinglePersonResponse()
-      );
+      mockSolrClient.searchPersons.mockResolvedValue(createSinglePersonResponse());
 
       const request = createMockRequest({ pageSize: '50' });
       const response = await GET(request);
@@ -146,9 +136,7 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should handle limit parameter overriding pageSize', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue(
-        createSinglePersonResponse()
-      );
+      mockSolrClient.searchPersons.mockResolvedValue(createSinglePersonResponse());
 
       const request = createMockRequest({ limit: '10', pageSize: '20' });
       const response = await GET(request);
@@ -165,9 +153,7 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should handle custom sort parameter', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue(
-        createSinglePersonResponse()
-      );
+      mockSolrClient.searchPersons.mockResolvedValue(createSinglePersonResponse());
 
       const request = createMockRequest({ sort: 'name_sml asc' });
       const response = await GET(request);
@@ -236,10 +222,7 @@ describe('/api/[lang]/persons/route', () => {
 
     it('should handle multiple persons', async () => {
       mockSolrClient.searchPersons.mockResolvedValue(
-        createMultiplePersonsResponse(
-          [{}, PersonTestScenarios.claudeMonet()],
-          2
-        )
+        createMultiplePersonsResponse([{}, PersonTestScenarios.claudeMonet()], 2)
       );
 
       const request = createMockRequest();
@@ -253,9 +236,7 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should handle empty results', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue(
-        createEmptyPersonResponse()
-      );
+      mockSolrClient.searchPersons.mockResolvedValue(createEmptyPersonResponse());
 
       const request = createMockRequest({ q: 'nonexistent' });
       const response = await GET(request);
@@ -301,9 +282,7 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should handle German language route', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue(
-        createSinglePersonResponse()
-      );
+      mockSolrClient.searchPersons.mockResolvedValue(createSinglePersonResponse());
 
       const request = new NextRequest('http://localhost:3000/api/de/persons');
       const response = await GET(request);
@@ -313,9 +292,7 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should calculate total pages correctly', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue(
-        createSinglePersonResponse({}, 55)
-      );
+      mockSolrClient.searchPersons.mockResolvedValue(createSinglePersonResponse({}, 55));
 
       const request = createMockRequest({ pageSize: '10' });
       const response = await GET(request);
@@ -326,9 +303,7 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should handle invalid page numbers', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue(
-        createSinglePersonResponse()
-      );
+      mockSolrClient.searchPersons.mockResolvedValue(createSinglePersonResponse());
 
       const request = createMockRequest({ page: 'invalid' });
       const response = await GET(request);
@@ -344,9 +319,7 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should handle invalid pageSize', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue(
-        createSinglePersonResponse()
-      );
+      mockSolrClient.searchPersons.mockResolvedValue(createSinglePersonResponse());
 
       const request = createMockRequest({ pageSize: 'invalid' });
       const response = await GET(request);
@@ -362,9 +335,7 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should handle invalid limit parameter', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue(
-        createSinglePersonResponse()
-      );
+      mockSolrClient.searchPersons.mockResolvedValue(createSinglePersonResponse());
 
       const request = createMockRequest({ limit: 'invalid' });
       const response = await GET(request);
@@ -380,9 +351,7 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should handle large page numbers', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue(
-        createSinglePersonResponse()
-      );
+      mockSolrClient.searchPersons.mockResolvedValue(createSinglePersonResponse());
 
       const request = createMockRequest({ page: '1000', pageSize: '100' });
       const response = await GET(request);
@@ -397,9 +366,7 @@ describe('/api/[lang]/persons/route', () => {
 
     it('should handle person with undefined objects array', async () => {
       mockSolrClient.searchPersons.mockResolvedValue(
-        createSinglePersonResponse(
-          PersonTestScenarios.personWithUndefinedObjects()
-        )
+        createSinglePersonResponse(PersonTestScenarios.personWithUndefinedObjects())
       );
 
       const request = createMockRequest();
@@ -411,9 +378,7 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should use correct pagination calculation with limit', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue(
-        createSinglePersonResponse({}, 25)
-      );
+      mockSolrClient.searchPersons.mockResolvedValue(createSinglePersonResponse({}, 25));
 
       const request = createMockRequest({ page: '2', limit: '15' });
       const response = await GET(request);

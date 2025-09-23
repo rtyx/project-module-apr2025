@@ -83,10 +83,7 @@ describe('transformPerson', () => {
         PerPersonTxt_en: 'English Name',
       };
 
-      const result = transformPerson(
-        partialData as RawPersonData,
-        MAGIC_VALUES.LANGUAGE_GERMAN
-      );
+      const result = transformPerson(partialData as RawPersonData, MAGIC_VALUES.LANGUAGE_GERMAN);
       expect(result.name).toBe('English Name'); // Should fallback to English
     });
   });
@@ -214,20 +211,14 @@ describe('transformPerson', () => {
 
       // Check artworks reference structure
       expect(result.artworksRef.module).toBe(expected.artworksRef.module);
-      expect(result.artworksRef.totalSizeLnu).toBe(
-        expected.artworksRef.totalSizeLnu
-      );
-      expect(result.artworksRef.items).toHaveLength(
-        expected.artworksRef.items.length
-      );
+      expect(result.artworksRef.totalSizeLnu).toBe(expected.artworksRef.totalSizeLnu);
+      expect(result.artworksRef.items).toHaveLength(expected.artworksRef.items.length);
 
       // Check first artwork details
       expect(result.artworksRef.items[0].referencedId).toBe(
         expected.artworksRef.items[0].referencedId
       );
-      expect(result.artworksRef.items[0].title).toBe(
-        expected.artworksRef.items[0].title
-      );
+      expect(result.artworksRef.items[0].title).toBe(expected.artworksRef.items[0].title);
     });
 
     it('should transform raw person 2 (Fra Angelico) to match expected transformed fixture', () => {
@@ -238,9 +229,7 @@ describe('transformPerson', () => {
       expect(result.name).toBe(expected.name);
       expect(result.nameSort).toBe(expected.nameSort);
       expect(result.birthYear).toBe(expected.birthYear);
-      expect(result.artworksRef.items).toHaveLength(
-        expected.artworksRef.items.length
-      );
+      expect(result.artworksRef.items).toHaveLength(expected.artworksRef.items.length);
     });
 
     it('should transform raw person 6 (Constantin Brancusi) with many artworks', () => {
@@ -253,15 +242,11 @@ describe('transformPerson', () => {
 
       // Brancusi should have many artworks (30)
       expect(result.artworksRef.items).toHaveLength(30);
-      expect(result.artworksRef.items).toHaveLength(
-        expected.artworksRef.items.length
-      );
+      expect(result.artworksRef.items).toHaveLength(expected.artworksRef.items.length);
 
       // Check that artworks have proper structure
       result.artworksRef.items.forEach((artwork, index) => {
-        expect(artwork.referencedId).toBe(
-          expected.artworksRef.items[index].referencedId
-        );
+        expect(artwork.referencedId).toBe(expected.artworksRef.items[index].referencedId);
         expect(artwork.title).toBe(expected.artworksRef.items[index].title);
         expect(typeof artwork.onView).toBe('boolean');
       });
@@ -270,11 +255,7 @@ describe('transformPerson', () => {
 
   describe('Transformed fixture structure validation', () => {
     it('should have valid Person structure in transformed fixtures', () => {
-      const fixtures = [
-        transformedPerson1,
-        transformedPerson2,
-        transformedPerson6,
-      ];
+      const fixtures = [transformedPerson1, transformedPerson2, transformedPerson6];
 
       fixtures.forEach((fixture, index) => {
         const person = fixture as Person;

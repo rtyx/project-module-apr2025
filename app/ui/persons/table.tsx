@@ -17,9 +17,7 @@ export function PersonsTable({ persons }: PersonsTableProps) {
       <Table.Thead>
         <Table.Tr>
           <Table.Th>Person</Table.Th>
-          <Table.Th style={{ textAlign: 'right' }}>
-            {t('persons.table.works', 'Werke')}
-          </Table.Th>
+          <Table.Th style={{ textAlign: 'right' }}>{t('persons.table.works', 'Werke')}</Table.Th>
         </Table.Tr>
       </Table.Thead>
       <Table.Tbody>

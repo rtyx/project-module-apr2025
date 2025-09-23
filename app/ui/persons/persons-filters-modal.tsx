@@ -27,12 +27,7 @@ export function PersonsFiltersModal({
     <>
       <FilterButton onClick={() => setOpened(true)} />
 
-      <Modal
-        opened={opened}
-        onClose={() => setOpened(false)}
-        size="md"
-        withCloseButton={false}
-      >
+      <Modal opened={opened} onClose={() => setOpened(false)} size="md" withCloseButton={false}>
         <Stack gap="lg">
           <Text size="lg" fw={500}>
             {t('sorting.title', 'Sortierung')}
@@ -40,18 +35,9 @@ export function PersonsFiltersModal({
 
           <Radio.Group value={sort} onChange={handleSortChange}>
             <Stack gap="sm">
-              <Radio
-                value="last_modified_sml desc"
-                label={t('sorting.default', 'Sortierung')}
-              />
-              <Radio
-                value="name_en_s asc"
-                label={t('sorting.nameAsc', 'Personen (A - Z)')}
-              />
-              <Radio
-                value="name_en_s desc"
-                label={t('sorting.nameDesc', 'Personen (Z - A)')}
-              />
+              <Radio value="last_modified_sml desc" label={t('sorting.default', 'Sortierung')} />
+              <Radio value="name_en_s asc" label={t('sorting.nameAsc', 'Personen (A - Z)')} />
+              <Radio value="name_en_s desc" label={t('sorting.nameDesc', 'Personen (Z - A)')} />
               <Radio
                 value="birth_year_n desc"
                 label={t('sorting.birthYearDesc', 'Geburtsjahr (absteigend)')}
@@ -64,9 +50,7 @@ export function PersonsFiltersModal({
           </Radio.Group>
 
           <Group justify="center" mt="xl">
-            <Button onClick={() => setOpened(false)}>
-              {t('common.close', 'Schließen')}
-            </Button>
+            <Button onClick={() => setOpened(false)}>{t('common.close', 'Schließen')}</Button>
           </Group>
         </Stack>
       </Modal>

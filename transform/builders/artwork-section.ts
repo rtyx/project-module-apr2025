@@ -16,9 +16,7 @@ import type { ArtworkSections, ProcessingResult } from '../types';
  * @param artwork - Transformed artwork object
  * @returns Processing result with all sections
  */
-export function buildArtworkSections(
-  artwork: Artwork
-): ProcessingResult<ArtworkSections> {
+export function buildArtworkSections(artwork: Artwork): ProcessingResult<ArtworkSections> {
   try {
     if (!artwork || !artwork.id) {
       return {
@@ -36,8 +34,7 @@ export function buildArtworkSections(
     const factsClassification = buildFactsClassification(artwork);
 
     // Build granular provenance sections
-    const { provenanceTimeline, provenanceStatus, entities } =
-      buildProvenanceSections(artwork);
+    const { provenanceTimeline, provenanceStatus, entities } = buildProvenanceSections(artwork);
 
     // Build literature sections
     const { literature, literatureAll } = buildLiteratureSections(artwork);
@@ -239,9 +236,7 @@ function buildProvenanceSections(artwork: Artwork): {
         timelineParts.push(owner.provenance);
 
         // Extract entity names from provenance text
-        const nameMatches = owner.provenance.match(
-          /\b[A-Z][a-z]+\s+[A-Z][a-z]+\b/g
-        );
+        const nameMatches = owner.provenance.match(/\b[A-Z][a-z]+\s+[A-Z][a-z]+\b/g);
         if (nameMatches) {
           entities.push(...nameMatches);
         }
@@ -270,12 +265,9 @@ function buildProvenanceSections(artwork: Artwork): {
     statusParts.push(`Category: ${artwork.provenanceCategory}`);
   }
 
-  const provenanceTimeline =
-    timelineParts.length > 0 ? timelineParts.join('. ') : undefined;
-  const provenanceStatus =
-    statusParts.length > 0 ? statusParts.join('. ') : undefined;
-  const uniqueEntities =
-    entities.length > 0 ? Array.from(new Set(entities)) : undefined;
+  const provenanceTimeline = timelineParts.length > 0 ? timelineParts.join('. ') : undefined;
+  const provenanceStatus = statusParts.length > 0 ? statusParts.join('. ') : undefined;
+  const uniqueEntities = entities.length > 0 ? Array.from(new Set(entities)) : undefined;
 
   return {
     provenanceTimeline,
@@ -381,9 +373,7 @@ function buildProvenanceSources(artwork: Artwork): string[] | undefined {
 
   const sources = artwork.ownership
     .map(owner => owner.source)
-    .filter(
-      (source): source is string => source !== null && source.trim() !== ''
-    );
+    .filter((source): source is string => source !== null && source.trim() !== '');
 
   // Deduplicate sources
   const uniqueSources = Array.from(new Set(sources));
@@ -432,14 +422,11 @@ function buildPeople(artwork: Artwork): string | undefined {
   // If we have person references but no processed labels, create a basic summary
   if (people.length === 0) {
     const personRefCount = artwork.personRef?.items?.length || 0;
-    const personMultipleRefCount =
-      artwork.personMultipleRef?.items?.length || 0;
+    const personMultipleRefCount = artwork.personMultipleRef?.items?.length || 0;
     const totalPersonRefs = personRefCount + personMultipleRefCount;
 
     if (totalPersonRefs > 0) {
-      people.push(
-        `${totalPersonRefs} associated person${totalPersonRefs > 1 ? 's' : ''}`
-      );
+      people.push(`${totalPersonRefs} associated person${totalPersonRefs > 1 ? 's' : ''}`);
     }
   }
 
@@ -450,10 +437,7 @@ function buildPeople(artwork: Artwork): string | undefined {
  * Builds media rights from multimediaMainImageRef data.
  */
 function buildMediaRights(artwork: Artwork): string | undefined {
-  if (
-    !artwork.multimediaMainImageRef?.items ||
-    artwork.multimediaMainImageRef.items.length === 0
-  ) {
+  if (!artwork.multimediaMainImageRef?.items || artwork.multimediaMainImageRef.items.length === 0) {
     return undefined;
   }
 

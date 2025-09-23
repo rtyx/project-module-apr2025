@@ -39,10 +39,7 @@ export function HeroSection() {
           </Stack>
 
           <Text size="xs" c="dimmed" className={classes.credit}>
-            {t(
-              'homepage.hero.credit',
-              'Bildnachweis: Sammlung Kunsthaus Zürich'
-            )}
+            {t('homepage.hero.credit', 'Bildnachweis: Sammlung Kunsthaus Zürich')}
           </Text>
         </Stack>
       </Container>

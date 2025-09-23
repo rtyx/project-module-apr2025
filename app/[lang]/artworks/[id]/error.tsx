@@ -21,8 +21,7 @@ export default function Error({
         <Stack align="center" gap="md">
           <Title order={2}>Ein Fehler ist aufgetreten</Title>
           <Text c="dimmed" ta="center">
-            Das Kunstwerk konnte nicht geladen werden. Bitte versuchen Sie es
-            erneut.
+            Das Kunstwerk konnte nicht geladen werden. Bitte versuchen Sie es erneut.
           </Text>
           <Button onClick={reset} variant="filled">
             Erneut versuchen

@@ -89,9 +89,7 @@ async function createTextChunks(
  * @param text - Description text for the overview
  * @returns Overview chunk or null if creation fails
  */
-async function createArtworkOverviewChunk(
-  text: string
-): Promise<InternalChunkDoc | null> {
+async function createArtworkOverviewChunk(text: string): Promise<InternalChunkDoc | null> {
   if (!text || text.trim().length === 0) {
     return null;
   }
@@ -152,16 +150,11 @@ function createArtworkEntitiesChunk(
  * // ]
  * ```
  */
-export async function buildArtworkDocument(
-  artwork: Artwork
-): Promise<InternalChunkDoc[]> {
+export async function buildArtworkDocument(artwork: Artwork): Promise<InternalChunkDoc[]> {
   try {
     // Basic validation
     if (!artwork || !artwork.id) {
-      artworkLogger.warn(
-        { artworkId: artwork.id },
-        'Validation failed: Invalid artwork object'
-      );
+      artworkLogger.warn({ artworkId: artwork.id }, 'Validation failed: Invalid artwork object');
       return [];
     }
 
@@ -180,9 +173,7 @@ export async function buildArtworkDocument(
 
     // Create overview chunk (highest priority)
     if (sections.description) {
-      const overviewChunk = await createArtworkOverviewChunk(
-        sections.description
-      );
+      const overviewChunk = await createArtworkOverviewChunk(sections.description);
       if (overviewChunk) {
         chunks.push(overviewChunk);
       }
@@ -277,10 +268,7 @@ export async function buildArtworkDocument(
 
     // Create provenance actors chunk
     if (sections.provEntities && sections.provEntities.length > 0) {
-      const actorsChunk = createArtworkEntitiesChunk(
-        sections.provEntities,
-        'provenance-actors'
-      );
+      const actorsChunk = createArtworkEntitiesChunk(sections.provEntities, 'provenance-actors');
       if (actorsChunk) {
         chunks.push(actorsChunk);
       }
@@ -354,10 +342,7 @@ export async function buildArtworkDocument(
     // Apply boost factors to all chunks
     chunks.forEach(chunk => {
       if (chunk.section && chunk.section in SECTION_BOOST_CONFIG) {
-        chunk.boost =
-          SECTION_BOOST_CONFIG[
-            chunk.section as keyof typeof SECTION_BOOST_CONFIG
-          ];
+        chunk.boost = SECTION_BOOST_CONFIG[chunk.section as keyof typeof SECTION_BOOST_CONFIG];
       }
     });
 

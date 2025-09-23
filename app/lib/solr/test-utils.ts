@@ -10,9 +10,7 @@ import type { SolrPerson, SolrPersonSearchResponse } from './types';
 /**
  * Creates a complete mock SolrPerson object with all required fields
  */
-export function createMockSolrPerson(
-  overrides: Partial<SolrPerson> = {}
-): SolrPerson {
+export function createMockSolrPerson(overrides: Partial<SolrPerson> = {}): SolrPerson {
   return {
     id: '12345',
     oid: '12345',
@@ -69,9 +67,7 @@ export function createMultiplePersonsResponse(
   persons: Partial<SolrPerson>[],
   total?: number
 ): SolrPersonSearchResponse {
-  const mockPersons = persons.map(personOverrides =>
-    createMockSolrPerson(personOverrides)
-  );
+  const mockPersons = persons.map(personOverrides => createMockSolrPerson(personOverrides));
   return createMockSolrPersonSearchResponse(mockPersons, total);
 }
 
@@ -140,18 +136,10 @@ export const PersonTestScenarios = {
 export const MockPersonData = {
   pabloPicasso: createMockSolrPerson(),
   claudeMonet: createMockSolrPerson(PersonTestScenarios.claudeMonet()),
-  personWithoutObjects: createMockSolrPerson(
-    PersonTestScenarios.personWithoutObjects()
-  ),
-  personWithoutName: createMockSolrPerson(
-    PersonTestScenarios.personWithoutName()
-  ),
-  personWithoutDates: createMockSolrPerson(
-    PersonTestScenarios.personWithoutDates()
-  ),
-  personWithInvalidId: createMockSolrPerson(
-    PersonTestScenarios.personWithInvalidId()
-  ),
+  personWithoutObjects: createMockSolrPerson(PersonTestScenarios.personWithoutObjects()),
+  personWithoutName: createMockSolrPerson(PersonTestScenarios.personWithoutName()),
+  personWithoutDates: createMockSolrPerson(PersonTestScenarios.personWithoutDates()),
+  personWithInvalidId: createMockSolrPerson(PersonTestScenarios.personWithInvalidId()),
   personWithUndefinedObjects: createMockSolrPerson(
     PersonTestScenarios.personWithUndefinedObjects()
   ),

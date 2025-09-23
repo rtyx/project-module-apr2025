@@ -323,10 +323,7 @@ describe('Shared Constants', () => {
       const lang: Lang = LANGUAGE_CODES.GERMAN;
       const field = createLangField(SHARED_FIELD_NAMES.LABEL, lang);
       const fallbackLang = getFallbackLanguage(lang);
-      const fallbackField = createLangField(
-        SHARED_FIELD_NAMES.LABEL,
-        fallbackLang
-      );
+      const fallbackField = createLangField(SHARED_FIELD_NAMES.LABEL, fallbackLang);
 
       expect(field).toBe('LabelTxt_de');
       expect(fallbackField).toBe('LabelTxt_en');

@@ -8,13 +8,7 @@ import {
   useMantineColorScheme,
   useMantineTheme,
 } from '@mantine/core';
-import {
-  IconHome,
-  IconMaximize,
-  IconX,
-  IconZoomIn,
-  IconZoomOut,
-} from '@tabler/icons-react';
+import { IconHome, IconMaximize, IconX, IconZoomIn, IconZoomOut } from '@tabler/icons-react';
 import { useEffect, useRef, useState } from 'react';
 import styles from './iiif-viewer.module.css';
 
@@ -137,9 +131,7 @@ export function IIIFViewer({
         osdViewerRef.current = viewer;
       } catch (err) {
         console.error('Error initializing viewer:', err);
-        setError(
-          `Failed to load viewer: ${err instanceof Error ? err.message : 'Unknown error'}`
-        );
+        setError(`Failed to load viewer: ${err instanceof Error ? err.message : 'Unknown error'}`);
         setIsLoading(false);
       }
     };
@@ -240,9 +232,7 @@ export function IIIFViewer({
         <div className={styles.errorContent}>
           <p className={styles.errorTitle}>Unable to load image viewer</p>
           <p className={styles.errorMessage}>{error}</p>
-          <p className={styles.errorHint}>
-            Check the browser console for more details
-          </p>
+          <p className={styles.errorHint}>Check the browser console for more details</p>
         </div>
       </Box>
     );
@@ -251,8 +241,7 @@ export function IIIFViewer({
   const shouldUseFullscreenStyle = isFullscreen || forceFullscreenStyle;
 
   // Get theme-aware background color
-  const backgroundColor =
-    colorScheme === 'dark' ? theme.colors.dark[7] : theme.colors.gray[0];
+  const backgroundColor = colorScheme === 'dark' ? theme.colors.dark[7] : theme.colors.gray[0];
 
   return (
     <Box
@@ -304,11 +293,7 @@ export function IIIFViewer({
                 title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
                 className={styles.controlButton}
               >
-                {isFullscreen ? (
-                  <IconX size={18} />
-                ) : (
-                  <IconMaximize size={18} />
-                )}
+                {isFullscreen ? <IconX size={18} /> : <IconMaximize size={18} />}
               </ActionIcon>
             )}
           </Group>
@@ -330,9 +315,7 @@ export function IIIFViewer({
       )}
 
       {/* Image attribution overlay */}
-      {!isLoading && !error && (
-        <Box className={styles.attributionOverlay}>Kunsthaus Zürich</Box>
-      )}
+      {!isLoading && !error && <Box className={styles.attributionOverlay}>Kunsthaus Zürich</Box>}
     </Box>
   );
 }

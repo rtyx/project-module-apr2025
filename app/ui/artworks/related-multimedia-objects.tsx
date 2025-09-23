@@ -43,10 +43,7 @@ export function RelatedMultimediaObjects({
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (
-      !multimediaObjectReferences ||
-      multimediaObjectReferences.length === 0
-    ) {
+    if (!multimediaObjectReferences || multimediaObjectReferences.length === 0) {
       return;
     }
 
@@ -54,14 +51,10 @@ export function RelatedMultimediaObjects({
       setLoading(true);
       try {
         // Extract the mulObjectIds - these are actually artwork IDs
-        const artworkIds = multimediaObjectReferences.map(
-          ref => ref.mulObjectId
-        );
+        const artworkIds = multimediaObjectReferences.map(ref => ref.mulObjectId);
 
         // Fetch the specific artworks using the artworks endpoint with ids parameter
-        const response = await fetch(
-          `/api/artworks?ids=${artworkIds.join(',')}`
-        );
+        const response = await fetch(`/api/artworks?ids=${artworkIds.join(',')}`);
         if (response.ok) {
           const data = await response.json();
           setRelatedArtworks(data.artworks);
@@ -124,20 +117,14 @@ export function RelatedMultimediaObjects({
         <Box className={styles.column}>
           {column1.map(artwork => (
             <Box key={artwork.id} className={styles.item}>
-              <ArtworkCard
-                artwork={transformToArtworkCard(artwork)}
-                showArtistName={false}
-              />
+              <ArtworkCard artwork={transformToArtworkCard(artwork)} showArtistName={false} />
             </Box>
           ))}
         </Box>
         <Box className={styles.column}>
           {column2.map(artwork => (
             <Box key={artwork.id} className={styles.item}>
-              <ArtworkCard
-                artwork={transformToArtworkCard(artwork)}
-                showArtistName={false}
-              />
+              <ArtworkCard artwork={transformToArtworkCard(artwork)} showArtistName={false} />
             </Box>
           ))}
         </Box>

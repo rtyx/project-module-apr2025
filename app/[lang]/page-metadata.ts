@@ -11,11 +11,7 @@ export async function generateMetadata({
   const locale = lang as Locale;
   const translations = await getTranslations(locale);
 
-  const title = getNestedTranslation(
-    translations,
-    'homepage.title',
-    'KUNSTHAUS - Sammlung Online'
-  );
+  const title = getNestedTranslation(translations, 'homepage.title', 'KUNSTHAUS - Sammlung Online');
   const description = getNestedTranslation(
     translations,
     'homepage.subtitle',

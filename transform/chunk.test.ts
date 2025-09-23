@@ -8,10 +8,7 @@ jest.mock('langchain/text_splitter', () => ({
       const sizeRaw = (config && config.chunkSize) || 800;
       const overlapRaw = (config && config.chunkOverlap) || 100;
       const chunkSize = Math.max(1, sizeRaw);
-      const overlap = Math.min(
-        Math.max(0, overlapRaw),
-        Math.max(0, chunkSize - 1)
-      );
+      const overlap = Math.min(Math.max(0, overlapRaw), Math.max(0, chunkSize - 1));
 
       if (!text || text.length === 0) return [];
       if (text.length <= chunkSize) return [text];
@@ -131,33 +128,25 @@ Provenance:
 
     it('should filter out empty chunks after trimming', async () => {
       // Arrange the next splitter instance to return empty/whitespace chunks
-      const { RecursiveCharacterTextSplitter } = jest.requireMock(
-        'langchain/text_splitter'
-      ) as {
+      const { RecursiveCharacterTextSplitter } = jest.requireMock('langchain/text_splitter') as {
         RecursiveCharacterTextSplitter: jest.Mock;
       };
-      (RecursiveCharacterTextSplitter as jest.Mock).mockImplementationOnce(
-        () => ({
-          splitText: jest
-            .fn()
-            .mockResolvedValue([
-              'Valid chunk 1',
-              '   ',
-              'Valid chunk 2',
-              '',
-              '\n\t',
-              'Valid chunk 3',
-            ]),
-        })
-      );
+      (RecursiveCharacterTextSplitter as jest.Mock).mockImplementationOnce(() => ({
+        splitText: jest
+          .fn()
+          .mockResolvedValue([
+            'Valid chunk 1',
+            '   ',
+            'Valid chunk 2',
+            '',
+            '\n\t',
+            'Valid chunk 3',
+          ]),
+      }));
 
       const result = await chunkText('Some text content', { size: 5 });
 
-      expect(result).toEqual([
-        'Valid chunk 1',
-        'Valid chunk 2',
-        'Valid chunk 3',
-      ]);
+      expect(result).toEqual(['Valid chunk 1', 'Valid chunk 2', 'Valid chunk 3']);
     });
 
     it('should respect provided chunk size and overlap configuration', async () => {
@@ -232,8 +221,7 @@ Provenance:
     });
 
     it('should calculate tokens for longer text', () => {
-      const text =
-        'This is a longer piece of text that contains multiple words and sentences.';
+      const text = 'This is a longer piece of text that contains multiple words and sentences.';
       const result = roughTokens(text);
 
       expect(result).toBe(Math.ceil(text.length / 4));
@@ -324,9 +312,7 @@ Provenance:
       const tokenCounts = chunks.map(chunk => roughTokens(chunk));
 
       expect(tokenCounts.every(count => count > 0)).toBe(true);
-      expect(tokenCounts.every(count => count <= Math.ceil(50 / 4) + 5)).toBe(
-        true
-      ); // Account for overlap
+      expect(tokenCounts.every(count => count <= Math.ceil(50 / 4) + 5)).toBe(true); // Account for overlap
     });
 
     it('should handle chunking large text and estimating tokens for each chunk', async () => {
@@ -338,10 +324,7 @@ Provenance:
       `.repeat(5); // Make it large enough to chunk
 
       const chunks = await chunkText(largeText, { size: 300, overlap: 50 });
-      const totalTokens = chunks.reduce(
-        (sum, chunk) => sum + roughTokens(chunk),
-        0
-      );
+      const totalTokens = chunks.reduce((sum, chunk) => sum + roughTokens(chunk), 0);
 
       expect(chunks.length).toBeGreaterThan(1);
       expect(totalTokens).toBeGreaterThan(roughTokens(largeText) * 0.8); // Account for overlap

@@ -4,9 +4,7 @@ interface ArtworkArtisticMovementProps {
   movements: string;
 }
 
-export function ArtworkArtisticMovement({
-  movements,
-}: ArtworkArtisticMovementProps) {
+export function ArtworkArtisticMovement({ movements }: ArtworkArtisticMovementProps) {
   return (
     <Group gap={4}>
       {movements.split(';').map((movement: string) => (

@@ -69,9 +69,7 @@ function initClient(): Promise<MongoClient> {
     if (!globalWithMongo._mongoClientPromise) {
       const c = new (MongoClient as any)(uri, options) as MongoClient;
       globalWithMongo._mongoClientPromise =
-        typeof (c as any).connect === 'function'
-          ? (c as any).connect()
-          : Promise.resolve(c);
+        typeof (c as any).connect === 'function' ? (c as any).connect() : Promise.resolve(c);
       client = c;
     }
     return globalWithMongo._mongoClientPromise!;
@@ -80,9 +78,7 @@ function initClient(): Promise<MongoClient> {
   // In production, create a fresh connection
   const c = new (MongoClient as any)(uri, options) as MongoClient;
   client = c;
-  return typeof (c as any).connect === 'function'
-    ? (c as any).connect()
-    : Promise.resolve(c);
+  return typeof (c as any).connect === 'function' ? (c as any).connect() : Promise.resolve(c);
 }
 
 /**
@@ -109,8 +105,7 @@ function getClientPromiseInternal(): Promise<MongoClient> {
  * ```
  */
 const thenable: Promise<MongoClient> = {
-  then: (resolve: any, reject: any) =>
-    getClientPromiseInternal().then(resolve, reject),
+  then: (resolve: any, reject: any) => getClientPromiseInternal().then(resolve, reject),
 } as any;
 
 export default thenable;
@@ -154,9 +149,7 @@ export async function getDb(): Promise<Db> {
  * const user = await usersCollection.findOne({ email: 'user@example.com' });
  * ```
  */
-export async function getCollection<T extends Document>(
-  collectionName: string
-) {
+export async function getCollection<T extends Document>(collectionName: string) {
   const db = await getDb();
   return db.collection<T>(collectionName);
 }

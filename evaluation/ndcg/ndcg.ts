@@ -86,9 +86,7 @@ export function evaluateNDCG5(
 
   // Extract relevance scores for top 5 results
   const top5Results = searchResults.slice(0, 5);
-  const actualRelevance = top5Results.map(
-    result => relevanceMap.get(result.id) ?? 0
-  );
+  const actualRelevance = top5Results.map(result => relevanceMap.get(result.id) ?? 0);
   const allRelevance = Array.from(relevanceMap.values());
 
   // Calculate NDCG@5
@@ -118,25 +116,15 @@ export function calculateAverageNDCG(results: NDCGResult[]): number {
 /**
  * Generate simple evaluation report
  */
-export function generateSimpleReport(
-  results: NDCGResult[],
-  searchSystemName: string
-): string {
+export function generateSimpleReport(results: NDCGResult[], searchSystemName: string): string {
   if (results.length === 0) {
     return `No evaluation results for ${searchSystemName}`;
   }
 
   const avgNDCG = calculateAverageNDCG(results);
-  const relevantFoundTotal = results.reduce(
-    (sum, r) => sum + r.relevantFound,
-    0
-  );
-  const totalRelevantTotal = results.reduce(
-    (sum, r) => sum + r.totalRelevant,
-    0
-  );
-  const recallAtK =
-    totalRelevantTotal > 0 ? relevantFoundTotal / totalRelevantTotal : 0;
+  const relevantFoundTotal = results.reduce((sum, r) => sum + r.relevantFound, 0);
+  const totalRelevantTotal = results.reduce((sum, r) => sum + r.totalRelevant, 0);
+  const recallAtK = totalRelevantTotal > 0 ? relevantFoundTotal / totalRelevantTotal : 0;
 
   return `
 === Search Evaluation Report ===
@@ -148,8 +136,7 @@ Recall@5: ${recallAtK.toFixed(4)} (${relevantFoundTotal}/${totalRelevantTotal})
 Per-Query Results:
 ${results
   .map(
-    r =>
-      `${r.queryId}: NDCG@5=${r.ndcg5.toFixed(4)}, Found=${r.relevantFound}/${r.totalRelevant}`
+    r => `${r.queryId}: NDCG@5=${r.ndcg5.toFixed(4)}, Found=${r.relevantFound}/${r.totalRelevant}`
   )
   .join('\n')}
 `.trim();
@@ -182,10 +169,7 @@ export async function compareSearchMethods(
         const ndcgResult = evaluateNDCG5(query.id, searchResults, judgments);
         methodResults.push(ndcgResult);
       } catch (error) {
-        console.error(
-          `Error evaluating ${method.name} with query ${query.id}:`,
-          error
-        );
+        console.error(`Error evaluating ${method.name} with query ${query.id}:`, error);
         methodResults.push({
           queryId: query.id,
           ndcg5: 0,
@@ -199,9 +183,7 @@ export async function compareSearchMethods(
     scores[method.name] = calculateAverageNDCG(methodResults);
   }
 
-  const winner = Object.keys(scores).reduce((a, b) =>
-    scores[a] > scores[b] ? a : b
-  );
+  const winner = Object.keys(scores).reduce((a, b) => (scores[a] > scores[b] ? a : b));
 
   return { winner, scores, results };
 }
@@ -356,11 +338,7 @@ async function runNDCGEvaluation(): Promise<void> {
     // Run comparison
     console.log('🔍 Running search method comparison...');
     const startTime = Date.now();
-    const comparisonResult = await compareSearchMethods(
-      queries,
-      judgments,
-      searchMethods
-    );
+    const comparisonResult = await compareSearchMethods(queries, judgments, searchMethods);
     const executionTimeMs = Date.now() - startTime;
 
     // Generate summary
@@ -370,9 +348,7 @@ async function runNDCGEvaluation(): Promise<void> {
 Performance Ranking:
 ${Object.entries(comparisonResult.scores)
   .sort(([, a], [, b]) => b - a)
-  .map(
-    ([method, score], i) => `${i + 1}. ${method}: NDCG@5=${score.toFixed(4)}`
-  )
+  .map(([method, score], i) => `${i + 1}. ${method}: NDCG@5=${score.toFixed(4)}`)
   .join('\n')}
 
 Winner: ${comparisonResult.winner} (NDCG@5: ${comparisonResult.scores[comparisonResult.winner].toFixed(4)})

@@ -8,10 +8,7 @@ interface ArtworkChatContainerProps {
   artworkTitle?: string;
 }
 
-export function ArtworkChatContainer({
-  artworkId,
-  artworkTitle,
-}: ArtworkChatContainerProps) {
+export function ArtworkChatContainer({ artworkId, artworkTitle }: ArtworkChatContainerProps) {
   return (
     <ChatContainer
       endpointPath={`rag/answer/artwork/${encodeURIComponent(artworkId)}`}

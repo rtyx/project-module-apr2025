@@ -1,3 +1,4 @@
+import { esLogger } from '@/app/lib/logger';
 import {
   buildFilterClauses,
   bulkUpsert,
@@ -14,8 +15,8 @@ import {
   rrfMerge,
   weightedMerge,
 } from '@/rag/stores/es';
+import { Lang } from '@/rag/types';
 import { Client } from '@elastic/elasticsearch';
-import { esLogger } from '@/app/lib/logger';
 
 // Mock the Elasticsearch client
 jest.mock('@elastic/elasticsearch', () => ({
@@ -119,9 +120,7 @@ describe('Elasticsearch Store', () => {
 
       await closeESClient();
 
-      expect(() => esClient()).toThrow(
-        'Missing required environment variables: ES_URL'
-      );
+      expect(() => esClient()).toThrow('Missing required environment variables: ES_URL');
     });
 
     it('should return singleton client instance', () => {
@@ -202,7 +201,7 @@ describe('Elasticsearch Store', () => {
     it('should handle optional fields', () => {
       const filters: ESFilters = {
         type: 'artwork',
-        section: 'description',
+        section: 'description' as const,
         sourceType: 'wikipedia',
       };
 
@@ -284,9 +283,10 @@ describe('Elasticsearch Store', () => {
         lang: 'en' as const,
         chunk: 'Test chunk 1',
         title: 'Test Title 1',
-        section: 'description',
+        section: 'description' as const,
         tokens: 10,
         embedding: new Array(1536).fill(0.1),
+        priority: 1,
       },
       {
         id: 'doc2',
@@ -295,9 +295,10 @@ describe('Elasticsearch Store', () => {
         lang: 'en' as const,
         chunk: 'Test chunk 2',
         title: 'Test Title 2',
-        section: 'biography',
+        section: 'bio' as const,
         tokens: 15,
         embedding: new Array(1536).fill(0.2),
+        priority: 1,
       },
     ];
 
@@ -310,10 +311,7 @@ describe('Elasticsearch Store', () => {
     it('should successfully bulk upsert documents', async () => {
       mockESClient.bulk.mockResolvedValue({
         errors: false,
-        items: [
-          { index: { _id: 'doc1', status: 201 } },
-          { index: { _id: 'doc2', status: 201 } },
-        ],
+        items: [{ index: { _id: 'doc1', status: 201 } }, { index: { _id: 'doc2', status: 201 } }],
       });
 
       const result = await bulkUpsert(mockDocs);
@@ -401,9 +399,12 @@ describe('Elasticsearch Store', () => {
             _score: 0.95,
             _source: {
               id: 'doc1',
-              type: 'artwork',
+              type: 'artwork' as const,
+              sourceId: 123,
+              lang: 'en' as const,
               chunk: 'Test artwork content',
               title: 'Test Artwork',
+              priority: 1,
             },
             highlight: { chunk: ['Test <em>artwork</em> content'] },
           },
@@ -464,10 +465,7 @@ describe('Elasticsearch Store', () => {
                 },
               },
             ],
-            filter: [
-              { terms: { type: ['artwork'] } },
-              { terms: { lang: ['en'] } },
-            ],
+            filter: [{ terms: { type: ['artwork'] } }, { terms: { lang: ['en'] } }],
             should: expect.any(Array),
             minimum_should_match: 0,
           },
@@ -498,8 +496,11 @@ describe('Elasticsearch Store', () => {
             _score: 0.95,
             _source: {
               id: 'doc1',
-              type: 'artwork',
+              type: 'artwork' as const,
+              sourceId: 123,
+              lang: 'en' as Lang,
               chunk: 'Similar content',
+              priority: 1,
             },
           },
         ],
@@ -545,10 +546,7 @@ describe('Elasticsearch Store', () => {
           num_candidates: expect.any(Number),
           filter: {
             bool: {
-              must: [
-                { terms: { type: ['person'] } },
-                { terms: { lang: ['en', 'de'] } },
-              ],
+              must: [{ terms: { type: ['person'] } }, { terms: { lang: ['en', 'de'] } }],
             },
           },
         },
@@ -584,9 +582,7 @@ describe('Elasticsearch Store', () => {
     });
 
     it('should validate embedding parameter', async () => {
-      await expect(knnSearch([], 10)).rejects.toThrow(
-        'Empty embedding vector provided'
-      );
+      await expect(knnSearch([], 10)).rejects.toThrow('Empty embedding vector provided');
     });
   });
 
@@ -595,13 +591,27 @@ describe('Elasticsearch Store', () => {
       {
         _id: 'doc1',
         _score: 0.9,
-        _source: { id: 'doc1', chunk: 'Vector result 1' },
+        _source: {
+          id: 'doc1',
+          type: 'artwork' as const,
+          sourceId: 123,
+          lang: 'en' as Lang,
+          chunk: 'Vector result 1',
+          priority: 1,
+        },
         highlight: undefined,
       },
       {
         _id: 'doc2',
         _score: 0.8,
-        _source: { id: 'doc2', chunk: 'Vector result 2' },
+        _source: {
+          id: 'doc2',
+          type: 'artwork' as const,
+          sourceId: 124,
+          lang: 'en' as Lang,
+          chunk: 'Vector result 2',
+          priority: 1,
+        },
         highlight: undefined,
       },
     ];
@@ -610,13 +620,27 @@ describe('Elasticsearch Store', () => {
       {
         _id: 'doc2',
         _score: 0.95,
-        _source: { id: 'doc2', chunk: 'Lexical result 2' },
+        _source: {
+          id: 'doc2',
+          type: 'artwork' as const,
+          sourceId: 125,
+          lang: 'en' as Lang,
+          chunk: 'Lexical result 2',
+          priority: 1,
+        },
         highlight: { chunk: ['<em>highlighted</em> text'] },
       },
       {
         _id: 'doc3',
         _score: 0.85,
-        _source: { id: 'doc3', chunk: 'Lexical result 3' },
+        _source: {
+          id: 'doc3',
+          type: 'artwork' as const,
+          sourceId: 126,
+          lang: 'en' as Lang,
+          chunk: 'Lexical result 3',
+          priority: 1,
+        },
         highlight: undefined,
       },
     ];
@@ -781,13 +805,9 @@ describe('Elasticsearch Store', () => {
 
     it('should handle index creation errors', async () => {
       mockESClient.indices.exists.mockResolvedValue(false);
-      mockESClient.indices.create.mockRejectedValue(
-        new Error('Insufficient permissions')
-      );
+      mockESClient.indices.create.mockRejectedValue(new Error('Insufficient permissions'));
 
-      await expect(ensureIndex(1536)).rejects.toThrow(
-        '[ES:createIndex] Insufficient permissions'
-      );
+      await expect(ensureIndex(1536)).rejects.toThrow('[ES:createIndex] Insufficient permissions');
     });
 
     it('should handle bulk operation errors', async () => {
@@ -801,15 +821,14 @@ describe('Elasticsearch Store', () => {
           lang: 'en' as const,
           chunk: 'Test',
           title: 'Test',
-          section: 'test',
+          section: 'overview' as const,
           tokens: 5,
           embedding: new Array(1536).fill(0.1),
+          priority: 1,
         },
       ];
 
-      await expect(bulkUpsert(docs)).rejects.toThrow(
-        '[ES:bulkUpsert] Cluster unavailable'
-      );
+      await expect(bulkUpsert(docs)).rejects.toThrow('[ES:bulkUpsert] Cluster unavailable');
     });
   });
 
@@ -841,9 +860,10 @@ describe('Elasticsearch Store', () => {
         lang: 'en' as const,
         chunk: `Content ${i}`,
         title: `Title ${i}`,
-        section: 'description',
+        section: 'description' as const,
         tokens: 10,
         embedding: new Array(1536).fill(0.1),
+        priority: 1,
       }));
 
       mockESClient.bulk.mockResolvedValue({

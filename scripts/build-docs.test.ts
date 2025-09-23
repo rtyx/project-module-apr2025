@@ -7,10 +7,10 @@ import {
 // Import the mocked modules
 import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
 import { transformPerson } from '@/app/lib/mappers/person-mapper';
-import { buildArtworkDocument } from '@/transform/builders/artwork-document';
-import { buildPersonDocument } from '@/transform/builders/person-document';
-import { buildExternalPersonChunks } from '@/transform/builders/external-document';
 import { optimizeChunks } from '@/transform/builders';
+import { buildArtworkDocument } from '@/transform/builders/artwork-document';
+import { buildExternalPersonChunks } from '@/transform/builders/external-document';
+import { buildPersonDocument } from '@/transform/builders/person-document';
 
 // Mock the logger
 jest.mock('@/app/lib/logger', () => ({
@@ -46,25 +46,18 @@ jest.mock('@/transform/builders', () => ({
   optimizeChunks: jest.fn(chunks => chunks), // Return chunks unchanged by default
 }));
 
-const mockTransformArtwork = transformArtwork as jest.MockedFunction<
-  typeof transformArtwork
->;
-const mockTransformPerson = transformPerson as jest.MockedFunction<
-  typeof transformPerson
->;
+const mockTransformArtwork = transformArtwork as jest.MockedFunction<typeof transformArtwork>;
+const mockTransformPerson = transformPerson as jest.MockedFunction<typeof transformPerson>;
 const mockBuildArtworkDocument = buildArtworkDocument as jest.MockedFunction<
   typeof buildArtworkDocument
 >;
 const mockBuildPersonDocument = buildPersonDocument as jest.MockedFunction<
   typeof buildPersonDocument
 >;
-const mockBuildExternalPersonChunks =
-  buildExternalPersonChunks as jest.MockedFunction<
-    typeof buildExternalPersonChunks
-  >;
-const mockOptimizeChunks = optimizeChunks as jest.MockedFunction<
-  typeof optimizeChunks
+const mockBuildExternalPersonChunks = buildExternalPersonChunks as jest.MockedFunction<
+  typeof buildExternalPersonChunks
 >;
+const mockOptimizeChunks = optimizeChunks as jest.MockedFunction<typeof optimizeChunks>;
 
 describe('Document Building Utilities', () => {
   beforeEach(() => {
@@ -124,9 +117,7 @@ describe('Document Building Utilities', () => {
       const result = await buildArtworkDoc(mockArtworkData, 'en');
 
       expect(mockTransformArtwork).toHaveBeenCalledWith(mockArtworkData, 'en');
-      expect(mockBuildArtworkDocument).toHaveBeenCalledWith(
-        mockTransformedArtwork
-      );
+      expect(mockBuildArtworkDocument).toHaveBeenCalledWith(mockTransformedArtwork);
       expect(mockOptimizeChunks).toHaveBeenCalledWith(mockInternalChunks);
 
       expect(result).toHaveLength(2);
@@ -187,9 +178,7 @@ describe('Document Building Utilities', () => {
     });
 
     it('should handle document building errors gracefully', async () => {
-      mockBuildArtworkDocument.mockRejectedValue(
-        new Error('Document building failed')
-      );
+      mockBuildArtworkDocument.mockRejectedValue(new Error('Document building failed'));
 
       const result = await buildArtworkDoc(mockArtworkData, 'en');
 
@@ -226,10 +215,7 @@ describe('Document Building Utilities', () => {
       const result = await buildPersonDoc(mockPersonData, 'en');
 
       expect(mockTransformPerson).toHaveBeenCalledWith(mockPersonData, 'en');
-      expect(mockBuildPersonDocument).toHaveBeenCalledWith(
-        mockTransformedPerson,
-        'en'
-      );
+      expect(mockBuildPersonDocument).toHaveBeenCalledWith(mockTransformedPerson, 'en');
       expect(mockOptimizeChunks).toHaveBeenCalledWith(mockInternalChunks);
 
       expect(result).toHaveLength(2);
@@ -249,10 +235,7 @@ describe('Document Building Utilities', () => {
       const result = await buildPersonDoc(mockPersonData, 'de');
 
       expect(mockTransformPerson).toHaveBeenCalledWith(mockPersonData, 'de');
-      expect(mockBuildPersonDocument).toHaveBeenCalledWith(
-        mockTransformedPerson,
-        'de'
-      );
+      expect(mockBuildPersonDocument).toHaveBeenCalledWith(mockTransformedPerson, 'de');
       expect(result[0].id).toContain('-de-');
       expect(result[0].lang).toBe('de');
     });
@@ -276,9 +259,7 @@ describe('Document Building Utilities', () => {
     });
 
     it('should handle document building errors gracefully', async () => {
-      mockBuildPersonDocument.mockRejectedValue(
-        new Error('Person document building failed')
-      );
+      mockBuildPersonDocument.mockRejectedValue(new Error('Person document building failed'));
 
       const result = await buildPersonDoc(mockPersonData, 'en');
 
@@ -302,13 +283,9 @@ describe('Document Building Utilities', () => {
     beforeEach(() => {
       mockTransformPerson.mockReturnValue({
         ...mockTransformedPerson,
-        externalUrls: [
-          { url: 'https://example.com/artist', label: 'Artist Website' },
-        ],
+        externalUrls: [{ url: 'https://example.com/artist', label: 'Artist Website' }],
       } as any);
-      mockBuildExternalPersonChunks.mockResolvedValue(
-        mockInternalChunks as any
-      );
+      mockBuildExternalPersonChunks.mockResolvedValue(mockInternalChunks as any);
       mockOptimizeChunks.mockReturnValue(mockInternalChunks as any);
     });
 
@@ -341,12 +318,7 @@ describe('Document Building Utilities', () => {
 
       const result = await buildExternalPersonDoc(mockPersonData, 'en');
 
-      expect(mockBuildExternalPersonChunks).toHaveBeenCalledWith(
-        54321,
-        'Test Person',
-        [],
-        'en'
-      );
+      expect(mockBuildExternalPersonChunks).toHaveBeenCalledWith(54321, 'Test Person', [], 'en');
       expect(result).toHaveLength(2);
     });
 
@@ -358,12 +330,7 @@ describe('Document Building Utilities', () => {
 
       const result = await buildExternalPersonDoc(mockPersonData, 'en');
 
-      expect(mockBuildExternalPersonChunks).toHaveBeenCalledWith(
-        54321,
-        'Unknown Person',
-        [],
-        'en'
-      );
+      expect(mockBuildExternalPersonChunks).toHaveBeenCalledWith(54321, 'Unknown Person', [], 'en');
     });
 
     it('should handle missing person ID gracefully', async () => {
@@ -374,18 +341,11 @@ describe('Document Building Utilities', () => {
 
       const result = await buildExternalPersonDoc(mockPersonData, 'en');
 
-      expect(mockBuildExternalPersonChunks).toHaveBeenCalledWith(
-        0,
-        'Test Person',
-        [],
-        'en'
-      );
+      expect(mockBuildExternalPersonChunks).toHaveBeenCalledWith(0, 'Test Person', [], 'en');
     });
 
     it('should handle external chunk building errors gracefully', async () => {
-      mockBuildExternalPersonChunks.mockRejectedValue(
-        new Error('External building failed')
-      );
+      mockBuildExternalPersonChunks.mockRejectedValue(new Error('External building failed'));
 
       const result = await buildExternalPersonDoc(mockPersonData, 'en');
 
@@ -407,8 +367,7 @@ describe('Document Building Utilities', () => {
           entities: ['Entity1'],
         },
         {
-          content:
-            'Much longer content that exceeds the average length for testing purposes',
+          content: 'Much longer content that exceeds the average length for testing purposes',
           section: 'description',
           priority: 2,
           entities: ['Entity2', 'Entity3'],
@@ -423,25 +382,23 @@ describe('Document Building Utilities', () => {
 
     it('should return null in production environment', async () => {
       const originalEnv = process.env.NODE_ENV;
-      process.env.NODE_ENV = 'production';
+      Object.defineProperty(process.env, 'NODE_ENV', {
+        value: 'production',
+        configurable: true,
+      });
 
-      const result = await analyzeDocumentBuilding(
-        mockArtworkData,
-        'en',
-        'artwork'
-      );
+      const result = await analyzeDocumentBuilding(mockArtworkData, 'en', 'artwork');
 
       expect(result).toBeNull();
 
-      process.env.NODE_ENV = originalEnv;
+      Object.defineProperty(process.env, 'NODE_ENV', {
+        value: originalEnv,
+        configurable: true,
+      });
     });
 
     it('should analyze artwork document building correctly', async () => {
-      const result = await analyzeDocumentBuilding(
-        mockArtworkData,
-        'en',
-        'artwork'
-      );
+      const result = await analyzeDocumentBuilding(mockArtworkData, 'en', 'artwork');
 
       expect(result).toMatchObject({
         processingTime: expect.any(Number),
@@ -461,11 +418,7 @@ describe('Document Building Utilities', () => {
       mockTransformPerson.mockReturnValue(mockTransformedPerson as any);
       mockBuildPersonDocument.mockResolvedValue(mockInternalChunks as any);
 
-      const result = await analyzeDocumentBuilding(
-        mockPersonData,
-        'en',
-        'person'
-      );
+      const result = await analyzeDocumentBuilding(mockPersonData, 'en', 'person');
 
       expect(result).toMatchObject({
         processingTime: expect.any(Number),
@@ -474,10 +427,7 @@ describe('Document Building Utilities', () => {
       });
 
       expect(mockTransformPerson).toHaveBeenCalledWith(mockPersonData, 'en');
-      expect(mockBuildPersonDocument).toHaveBeenCalledWith(
-        mockTransformedPerson,
-        'en'
-      );
+      expect(mockBuildPersonDocument).toHaveBeenCalledWith(mockTransformedPerson, 'en');
     });
 
     it('should calculate processing time correctly', async () => {
@@ -487,11 +437,7 @@ describe('Document Building Utilities', () => {
         .mockReturnValueOnce(1000) // Start time
         .mockReturnValueOnce(1500); // End time
 
-      const result = await analyzeDocumentBuilding(
-        mockArtworkData,
-        'en',
-        'artwork'
-      );
+      const result = await analyzeDocumentBuilding(mockArtworkData, 'en', 'artwork');
 
       expect(result?.processingTime).toBe(500);
     });
@@ -513,11 +459,7 @@ describe('Document Building Utilities', () => {
         },
       ] as any);
 
-      const result = await analyzeDocumentBuilding(
-        mockArtworkData,
-        'en',
-        'artwork'
-      );
+      const result = await analyzeDocumentBuilding(mockArtworkData, 'en', 'artwork');
 
       expect(result).toMatchObject({
         chunksCreated: 3,
@@ -539,11 +481,7 @@ describe('Document Building Utilities', () => {
         { content: 'Content', section: 'notes', priority: 1, entities: null }, // Null entities
       ] as any);
 
-      const result = await analyzeDocumentBuilding(
-        mockArtworkData,
-        'en',
-        'artwork'
-      );
+      const result = await analyzeDocumentBuilding(mockArtworkData, 'en', 'artwork');
 
       expect(result?.chunksWithEntities).toBe(0);
     });
@@ -555,11 +493,7 @@ describe('Document Building Utilities', () => {
         { content: 'Content', section: 'notes', priority: 1 },
       ] as any);
 
-      const result = await analyzeDocumentBuilding(
-        mockArtworkData,
-        'en',
-        'artwork'
-      );
+      const result = await analyzeDocumentBuilding(mockArtworkData, 'en', 'artwork');
 
       expect(result?.priorityDistribution).toEqual({
         1: 3, // All chunks get priority 1 (default)
@@ -569,11 +503,7 @@ describe('Document Building Utilities', () => {
     it('should handle empty chunks array', async () => {
       mockBuildArtworkDocument.mockResolvedValue([]);
 
-      const result = await analyzeDocumentBuilding(
-        mockArtworkData,
-        'en',
-        'artwork'
-      );
+      const result = await analyzeDocumentBuilding(mockArtworkData, 'en', 'artwork');
 
       expect(result).toMatchObject({
         chunksCreated: 0,
@@ -590,11 +520,7 @@ describe('Document Building Utilities', () => {
         throw new Error('Analysis failed');
       });
 
-      const result = await analyzeDocumentBuilding(
-        mockArtworkData,
-        'en',
-        'artwork'
-      );
+      const result = await analyzeDocumentBuilding(mockArtworkData, 'en', 'artwork');
 
       expect(result).toMatchObject({
         chunksCreated: 0,
@@ -608,15 +534,9 @@ describe('Document Building Utilities', () => {
     });
 
     it('should handle different error types', async () => {
-      mockBuildArtworkDocument.mockRejectedValue(
-        new TypeError('Type error occurred')
-      );
+      mockBuildArtworkDocument.mockRejectedValue(new TypeError('Type error occurred'));
 
-      const result = await analyzeDocumentBuilding(
-        mockArtworkData,
-        'en',
-        'artwork'
-      );
+      const result = await analyzeDocumentBuilding(mockArtworkData, 'en', 'artwork');
 
       expect(result).toMatchObject({
         chunksCreated: 0,
@@ -649,16 +569,12 @@ describe('Document Building Utilities', () => {
       const result = await buildArtworkDoc(mockArtworkData, 'en');
 
       result.forEach((chunk, index) => {
-        expect(chunk.id).toBe(
-          `artwork-12345-en-${mockInternalChunks[index].section}-${index}`
-        );
+        expect(chunk.id).toBe(`artwork-12345-en-${mockInternalChunks[index].section}-${index}`);
       });
     });
 
     it('should handle missing section in chunk ID', async () => {
-      const chunksWithoutSection = [
-        { content: 'Content', priority: 1, entities: [] },
-      ];
+      const chunksWithoutSection = [{ content: 'Content', priority: 1, entities: [] }];
       mockBuildArtworkDocument.mockResolvedValue(chunksWithoutSection as any);
       mockOptimizeChunks.mockReturnValue(chunksWithoutSection as any);
 

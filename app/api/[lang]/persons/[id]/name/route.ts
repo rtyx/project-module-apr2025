@@ -12,10 +12,7 @@ export async function GET(
   try {
     // Validate the ID parameter
     if (!id) {
-      return NextResponse.json(
-        { error: 'Person ID is required' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Person ID is required' }, { status: 400 });
     }
 
     // Use the person repository to fetch person data
@@ -40,8 +37,7 @@ export async function GET(
     let displayName = '';
 
     if (result.person.firstName && result.person.lastName) {
-      displayName =
-        `${result.person.firstName} ${result.person.lastName}`.trim();
+      displayName = `${result.person.firstName} ${result.person.lastName}`.trim();
     } else {
       displayName = result.person.name || '';
     }
@@ -73,10 +69,7 @@ export async function GET(
       },
     });
   } catch (error) {
-    apiLogger.error(
-      { error, personId: id },
-      'Error fetching person name from MongoDB'
-    );
+    apiLogger.error({ error, personId: id }, 'Error fetching person name from MongoDB');
 
     return NextResponse.json(
       {

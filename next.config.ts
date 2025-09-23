@@ -23,13 +23,7 @@ import type { NextConfig } from 'next';
  */
 const nextConfig: NextConfig = {
   output: 'standalone',
-  serverExternalPackages: [
-    'thread-stream',
-    'pino',
-    'pino-worker',
-    'pino-file',
-    'pino-pretty',
-  ],
+  serverExternalPackages: ['thread-stream', 'pino', 'pino-worker', 'pino-file', 'pino-pretty'],
   webpack: config => {
     config.resolve.fallback = {
       fs: false,

@@ -137,12 +137,7 @@ describe('External URL Extraction Integration Test', () => {
   test('should extract content from Wikipedia and Getty URLs', async () => {
     console.log('Testing URL extraction with English language setting...');
 
-    const chunks = await buildExternalPersonChunks(
-      12345,
-      'Test Artist',
-      testUrls,
-      'en' as Lang
-    );
+    const chunks = await buildExternalPersonChunks(12345, 'Test Artist', testUrls, 'en' as Lang);
 
     expect(chunks).toBeInstanceOf(Array);
     expect(chunks.length).toBeGreaterThan(0);
@@ -160,9 +155,7 @@ describe('External URL Extraction Integration Test', () => {
 
     testUrls.forEach(({ url, label }) => {
       const hostname = new URL(url).hostname;
-      const relatedChunks = chunks.filter(chunk =>
-        chunk.sourceUrl?.includes(hostname)
-      );
+      const relatedChunks = chunks.filter(chunk => chunk.sourceUrl?.includes(hostname));
       const successful = relatedChunks.some(chunk => chunk.priority === 3);
 
       urlResults[label] = {
@@ -171,13 +164,9 @@ describe('External URL Extraction Integration Test', () => {
         extractedUrl: relatedChunks[0]?.sourceUrl,
       };
 
-      console.log(
-        `${label}: ${relatedChunks.length} chunks, successful: ${successful}`
-      );
+      console.log(`${label}: ${relatedChunks.length} chunks, successful: ${successful}`);
       if (successful) {
-        console.log(
-          `  Content preview: ${relatedChunks[0].content.substring(0, 100)}...`
-        );
+        console.log(`  Content preview: ${relatedChunks[0].content.substring(0, 100)}...`);
         console.log(`  Source URL: ${relatedChunks[0].sourceUrl}`);
       }
     });
@@ -205,14 +194,10 @@ describe('External URL Extraction Integration Test', () => {
     );
 
     const successfulChunks = chunks.filter(chunk => chunk.priority === 3);
-    console.log(
-      `German extraction: ${successfulChunks.length}/${chunks.length} successful`
-    );
+    console.log(`German extraction: ${successfulChunks.length}/${chunks.length} successful`);
 
     if (successfulChunks.length > 0) {
-      console.log(
-        `Sample content: ${successfulChunks[0].content.substring(0, 100)}...`
-      );
+      console.log(`Sample content: ${successfulChunks[0].content.substring(0, 100)}...`);
     }
   });
 });

@@ -8,9 +8,7 @@ interface PersonPageProps {
   }>;
 }
 
-export async function generateMetadata({
-  params,
-}: PersonPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PersonPageProps): Promise<Metadata> {
   try {
     const { id, lang } = await params;
     const artistId = parseInt(id);

@@ -5,11 +5,7 @@ import { defaultLocale } from './i18n/settings';
 export async function generateMetadata(): Promise<Metadata> {
   const translations = await getTranslations(defaultLocale);
 
-  const title = getNestedTranslation(
-    translations,
-    'homepage.title',
-    'KUNSTHAUS - Sammlung Online'
-  );
+  const title = getNestedTranslation(translations, 'homepage.title', 'KUNSTHAUS - Sammlung Online');
   const description = getNestedTranslation(
     translations,
     'homepage.subtitle',

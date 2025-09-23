@@ -8,18 +8,12 @@ interface ProvenanceStatusFilterProps {
   onChange: (value: string[]) => void;
 }
 
-export function ProvenanceStatusFilter({
-  value,
-  onChange,
-}: ProvenanceStatusFilterProps) {
+export function ProvenanceStatusFilter({ value, onChange }: ProvenanceStatusFilterProps) {
   const { locale } = useTranslations();
-  const { data: provenanceStatuses, isLoading: _isLoading } =
-    useProvenanceStatuses(locale);
+  const { data: provenanceStatuses, isLoading: _isLoading } = useProvenanceStatuses(locale);
 
   const options =
-    provenanceStatuses?.data
-      ?.map((status: any) => status?.name)
-      .filter(Boolean) || [];
+    provenanceStatuses?.data?.map((status: any) => status?.name).filter(Boolean) || [];
 
   return (
     <MultiSelect

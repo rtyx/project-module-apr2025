@@ -1,7 +1,7 @@
 import { GET } from '@/app/api/[lang]/artworks/route';
 import { apiLogger } from '@/app/lib/logger';
-import { solrClient } from '@/app/lib/solr';
 import { searchArtworks } from '@/app/lib/search-service';
+import { solrClient } from '@/app/lib/solr';
 
 // Mock Solr client and transformer
 jest.mock('@/app/lib/solr', () => ({
@@ -91,9 +91,7 @@ jest.mock('@/app/lib/search-service', () => ({
 describe('/api/[lang]/artworks/route', () => {
   const mockSolrClient = solrClient as jest.Mocked<typeof solrClient>;
   const mockApiLogger = apiLogger as jest.Mocked<typeof apiLogger>;
-  const mockSearchArtworks = searchArtworks as jest.MockedFunction<
-    typeof searchArtworks
-  >;
+  const mockSearchArtworks = searchArtworks as jest.MockedFunction<typeof searchArtworks>;
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -351,9 +349,62 @@ describe('/api/[lang]/artworks/route', () => {
     // Tests for ids parameter functionality
     it('should handle ids parameter for fetching specific artworks', async () => {
       const mockSolrResponse = {
-        artworks: [{ oid: '12345', title: 'Test Artwork' }],
+        artworks: [
+          {
+            id: '12345',
+            oid: '12345',
+            title: 'Test Artwork',
+            titleDate: null,
+            titleFurther: null,
+            date: null,
+            dateSort: null,
+            briefDescription: null,
+            materialTechnique: null,
+            dimensions: null,
+            duration: null,
+            creditline: null,
+            inventoryKey: null,
+            objectNumber: null,
+            acquisitionYear: null,
+            personSort: null,
+            personList: null,
+            multiplePersons: null,
+            category: null,
+            systematic: null,
+            artisticMovements: [],
+            keywords: [],
+            location: [],
+            provenance: [],
+            literature: null,
+            source: [],
+            onView: null,
+            recentAcquisition: null,
+            thumbnailUrl: null,
+            imageUrl: null,
+            extraLargeImageUrl: null,
+            lastModified: null,
+            score: null,
+            persons: [],
+            personNames: [],
+            personDates: [],
+            encodedId: null,
+            groupRefs: [],
+            onViewTest: null,
+          },
+        ],
         total: 1,
-        facets: {},
+        start: 0,
+        pageSize: 20,
+        facets: {
+          artisticMovements: [],
+          categories: [],
+          provenanceCategories: [],
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
+        },
       };
       mockSolrClient.findArtworksByIds.mockResolvedValue(mockSolrResponse);
 
@@ -364,9 +415,7 @@ describe('/api/[lang]/artworks/route', () => {
       expect(response.status).toBe(200);
       expect(responseData.artworks).toHaveLength(1);
       expect(responseData.total).toBe(1);
-      expect(mockSolrClient.findArtworksByIds).toHaveBeenCalledWith([
-        12345, 67890,
-      ]);
+      expect(mockSolrClient.findArtworksByIds).toHaveBeenCalledWith([12345, 67890]);
     });
 
     it('should handle empty ids parameter', async () => {

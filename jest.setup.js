@@ -7,11 +7,7 @@ global.TextEncoder = TextEncoder;
 global.TextDecoder = TextDecoder;
 
 // Add ReadableStream polyfill
-const {
-  ReadableStream,
-  WritableStream,
-  TransformStream,
-} = require('stream/web');
+const { ReadableStream, WritableStream, TransformStream } = require('stream/web');
 global.ReadableStream = ReadableStream;
 global.WritableStream = WritableStream;
 global.TransformStream = TransformStream;
@@ -66,9 +62,7 @@ jest.mock('langchain/text_splitter', () => ({
 // Mock LangChain OpenAI classes for tests
 jest.mock('@langchain/openai', () => {
   const ChatOpenAI = jest.fn().mockImplementation(() => ({
-    invoke: jest
-      .fn()
-      .mockResolvedValue({ content: 'Mocked response from ChatOpenAI' }),
+    invoke: jest.fn().mockResolvedValue({ content: 'Mocked response from ChatOpenAI' }),
     pipe: jest.fn().mockReturnThis(),
     bind: jest.fn().mockReturnThis(),
   }));

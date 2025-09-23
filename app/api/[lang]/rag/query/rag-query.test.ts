@@ -1,6 +1,7 @@
 import { POST } from '@/app/api/[lang]/rag/query/route';
 import { OpenAIEmbeddings } from '@/rag/embeddings';
 import { knnSearch, lexicalSearch, rrfMerge } from '@/rag/stores/es';
+import { Lang } from '@/rag/types';
 import { NextRequest } from 'next/server';
 
 // Mock the RAG dependencies
@@ -20,13 +21,9 @@ const mockEnv = {
 
 describe('/api/[lang]/rag/query/route', () => {
   const mockKnnSearch = knnSearch as jest.MockedFunction<typeof knnSearch>;
-  const mockLexicalSearch = lexicalSearch as jest.MockedFunction<
-    typeof lexicalSearch
-  >;
+  const mockLexicalSearch = lexicalSearch as jest.MockedFunction<typeof lexicalSearch>;
   const mockRrfMerge = rrfMerge as jest.MockedFunction<typeof rrfMerge>;
-  const mockOpenAIEmbeddings = OpenAIEmbeddings as jest.MockedClass<
-    typeof OpenAIEmbeddings
-  >;
+  const mockOpenAIEmbeddings = OpenAIEmbeddings as jest.MockedClass<typeof OpenAIEmbeddings>;
 
   // Store original env vars
   const originalEnv = process.env;
@@ -49,10 +46,7 @@ describe('/api/[lang]/rag/query/route', () => {
   });
 
   describe('POST', () => {
-    const createMockRequest = (
-      body: any,
-      searchParams: Record<string, string> = {}
-    ) => {
+    const createMockRequest = (body: any, searchParams: Record<string, string> = {}) => {
       const url = new URL('http://localhost:3000/api/en/rag/query');
       Object.entries(searchParams).forEach(([key, value]) => {
         url.searchParams.set(key, value);
@@ -74,14 +68,15 @@ describe('/api/[lang]/rag/query/route', () => {
           score: 0.95,
           src: {
             id: '1',
-            type: 'artwork',
+            type: 'artwork' as const,
             sourceId: 123,
-            lang: 'en',
+            lang: 'en' as Lang,
             title: 'Test Artwork',
             chunk: 'This is a test artwork description',
             onView: true,
             categories: ['painting'],
             systematics: ['modern'],
+            priority: 1,
           },
           hi: { chunk: ['Test', 'artwork'] },
         },
@@ -92,12 +87,13 @@ describe('/api/[lang]/rag/query/route', () => {
           score: 0.85,
           src: {
             id: '2',
-            type: 'person',
+            type: 'person' as const,
             sourceId: 456,
-            lang: 'en',
+            lang: 'en' as Lang,
             title: 'Test Artist',
             chunk: 'This artist is known for their unique style',
             personSort: 'Artist, Test',
+            priority: 1,
           },
         },
       ],
@@ -109,14 +105,15 @@ describe('/api/[lang]/rag/query/route', () => {
         score: 0.9,
         src: {
           id: '1',
-          type: 'artwork',
+          type: 'artwork' as const,
           sourceId: 123,
-          lang: 'en',
+          lang: 'en' as Lang,
           title: 'Test Artwork',
           chunk: 'This is a test artwork description',
           onView: true,
           categories: ['painting'],
           systematics: ['modern'],
+          priority: 1,
         },
         hi: {
           chunk: ['Test', 'artwork'],
@@ -127,19 +124,34 @@ describe('/api/[lang]/rag/query/route', () => {
         score: 0.8,
         src: {
           id: '2',
-          type: 'person',
+          type: 'person' as const,
           sourceId: 456,
-          lang: 'en',
+          lang: 'en' as Lang,
           title: 'Test Artist',
           chunk: 'This artist is known for their unique style',
           personSort: 'Artist, Test',
+          priority: 1,
         },
       },
     ];
 
     beforeEach(() => {
-      mockKnnSearch.mockResolvedValue(mockSearchResults.knn);
-      mockLexicalSearch.mockResolvedValue(mockSearchResults.bm25);
+      mockKnnSearch.mockResolvedValue({
+        hits: mockSearchResults.knn.map(result => ({
+          _id: result.id,
+          _score: result.score,
+          _source: result.src,
+          highlight: result.hi,
+        })),
+      });
+      mockLexicalSearch.mockResolvedValue({
+        hits: mockSearchResults.bm25.map(result => ({
+          _id: result.id,
+          _score: result.score,
+          _source: result.src,
+          highlight: (result as any).hi,
+        })),
+      });
       mockRrfMerge.mockReturnValue(mockFusedResults);
     });
 
@@ -176,11 +188,7 @@ describe('/api/[lang]/rag/query/route', () => {
         50,
         expect.objectContaining({ lang: 'en' })
       );
-      expect(mockRrfMerge).toHaveBeenCalledWith(
-        mockSearchResults.knn,
-        mockSearchResults.bm25,
-        5
-      );
+      expect(mockRrfMerge).toHaveBeenCalledWith(mockSearchResults.knn, mockSearchResults.bm25, 5);
     });
 
     it('should handle German language query', async () => {
@@ -230,11 +238,7 @@ describe('/api/[lang]/rag/query/route', () => {
       const response = await POST(request);
 
       expect(response.status).toBe(200);
-      expect(mockRrfMerge).toHaveBeenCalledWith(
-        mockSearchResults.knn,
-        mockSearchResults.bm25,
-        15
-      );
+      expect(mockRrfMerge).toHaveBeenCalledWith(mockSearchResults.knn, mockSearchResults.bm25, 15);
     });
 
     it('should enforce k parameter limits', async () => {
@@ -246,11 +250,7 @@ describe('/api/[lang]/rag/query/route', () => {
       const response = await POST(request);
 
       expect(response.status).toBe(200);
-      expect(mockRrfMerge).toHaveBeenCalledWith(
-        mockSearchResults.knn,
-        mockSearchResults.bm25,
-        20
-      ); // Capped at 20
+      expect(mockRrfMerge).toHaveBeenCalledWith(mockSearchResults.knn, mockSearchResults.bm25, 20); // Capped at 20
     });
 
     it('should handle custom filters', async () => {
@@ -273,16 +273,13 @@ describe('/api/[lang]/rag/query/route', () => {
           type: ['artwork'],
           sourceId: [123, 456],
           onView: true,
-          lang: 'en', // Should inject default language
+          lang: 'en' as Lang, // Should inject default language
         })
       );
     });
 
     it('should return debug information when debug=1', async () => {
-      const request = createMockRequest(
-        { q: 'debug query', k: 5 },
-        { debug: '1' }
-      );
+      const request = createMockRequest({ q: 'debug query', k: 5 }, { debug: '1' });
 
       const response = await POST(request);
       const responseData = await response.json();
@@ -335,16 +332,13 @@ describe('/api/[lang]/rag/query/route', () => {
     });
 
     it('should handle invalid JSON body gracefully', async () => {
-      const request = new NextRequest(
-        'http://localhost:3000/api/en/rag/query',
-        {
-          method: 'POST',
-          body: 'invalid json{',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-        }
-      );
+      const request = new NextRequest('http://localhost:3000/api/en/rag/query', {
+        method: 'POST',
+        body: 'invalid json{',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
 
       const response = await POST(request);
       const errorData = await response.json();
@@ -371,9 +365,7 @@ describe('/api/[lang]/rag/query/route', () => {
     });
 
     it('should handle search service failures', async () => {
-      mockKnnSearch.mockRejectedValue(
-        new Error('Elasticsearch connection error')
-      );
+      mockKnnSearch.mockRejectedValue(new Error('Elasticsearch connection error'));
 
       const request = createMockRequest({
         q: 'test query',
@@ -407,11 +399,12 @@ describe('/api/[lang]/rag/query/route', () => {
           score: 0.9,
           src: {
             id: '1',
-            type: 'artwork',
+            type: 'artwork' as const,
             sourceId: 123,
-            lang: 'en',
+            lang: 'en' as Lang,
             title: 'Long Description Artwork',
             chunk: longChunk,
+            priority: 1,
           },
         },
       ]);
@@ -435,11 +428,7 @@ describe('/api/[lang]/rag/query/route', () => {
       const response = await POST(request);
 
       expect(response.status).toBe(200);
-      expect(mockRrfMerge).toHaveBeenCalledWith(
-        mockSearchResults.knn,
-        mockSearchResults.bm25,
-        8
-      ); // Default k=8
+      expect(mockRrfMerge).toHaveBeenCalledWith(mockSearchResults.knn, mockSearchResults.bm25, 8); // Default k=8
     });
 
     it('should handle non-finite k values', async () => {
@@ -451,11 +440,7 @@ describe('/api/[lang]/rag/query/route', () => {
       const response = await POST(request);
 
       expect(response.status).toBe(200);
-      expect(mockRrfMerge).toHaveBeenCalledWith(
-        mockSearchResults.knn,
-        mockSearchResults.bm25,
-        8
-      ); // Default k=8
+      expect(mockRrfMerge).toHaveBeenCalledWith(mockSearchResults.knn, mockSearchResults.bm25, 8); // Default k=8
     });
   });
 });

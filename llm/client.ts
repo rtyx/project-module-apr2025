@@ -35,8 +35,7 @@ export async function chatComplete(
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) throw new Error('OPENAI_API_KEY missing');
   const model = opts?.model || process.env.LLM_MODEL || 'gpt-4o-mini';
-  const maxTokens =
-    opts?.max_output_tokens ?? Number(process.env.LLM_MAX_OUTPUT_TOKENS || 512);
+  const maxTokens = opts?.max_output_tokens ?? Number(process.env.LLM_MAX_OUTPUT_TOKENS || 512);
   const temperature = opts?.temperature ?? 0.2;
 
   const res = await fetch('https://api.openai.com/v1/chat/completions', {

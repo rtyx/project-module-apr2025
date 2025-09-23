@@ -1,10 +1,6 @@
-import {
-  solrClient,
-  type SolrSearchParams,
-  transformSolrArtwork,
-} from '@/app/lib/solr';
-import { performSemanticSearch } from '@/app/lib/semantic-search';
 import { getSearchStrategy, sanitizeQuery } from '@/app/lib/query-utils';
+import { performSemanticSearch } from '@/app/lib/semantic-search';
+import { solrClient, type SolrSearchParams, transformSolrArtwork } from '@/app/lib/solr';
 import { Lang } from '@/rag/types';
 
 /**
@@ -71,9 +67,7 @@ export interface ArtworkSearchResult {
  * });
  * ```
  */
-export async function searchArtworks(
-  params: ArtworkSearchParams
-): Promise<ArtworkSearchResult> {
+export async function searchArtworks(params: ArtworkSearchParams): Promise<ArtworkSearchResult> {
   const { query, page, pageSize, lang, ...filters } = params;
   const sanitizedQuery = sanitizeQuery(query || '');
   const strategy = getSearchStrategy(sanitizedQuery);
@@ -105,9 +99,7 @@ async function performSemanticArtworkSearch(
   }
 
   // Get artworks by IDs from Solr
-  const solrResult = await solrClient.findArtworksByIds(
-    semanticResult.artworkIds
-  );
+  const solrResult = await solrClient.findArtworksByIds(semanticResult.artworkIds);
 
   // Apply additional filters
   let filteredArtworks = applyFilters(solrResult.artworks, filters);
@@ -119,27 +111,20 @@ async function performSemanticArtworkSearch(
     artworks: paginatedArtworks.map(transformSolrArtwork),
     total: filteredArtworks.length,
     facets: solrResult.facets || {},
-    pagination: createPaginationMetadata(
-      page,
-      pageSize,
-      filteredArtworks.length
-    ),
+    pagination: createPaginationMetadata(page, pageSize, filteredArtworks.length),
   };
 }
 
 /**
  * Performs regular Solr search
  */
-async function performSolrArtworkSearch(
-  params: ArtworkSearchParams
-): Promise<ArtworkSearchResult> {
+async function performSolrArtworkSearch(params: ArtworkSearchParams): Promise<ArtworkSearchResult> {
   const { query, page, pageSize, lang, ...filters } = params;
 
   const solrParams: SolrSearchParams = {
     query: query || undefined,
     pageSize,
     start: (page - 1) * pageSize,
-    lang,
     ...filters,
   };
 
@@ -156,10 +141,7 @@ async function performSolrArtworkSearch(
 /**
  * Applies filters to artwork results
  */
-function applyFilters(
-  artworks: any[],
-  filters: Partial<ArtworkSearchParams>
-): any[] {
+function applyFilters(artworks: any[], filters: Partial<ArtworkSearchParams>): any[] {
   let filtered = [...artworks];
 
   // Apply date filters
@@ -195,11 +177,7 @@ function applyFilters(
 /**
  * Applies pagination to artwork results
  */
-function applyPagination(
-  artworks: any[],
-  page: number,
-  pageSize: number
-): any[] {
+function applyPagination(artworks: any[], page: number, pageSize: number): any[] {
   const start = (page - 1) * pageSize;
   const end = start + pageSize;
   return artworks.slice(start, end);
@@ -208,11 +186,7 @@ function applyPagination(
 /**
  * Creates pagination metadata
  */
-function createPaginationMetadata(
-  page: number,
-  pageSize: number,
-  total: number
-) {
+function createPaginationMetadata(page: number, pageSize: number, total: number) {
   return {
     page,
     limit: pageSize,
@@ -224,10 +198,7 @@ function createPaginationMetadata(
 /**
  * Creates an empty search result
  */
-function createEmptyResult(
-  page: number,
-  pageSize: number
-): ArtworkSearchResult {
+function createEmptyResult(page: number, pageSize: number): ArtworkSearchResult {
   return {
     artworks: [],
     total: 0,

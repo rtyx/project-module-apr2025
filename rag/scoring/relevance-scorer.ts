@@ -19,16 +19,8 @@ export class RelevanceScorer {
     threshold: number = 0.6
   ): RelevanceScore {
     // For external documents, use a more permissive scoring approach
-    if (
-      contextDoc.type === 'external' ||
-      contextDoc.metadata?.sourceType === 'wikipedia'
-    ) {
-      return this.scoreExternalContext(
-        artworkTitle,
-        artworkId,
-        contextDoc,
-        threshold
-      );
+    if (contextDoc.type === 'external' || contextDoc.metadata?.sourceType === 'wikipedia') {
+      return this.scoreExternalContext(artworkTitle, artworkId, contextDoc, threshold);
     }
     let score = 0;
     const reasons: string[] = [];
@@ -96,14 +88,7 @@ export class RelevanceScorer {
     }
 
     // Check for art-related content
-    const artTerms = [
-      'painting',
-      'artwork',
-      'museum',
-      'exhibition',
-      'gallery',
-      'collection',
-    ];
+    const artTerms = ['painting', 'artwork', 'museum', 'exhibition', 'gallery', 'collection'];
     if (artTerms.some(term => content.includes(term))) {
       score += 0.2;
       reasons.push('Art-related content');
@@ -119,34 +104,26 @@ export class RelevanceScorer {
     };
   }
 
-  private hasDirectArtworkMention(
-    doc: any,
-    title: string,
-    id: string
-  ): boolean {
+  private hasDirectArtworkMention(doc: any, title: string, id: string): boolean {
     const content = doc.content?.toLowerCase() || '';
     const titleLower = title.toLowerCase();
 
     return (
-      content.includes(titleLower) ||
-      content.includes(id) ||
-      content.includes(`"${titleLower}"`)
+      content.includes(titleLower) || content.includes(id) || content.includes(`"${titleLower}"`)
     );
   }
 
   private hasArtistContextMatch(doc: any, artworkId: string): boolean {
     // Check if document specifically discusses the artist in context of this artwork
     return (
-      doc.metadata?.artworkId === artworkId ||
-      doc.metadata?.relatedArtworks?.includes(artworkId)
+      doc.metadata?.artworkId === artworkId || doc.metadata?.relatedArtworks?.includes(artworkId)
     );
   }
 
   private hasExhibitionReference(doc: any, artworkId: string): boolean {
     return (
       doc.type === 'exhibition' &&
-      (doc.metadata?.featuredArtworks?.includes(artworkId) ||
-        doc.metadata?.artworkId === artworkId)
+      (doc.metadata?.featuredArtworks?.includes(artworkId) || doc.metadata?.artworkId === artworkId)
     );
   }
 
@@ -157,12 +134,7 @@ export class RelevanceScorer {
 
   private isGenericContent(doc: any): boolean {
     const content = doc.content?.toLowerCase() || '';
-    const genericTerms = [
-      'art history',
-      'general information',
-      'overview',
-      'introduction',
-    ];
+    const genericTerms = ['art history', 'general information', 'overview', 'introduction'];
 
     return (
       genericTerms.some(term => content.includes(term)) &&
@@ -178,10 +150,7 @@ export class RelevanceScorer {
     }
 
     // For provenance documents, historical locations are expected
-    if (
-      doc.section === 'provenance' ||
-      doc.metadata?.section === 'provenance'
-    ) {
+    if (doc.section === 'provenance' || doc.metadata?.section === 'provenance') {
       return false;
     }
 

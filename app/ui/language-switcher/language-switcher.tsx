@@ -25,13 +25,7 @@ export function LanguageSwitcher() {
   if (!mounted) return null;
 
   return (
-    <Menu
-      opened={opened}
-      onChange={setOpened}
-      position="bottom-end"
-      shadow="md"
-      width={200}
-    >
+    <Menu opened={opened} onChange={setOpened} position="bottom-end" shadow="md" width={200}>
       <Menu.Target>
         <ActionIcon
           variant="subtle"
@@ -49,9 +43,7 @@ export function LanguageSwitcher() {
         {/* Current locale */}
         <Menu.Item
           className={styles.currentLocale}
-          leftSection={
-            <span className={styles.flag}>{localeFlags[locale]}</span>
-          }
+          leftSection={<span className={styles.flag}>{localeFlags[locale]}</span>}
           disabled
         >
           <Group justify="space-between" w="100%">
@@ -70,9 +62,7 @@ export function LanguageSwitcher() {
         {otherLocales.map(otherLocale => (
           <Menu.Item
             key={otherLocale}
-            leftSection={
-              <span className={styles.flag}>{localeFlags[otherLocale]}</span>
-            }
+            leftSection={<span className={styles.flag}>{localeFlags[otherLocale]}</span>}
             onClick={() => handleLocaleChange(otherLocale)}
             className={styles.localeOption}
           >

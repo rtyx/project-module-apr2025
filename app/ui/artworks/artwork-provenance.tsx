@@ -31,30 +31,14 @@ export function ArtworkProvenance({ ownership }: ArtworkProvenanceProps) {
               marginBottom: '0.25rem',
             }}
           >
-            <Text
-              span
-              size="sm"
-              c="gray.7"
-              darkHidden
-              style={{ whiteSpace: 'break-spaces' }}
-            >
+            <Text span size="sm" c="gray.7" darkHidden style={{ whiteSpace: 'break-spaces' }}>
               {entry.provenance}
             </Text>
-            <Text
-              span
-              size="sm"
-              c="gray.3"
-              lightHidden
-              style={{ whiteSpace: 'break-spaces' }}
-            >
+            <Text span size="sm" c="gray.3" lightHidden style={{ whiteSpace: 'break-spaces' }}>
               {entry.provenance}
             </Text>
             {entry.source && (
-              <Text
-                size="xs"
-                c="dimmed"
-                style={{ display: 'block', marginTop: '2px' }}
-              >
+              <Text size="xs" c="dimmed" style={{ display: 'block', marginTop: '2px' }}>
                 Quelle: {entry.source}
               </Text>
             )}

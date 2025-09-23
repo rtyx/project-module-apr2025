@@ -69,8 +69,7 @@ export function HeroImage({ artworkId }: HeroImageProps) {
         <Image
           src={
             '/api/zetcom-images/' +
-            artwork?.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes
-              ?.extraLargeUri
+            artwork?.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes?.extraLargeUri
           }
           alt={
             artwork
@@ -84,12 +83,7 @@ export function HeroImage({ artworkId }: HeroImageProps) {
       {artwork && (
         <Box className={classes.attributionContainer}>
           <Container size="lg">
-            <Text
-              size="xs"
-              c="dimmed"
-              className={classes.attribution}
-              ta="right"
-            >
+            <Text size="xs" c="dimmed" className={classes.attribution} ta="right">
               {generateAttribution(artwork)}
             </Text>
           </Container>

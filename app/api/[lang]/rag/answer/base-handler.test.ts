@@ -5,15 +5,14 @@ import {
   handleRAGRequest,
   type PersonContext,
 } from '@/app/api/[lang]/rag/answer/base-handler';
-import { NextRequest } from 'next/server';
-import { getCollection } from '@/ingest/mongodb/config';
-import { answerRag } from '@/rag';
-import {
-  classifyQuery,
-  handleNonRAGQuery,
-} from '@/app/api/[lang]/rag/answer/shared';
+import { classifyQuery, handleNonRAGQuery } from '@/app/api/[lang]/rag/answer/shared';
 import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
 import { transformPerson } from '@/app/lib/mappers/person-mapper';
+import { createMockCollection } from '@/app/lib/utils/mock-helpers';
+import { getCollection } from '@/ingest/mongodb/config';
+import { answerRag } from '@/rag';
+import { Lang } from '@/rag/types';
+import { NextRequest } from 'next/server';
 
 jest.mock('@/app/lib/logger', () => ({
   apiLogger: {
@@ -85,13 +84,10 @@ describe('RAG Answer Base Handler', () => {
     };
 
     it('should return error for empty query', async () => {
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({ q: '' }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({ q: '' }),
+      });
 
       const response = await handleRAGRequest(mockRequest, mockArtworkContext);
       const data = await response.json();
@@ -101,13 +97,10 @@ describe('RAG Answer Base Handler', () => {
     });
 
     it('should return error for whitespace-only query', async () => {
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({ q: '   ' }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({ q: '   ' }),
+      });
 
       const response = await handleRAGRequest(mockRequest, mockArtworkContext);
       const data = await response.json();
@@ -130,40 +123,25 @@ describe('RAG Answer Base Handler', () => {
         },
       });
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({ q: 'Hello', lang: 'en' }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({ q: 'Hello', lang: 'en' }),
+      });
 
       const response = await handleRAGRequest(mockRequest, mockArtworkContext);
       const data = await response.json();
 
       expect(response.status).toBe(200);
       expect(data.answer).toBe('Hello! How can I help?');
-      expect(mockClassifyQuery).toHaveBeenCalledWith(
-        'Hello',
-        'en',
-        [],
-        'artwork'
-      );
-      expect(mockHandleNonRAGQuery).toHaveBeenCalledWith(
-        'Hello',
-        'greeting',
-        'en',
-        'artwork'
-      );
+      expect(mockClassifyQuery).toHaveBeenCalledWith('Hello', 'en', [], 'artwork');
+      expect(mockHandleNonRAGQuery).toHaveBeenCalledWith('Hello', 'greeting', 'en', 'artwork');
     });
 
     it('should handle artwork-specific RAG queries', async () => {
       mockClassifyQuery.mockResolvedValue('artwork_specific');
       mockAnswerRag.mockResolvedValue({
         answer: 'This artwork depicts...',
-        citations: [
-          { n: 1, id: 'test', type: 'artwork', sourceId: 123, lang: 'en' },
-        ],
+        citations: [{ n: 1, id: 'test', type: 'artwork', sourceId: 123, lang: 'en' }],
         used: {
           lang: 'en',
           k: 16,
@@ -173,18 +151,15 @@ describe('RAG Answer Base Handler', () => {
         },
       });
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'What is this artwork?',
-            lang: 'en',
-            k: 16,
-            maxContextTokens: 4000,
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'What is this artwork?',
+          lang: 'en',
+          k: 16,
+          maxContextTokens: 4000,
+        }),
+      });
 
       const response = await handleRAGRequest(mockRequest, mockArtworkContext);
       const data = await response.json();
@@ -217,9 +192,7 @@ describe('RAG Answer Base Handler', () => {
       mockClassifyQuery.mockResolvedValue('person_specific');
       mockAnswerRag.mockResolvedValue({
         answer: 'This artist was known for...',
-        citations: [
-          { n: 1, id: 'test', type: 'person', sourceId: 456, lang: 'en' },
-        ],
+        citations: [{ n: 1, id: 'test', type: 'person', sourceId: 456, lang: 'en' }],
         used: {
           lang: 'en',
           k: 16,
@@ -229,16 +202,13 @@ describe('RAG Answer Base Handler', () => {
         },
       });
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'Who is this artist?',
-            lang: 'en',
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'Who is this artist?',
+          lang: 'en',
+        }),
+      });
 
       const response = await handleRAGRequest(mockRequest, mockPersonContext);
       const data = await response.json();
@@ -271,7 +241,13 @@ describe('RAG Answer Base Handler', () => {
       mockAnswerRag.mockResolvedValue({
         answer: 'Test',
         citations: [],
-        used: {},
+        used: {
+          lang: 'en' as Lang,
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
       });
 
       const artworkContextOffView = {
@@ -284,13 +260,10 @@ describe('RAG Answer Base Handler', () => {
         },
       };
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({ q: 'What is this?', lang: 'en' }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({ q: 'What is this?', lang: 'en' }),
+      });
 
       await handleRAGRequest(mockRequest, artworkContextOffView);
 
@@ -308,7 +281,13 @@ describe('RAG Answer Base Handler', () => {
       mockAnswerRag.mockResolvedValue({
         answer: 'Dieses Kunstwerk...',
         citations: [],
-        used: {},
+        used: {
+          lang: 'en' as Lang,
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
       });
 
       const germanArtworkContext = {
@@ -316,13 +295,10 @@ describe('RAG Answer Base Handler', () => {
         lang: 'de' as const,
       };
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/de/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({ q: 'Was ist das?', lang: 'de' }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/de/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({ q: 'Was ist das?', lang: 'de' }),
+      });
 
       await handleRAGRequest(mockRequest, germanArtworkContext);
 
@@ -330,21 +306,17 @@ describe('RAG Answer Base Handler', () => {
         expect.objectContaining({
           lang: 'de',
           currentArtwork: expect.objectContaining({
-            metadata:
-              'Meta:\nAusgestellt: Ja\nMasse: 100 x 200 cm\nBild online verfügbar: Ja\n\n',
+            metadata: 'Meta:\nAusgestellt: Ja\nMasse: 100 x 200 cm\nBild online verfügbar: Ja\n\n',
           }),
         })
       );
     });
 
     it('should handle invalid JSON request', async () => {
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: 'invalid json',
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: 'invalid json',
+      });
 
       const response = await handleRAGRequest(mockRequest, mockArtworkContext);
       const data = await response.json();
@@ -357,13 +329,10 @@ describe('RAG Answer Base Handler', () => {
       mockClassifyQuery.mockResolvedValue('artwork_specific');
       mockAnswerRag.mockRejectedValue(new Error('RAG service failed'));
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({ q: 'What is this?', lang: 'en' }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({ q: 'What is this?', lang: 'en' }),
+      });
 
       const response = await handleRAGRequest(mockRequest, mockArtworkContext);
       const data = await response.json();
@@ -377,21 +346,24 @@ describe('RAG Answer Base Handler', () => {
       mockAnswerRag.mockResolvedValue({
         answer: 'Test',
         citations: [],
-        used: {},
+        used: {
+          lang: 'en' as Lang,
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
       });
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'What is this?',
-            lang: 'en',
-            k: 'invalid',
-            maxContextTokens: 'also-invalid',
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'What is this?',
+          lang: 'en',
+          k: 'invalid',
+          maxContextTokens: 'also-invalid',
+        }),
+      });
 
       await handleRAGRequest(mockRequest, mockArtworkContext);
 
@@ -408,7 +380,13 @@ describe('RAG Answer Base Handler', () => {
       mockAnswerRag.mockResolvedValue({
         answer: 'Test',
         citations: [],
-        used: {},
+        used: {
+          lang: 'en' as Lang,
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
       });
 
       const history = [
@@ -416,26 +394,18 @@ describe('RAG Answer Base Handler', () => {
         { role: 'assistant' as const, content: 'Hi there!' },
       ];
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'What is this?',
-            lang: 'en',
-            history,
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'What is this?',
+          lang: 'en',
+          history,
+        }),
+      });
 
       await handleRAGRequest(mockRequest, mockArtworkContext);
 
-      expect(mockClassifyQuery).toHaveBeenCalledWith(
-        'What is this?',
-        'en',
-        history,
-        'artwork'
-      );
+      expect(mockClassifyQuery).toHaveBeenCalledWith('What is this?', 'en', history, 'artwork');
       expect(mockAnswerRag).toHaveBeenCalledWith(
         expect.objectContaining({
           history,
@@ -559,13 +529,15 @@ describe('RAG Answer Base Handler', () => {
         ownershipStatus: [],
         contentDescription: [],
         inventoryNumber: undefined,
+        imageUrl: 'https://example.com/image.jpg',
+        movements: ['Impressionism'],
+        personsDisplay: 'Test Artist',
       };
 
-      const mockCollection = {
-        findOne: jest.fn().mockResolvedValue(mockRawData),
-      };
+      const mockCollection = createMockCollection();
+      mockCollection.findOne.mockResolvedValue(mockRawData);
 
-      mockGetCollection.mockResolvedValue(mockCollection);
+      mockGetCollection.mockResolvedValue(mockCollection as any);
       mockTransformArtwork.mockReturnValue(mockTransformedArtwork);
 
       const result = await createArtworkContext('123', 'en');
@@ -584,15 +556,12 @@ describe('RAG Answer Base Handler', () => {
     });
 
     it('should throw error when artwork not found', async () => {
-      const mockCollection = {
-        findOne: jest.fn().mockResolvedValue(null),
-      };
+      const mockCollection = createMockCollection();
+      mockCollection.findOne.mockResolvedValue(null);
 
-      mockGetCollection.mockResolvedValue(mockCollection);
+      mockGetCollection.mockResolvedValue(mockCollection as any);
 
-      await expect(createArtworkContext('999')).rejects.toThrow(
-        'Artwork not found'
-      );
+      await expect(createArtworkContext('999')).rejects.toThrow('Artwork not found');
     });
 
     it('should handle artwork with no person references', async () => {
@@ -604,13 +573,15 @@ describe('RAG Answer Base Handler', () => {
 
       const mockTransformedArtwork = {
         title: 'Test Artwork',
+        imageUrl: 'https://example.com/image.jpg',
+        movements: ['Impressionism'],
+        personsDisplay: 'Test Artist',
       };
 
-      const mockCollection = {
-        findOne: jest.fn().mockResolvedValue(mockRawData),
-      };
+      const mockCollection = createMockCollection();
+      mockCollection.findOne.mockResolvedValue(mockRawData);
 
-      mockGetCollection.mockResolvedValue(mockCollection);
+      mockGetCollection.mockResolvedValue(mockCollection as any);
 
       jest.doMock(
         '@/app/lib/mappers/artwork-mapper',
@@ -666,11 +637,10 @@ describe('RAG Answer Base Handler', () => {
         },
       };
 
-      const mockCollection = {
-        findOne: jest.fn().mockResolvedValue(mockRawData),
-      };
+      const mockCollection = createMockCollection();
+      mockCollection.findOne.mockResolvedValue(mockRawData);
 
-      mockGetCollection.mockResolvedValue(mockCollection);
+      mockGetCollection.mockResolvedValue(mockCollection as any);
       mockTransformPerson.mockReturnValue(mockTransformedPerson);
 
       const result = await createPersonContext('456', 'de');
@@ -688,15 +658,12 @@ describe('RAG Answer Base Handler', () => {
     });
 
     it('should throw error when person not found', async () => {
-      const mockCollection = {
-        findOne: jest.fn().mockResolvedValue(null),
-      };
+      const mockCollection = createMockCollection();
+      mockCollection.findOne.mockResolvedValue(null);
 
-      mockGetCollection.mockResolvedValue(mockCollection);
+      mockGetCollection.mockResolvedValue(mockCollection as any);
 
-      await expect(createPersonContext('999')).rejects.toThrow(
-        'Person not found'
-      );
+      await expect(createPersonContext('999')).rejects.toThrow('Person not found');
     });
   });
 
@@ -706,7 +673,13 @@ describe('RAG Answer Base Handler', () => {
       mockAnswerRag.mockResolvedValue({
         answer: 'Test',
         citations: [],
-        used: {},
+        used: {
+          lang: 'en' as Lang,
+          k: 16,
+          ctxBudget: 4000,
+          recall: 20,
+          model: 'gpt-4o-mini',
+        },
       });
 
       const mockArtworkContext: ArtworkContext = {
@@ -722,13 +695,10 @@ describe('RAG Answer Base Handler', () => {
         personIds: [456, 789],
       };
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({ q: 'What is this?', lang: 'fr' }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({ q: 'What is this?', lang: 'fr' }),
+      });
 
       await handleRAGRequest(mockRequest, mockArtworkContext);
 

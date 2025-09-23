@@ -10,10 +10,7 @@
 
 import { AIMessage, BaseMessage, HumanMessage } from '@langchain/core/messages';
 import { StringOutputParser } from '@langchain/core/output_parsers';
-import {
-  ChatPromptTemplate,
-  MessagesPlaceholder,
-} from '@langchain/core/prompts';
+import { ChatPromptTemplate, MessagesPlaceholder } from '@langchain/core/prompts';
 import { ChatOpenAI } from '@langchain/openai';
 
 /**
@@ -55,9 +52,7 @@ Only respond with the transformed query, nothing else.`,
 /**
  * LangChain transformation chain that processes queries through the prompt and model.
  */
-export const queryTransformChain = queryTransformPrompt
-  .pipe(model)
-  .pipe(new StringOutputParser());
+export const queryTransformChain = queryTransformPrompt.pipe(model).pipe(new StringOutputParser());
 
 /**
  * Transforms a user query into an optimized search query for RAG retrieval.

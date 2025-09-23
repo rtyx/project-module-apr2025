@@ -50,8 +50,7 @@ export async function classifyQuery(
   history?: Array<{ role: string; content: string }>,
   contextType: 'artwork' | 'person' = 'artwork'
 ): Promise<QueryCategory> {
-  const specificCategory =
-    contextType === 'artwork' ? 'artwork_specific' : 'person_specific';
+  const specificCategory = contextType === 'artwork' ? 'artwork_specific' : 'person_specific';
 
   // Check cache first
   const cacheKey = `${query.trim().toLowerCase()}_${contextType}`;
@@ -275,11 +274,7 @@ export async function fetchPinnedPerson(
 /**
  * Pin artwork docs related to this person with a small priority nudge.
  */
-export async function fetchPinnedArtworks(
-  personId: number,
-  lang: string,
-  size = 3
-) {
+export async function fetchPinnedArtworks(personId: number, lang: string, size = 3) {
   const es = esClient();
   const { hits } = await es.search({
     index: ES_INDEX,
@@ -288,10 +283,7 @@ export async function fetchPinnedArtworks(
     query: {
       bool: {
         must: [{ term: { lang } }, { term: { type: 'artwork' } }],
-        should: [
-          { term: { personIds: personId } },
-          { rank_feature: { field: 'priority' } },
-        ],
+        should: [{ term: { personIds: personId } }, { rank_feature: { field: 'priority' } }],
         minimum_should_match: 1,
       },
     },

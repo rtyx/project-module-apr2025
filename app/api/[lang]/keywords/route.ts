@@ -49,18 +49,12 @@ export async function GET() {
     const response = NextResponse.json({ data: sortedKeywords });
 
     // Add caching headers since keywords rarely change
-    response.headers.set(
-      'Cache-Control',
-      'public, max-age=3600, s-maxage=7200'
-    ); // 60 min browser, 2 hours CDN
+    response.headers.set('Cache-Control', 'public, max-age=3600, s-maxage=7200'); // 60 min browser, 2 hours CDN
     response.headers.set('ETag', `keywords-${Date.now()}`);
 
     return response;
   } catch (error) {
     apiLogger.error({ error }, 'Error fetching keywords from MongoDB');
-    return NextResponse.json(
-      { error: 'Failed to fetch keywords' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Failed to fetch keywords' }, { status: 500 });
   }
 }

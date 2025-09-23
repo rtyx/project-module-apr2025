@@ -1,7 +1,8 @@
 import { POST } from '@/app/api/[lang]/rag/answer/route';
-import { NextRequest } from 'next/server';
-import { answerRag } from '@/rag';
 import { cache } from '@/app/lib/cache';
+import { answerRag } from '@/rag';
+import { Lang } from '@/rag/types';
+import { NextRequest } from 'next/server';
 
 jest.mock('@/rag', () => ({
   answerRag: jest.fn(),
@@ -33,15 +34,15 @@ describe('RAG Answer API Route', () => {
           {
             n: 1,
             id: 'test-id',
-            type: 'artwork',
+            type: 'artwork' as const,
             sourceId: 123,
-            lang: 'en',
+            lang: 'en' as Lang,
             title: 'Test Artwork',
             score: 0.95,
           },
         ],
         used: {
-          lang: 'en',
+          lang: 'en' as Lang,
           k: 16,
           ctxBudget: 4000,
           recall: 20,
@@ -51,19 +52,16 @@ describe('RAG Answer API Route', () => {
 
       mockAnswerRag.mockResolvedValue(mockResponse);
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'Tell me about this artwork',
-            lang: 'en',
-            k: 16,
-            maxContextTokens: 4000,
-            filters: { type: 'artwork' },
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'Tell me about this artwork',
+          lang: 'en' as Lang,
+          k: 16,
+          maxContextTokens: 4000,
+          filters: { type: 'artwork' },
+        }),
+      });
 
       const response = await POST(mockRequest);
       const data = await response.json();
@@ -80,15 +78,12 @@ describe('RAG Answer API Route', () => {
     });
 
     it('should return error for empty query', async () => {
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: '',
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: '',
+        }),
+      });
 
       const response = await POST(mockRequest);
       const data = await response.json();
@@ -99,15 +94,12 @@ describe('RAG Answer API Route', () => {
     });
 
     it('should return error for whitespace-only query', async () => {
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: '   ',
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: '   ',
+        }),
+      });
 
       const response = await POST(mockRequest);
       const data = await response.json();
@@ -118,15 +110,12 @@ describe('RAG Answer API Route', () => {
     });
 
     it('should handle missing query parameter', async () => {
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            lang: 'en',
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          lang: 'en' as Lang,
+        }),
+      });
 
       const response = await POST(mockRequest);
       const data = await response.json();
@@ -141,7 +130,7 @@ describe('RAG Answer API Route', () => {
         answer: 'Test answer',
         citations: [],
         used: {
-          lang: 'en',
+          lang: 'en' as Lang,
           k: 16,
           ctxBudget: 4000,
           recall: 20,
@@ -151,15 +140,12 @@ describe('RAG Answer API Route', () => {
 
       mockAnswerRag.mockResolvedValue(mockResponse);
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'What is this artwork?',
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'What is this artwork?',
+        }),
+      });
 
       const response = await POST(mockRequest);
       const data = await response.json();
@@ -179,7 +165,7 @@ describe('RAG Answer API Route', () => {
         answer: 'Das ist eine Testantwort.',
         citations: [],
         used: {
-          lang: 'de',
+          lang: 'de' as Lang,
           k: 16,
           ctxBudget: 4000,
           recall: 20,
@@ -189,16 +175,13 @@ describe('RAG Answer API Route', () => {
 
       mockAnswerRag.mockResolvedValue(mockResponse);
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/de/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'Was ist das für ein Kunstwerk?',
-            lang: 'de',
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/de/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'Was ist das für ein Kunstwerk?',
+          lang: 'de',
+        }),
+      });
 
       const response = await POST(mockRequest);
 
@@ -217,7 +200,7 @@ describe('RAG Answer API Route', () => {
         answer: 'Test answer',
         citations: [],
         used: {
-          lang: 'en',
+          lang: 'en' as Lang,
           k: 16,
           ctxBudget: 4000,
           recall: 20,
@@ -227,16 +210,13 @@ describe('RAG Answer API Route', () => {
 
       mockAnswerRag.mockResolvedValue(mockResponse);
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/fr/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'What is this artwork?',
-            lang: 'fr',
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/fr/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'What is this artwork?',
+          lang: 'fr',
+        }),
+      });
 
       await POST(mockRequest);
 
@@ -252,7 +232,7 @@ describe('RAG Answer API Route', () => {
         answer: 'Test answer',
         citations: [],
         used: {
-          lang: 'en',
+          lang: 'en' as Lang,
           k: 20,
           ctxBudget: 5000,
           recall: 20,
@@ -262,17 +242,14 @@ describe('RAG Answer API Route', () => {
 
       mockAnswerRag.mockResolvedValue(mockResponse);
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'Tell me about this artwork',
-            k: 20,
-            maxContextTokens: 5000,
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'Tell me about this artwork',
+          k: 20,
+          maxContextTokens: 5000,
+        }),
+      });
 
       await POST(mockRequest);
 
@@ -290,7 +267,7 @@ describe('RAG Answer API Route', () => {
         answer: 'Test answer',
         citations: [],
         used: {
-          lang: 'en',
+          lang: 'en' as Lang,
           k: 16,
           ctxBudget: 4000,
           recall: 20,
@@ -300,17 +277,14 @@ describe('RAG Answer API Route', () => {
 
       mockAnswerRag.mockResolvedValue(mockResponse);
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'Tell me about this artwork',
-            k: 'invalid',
-            maxContextTokens: 'also-invalid',
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'Tell me about this artwork',
+          k: 'invalid',
+          maxContextTokens: 'also-invalid',
+        }),
+      });
 
       await POST(mockRequest);
 
@@ -328,7 +302,7 @@ describe('RAG Answer API Route', () => {
         answer: 'Test answer',
         citations: [],
         used: {
-          lang: 'en',
+          lang: 'en' as Lang,
           k: 16,
           ctxBudget: 4000,
           recall: 20,
@@ -338,20 +312,17 @@ describe('RAG Answer API Route', () => {
 
       mockAnswerRag.mockResolvedValue(mockResponse);
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'Tell me about this artwork',
-            filters: {
-              type: 'artwork',
-              onView: true,
-              category: 'painting',
-            },
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'Tell me about this artwork',
+          filters: {
+            type: 'artwork' as const,
+            onView: true,
+            category: 'painting',
+          },
+        }),
+      });
 
       await POST(mockRequest);
 
@@ -374,7 +345,7 @@ describe('RAG Answer API Route', () => {
         answer: 'Test answer about specific artwork',
         citations: [],
         used: {
-          lang: 'en',
+          lang: 'en' as Lang,
           k: 16,
           ctxBudget: 4000,
           recall: 20,
@@ -384,18 +355,15 @@ describe('RAG Answer API Route', () => {
 
       mockAnswerRag.mockResolvedValue(mockResponse);
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'Tell me about this artwork',
-            scope: {
-              artworkId: '12345',
-            },
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'Tell me about this artwork',
+          scope: {
+            artworkId: '12345',
+          },
+        }),
+      });
 
       const response = await POST(mockRequest);
 
@@ -413,13 +381,10 @@ describe('RAG Answer API Route', () => {
     });
 
     it('should handle malformed JSON request', async () => {
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: 'invalid json',
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: 'invalid json',
+      });
 
       const response = await POST(mockRequest);
       const data = await response.json();
@@ -432,15 +397,12 @@ describe('RAG Answer API Route', () => {
     it('should handle answerRag errors', async () => {
       mockAnswerRag.mockRejectedValue(new Error('RAG service unavailable'));
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'Tell me about this artwork',
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'Tell me about this artwork',
+        }),
+      });
 
       const response = await POST(mockRequest);
       const data = await response.json();
@@ -452,15 +414,12 @@ describe('RAG Answer API Route', () => {
     it('should handle answerRag errors without message', async () => {
       mockAnswerRag.mockRejectedValue({});
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'Tell me about this artwork',
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'Tell me about this artwork',
+        }),
+      });
 
       const response = await POST(mockRequest);
       const data = await response.json();
@@ -474,7 +433,7 @@ describe('RAG Answer API Route', () => {
         answer: 'Test answer',
         citations: [],
         used: {
-          lang: 'en',
+          lang: 'en' as Lang,
           k: 16,
           ctxBudget: 4000,
           recall: 20,
@@ -484,20 +443,17 @@ describe('RAG Answer API Route', () => {
 
       mockAnswerRag.mockResolvedValue(mockResponse);
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'Tell me about this artwork',
-            filters: {
-              type: 'artwork',
-              sourceId: 123,
-              lang: 'de', // This should be overridden
-            },
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'Tell me about this artwork',
+          filters: {
+            type: 'artwork' as const,
+            sourceId: 123,
+            lang: 'de', // This should be overridden
+          },
+        }),
+      });
 
       const response = await POST(mockRequest);
 
@@ -519,7 +475,7 @@ describe('RAG Answer API Route', () => {
         answer: 'Test answer',
         citations: [],
         used: {
-          lang: 'en',
+          lang: 'en' as Lang,
           k: 16,
           ctxBudget: 4000,
           recall: 20,
@@ -529,16 +485,13 @@ describe('RAG Answer API Route', () => {
 
       mockAnswerRag.mockResolvedValue(mockResponse);
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'Tell me about this artwork',
-            filters: {},
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'Tell me about this artwork',
+          filters: {},
+        }),
+      });
 
       const response = await POST(mockRequest);
 
@@ -556,7 +509,7 @@ describe('RAG Answer API Route', () => {
         answer: 'Test answer',
         citations: [],
         used: {
-          lang: 'en',
+          lang: 'en' as Lang,
           k: 16,
           ctxBudget: 4000,
           recall: 20,
@@ -566,16 +519,13 @@ describe('RAG Answer API Route', () => {
 
       mockAnswerRag.mockResolvedValue(mockResponse);
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'Tell me about this artwork',
-            filters: null,
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'Tell me about this artwork',
+          filters: null,
+        }),
+      });
 
       const response = await POST(mockRequest);
 
@@ -595,7 +545,7 @@ describe('RAG Answer API Route', () => {
         answer: 'Antwort auf Deutsch',
         citations: [],
         used: {
-          lang: 'de',
+          lang: 'de' as Lang,
           k: 16,
           ctxBudget: 4000,
           recall: 20,
@@ -605,16 +555,13 @@ describe('RAG Answer API Route', () => {
 
       mockAnswerRag.mockResolvedValue(mockResponse);
 
-      const mockRequest = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'Was ist das für ein Kunstwerk?',
-            lang: 'de',
-          }),
-        }
-      );
+      const mockRequest = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'Was ist das für ein Kunstwerk?',
+          lang: 'de',
+        }),
+      });
 
       const response = await POST(mockRequest);
 
@@ -630,7 +577,7 @@ describe('RAG Answer API Route', () => {
         answer: 'Test answer',
         citations: [],
         used: {
-          lang: 'en',
+          lang: 'en' as Lang,
           k: 16,
           ctxBudget: 4000,
           recall: 20,
@@ -641,16 +588,13 @@ describe('RAG Answer API Route', () => {
       mockAnswerRag.mockResolvedValue(mockResponse);
 
       // Test with undefined language
-      const mockRequest1 = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'Tell me about this artwork',
-            lang: undefined,
-          }),
-        }
-      );
+      const mockRequest1 = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'Tell me about this artwork',
+          lang: undefined,
+        }),
+      });
 
       const response1 = await POST(mockRequest1);
 
@@ -663,16 +607,13 @@ describe('RAG Answer API Route', () => {
       mockAnswerRag.mockClear();
 
       // Test with null language
-      const mockRequest2 = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            q: 'Tell me about this artwork',
-            lang: null,
-          }),
-        }
-      );
+      const mockRequest2 = new NextRequest('http://localhost:3000/api/en/rag/answer', {
+        method: 'POST',
+        body: JSON.stringify({
+          q: 'Tell me about this artwork',
+          lang: null,
+        }),
+      });
 
       const response2 = await POST(mockRequest2);
 

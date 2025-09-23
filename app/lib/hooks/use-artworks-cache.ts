@@ -14,10 +14,7 @@ export interface ArtworksSearchParams {
   keywords?: string[];
 }
 
-export function useArtworksSearch(
-  params: ArtworksSearchParams,
-  locale: string = 'de'
-) {
+export function useArtworksSearch(params: ArtworksSearchParams, locale: string = 'de') {
   // Create a more stable query key by normalizing parameters
   const normalizedParams = {
     ...params,
@@ -39,8 +36,7 @@ export function useArtworksSearch(
       Object.entries(normalizedParams).forEach(([key, value]) => {
         if (value !== undefined && value !== null && value !== '') {
           // Map fromYear and toYear to from and to for the API
-          const apiKey =
-            key === 'fromYear' ? 'from' : key === 'toYear' ? 'to' : key;
+          const apiKey = key === 'fromYear' ? 'from' : key === 'toYear' ? 'to' : key;
 
           if (Array.isArray(value)) {
             if (value.length > 0) {
@@ -53,10 +49,7 @@ export function useArtworksSearch(
       });
 
       const response = await fetch(
-        buildApiUrl(
-          `artworks?${searchParams.toString()}`,
-          getSafeLocale(locale)
-        )
+        buildApiUrl(`artworks?${searchParams.toString()}`, getSafeLocale(locale))
       );
       if (!response.ok) {
         throw new Error('Failed to fetch artworks');

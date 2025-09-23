@@ -8,11 +8,7 @@ import '@mantine/dates/styles.css';
 import { Providers } from './providers';
 export { metadata } from './layout-metadata';
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="de" className={kunsthausDin.className} suppressHydrationWarning>
       <head>

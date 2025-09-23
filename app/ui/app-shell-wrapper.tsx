@@ -1,10 +1,6 @@
 'use client';
 
-import {
-  SIDEBAR_GAP,
-  SIDEBAR_WIDTH,
-  SIDEBAR_WIDTH_COLLAPSED,
-} from '@/app/const';
+import { SIDEBAR_GAP, SIDEBAR_WIDTH, SIDEBAR_WIDTH_COLLAPSED } from '@/app/const';
 import { AppShell, useMantineColorScheme } from '@mantine/core';
 import React, { useEffect, useState } from 'react';
 import { IIIFViewerProvider } from './artworks/iiif-viewer-provider';
@@ -24,9 +20,7 @@ export function AppShellWrapper({ children }: { children: React.ReactNode }) {
   const isLight = mounted ? colorScheme === 'light' : true;
 
   // Calculate current sidebar width based on collapsed state
-  const currentSidebarWidth = sidebarCollapsed
-    ? SIDEBAR_WIDTH_COLLAPSED
-    : SIDEBAR_WIDTH;
+  const currentSidebarWidth = sidebarCollapsed ? SIDEBAR_WIDTH_COLLAPSED : SIDEBAR_WIDTH;
 
   return (
     <IIIFViewerProvider>
@@ -48,9 +42,7 @@ export function AppShellWrapper({ children }: { children: React.ReactNode }) {
       >
         <AppShell.Navbar
           style={{
-            background: isLight
-              ? 'rgba(255, 255, 255, 0.6)'
-              : 'rgba(26, 27, 30, 0.6)',
+            background: isLight ? 'rgba(255, 255, 255, 0.6)' : 'rgba(26, 27, 30, 0.6)',
             backdropFilter: 'blur(8px) saturate(120%)',
             WebkitBackdropFilter: 'blur(8px) saturate(120%)',
             border: 'none',
@@ -59,9 +51,7 @@ export function AppShellWrapper({ children }: { children: React.ReactNode }) {
           <Sidebar onCollapsedChange={setSidebarCollapsed} />
         </AppShell.Navbar>
 
-        <AppShell.Main style={{ background: 'transparent' }}>
-          {children}
-        </AppShell.Main>
+        <AppShell.Main style={{ background: 'transparent' }}>{children}</AppShell.Main>
       </AppShell>
     </IIIFViewerProvider>
   );

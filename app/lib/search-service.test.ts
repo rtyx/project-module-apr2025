@@ -1,7 +1,8 @@
-import { searchArtworks } from '@/app/lib/search-service';
-import { solrClient } from '@/app/lib/solr';
-import { performSemanticSearch } from '@/app/lib/semantic-search';
 import { getSearchStrategy } from '@/app/lib/query-utils';
+import { searchArtworks } from '@/app/lib/search-service';
+import { performSemanticSearch } from '@/app/lib/semantic-search';
+import { solrClient } from '@/app/lib/solr';
+import { createMockSolrArtwork } from '@/app/lib/utils/mock-helpers';
 
 // Mock dependencies
 jest.mock('@/app/lib/solr', () => ({
@@ -26,24 +27,34 @@ jest.mock('@/app/lib/query-utils', () => ({
 
 describe('search-service', () => {
   const mockSolrClient = solrClient as jest.Mocked<typeof solrClient>;
-  const mockPerformSemanticSearch =
-    performSemanticSearch as jest.MockedFunction<typeof performSemanticSearch>;
-  const mockGetSearchStrategy = getSearchStrategy as jest.MockedFunction<
-    typeof getSearchStrategy
+  const mockPerformSemanticSearch = performSemanticSearch as jest.MockedFunction<
+    typeof performSemanticSearch
   >;
+  const mockGetSearchStrategy = getSearchStrategy as jest.MockedFunction<typeof getSearchStrategy>;
 
-  const mockSolrArtwork = {
+  const mockSolrArtwork = createMockSolrArtwork({
     oid: '12345',
     title: 'Test Artwork',
     dateSort: 1900,
     imageUrl: 'test.jpg',
     persons: [123],
-  };
+  });
 
   const mockSolrResponse = {
     artworks: [mockSolrArtwork],
     total: 1,
-    facets: { categories: [] },
+    start: 0,
+    pageSize: 20,
+    facets: {
+      artisticMovements: [],
+      categories: [],
+      provenanceCategories: [],
+      keywords: [],
+      locations: [],
+      systematics: [],
+      birthYears: [],
+      deathYears: [],
+    },
   };
 
   beforeEach(() => {
@@ -66,16 +77,11 @@ describe('search-service', () => {
         lang: 'en',
       });
 
-      expect(mockGetSearchStrategy).toHaveBeenCalledWith(
-        'impressionist paintings'
-      );
-      expect(mockPerformSemanticSearch).toHaveBeenCalledWith(
-        'impressionist paintings',
-        {
-          lang: 'en',
-          maxResults: 50,
-        }
-      );
+      expect(mockGetSearchStrategy).toHaveBeenCalledWith('impressionist paintings');
+      expect(mockPerformSemanticSearch).toHaveBeenCalledWith('impressionist paintings', {
+        lang: 'en',
+        maxResults: 50,
+      });
       expect(mockSolrClient.findArtworksByIds).toHaveBeenCalledWith([12345]);
       expect(result.artworks).toHaveLength(1);
       expect(result.total).toBe(1);

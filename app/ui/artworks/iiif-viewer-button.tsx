@@ -8,14 +8,7 @@ import { useIIIFViewer } from '@/app/hooks/use-iiif-viewer';
 interface IIIFViewerButtonProps {
   artworkId: string;
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-  variant?:
-    | 'default'
-    | 'filled'
-    | 'light'
-    | 'outline'
-    | 'subtle'
-    | 'transparent'
-    | 'white';
+  variant?: 'default' | 'filled' | 'light' | 'outline' | 'subtle' | 'transparent' | 'white';
   className?: string;
   showTooltip?: boolean;
   tooltipLabel?: string;
@@ -38,23 +31,10 @@ export function IIIFViewerButton({
   };
 
   const button = (
-    <ActionIcon
-      onClick={handleClick}
-      variant={variant}
-      size={size}
-      className={className}
-    >
+    <ActionIcon onClick={handleClick} variant={variant} size={size} className={className}>
       <IconZoom
         size={
-          size === 'xs'
-            ? 14
-            : size === 'sm'
-              ? 16
-              : size === 'md'
-                ? 18
-                : size === 'lg'
-                  ? 20
-                  : 22
+          size === 'xs' ? 14 : size === 'sm' ? 16 : size === 'md' ? 18 : size === 'lg' ? 20 : 22
         }
       />
     </ActionIcon>

@@ -25,13 +25,9 @@ export function ArtworkContentDescriptions({
       ...(item.artisticCurrencVoc ? [item.artisticCurrencVoc] : []),
     ])
     .filter(
-      (item): item is Vocab =>
-        item !== null && item !== undefined && item.label !== undefined
+      (item): item is Vocab => item !== null && item !== undefined && item.label !== undefined
     )
-    .filter(
-      (item, index, self) =>
-        index === self.findIndex(t => t.label === item.label)
-    );
+    .filter((item, index, self) => index === self.findIndex(t => t.label === item.label));
 
   if (keywordItems.length === 0) {
     return null;
@@ -49,22 +45,10 @@ export function ArtworkContentDescriptions({
             href={`/${locale}/artworks?keywords=${encodeURIComponent(item.label)}`}
             style={{ textDecoration: 'none' }}
           >
-            <Chip
-              variant="light"
-              size="sm"
-              color="blue"
-              darkHidden
-              style={{ cursor: 'pointer' }}
-            >
+            <Chip variant="light" size="sm" color="blue" darkHidden style={{ cursor: 'pointer' }}>
               {item.label}
             </Chip>
-            <Chip
-              variant="light"
-              size="sm"
-              color="gray"
-              lightHidden
-              style={{ cursor: 'pointer' }}
-            >
+            <Chip variant="light" size="sm" color="gray" lightHidden style={{ cursor: 'pointer' }}>
               {item.label}
             </Chip>
           </Link>

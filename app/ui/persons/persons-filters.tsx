@@ -9,18 +9,12 @@ interface PersonsFiltersProps {
   isExploratoryMode: boolean;
 }
 
-export function PersonsFilters({
-  search,
-  onSearchChange,
-  isExploratoryMode,
-}: PersonsFiltersProps) {
+export function PersonsFilters({ search, onSearchChange, isExploratoryMode }: PersonsFiltersProps) {
   return (
     <Box>
       <Group justify="space-between" mb="md">
         <Text size="lg" fw={500}>
-          {isExploratoryMode
-            ? 'Alle Künstler erkunden'
-            : 'Künstler durchsuchen'}
+          {isExploratoryMode ? 'Alle Künstler erkunden' : 'Künstler durchsuchen'}
         </Text>
         {search && (
           <Button

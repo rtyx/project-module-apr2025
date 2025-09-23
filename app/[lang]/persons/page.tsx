@@ -9,10 +9,7 @@ import { ViewSelector } from '@/app/ui/artworks/view-selector';
 import { PersonsFiltersModal } from '@/app/ui/persons/persons-filters-modal';
 import { PersonsInfiniteList } from '@/app/ui/persons/persons-infinite-list';
 import { usePersonsInfiniteSearch } from '@/app/ui/persons/use-persons-infinite-search';
-import {
-  PersonsMasonrySkeleton,
-  PersonsTableSkeleton,
-} from '@/app/ui/skeletons';
+import { PersonsMasonrySkeleton, PersonsTableSkeleton } from '@/app/ui/skeletons';
 import { Box, Button, Center, Group, Space, Stack, Title } from '@mantine/core';
 
 export default function Page() {
@@ -64,10 +61,7 @@ export default function Page() {
             </Box>
             <Group>
               <PersonsFiltersModal sort={sort} onSortChange={setSort} />
-              <ViewSelector
-                value={viewType}
-                onChange={value => setViewType(value)}
-              />
+              <ViewSelector value={viewType} onChange={value => setViewType(value)} />
             </Group>
           </Group>
         </Box>

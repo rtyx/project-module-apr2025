@@ -8,12 +8,11 @@ interface KeywordFilterProps {
   onChange: (value: string[]) => void;
 }
 
-export function KeywordFilter({ value, onChange }: KeywordFilterProps) {
+export function KeywordFilter({ value, onChange }: Readonly<KeywordFilterProps>) {
   const { locale } = useTranslations();
   const { data: keywords, isLoading: _isLoading } = useKeywords(locale);
 
-  const options =
-    keywords?.data?.map((keyword: any) => keyword?.name).filter(Boolean) || [];
+  const options = keywords?.data?.map((keyword: any) => keyword?.name).filter(Boolean) || [];
 
   return (
     <MultiSelect

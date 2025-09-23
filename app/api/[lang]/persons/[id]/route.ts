@@ -12,10 +12,7 @@ export async function GET(
   try {
     // Validate the ID parameter
     if (!id) {
-      return NextResponse.json(
-        { error: 'Person ID is required' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Person ID is required' }, { status: 400 });
     }
 
     // Use the person repository to fetch and transform person data
@@ -41,10 +38,7 @@ export async function GET(
       data: result.person,
     });
   } catch (error) {
-    apiLogger.error(
-      { error, personId: id },
-      'Error fetching person from MongoDB'
-    );
+    apiLogger.error({ error, personId: id }, 'Error fetching person from MongoDB');
 
     // Handle specific error cases
     if (error instanceof Error) {

@@ -20,13 +20,7 @@ export function PersonsGrid({ persons }: PersonsGridProps) {
           href={`/${locale}/persons/${person.id}`}
           style={{ textDecoration: 'none', display: 'block' }}
         >
-          <Card
-            shadow="sm"
-            padding="lg"
-            radius="md"
-            withBorder
-            style={{ cursor: 'pointer' }}
-          >
+          <Card shadow="sm" padding="lg" radius="md" withBorder style={{ cursor: 'pointer' }}>
             <Stack gap="xs">
               <Text size="lg" fw={600} lineClamp={2}>
                 {person.name}
@@ -40,8 +34,7 @@ export function PersonsGrid({ persons }: PersonsGridProps) {
 
               {person.artworksRef?.totalSizeLnu > 0 && (
                 <Text size="sm" c="dimmed">
-                  {person.artworksRef.totalSizeLnu}{' '}
-                  {t('persons.table.works', 'Werke')}
+                  {person.artworksRef.totalSizeLnu} {t('persons.table.works', 'Werke')}
                 </Text>
               )}
             </Stack>

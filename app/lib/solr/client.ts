@@ -89,10 +89,7 @@ export class SolrClient {
     if (params.filters) {
       Object.entries(params.filters).forEach(([key, value]) => {
         if (value && Array.isArray(value) && value.length > 0) {
-          searchParams.append(
-            'fq',
-            `${key}:(${value.map(v => `"${v}"`).join(' OR ')})`
-          );
+          searchParams.append('fq', `${key}:(${value.map(v => `"${v}"`).join(' OR ')})`);
         }
       });
     }
@@ -119,17 +116,13 @@ export class SolrClient {
 
     // Add category filter - map to category_en_s field
     if (params.categories && params.categories.length > 0) {
-      const categoryFilter = params.categories
-        .map((cat: string) => `"${cat}"`)
-        .join(' OR ');
+      const categoryFilter = params.categories.map((cat: string) => `"${cat}"`).join(' OR ');
       searchParams.append('fq', `category_en_s:(${categoryFilter})`);
     }
 
     // Add keyword filter - map to key_word_de_ss field
     if (params.keywords && params.keywords.length > 0) {
-      const keywordFilter = params.keywords
-        .map((keyword: string) => `"${keyword}"`)
-        .join(' OR ');
+      const keywordFilter = params.keywords.map((keyword: string) => `"${keyword}"`).join(' OR ');
       searchParams.append('fq', `key_word_de_ss:(${keywordFilter})`);
     }
 
@@ -146,10 +139,7 @@ export class SolrClient {
       const provenanceFilter = params.provenanceStatuses
         .map((status: string) => `"${status}"`)
         .join(' OR ');
-      searchParams.append(
-        'fq',
-        `category_provenance_de_s:(${provenanceFilter})`
-      );
+      searchParams.append('fq', `category_provenance_de_s:(${provenanceFilter})`);
     }
 
     // Add image filter
@@ -163,9 +153,7 @@ export class SolrClient {
       const response = await fetch(url);
 
       if (!response.ok) {
-        throw new Error(
-          `Solr search failed: ${response.status} ${response.statusText}`
-        );
+        throw new Error(`Solr search failed: ${response.status} ${response.statusText}`);
       }
 
       const data = await response.json();
@@ -188,9 +176,7 @@ export class SolrClient {
    * @param params - Search parameters (query, pagination, etc.)
    * @returns Promise<SolrPersonSearchResponse> - Search results with person data and facets
    */
-  async searchPersons(
-    params: SolrSearchParams
-  ): Promise<SolrPersonSearchResponse> {
+  async searchPersons(params: SolrSearchParams): Promise<SolrPersonSearchResponse> {
     const searchParams = new URLSearchParams();
 
     // Base search parameters for persons
@@ -223,9 +209,7 @@ export class SolrClient {
       const response = await fetch(url);
 
       if (!response.ok) {
-        throw new Error(
-          `Solr person search failed: ${response.status} ${response.statusText}`
-        );
+        throw new Error(`Solr person search failed: ${response.status} ${response.statusText}`);
       }
 
       const data = await response.json();
@@ -288,9 +272,7 @@ export class SolrClient {
       const response = await fetch(url);
 
       if (!response.ok) {
-        throw new Error(
-          `Solr find by IDs failed: ${response.status} ${response.statusText}`
-        );
+        throw new Error(`Solr find by IDs failed: ${response.status} ${response.statusText}`);
       }
 
       const data = await response.json();
@@ -353,12 +335,8 @@ export class SolrClient {
       source: doc.source_ss || [],
       onView: doc.on_view_s_en_s,
       recentAcquisition: doc.recent_acquisition_s === 'true',
-      thumbnailUrl: doc.thumb_s
-        ? `https://collection.kunsthaus.ch/${doc.thumb_s}`
-        : null,
-      imageUrl: doc.img_s
-        ? `https://collection.kunsthaus.ch/${doc.img_s}`
-        : null,
+      thumbnailUrl: doc.thumb_s ? `https://collection.kunsthaus.ch/${doc.thumb_s}` : null,
+      imageUrl: doc.img_s ? `https://collection.kunsthaus.ch/${doc.img_s}` : null,
       extraLargeImageUrl: doc.img_s?.includes('extra-large')
         ? `https://collection.kunsthaus.ch/${doc.img_s}`
         : null,
@@ -380,9 +358,7 @@ export class SolrClient {
       facets: {
         artisticMovements: this.parseFacetArray(facets.art_currenc_de_ss),
         categories: this.parseFacetArray(facets.category_en_s),
-        provenanceCategories: this.parseFacetArray(
-          facets.category_provenance_de_s
-        ),
+        provenanceCategories: this.parseFacetArray(facets.category_provenance_de_s),
         keywords: this.parseFacetArray(facets.key_word_de_ss),
         locations: this.parseFacetArray(facets.location_de_ss),
         systematics: this.parseFacetArray(facets.systematics_de_s),
@@ -436,9 +412,7 @@ export class SolrClient {
    * @returns Array of facet objects with value and count properties
    * @private
    */
-  private parseFacetArray(
-    facetArray: any[]
-  ): Array<{ value: string; count: number }> {
+  private parseFacetArray(facetArray: any[]): Array<{ value: string; count: number }> {
     if (!Array.isArray(facetArray)) return [];
 
     const result = [];

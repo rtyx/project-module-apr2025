@@ -7,9 +7,7 @@ import { ReactQueryDevtoolsProvider } from './components/react-query-devtools';
 import { queryClient } from './lib/query-client';
 import { theme } from './theme';
 
-export function Providers({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export function Providers({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <MantineProvider theme={theme} defaultColorScheme="light">
       <QueryClientProvider client={queryClient}>

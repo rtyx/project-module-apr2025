@@ -54,9 +54,6 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     apiLogger.error({ error }, 'Error fetching persons from Solr');
-    return NextResponse.json(
-      { error: 'Failed to fetch persons' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Failed to fetch persons' }, { status: 500 });
   }
 }

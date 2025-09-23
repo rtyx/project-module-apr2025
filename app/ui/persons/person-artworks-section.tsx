@@ -14,9 +14,7 @@ export function PersonArtworksSection({ objects }: PersonArtworksSectionProps) {
     return (
       <Stack gap="lg">
         <Title order={2}>Verwandte Objekte (0)</Title>
-        <Text c="dimmed">
-          No artworks found for this person in the collection.
-        </Text>
+        <Text c="dimmed">No artworks found for this person in the collection.</Text>
       </Stack>
     );
   }

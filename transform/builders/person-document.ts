@@ -86,16 +86,13 @@ async function createTextChunks(
  * @param text - Biographical text for the overview
  * @returns Overview chunk or null if creation fails
  */
-async function createPersonOverviewChunk(
-  text: string
-): Promise<InternalChunkDoc | null> {
+async function createPersonOverviewChunk(text: string): Promise<InternalChunkDoc | null> {
   if (!text || text.trim().length < 50) {
     return null;
   }
 
   // For overview, take first portion or summarize
-  const overviewText =
-    text.length > 600 ? text.slice(0, 580).trim() + '...' : text.trim();
+  const overviewText = text.length > 600 ? text.slice(0, 580).trim() + '...' : text.trim();
 
   return {
     section: 'overview',
@@ -164,17 +161,11 @@ async function createPersonWorksChunk(
  * // ]
  * ```
  */
-export async function buildPersonDocument(
-  person: Person,
-  lang: Lang
-): Promise<InternalChunkDoc[]> {
+export async function buildPersonDocument(person: Person, lang: Lang): Promise<InternalChunkDoc[]> {
   try {
     // Basic validation
     if (!person || !person.id) {
-      personLogger.warn(
-        { personId: person?.id },
-        'Validation failed: Invalid person object'
-      );
+      personLogger.warn({ personId: person?.id }, 'Validation failed: Invalid person object');
       return [];
     }
 
@@ -224,10 +215,7 @@ export async function buildPersonDocument(
     // Apply boost factors to all chunks
     chunks.forEach(chunk => {
       if (chunk.section && chunk.section in SECTION_BOOST_CONFIG) {
-        chunk.boost =
-          SECTION_BOOST_CONFIG[
-            chunk.section as keyof typeof SECTION_BOOST_CONFIG
-          ];
+        chunk.boost = SECTION_BOOST_CONFIG[chunk.section as keyof typeof SECTION_BOOST_CONFIG];
       }
     });
 

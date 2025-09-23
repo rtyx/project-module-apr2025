@@ -48,10 +48,7 @@ export async function GET(
     const zetcomHost = process.env.ZETCOM_HOST;
 
     if (!zetcomUsername || !zetcomPassword || !zetcomHost) {
-      return NextResponse.json(
-        { error: 'Zetcom credentials not configured' },
-        { status: 500 }
-      );
+      return NextResponse.json({ error: 'Zetcom credentials not configured' }, { status: 500 });
     }
 
     // Construct the full Zetcom URL with path
@@ -93,13 +90,7 @@ export async function GET(
     });
   } catch (error) {
     // Log proxy errors for debugging
-    apiLogger.error(
-      { error, zetcomPath: pathParams?.join('/') },
-      'Error proxying Zetcom image'
-    );
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
+    apiLogger.error({ error, zetcomPath: pathParams?.join('/') }, 'Error proxying Zetcom image');
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

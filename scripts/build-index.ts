@@ -17,11 +17,7 @@
  *   - EMBED_DIMS: Embedding dimensions
  */
 import { scriptLogger } from '@/app/lib/logger';
-import {
-  buildArtworkDoc,
-  buildExternalPersonDoc,
-  buildPersonDoc,
-} from '@/scripts/build-docs';
+import { buildArtworkDoc, buildExternalPersonDoc, buildPersonDoc } from '@/scripts/build-docs';
 import { OpenAIEmbeddings } from '@/rag/embeddings';
 import { bulkUpsert, ensureIndex, refreshIndex } from '@/rag/stores/es';
 import type { Lang } from '@/rag/types';
@@ -33,9 +29,7 @@ import { fileURLToPath } from 'url';
 
 // Safe __dirname for ESM/TSX
 const __DIRNAME =
-  typeof __dirname !== 'undefined'
-    ? __dirname
-    : dirname(fileURLToPath(import.meta.url));
+  typeof __dirname !== 'undefined' ? __dirname : dirname(fileURLToPath(import.meta.url));
 
 const MONGO_URL = process.env.MONGODB_URI || 'mongodb://localhost:27017';
 const DB_NAME = process.env.MONGODB_DB_NAME || 'khz';
@@ -171,8 +165,7 @@ async function exponentialBackoff<T>(
 }
 
 function validateCheckpoint(checkpoint: Checkpoint): void {
-  const { phase, currentBatchIndex, artworksProcessed, personsProcessed } =
-    checkpoint;
+  const { phase, currentBatchIndex, artworksProcessed, personsProcessed } = checkpoint;
 
   // Determine phases correctly for multi-language runs
   const phases = generatePhases();
@@ -207,9 +200,7 @@ async function processBatch(
 ): Promise<{ processed: number; success: boolean }> {
   try {
     // Embed with retry logic
-    const vectors = await exponentialBackoff(() =>
-      embeddings.embed(batch.map(d => d.chunk))
-    );
+    const vectors = await exponentialBackoff(() => embeddings.embed(batch.map(d => d.chunk)));
 
     const withVec = batch.map((d, i) => ({ ...d, embedding: vectors[i] }));
 
@@ -246,9 +237,9 @@ async function getTestModeData(db: any): Promise<{
   testPersons.forEach((person: any) => {
     // Extract artwork IDs from PerObjectRef.Items
     if (person.PerObjectRef && person.PerObjectRef.Items) {
-      const ids = person.PerObjectRef.Items.map(
-        (item: any) => item.ReferencedId
-      ).filter((id: any) => id != null);
+      const ids = person.PerObjectRef.Items.map((item: any) => item.ReferencedId).filter(
+        (id: any) => id != null
+      );
       artworkIds.push(...ids);
       scriptLogger.info(
         `Found ${ids.length} artwork IDs for person ${person.Id}: ${ids.slice(0, 5).join(', ')}${ids.length > 5 ? '...' : ''}`
@@ -379,9 +370,7 @@ async function reindexSingleItem(
           const result = await processBatch(batch, embeddings);
           if (result.success) {
             totalProcessed += result.processed;
-            scriptLogger.info(
-              `✓ Processed batch of ${result.processed} chunks`
-            );
+            scriptLogger.info(`✓ Processed batch of ${result.processed} chunks`);
           } else {
             scriptLogger.error(`✗ Failed to process batch`);
           }
@@ -447,9 +436,7 @@ async function main() {
   let artworks: any[], persons: any[];
 
   if (testMode) {
-    scriptLogger.info(
-      '🧪 Test mode enabled: Loading Giacometti and Picasso subset...'
-    );
+    scriptLogger.info('🧪 Test mode enabled: Loading Giacometti and Picasso subset...');
     const testData = await getTestModeData(db);
     artworks = testData.artworks;
     persons = testData.persons;
@@ -482,13 +469,9 @@ async function main() {
 
   scriptLogger.info(`\n🎯 Processing phases: ${phases.join(' → ')}`);
   if (testMode) {
-    scriptLogger.info(
-      `🧪 TEST MODE: Processing only Giacometti and Picasso data`
-    );
+    scriptLogger.info(`🧪 TEST MODE: Processing only Giacometti and Picasso data`);
   }
-  scriptLogger.info(
-    `🌍 Multi-language mode: ${DEFAULT_LANGS.join(', ').toUpperCase()}`
-  );
+  scriptLogger.info(`🌍 Multi-language mode: ${DEFAULT_LANGS.join(', ').toUpperCase()}`);
 
   // Process each phase
   let phaseIndex = phases.indexOf(currentCheckpoint.phase);
@@ -508,27 +491,17 @@ async function main() {
 
     let docs: any[];
     if (type === 'artworks') {
-      const artworkDocs = await Promise.all(
-        artworks.map(a => buildArtworkDoc(a, lang as Lang))
-      );
+      const artworkDocs = await Promise.all(artworks.map(a => buildArtworkDoc(a, lang as Lang)));
       docs = artworkDocs.flat();
     } else if (type === 'persons') {
-      const personDocs = await Promise.all(
-        persons.map(p => buildPersonDoc(p, lang as Lang))
-      );
+      const personDocs = await Promise.all(persons.map(p => buildPersonDoc(p, lang as Lang)));
       docs = personDocs.flat();
     } else if (type === 'external') {
       // Process external content for persons only (for now)
-      scriptLogger.info(
-        `Processing external content for ${persons.length} persons...`
-      );
+      scriptLogger.info(`Processing external content for ${persons.length} persons...`);
       const externalDocs = await Promise.all(
         persons.map(person =>
-          buildDocsForPersonWithExternal(
-            person,
-            lang as Lang,
-            buildExternalPersonDoc
-          )
+          buildDocsForPersonWithExternal(person, lang as Lang, buildExternalPersonDoc)
         )
       );
       docs = externalDocs.flat();
@@ -538,22 +511,14 @@ async function main() {
     }
 
     const batches = chunk(docs, EMBED_BATCH);
-    scriptLogger.info(
-      `${docs.length} chunks → ${batches.length} batches @ ${EMBED_BATCH}/batch`
-    );
+    scriptLogger.info(`${docs.length} chunks → ${batches.length} batches @ ${EMBED_BATCH}/batch`);
 
     let completedPhase = true;
 
     // Process batches with resume support
-    for (
-      let bi = currentCheckpoint.currentBatchIndex;
-      bi < batches.length;
-      bi++
-    ) {
+    for (let bi = currentCheckpoint.currentBatchIndex; bi < batches.length; bi++) {
       const batch = batches[bi];
-      scriptLogger.info(
-        `Processing batch ${bi + 1}/${batches.length} (${batch.length} chunks)`
-      );
+      scriptLogger.info(`Processing batch ${bi + 1}/${batches.length} (${batch.length} chunks)`);
 
       const result = await processBatch(batch, embeddings);
 
@@ -574,9 +539,7 @@ async function main() {
           `✓ Batch ${bi + 1} completed (+${result.processed}) - Total: ${currentCheckpoint.totalProcessed}`
         );
       } else {
-        scriptLogger.warn(
-          `✗ Batch ${bi + 1} failed, will retry this batch on next run`
-        );
+        scriptLogger.warn(`✗ Batch ${bi + 1} failed, will retry this batch on next run`);
         completedPhase = false;
         // Don't update batch index, retry this batch next time
         break;
@@ -589,10 +552,7 @@ async function main() {
     }
 
     // Only move to next phase if we finished all batches
-    if (
-      completedPhase &&
-      currentCheckpoint.currentBatchIndex >= batches.length
-    ) {
+    if (completedPhase && currentCheckpoint.currentBatchIndex >= batches.length) {
       const next = getNextPhase(phase, phases);
       currentCheckpoint.phase = next ?? 'complete';
       currentCheckpoint.currentBatchIndex = 0; // Reset for next phase
@@ -620,9 +580,7 @@ async function main() {
 
   await client.close();
   scriptLogger.info(`\n🎉 RAG index build complete!`);
-  scriptLogger.info(
-    `Total chunks processed: ${currentCheckpoint.totalProcessed}`
-  );
+  scriptLogger.info(`Total chunks processed: ${currentCheckpoint.totalProcessed}`);
   scriptLogger.info(`Artworks: ${currentCheckpoint.artworksProcessed}`);
   scriptLogger.info(`Persons: ${currentCheckpoint.personsProcessed}`);
 }

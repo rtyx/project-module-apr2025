@@ -32,9 +32,7 @@ export function ArtworkCard({
   const { locale } = useTranslations();
 
   // Preserve all current search parameters in the backUrl
-  const currentUrl = searchParams.toString()
-    ? `${pathname}?${searchParams.toString()}`
-    : pathname;
+  const currentUrl = searchParams.toString() ? `${pathname}?${searchParams.toString()}` : pathname;
 
   return (
     <Box className={styles.cardContainer}>
@@ -44,10 +42,7 @@ export function ArtworkCard({
       >
         <Box className={styles.imageContainer}>
           <Image
-            src={
-              artwork.imageUrl ||
-              'https://placehold.co/600x400?text=Placeholder'
-            }
+            src={artwork.imageUrl || 'https://placehold.co/600x400?text=Placeholder'}
             fallbackSrc="https://placehold.co/600x400?text=Placeholder"
             alt={artwork.title || 'Kein Titel'}
             className={styles.image}

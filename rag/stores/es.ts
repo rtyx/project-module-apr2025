@@ -122,10 +122,7 @@ function logOperation(
 // Input validation
 function validateSearchParams(k: number, embedding?: number[]) {
   if (k <= 0 || k > 1000) {
-    throw new ESError(
-      `Invalid k value: ${k}. Must be between 1 and 1000`,
-      'validation'
-    );
+    throw new ESError(`Invalid k value: ${k}. Must be between 1 and 1000`, 'validation');
   }
   if (embedding && embedding.length === 0) {
     throw new ESError('Empty embedding vector provided', 'validation');
@@ -173,11 +170,7 @@ export function esClient(): Client {
 
     _esClient = new Client({
       node,
-      auth: apiKey
-        ? { apiKey }
-        : username && password
-          ? { username, password }
-          : undefined,
+      auth: apiKey ? { apiKey } : username && password ? { username, password } : undefined,
       requestTimeout: 30000,
       pingTimeout: 3000,
       maxRetries: 3,
@@ -261,10 +254,7 @@ export function buildFilterClauses(filters?: ESFilters) {
 }
 
 // Index management utilities
-async function deleteExistingIndex(
-  es: Client,
-  indexName: string
-): Promise<void> {
+async function deleteExistingIndex(es: Client, indexName: string): Promise<void> {
   return withESOperation('deleteIndex', async () => {
     try {
       const aliasInfo = await es.indices.getAlias({ name: indexName });
@@ -315,11 +305,7 @@ async function indexExists(es: Client, indexName: string): Promise<boolean> {
   });
 }
 
-async function createIndexWithMappings(
-  es: Client,
-  indexName: string,
-  dims: number
-): Promise<void> {
+async function createIndexWithMappings(es: Client, indexName: string, dims: number): Promise<void> {
   return withESOperation(
     'createIndex',
     async () => {
@@ -349,10 +335,7 @@ async function createIndexWithMappings(
  * await ensureIndex(1536, true); // Force recreate with new settings
  * ```
  */
-export async function ensureIndex(
-  dims: number,
-  forceRecreate = false
-): Promise<void> {
+export async function ensureIndex(dims: number, forceRecreate = false): Promise<void> {
   return withESOperation(
     'ensureIndex',
     async () => {
@@ -395,10 +378,7 @@ export async function ensureIndex(
  * console.log(`Indexed ${result.items} documents`);
  * ```
  */
-export async function bulkUpsert(
-  docs: ChunkDoc[],
-  refresh = false
-): Promise<{ items: number }> {
+export async function bulkUpsert(docs: ChunkDoc[], refresh = false): Promise<{ items: number }> {
   if (!docs.length) return { items: 0 };
 
   return withESOperation(

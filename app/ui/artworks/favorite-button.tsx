@@ -14,13 +14,7 @@ interface FavoriteButtonProps {
   /** Button size variant */
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   /** Button visual variant */
-  variant?:
-    | 'default'
-    | 'filled'
-    | 'light'
-    | 'outline'
-    | 'transparent'
-    | 'subtle';
+  variant?: 'default' | 'filled' | 'light' | 'outline' | 'transparent' | 'subtle';
   /** Additional CSS classes */
   className?: string;
   /** Dark mode indicator */
@@ -73,13 +67,7 @@ export function FavoriteButton({
   // Don't render until favorites are loaded to prevent flickering
   if (!isLoaded) {
     return (
-      <ActionIcon
-        variant={variant}
-        size={size}
-        disabled
-        className={className}
-        data-dark={dataDark}
-      >
+      <ActionIcon variant={variant} size={size} disabled className={className} data-dark={dataDark}>
         <IconHeart size="1rem" />
       </ActionIcon>
     );
@@ -95,17 +83,11 @@ export function FavoriteButton({
         size={size}
         onClick={handleClick}
         color={favorited ? 'red' : undefined}
-        aria-label={
-          favorited ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'
-        }
+        aria-label={favorited ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}
         className={className}
         data-dark={dataDark}
       >
-        {favorited ? (
-          <IconHeartFilled size="1rem" />
-        ) : (
-          <IconHeart size="1rem" />
-        )}
+        {favorited ? <IconHeartFilled size="1rem" /> : <IconHeart size="1rem" />}
       </ActionIcon>
     </Tooltip>
   );

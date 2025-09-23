@@ -11,11 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = lang as Locale;
   const translations = await getTranslations(locale);
 
-  const navFavorites = getNestedTranslation(
-    translations,
-    'navigation.favorites',
-    'Favoriten'
-  );
+  const navFavorites = getNestedTranslation(translations, 'navigation.favorites', 'Favoriten');
   const title = `${navFavorites} - KUNSTHAUS Zürich`;
 
   // Use existing translation keys

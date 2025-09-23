@@ -8,14 +8,7 @@ type NodeEnv = 'development' | 'production' | 'test';
 /**
  * Defines the available logging levels.
  */
-type LogLevel =
-  | 'fatal'
-  | 'error'
-  | 'warn'
-  | 'info'
-  | 'debug'
-  | 'trace'
-  | 'silent';
+type LogLevel = 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace' | 'silent';
 
 const NODE_ENV = (process.env.NODE_ENV as NodeEnv) || 'development';
 const isDevelopment = NODE_ENV !== 'production';

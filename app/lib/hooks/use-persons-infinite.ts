@@ -7,10 +7,7 @@ export interface PersonsInfiniteParams {
   sort?: string;
 }
 
-export function usePersonsInfinite(
-  params: PersonsInfiniteParams,
-  locale: string = 'de'
-) {
+export function usePersonsInfinite(params: PersonsInfiniteParams, locale: string = 'de') {
   // Create a more stable query key by normalizing parameters
   const normalizedParams = {
     ...params,

@@ -31,9 +31,7 @@ export function PersonsInfiniteList({
       {viewType === 'table' ? (
         <Box>
           <PersonsTable persons={persons} />
-          {hasNextPage && (
-            <Box ref={sentinelRef} h={20} style={{ visibility: 'hidden' }} />
-          )}
+          {hasNextPage && <Box ref={sentinelRef} h={20} style={{ visibility: 'hidden' }} />}
           {isFetchingNextPage && (
             <Center mt="xl" mb="xl">
               <Box ta="center">
@@ -48,9 +46,7 @@ export function PersonsInfiniteList({
       ) : (
         <Box>
           <PersonsGrid persons={persons} />
-          {hasNextPage && (
-            <Box ref={sentinelRef} h={20} style={{ visibility: 'hidden' }} />
-          )}
+          {hasNextPage && <Box ref={sentinelRef} h={20} style={{ visibility: 'hidden' }} />}
           {isFetchingNextPage && (
             <Center mt="xl" mb="xl">
               <Box ta="center">

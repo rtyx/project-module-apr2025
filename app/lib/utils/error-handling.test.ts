@@ -43,12 +43,7 @@ describe('Error Handling Utilities', () => {
 
       it('should create ApiError with all parameters', () => {
         const details = { field: 'test' };
-        const error = new ApiError(
-          'Test error',
-          400,
-          'VALIDATION_FAILED',
-          details
-        );
+        const error = new ApiError('Test error', 400, 'VALIDATION_FAILED', details);
 
         expect(error.name).toBe('ApiError');
         expect(error.message).toBe('Test error');
@@ -239,9 +234,7 @@ describe('Error Handling Utilities', () => {
         json: jest.fn().mockResolvedValue(errorData),
       } as any;
 
-      await expect(
-        safeParseApiResponse(mockResponse, 'test context')
-      ).rejects.toThrow(ApiError);
+      await expect(safeParseApiResponse(mockResponse, 'test context')).rejects.toThrow(ApiError);
 
       try {
         await safeParseApiResponse(mockResponse, 'test context');
@@ -263,9 +256,7 @@ describe('Error Handling Utilities', () => {
         json: jest.fn().mockRejectedValue(new Error('Invalid JSON')),
       } as any;
 
-      await expect(safeParseApiResponse(mockResponse)).rejects.toThrow(
-        ApiError
-      );
+      await expect(safeParseApiResponse(mockResponse)).rejects.toThrow(ApiError);
 
       try {
         await safeParseApiResponse(mockResponse);
@@ -285,9 +276,7 @@ describe('Error Handling Utilities', () => {
         url: 'http://example.com/api',
       } as any;
 
-      await expect(
-        safeParseApiResponse(mockResponse, 'test context')
-      ).rejects.toThrow(ApiError);
+      await expect(safeParseApiResponse(mockResponse, 'test context')).rejects.toThrow(ApiError);
 
       try {
         await safeParseApiResponse(mockResponse, 'test context');
@@ -311,15 +300,9 @@ describe('Error Handling Utilities', () => {
     });
 
     it('should return fallback value on error', async () => {
-      const operation = jest
-        .fn()
-        .mockRejectedValue(new Error('Operation failed'));
+      const operation = jest.fn().mockRejectedValue(new Error('Operation failed'));
 
-      const result = await withErrorHandling(
-        operation,
-        'test context',
-        'fallback'
-      );
+      const result = await withErrorHandling(operation, 'test context', 'fallback');
       expect(result).toBe('fallback');
     });
 
@@ -327,9 +310,7 @@ describe('Error Handling Utilities', () => {
       const error = new Error('Operation failed');
       const operation = jest.fn().mockRejectedValue(error);
 
-      await expect(withErrorHandling(operation)).rejects.toThrow(
-        'Operation failed'
-      );
+      await expect(withErrorHandling(operation)).rejects.toThrow('Operation failed');
     });
   });
 
@@ -343,20 +324,14 @@ describe('Error Handling Utilities', () => {
     });
 
     it('should not retry ValidationError', async () => {
-      const operation = jest
-        .fn()
-        .mockRejectedValue(new ValidationError('Invalid input'));
+      const operation = jest.fn().mockRejectedValue(new ValidationError('Invalid input'));
 
-      await expect(withRetry(operation, 3, 10)).rejects.toThrow(
-        ValidationError
-      );
+      await expect(withRetry(operation, 3, 10)).rejects.toThrow(ValidationError);
       expect(operation).toHaveBeenCalledTimes(1);
     });
 
     it('should not retry 4xx ApiError', async () => {
-      const operation = jest
-        .fn()
-        .mockRejectedValue(new ApiError('Bad request', 400));
+      const operation = jest.fn().mockRejectedValue(new ApiError('Bad request', 400));
 
       await expect(withRetry(operation, 3, 10)).rejects.toThrow(ApiError);
       expect(operation).toHaveBeenCalledTimes(1);

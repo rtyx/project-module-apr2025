@@ -35,17 +35,9 @@ import {
 } from '@langchain/core/prompts';
 import { RunnableWithMessageHistory } from '@langchain/core/runnables';
 
-import {
-  ChatOpenAI,
-  OpenAIEmbeddings as LCOpenAIEmbeddings,
-} from '@langchain/openai';
+import { ChatOpenAI, OpenAIEmbeddings as LCOpenAIEmbeddings } from '@langchain/openai';
 
-import {
-  formatContext,
-  sanitizeQuestion,
-  systemPrompt,
-  userPrompt,
-} from '../prompts';
+import { formatContext, sanitizeQuestion, systemPrompt, userPrompt } from '../prompts';
 
 const RAG_DEBUG = process.env.RAG_DEBUG === '1';
 
@@ -63,10 +55,7 @@ const CACHE_MAX_SIZE = 1000;
  * @param embeddings - OpenAI embeddings client
  * @returns Promise<number[]> - Embedding vector
  */
-function getCachedEmbedding(
-  query: string,
-  embeddings: LCOpenAIEmbeddings
-): Promise<number[]> {
+function getCachedEmbedding(query: string, embeddings: LCOpenAIEmbeddings): Promise<number[]> {
   const cacheKey = query.toLowerCase().trim();
 
   if (embeddingCache.has(cacheKey)) {
@@ -87,10 +76,7 @@ function getCachedEmbedding(
   return embeddings.embedQuery(query).then(embedding => {
     embeddingCache.set(cacheKey, embedding);
     if (RAG_DEBUG) {
-      ragLogger.debug(
-        { query: cacheKey, cacheSize: embeddingCache.size },
-        'Cached new embedding'
-      );
+      ragLogger.debug({ query: cacheKey, cacheSize: embeddingCache.size }, 'Cached new embedding');
     }
     return embedding;
   });
@@ -105,9 +91,7 @@ function createRunnableChain(
   currentPerson?: any
 ): RunnableWithMessageHistory<any, any> {
   const prompt = ChatPromptTemplate.fromMessages([
-    SystemMessagePromptTemplate.fromTemplate(
-      systemPrompt(lang, currentArtwork, currentPerson)
-    ),
+    SystemMessagePromptTemplate.fromTemplate(systemPrompt(lang, currentArtwork, currentPerson)),
     HumanMessagePromptTemplate.fromTemplate('{user}'),
   ]);
 
@@ -309,35 +293,23 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
   let searchQuery = q;
 
   // Enhance artwork questions with more specific terms
-  if (
-    /\b(what.*about|describe|tell.*about)\b/i.test(q) &&
-    params.currentArtwork
-  ) {
+  if (/\b(what.*about|describe|tell.*about)\b/i.test(q) && params.currentArtwork) {
     searchQuery = `${q} ${params.currentArtwork.title} ${params.currentArtwork.artist} artwork description`;
   }
 
   if (RAG_DEBUG) {
-    ragLogger.debug(
-      { original: q, enhanced: searchQuery },
-      'Query enhancement'
-    );
+    ragLogger.debug({ original: q, enhanced: searchQuery }, 'Query enhancement');
   }
 
   // Get cached embedding for the query
   const queryEmbedding = await getCachedEmbedding(searchQuery, embeddings);
 
   // Use direct hybrid search with better external content balance
-  const searchResults = await hybridSearch(
-    searchQuery,
-    queryEmbedding,
-    recall,
-    filters,
-    {
-      vectorWeight: 0.6, // Slightly lower vector weight to help lexical search
-      lexicalWeight: 0.4, // Higher lexical weight to better match specific terms
-      maxResults: recall,
-    }
-  );
+  const searchResults = await hybridSearch(searchQuery, queryEmbedding, recall, filters, {
+    vectorWeight: 0.6, // Slightly lower vector weight to help lexical search
+    lexicalWeight: 0.4, // Higher lexical weight to better match specific terms
+    maxResults: recall,
+  });
 
   if (RAG_DEBUG) {
     const peek =
@@ -349,14 +321,9 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
           return `${x.src?.type}:${x.src?.sourceId}:${x.src?.section} score=${scTxt}`;
         })
         .join(' | ') || 'no hits';
-    const externalCount = searchResults.filter(
-      d => d.src?.type === 'external'
-    ).length;
+    const externalCount = searchResults.filter(d => d.src?.type === 'external').length;
     ragLogger.debug({ hybridTop: peek }, 'hybrid search top results');
-    ragLogger.debug(
-      { externalCount },
-      'external document count in search results'
-    );
+    ragLogger.debug({ externalCount }, 'external document count in search results');
   }
 
   // Convert search results to documents
@@ -462,14 +429,10 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
     score: 1e9,
     metadata: src,
   }));
-  const seenKey = new Set(
-    pinned.map(d => `${d.type}:${d.sourceId}:${d.section}`)
-  );
+  const seenKey = new Set(pinned.map(d => `${d.type}:${d.sourceId}:${d.section}`));
   const pool = [
     ...pinned,
-    ...basePool.filter(
-      d => !seenKey.has(`${d.type}:${d.sourceId}:${(d as any).section}`)
-    ),
+    ...basePool.filter(d => !seenKey.has(`${d.type}:${d.sourceId}:${(d as any).section}`)),
   ];
 
   const ctxDocs = selectContext(pool, ctxBudget);
@@ -485,9 +448,7 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
   } catch {
     // ignore format errors here; they will surface in below logic if used
   }
-  const contextWithMeta = params.metaNote
-    ? params.metaNote + formatted
-    : formatted;
+  const contextWithMeta = params.metaNote ? params.metaNote + formatted : formatted;
 
   // Call systemPrompt to include current context in prompt even if we end up returning early
   try {
@@ -499,9 +460,7 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
   // Prepare conversation text (used later if we proceed to LLM)
   let conversationContext = `${q}\n\nLength: ${lengthHint}`;
   if (params.history && params.history.length > 0) {
-    const historyText = params.history
-      .map(t => `${t.role}: ${t.content}`)
-      .join('\n');
+    const historyText = params.history.map(t => `${t.role}: ${t.content}`).join('\n');
     conversationContext = `Previous conversation:\n${historyText}\n\nCurrent question: ${q}\n\nLength: ${lengthHint}`;
   }
   // Build user prompt regardless of context availability
@@ -525,17 +484,9 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
   }
 
   // message-history aware call
-  const runnable = createRunnableChain(
-    llm,
-    lang,
-    params.currentArtwork,
-    params.currentPerson
-  );
+  const runnable = createRunnableChain(llm, lang, params.currentArtwork, params.currentPerson);
   const sessionId = `khz:${lang}:${params.currentArtwork?.id ?? 'generic'}`;
-  const response = await runnable.invoke(
-    { user: usr },
-    { configurable: { sessionId } }
-  );
+  const response = await runnable.invoke({ user: usr }, { configurable: { sessionId } });
 
   const answer = String((response as any).content ?? '');
 

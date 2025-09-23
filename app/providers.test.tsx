@@ -1,9 +1,9 @@
 /**
  * @jest-environment jsdom
  */
-import React from 'react';
-import { render, screen } from '@testing-library/react';
 import { Providers } from '@/app/providers';
+import '@testing-library/jest-dom';
+import { render, screen } from '@testing-library/react';
 
 // Mock MantineProvider
 jest.mock('@mantine/core', () => ({
@@ -29,9 +29,7 @@ jest.mock('@tanstack/react-query', () => ({
 
 // Mock ReactQueryDevtoolsProvider
 jest.mock('@/app/components/react-query-devtools', () => ({
-  ReactQueryDevtoolsProvider: () => (
-    <div data-testid="devtools-provider">DevTools</div>
-  ),
+  ReactQueryDevtoolsProvider: () => <div data-testid="devtools-provider">DevTools</div>,
 }));
 
 // Mock queryClient

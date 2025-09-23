@@ -1,10 +1,7 @@
 /**
  * External document builder tests
  */
-import {
-  buildExternalPersonChunks,
-  normalizeUrl,
-} from '@/transform/builders/external-document';
+import { buildExternalPersonChunks, normalizeUrl } from '@/transform/builders/external-document';
 import type { Lang } from '@/rag/types';
 
 // Mock the dependencies that cause Jest issues
@@ -95,15 +92,13 @@ describe('External Document Builder', () => {
 
   describe('URL normalization', () => {
     test('should normalize URLs correctly', () => {
-      expect(normalizeUrl('www.museepicassoparis.fr')).toBe(
-        'https://www.museepicassoparis.fr/'
-      );
+      expect(normalizeUrl('www.museepicassoparis.fr')).toBe('https://www.museepicassoparis.fr/');
       expect(normalizeUrl('http://vocab.getty.edu/page/ulan/500118871')).toBe(
         'https://vocab.getty.edu/page/ulan/500118871'
       );
-      expect(
-        normalizeUrl('https://de.wikipedia.org/wiki/Alberto_Giacometti')
-      ).toBe('https://de.wikipedia.org/wiki/Alberto_Giacometti');
+      expect(normalizeUrl('https://de.wikipedia.org/wiki/Alberto_Giacometti')).toBe(
+        'https://de.wikipedia.org/wiki/Alberto_Giacometti'
+      );
     });
   });
 
@@ -111,33 +106,22 @@ describe('External Document Builder', () => {
     jest.setTimeout(30000); // 30 second timeout for network requests
 
     test('should extract documents from test URLs in German', async () => {
-      const chunks = await buildExternalPersonChunks(
-        12345,
-        'Test Artist',
-        testUrls,
-        'de' as Lang
-      );
+      const chunks = await buildExternalPersonChunks(12345, 'Test Artist', testUrls, 'de' as Lang);
 
       expect(chunks).toBeInstanceOf(Array);
       expect(chunks.length).toBeGreaterThan(0);
 
       // Check that we have some successful extractions
       const successfulChunks = chunks.filter(chunk => chunk.priority === 3);
-      console.log(
-        `German extraction: ${successfulChunks.length}/${chunks.length} successful`
-      );
+      console.log(`German extraction: ${successfulChunks.length}/${chunks.length} successful`);
 
       // Log results for each URL
       testUrls.forEach(testUrl => {
         try {
           const hostname = new URL(
-            testUrl.url.startsWith('http')
-              ? testUrl.url
-              : `https://${testUrl.url}`
+            testUrl.url.startsWith('http') ? testUrl.url : `https://${testUrl.url}`
           ).hostname;
-          const relatedChunks = chunks.filter(chunk =>
-            chunk.sourceUrl?.includes(hostname)
-          );
+          const relatedChunks = chunks.filter(chunk => chunk.sourceUrl?.includes(hostname));
           console.log(`${testUrl.label}: ${relatedChunks.length} chunks`);
         } catch (e) {
           console.log(`${testUrl.label}: URL parsing failed`);
@@ -146,33 +130,22 @@ describe('External Document Builder', () => {
     });
 
     test('should extract documents from test URLs in English', async () => {
-      const chunks = await buildExternalPersonChunks(
-        12345,
-        'Test Artist',
-        testUrls,
-        'en' as Lang
-      );
+      const chunks = await buildExternalPersonChunks(12345, 'Test Artist', testUrls, 'en' as Lang);
 
       expect(chunks).toBeInstanceOf(Array);
       expect(chunks.length).toBeGreaterThan(0);
 
       // Check that we have some successful extractions
       const successfulChunks = chunks.filter(chunk => chunk.priority === 3);
-      console.log(
-        `English extraction: ${successfulChunks.length}/${chunks.length} successful`
-      );
+      console.log(`English extraction: ${successfulChunks.length}/${chunks.length} successful`);
 
       // Log results for each URL
       testUrls.forEach(testUrl => {
         try {
           const hostname = new URL(
-            testUrl.url.startsWith('http')
-              ? testUrl.url
-              : `https://${testUrl.url}`
+            testUrl.url.startsWith('http') ? testUrl.url : `https://${testUrl.url}`
           ).hostname;
-          const relatedChunks = chunks.filter(chunk =>
-            chunk.sourceUrl?.includes(hostname)
-          );
+          const relatedChunks = chunks.filter(chunk => chunk.sourceUrl?.includes(hostname));
           console.log(`${testUrl.label}: ${relatedChunks.length} chunks`);
         } catch (e) {
           console.log(`${testUrl.label}: URL parsing failed`);
@@ -181,14 +154,10 @@ describe('External Document Builder', () => {
 
       // Check if German Wikipedia URL was converted to English
       const giacomettiChunks = chunks.filter(
-        chunk =>
-          chunk.sourceUrl?.includes('wikipedia.org') &&
-          chunk.content?.includes('Giacometti')
+        chunk => chunk.sourceUrl?.includes('wikipedia.org') && chunk.content?.includes('Giacometti')
       );
       if (giacomettiChunks.length > 0) {
-        console.log(
-          `Giacometti Wikipedia URL: ${giacomettiChunks[0].sourceUrl}`
-        );
+        console.log(`Giacometti Wikipedia URL: ${giacomettiChunks[0].sourceUrl}`);
       }
     });
 
@@ -225,12 +194,7 @@ describe('External Document Builder', () => {
         },
       ];
 
-      const chunks = await buildExternalPersonChunks(
-        12345,
-        'Test Artist',
-        gettyUrls,
-        'en' as Lang
-      );
+      const chunks = await buildExternalPersonChunks(12345, 'Test Artist', gettyUrls, 'en' as Lang);
 
       const gettyChunks = chunks.filter(
         chunk => chunk.sourceUrl?.includes('getty.edu') && chunk.priority === 3
@@ -238,9 +202,7 @@ describe('External Document Builder', () => {
 
       if (gettyChunks.length > 0) {
         expect(gettyChunks[0].content).toBeTruthy();
-        console.log(
-          `Getty extraction successful: ${gettyChunks[0].content.substring(0, 100)}...`
-        );
+        console.log(`Getty extraction successful: ${gettyChunks[0].content.substring(0, 100)}...`);
       }
     });
   });

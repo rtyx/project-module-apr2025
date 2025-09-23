@@ -12,13 +12,9 @@ jest.mock('@langchain/community/document_transformers/html_to_text');
 // Mock MongoDB Client
 const mockDb = {
   collection: jest.fn().mockReturnValue({
-    insertOne: jest
-      .fn()
-      .mockResolvedValue({ acknowledged: true, insertedId: 'test-id' }),
+    insertOne: jest.fn().mockResolvedValue({ acknowledged: true, insertedId: 'test-id' }),
     findOne: jest.fn(),
-    deleteOne: jest
-      .fn()
-      .mockResolvedValue({ acknowledged: true, deletedCount: 1 }),
+    deleteOne: jest.fn().mockResolvedValue({ acknowledged: true, deletedCount: 1 }),
   }),
 };
 
@@ -158,10 +154,7 @@ describe('Indexing Script Tests', () => {
 
   describe('Document Building', () => {
     test('should build artwork documents in both languages', async () => {
-      const { enDocs, deDocs } = await assertArtworkDocsBothLanguages(
-        buildArtworkDoc,
-        mockArtwork
-      );
+      const { enDocs, deDocs } = await assertArtworkDocsBothLanguages(buildArtworkDoc, mockArtwork);
       const enContent = enDocs.map(d => d.chunk).join(' ');
       const deContent = deDocs.map(d => d.chunk).join(' ');
       expect(enContent).toContain('English');
@@ -171,10 +164,7 @@ describe('Indexing Script Tests', () => {
     });
 
     test('should build person documents in both languages', async () => {
-      const { enDocs, deDocs } = await assertPersonDocsBothLanguages(
-        buildPersonDoc,
-        mockPerson
-      );
+      const { enDocs, deDocs } = await assertPersonDocsBothLanguages(buildPersonDoc, mockPerson);
       const enContent = enDocs.map(d => d.chunk).join(' ');
       const deContent = deDocs.map(d => d.chunk).join(' ');
       expect(enContent).toBeTruthy();
@@ -182,10 +172,7 @@ describe('Indexing Script Tests', () => {
     });
 
     test('should generate unique IDs for different languages', async () => {
-      const { enDocs, deDocs } = await assertArtworkDocsBothLanguages(
-        buildArtworkDoc,
-        mockArtwork
-      );
+      const { enDocs, deDocs } = await assertArtworkDocsBothLanguages(buildArtworkDoc, mockArtwork);
       assertUniqueIdsContainLang(enDocs, deDocs);
     });
   });
@@ -203,17 +190,13 @@ describe('Indexing Script Tests', () => {
 
       // Insert test artwork
       await db.collection('artworks').insertOne(mockArtwork);
-      const insertedArtwork = await db
-        .collection('artworks')
-        .findOne({ Id: 9999 });
+      const insertedArtwork = await db.collection('artworks').findOne({ Id: 9999 });
       expect(insertedArtwork).toBeTruthy();
       expect(insertedArtwork.ObjTitleTxt).toBe('Test Artwork');
 
       // Insert test person
       await db.collection('persons').insertOne(mockPerson);
-      const insertedPerson = await db
-        .collection('persons')
-        .findOne({ Id: 8888 });
+      const insertedPerson = await db.collection('persons').findOne({ Id: 8888 });
       expect(insertedPerson).toBeTruthy();
       expect(insertedPerson.PerNameTxt).toBe('Test Artist');
 
@@ -234,12 +217,7 @@ describe('Indexing Script Tests', () => {
       const personDeDocs = await buildPersonDoc(mockPerson, 'de');
 
       // Index documents
-      const allDocs = [
-        ...artworkEnDocs,
-        ...artworkDeDocs,
-        ...personEnDocs,
-        ...personDeDocs,
-      ];
+      const allDocs = [...artworkEnDocs, ...artworkDeDocs, ...personEnDocs, ...personDeDocs];
 
       for (const doc of allDocs) {
         await esClient.index({

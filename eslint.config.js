@@ -92,10 +92,7 @@ export default [
       'react/react-in-jsx-scope': 'off', // Not needed with new JSX transform
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
-      'react-refresh/only-export-components': [
-        'warn',
-        { allowConstantExport: true },
-      ],
+      'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
 
       // Prettier integration for consistent formatting
       'prettier/prettier': 'error',
@@ -137,12 +134,7 @@ export default [
   },
   // Server-side API and library files
   {
-    files: [
-      'app/api/**/*.ts',
-      'app/api/**/*.tsx',
-      'app/lib/**/*.ts',
-      'app/lib/**/*.tsx',
-    ],
+    files: ['app/api/**/*.ts', 'app/api/**/*.tsx', 'app/lib/**/*.ts', 'app/lib/**/*.tsx'],
     languageOptions: {
       globals: {
         // Server-side Node.js globals
@@ -184,6 +176,7 @@ export default [
       '**/*.spec.ts',
       '**/*.spec.tsx',
       'test/**/*',
+      '**/mock-helpers.ts',
     ],
     languageOptions: {
       globals: {

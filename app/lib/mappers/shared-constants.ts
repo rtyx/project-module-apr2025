@@ -8,10 +8,7 @@ export const LANGUAGE_CODES = {
   ENGLISH: 'en',
 } as const;
 
-export const LANGUAGES = [
-  LANGUAGE_CODES.GERMAN,
-  LANGUAGE_CODES.ENGLISH,
-] as const;
+export const LANGUAGES = [LANGUAGE_CODES.GERMAN, LANGUAGE_CODES.ENGLISH] as const;
 
 export type Lang = (typeof LANGUAGES)[number];
 
@@ -26,9 +23,7 @@ export function createLangField(fieldName: string, lang: Lang): string {
  * Gets the fallback language for a given language
  */
 export function getFallbackLanguage(lang: Lang): Lang {
-  return lang === LANGUAGE_CODES.GERMAN
-    ? LANGUAGE_CODES.ENGLISH
-    : LANGUAGE_CODES.GERMAN;
+  return lang === LANGUAGE_CODES.GERMAN ? LANGUAGE_CODES.ENGLISH : LANGUAGE_CODES.GERMAN;
 }
 
 export const SHARED_MODULE_NAMES = {

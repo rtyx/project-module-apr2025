@@ -1,10 +1,5 @@
 import { useArtworksInfinite } from '@/app/lib/hooks/use-artworks-infinite';
-import {
-  parseAsArrayOf,
-  parseAsInteger,
-  parseAsString,
-  useQueryState,
-} from 'next-usequerystate';
+import { parseAsArrayOf, parseAsInteger, parseAsString, useQueryState } from 'next-usequerystate';
 
 interface ArtworksInfiniteSearchState {
   loading: boolean;

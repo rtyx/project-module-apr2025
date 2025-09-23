@@ -43,12 +43,7 @@ export function ArtworkPeopleList({ people }: ArtworkPeopleListProps) {
               {personLabel}
             </Link>
             {person.perDate && (
-              <Text
-                span
-                size="xs"
-                c="dimmed"
-                style={{ display: 'block', marginTop: '2px' }}
-              >
+              <Text span size="xs" c="dimmed" style={{ display: 'block', marginTop: '2px' }}>
                 {person.perDate}
               </Text>
             )}
@@ -61,12 +56,7 @@ export function ArtworkPeopleList({ people }: ArtworkPeopleListProps) {
           {index > 0 && ', '}
           {personLabel}
           {person.perDate && (
-            <Text
-              span
-              size="xs"
-              c="dimmed"
-              style={{ display: 'block', marginTop: '2px' }}
-            >
+            <Text span size="xs" c="dimmed" style={{ display: 'block', marginTop: '2px' }}>
               {person.perDate}
             </Text>
           )}
@@ -77,20 +67,10 @@ export function ArtworkPeopleList({ people }: ArtworkPeopleListProps) {
 
   return (
     <>
-      <Text
-        style={{ whiteSpace: 'break-spaces' }}
-        c="gray.7"
-        darkHidden
-        fw={500}
-      >
+      <Text style={{ whiteSpace: 'break-spaces' }} c="gray.7" darkHidden fw={500}>
         {renderPeople()}
       </Text>
-      <Text
-        style={{ whiteSpace: 'break-spaces' }}
-        c="gray.3"
-        lightHidden
-        fw={500}
-      >
+      <Text style={{ whiteSpace: 'break-spaces' }} c="gray.3" lightHidden fw={500}>
         {renderPeople()}
       </Text>
     </>

@@ -29,16 +29,7 @@ export function YearChip({ fromYear, toYear, onClear }: YearChipProps) {
     return '';
   };
 
-  const icon = (
-    <IconCalendar size={18} style={{ color: 'var(--mantine-color-gray-6)' }} />
-  );
+  const icon = <IconCalendar size={18} style={{ color: 'var(--mantine-color-gray-6)' }} />;
 
-  return (
-    <FilterChip
-      icon={icon}
-      label={formatYearRange()}
-      onClear={onClear}
-      variant="filter"
-    />
-  );
+  return <FilterChip icon={icon} label={formatYearRange()} onClear={onClear} variant="filter" />;
 }

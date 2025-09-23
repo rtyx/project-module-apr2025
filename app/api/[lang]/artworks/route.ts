@@ -1,14 +1,8 @@
 import { apiLogger } from '@/app/lib/logger';
 import { solrClient, transformSolrArtwork } from '@/app/lib/solr';
-import {
-  type ArtworkSearchParams,
-  searchArtworks,
-} from '@/app/lib/search-service';
+import { type ArtworkSearchParams, searchArtworks } from '@/app/lib/search-service';
 import { Lang } from '@/rag/types';
-import type {
-  ArtworksResponse,
-  ErrorResponse,
-} from '@/app/types/api-responses';
+import type { ArtworksResponse, ErrorResponse } from '@/app/types/api-responses';
 
 export async function GET(
   request: Request,
@@ -91,10 +85,8 @@ export async function GET(
   const artistId = person ? parseInt(person) : undefined;
   const categories: string[] = searchParams.get('categories')?.split(',') || [];
   const keywords: string[] = searchParams.get('keywords')?.split(',') || [];
-  const artisticMovements: string[] =
-    searchParams.get('artisticMovements')?.split(',') || [];
-  const provenanceStatuses: string[] =
-    searchParams.get('provenanceStatuses')?.split(',') || [];
+  const artisticMovements: string[] = searchParams.get('artisticMovements')?.split(',') || [];
+  const provenanceStatuses: string[] = searchParams.get('provenanceStatuses')?.split(',') || [];
 
   try {
     // Build search parameters
@@ -109,10 +101,8 @@ export async function GET(
       artistId,
       categories: categories.length > 0 ? categories : undefined,
       keywords: keywords.length > 0 ? keywords : undefined,
-      artisticMovements:
-        artisticMovements.length > 0 ? artisticMovements : undefined,
-      provenanceStatuses:
-        provenanceStatuses.length > 0 ? provenanceStatuses : undefined,
+      artisticMovements: artisticMovements.length > 0 ? artisticMovements : undefined,
+      provenanceStatuses: provenanceStatuses.length > 0 ? provenanceStatuses : undefined,
     };
 
     // Perform search using the unified search service
@@ -126,9 +116,6 @@ export async function GET(
     });
   } catch (error) {
     apiLogger.error({ error }, 'Error searching artworks');
-    return Response.json(
-      { error: 'Failed to search artworks' },
-      { status: 500 }
-    );
+    return Response.json({ error: 'Failed to search artworks' }, { status: 500 });
   }
 }

@@ -363,9 +363,7 @@ export function isErrorResponse(response: unknown): response is ErrorResponse {
  * }
  * ```
  */
-export function isApiResponse<T>(
-  response: unknown
-): response is ApiResponse<T> {
+export function isApiResponse<T>(response: unknown): response is ApiResponse<T> {
   return (
     typeof response === 'object' &&
     response !== null &&
@@ -391,9 +389,7 @@ export function isApiResponse<T>(
  * }
  * ```
  */
-export function isPaginatedResponse<T>(
-  response: unknown
-): response is PaginatedResponse<T> {
+export function isPaginatedResponse<T>(response: unknown): response is PaginatedResponse<T> {
   return (
     typeof response === 'object' &&
     response !== null &&

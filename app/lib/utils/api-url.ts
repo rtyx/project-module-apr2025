@@ -20,10 +20,7 @@ export type ApiPath =
   | `rag/answer/person/${string}`
   | string; // fallback for dynamic paths
 
-export function buildApiUrl(
-  path: ApiPath,
-  locale: SupportedLocale = 'de'
-): string {
+export function buildApiUrl(path: ApiPath, locale: SupportedLocale = 'de'): string {
   // Remove leading slash if present
   const cleanPath = path.startsWith('/') ? path.slice(1) : path;
 
@@ -44,10 +41,7 @@ export function buildApiUrl(
 /**
  * Alternative function that takes a full API path and localizes it
  */
-export function localizeApiPath(
-  apiPath: string,
-  locale: SupportedLocale = 'de'
-): string {
+export function localizeApiPath(apiPath: string, locale: SupportedLocale = 'de'): string {
   // Remove leading slash if present
   const cleanPath = apiPath.startsWith('/') ? apiPath.slice(1) : apiPath;
 

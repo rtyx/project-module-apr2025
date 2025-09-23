@@ -6,9 +6,7 @@ export function useCategories(locale: string = 'de') {
   return useQuery({
     queryKey: ['categories', locale],
     queryFn: async () => {
-      const response = await fetch(
-        buildApiUrl('categories', getSafeLocale(locale))
-      );
+      const response = await fetch(buildApiUrl('categories', getSafeLocale(locale)));
       if (!response.ok) {
         throw new Error('Failed to fetch categories');
       }
@@ -25,9 +23,7 @@ export function useKeywords(locale: string = 'de') {
   return useQuery({
     queryKey: ['keywords', locale],
     queryFn: async () => {
-      const response = await fetch(
-        buildApiUrl('keywords', getSafeLocale(locale))
-      );
+      const response = await fetch(buildApiUrl('keywords', getSafeLocale(locale)));
       if (!response.ok) {
         throw new Error('Failed to fetch keywords');
       }
@@ -44,9 +40,7 @@ export function useMovements(locale: string = 'de') {
   return useQuery({
     queryKey: ['movements', locale],
     queryFn: async () => {
-      const response = await fetch(
-        buildApiUrl('movements', getSafeLocale(locale))
-      );
+      const response = await fetch(buildApiUrl('movements', getSafeLocale(locale)));
       if (!response.ok) {
         throw new Error('Failed to fetch movements');
       }
@@ -59,11 +53,7 @@ export function useMovements(locale: string = 'de') {
 }
 
 // Hook for persons with search (lightweight for autocomplete)
-export function usePersons(
-  search: string = '',
-  page: number = 1,
-  locale: string = 'de'
-) {
+export function usePersons(search: string = '', page: number = 1, locale: string = 'de') {
   return useQuery({
     queryKey: ['persons', search, page, locale],
     queryFn: async () => {
@@ -76,10 +66,7 @@ export function usePersons(
 
       // Use the lightweight search endpoint for autocomplete
       const response = await fetch(
-        buildApiUrl(
-          `persons/search?${searchParams.toString()}`,
-          getSafeLocale(locale)
-        )
+        buildApiUrl(`persons/search?${searchParams.toString()}`, getSafeLocale(locale))
       );
       if (!response.ok) {
         throw new Error('Failed to fetch persons');
@@ -102,9 +89,7 @@ export function usePerson(id: number | null, locale: string = 'de') {
     queryKey: ['person', id, locale],
     queryFn: async () => {
       if (!id) return null;
-      const response = await fetch(
-        buildApiUrl(`persons/${id}`, getSafeLocale(locale))
-      );
+      const response = await fetch(buildApiUrl(`persons/${id}`, getSafeLocale(locale)));
       if (!response.ok) {
         throw new Error('Failed to fetch person');
       }
@@ -126,9 +111,7 @@ export function usePersonName(id: number | null, locale: string = 'de') {
     queryFn: async () => {
       if (!id) return null;
       // Use the lightweight person name endpoint
-      const response = await fetch(
-        buildApiUrl(`persons/${id}/name`, getSafeLocale(locale))
-      );
+      const response = await fetch(buildApiUrl(`persons/${id}/name`, getSafeLocale(locale)));
       if (!response.ok) {
         throw new Error('Failed to fetch person name');
       }
@@ -148,9 +131,7 @@ export function useProvenanceStatuses(locale: string = 'de') {
   return useQuery({
     queryKey: ['provenance-statuses', locale],
     queryFn: async () => {
-      const response = await fetch(
-        buildApiUrl('provenance-statuses', getSafeLocale(locale))
-      );
+      const response = await fetch(buildApiUrl('provenance-statuses', getSafeLocale(locale)));
       if (!response.ok) {
         throw new Error('Failed to fetch provenance statuses');
       }

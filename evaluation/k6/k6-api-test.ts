@@ -142,25 +142,17 @@ const ragQueries = new SharedArray('RAG Queries', function (): RAGQuery[] {
 export function setup(): SetupData {
   // First, check if the server is running
   console.log('Checking if server is running on http://localhost:3000...');
-  const healthCheck = http.get(
-    'http://localhost:3000/api/en/artworks?pageSize=1'
-  );
+  const healthCheck = http.get('http://localhost:3000/api/en/artworks?pageSize=1');
 
   if (healthCheck.status === 0) {
-    console.error(
-      '❌ Server is not running! Please start the development server with: pnpm dev'
-    );
+    console.error('❌ Server is not running! Please start the development server with: pnpm dev');
     console.error('   Then ensure MongoDB is running with: pnpm mongodb:start');
-    throw new Error(
-      'Server is not accessible. Please start the development server first.'
-    );
+    throw new Error('Server is not accessible. Please start the development server first.');
   }
 
   if (healthCheck.status >= 400) {
     console.error(`❌ Server returned error status: ${healthCheck.status}`);
-    console.error(
-      '   Please check if the server is properly configured and running.'
-    );
+    console.error('   Please check if the server is properly configured and running.');
     throw new Error(`Server returned error status: ${healthCheck.status}`);
   }
 
@@ -181,18 +173,14 @@ export function setup(): SetupData {
   }
 
   // Probe detail endpoint to keep only IDs that exist in MongoDB
-  const validatedIds: number[] = candidateIds
-    .slice(0, 12)
-    .filter((id: number) => {
-      const r = http.get(`http://localhost:3000/api/en/artworks/${id}`);
-      return r.status === 200;
-    });
+  const validatedIds: number[] = candidateIds.slice(0, 12).filter((id: number) => {
+    const r = http.get(`http://localhost:3000/api/en/artworks/${id}`);
+    return r.status === 200;
+  });
 
   console.log(`✅ Found ${validatedIds.length} valid artwork IDs for testing`);
   return {
-    artworkIds: validatedIds.length
-      ? validatedIds
-      : [3591, 3882, 3801, 6912, 979],
+    artworkIds: validatedIds.length ? validatedIds : [3591, 3882, 3801, 6912, 979],
   };
 }
 
@@ -438,8 +426,7 @@ export function personTest(): void {
 
   check(res, {
     'Persons: is status 200': (r: Response) => r.status === 200,
-    'Persons: has persons array': (r: Response) =>
-      Array.isArray((r.json() as PersonResponse).data),
+    'Persons: has persons array': (r: Response) => Array.isArray((r.json() as PersonResponse).data),
     'Persons: has total count': (r: Response) =>
       typeof (r.json() as PersonResponse).pagination.total === 'number',
   });
@@ -470,17 +457,12 @@ export function personTest(): void {
 export function artworkDetailTest(data: SetupData): void {
   const artworkIds: number[] = data?.artworkIds || [];
   if (artworkIds.length === 0) {
-    console.warn(
-      'No artwork IDs available for artworkDetailTest. Skipping request.'
-    );
+    console.warn('No artwork IDs available for artworkDetailTest. Skipping request.');
     return;
   }
 
-  const randomArtworkId: number =
-    artworkIds[Math.floor(Math.random() * artworkIds.length)];
-  const res = http.get(
-    `http://localhost:3000/api/en/artworks/${randomArtworkId}`
-  );
+  const randomArtworkId: number = artworkIds[Math.floor(Math.random() * artworkIds.length)];
+  const res = http.get(`http://localhost:3000/api/en/artworks/${randomArtworkId}`);
 
   check(res, {
     'Artwork Detail: is status 200': (r: Response) => r.status === 200,

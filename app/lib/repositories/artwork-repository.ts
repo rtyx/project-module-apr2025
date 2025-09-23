@@ -94,9 +94,7 @@ export class ArtworkRepository {
    * @param options - Find options including IDs and language
    * @returns Promise with artworks result
    */
-  async findByIds(
-    options: ArtworkFindByIdsOptions
-  ): Promise<ArtworkFindByIdsResult> {
+  async findByIds(options: ArtworkFindByIdsOptions): Promise<ArtworkFindByIdsResult> {
     const { ids, lang } = options;
 
     if (ids.length === 0) {
@@ -120,10 +118,7 @@ export class ArtworkRepository {
           } catch (transformError) {
             apiLogger.warn(
               {
-                error:
-                  transformError instanceof Error
-                    ? transformError.message
-                    : 'Unknown error',
+                error: transformError instanceof Error ? transformError.message : 'Unknown error',
                 artworkId: rawArtwork.Id,
               },
               `Failed to transform artwork ${rawArtwork.Id} in repository`

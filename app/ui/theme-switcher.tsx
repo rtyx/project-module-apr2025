@@ -46,12 +46,7 @@ export function ThemeSwitcher() {
   // Don't render until mounted to prevent hydration mismatch
   if (!mounted) {
     return (
-      <ActionIcon
-        variant="subtle"
-        size="lg"
-        className={styles.trigger}
-        aria-label="Change theme"
-      >
+      <ActionIcon variant="subtle" size="lg" className={styles.trigger} aria-label="Change theme">
         <IconMoon size={20} />
       </ActionIcon>
     );

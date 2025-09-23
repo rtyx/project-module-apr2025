@@ -94,15 +94,13 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
       const langPrefix = langMatch ? `/${langMatch[1]}` : '';
 
       const isOnArtworksListingPage =
-        currentPath === '/artworks' ||
-        currentPath.match(/^\/[a-z]{2}\/artworks$/);
+        currentPath === '/artworks' || currentPath.match(/^\/[a-z]{2}\/artworks$/);
       const isOnArtworkDetailPage =
         currentPath.includes('/artworks/') &&
         currentPath !== '/artworks' &&
         !currentPath.match(/^\/[a-z]{2}\/artworks$/);
       const isOnPersonsListingPage =
-        currentPath === '/persons' ||
-        currentPath.match(/^\/[a-z]{2}\/persons$/);
+        currentPath === '/persons' || currentPath.match(/^\/[a-z]{2}\/persons$/);
       const isOnPersonDetailPage =
         currentPath.includes('/persons/') &&
         currentPath !== '/persons' &&

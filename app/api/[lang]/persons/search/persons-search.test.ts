@@ -16,9 +16,7 @@ jest.mock('@/app/lib/logger', () => ({
 }));
 
 describe('/api/[lang]/persons/search/route', () => {
-  const mockGetCollection = getCollection as jest.MockedFunction<
-    typeof getCollection
-  >;
+  const mockGetCollection = getCollection as jest.MockedFunction<typeof getCollection>;
   const mockApiLogger = apiLogger as jest.Mocked<typeof apiLogger>;
 
   beforeEach(() => {
@@ -333,9 +331,7 @@ describe('/api/[lang]/persons/search/route', () => {
       // Verify case-insensitive regex options
       expect(mockCollection.find).toHaveBeenCalledWith(
         {
-          $or: expect.arrayContaining([
-            { PerPersonTxt_de: { $regex: 'PICASSO', $options: 'i' } },
-          ]),
+          $or: expect.arrayContaining([{ PerPersonTxt_de: { $regex: 'PICASSO', $options: 'i' } }]),
         },
         expect.any(Object)
       );
@@ -386,9 +382,7 @@ describe('/api/[lang]/persons/search/route', () => {
       const mockCollection = createMockCollection([mockPersonDocument]);
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
-      const request = new NextRequest(
-        'http://localhost:3000/api/de/persons/search?q=artist'
-      );
+      const request = new NextRequest('http://localhost:3000/api/de/persons/search?q=artist');
       const response = await GET(request);
 
       expect(response.status).toBe(200);

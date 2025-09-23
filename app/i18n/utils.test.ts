@@ -116,81 +116,49 @@ describe('i18n Utils', () => {
     };
 
     it('should retrieve simple nested values', () => {
-      expect(getNestedTranslation(mockTranslations, 'common.title')).toBe(
-        'Test Title'
-      );
-      expect(getNestedTranslation(mockTranslations, 'common.subtitle')).toBe(
-        'Test Subtitle'
-      );
-      expect(getNestedTranslation(mockTranslations, 'homepage.title')).toBe(
-        'Homepage Title'
-      );
-      expect(getNestedTranslation(mockTranslations, 'homepage.welcome')).toBe(
-        'Welcome Message'
-      );
+      expect(getNestedTranslation(mockTranslations, 'common.title')).toBe('Test Title');
+      expect(getNestedTranslation(mockTranslations, 'common.subtitle')).toBe('Test Subtitle');
+      expect(getNestedTranslation(mockTranslations, 'homepage.title')).toBe('Homepage Title');
+      expect(getNestedTranslation(mockTranslations, 'homepage.welcome')).toBe('Welcome Message');
     });
 
     it('should retrieve deeply nested values', () => {
-      expect(
-        getNestedTranslation(mockTranslations, 'deeply.nested.object.value')
-      ).toBe('Deep Value');
+      expect(getNestedTranslation(mockTranslations, 'deeply.nested.object.value')).toBe(
+        'Deep Value'
+      );
     });
 
     it('should return default value for non-existent keys', () => {
-      expect(getNestedTranslation(mockTranslations, 'nonexistent.key')).toBe(
-        ''
+      expect(getNestedTranslation(mockTranslations, 'nonexistent.key')).toBe('');
+      expect(getNestedTranslation(mockTranslations, 'nonexistent.key', 'Custom Default')).toBe(
+        'Custom Default'
       );
-      expect(
-        getNestedTranslation(
-          mockTranslations,
-          'nonexistent.key',
-          'Custom Default'
-        )
-      ).toBe('Custom Default');
-      expect(getNestedTranslation(mockTranslations, 'common.nonexistent')).toBe(
-        ''
-      );
-      expect(
-        getNestedTranslation(mockTranslations, 'deeply.nonexistent.key')
-      ).toBe('');
+      expect(getNestedTranslation(mockTranslations, 'common.nonexistent')).toBe('');
+      expect(getNestedTranslation(mockTranslations, 'deeply.nonexistent.key')).toBe('');
     });
 
     it('should handle empty default value', () => {
-      expect(getNestedTranslation(mockTranslations, 'missing.key', '')).toBe(
-        ''
-      );
+      expect(getNestedTranslation(mockTranslations, 'missing.key', '')).toBe('');
       expect(getNestedTranslation(mockTranslations, 'missing.key')).toBe('');
     });
 
     it('should handle custom default values', () => {
-      expect(
-        getNestedTranslation(mockTranslations, 'missing.key', 'Fallback')
-      ).toBe('Fallback');
-      expect(
-        getNestedTranslation(mockTranslations, 'missing.key', 'Another default')
-      ).toBe('Another default');
+      expect(getNestedTranslation(mockTranslations, 'missing.key', 'Fallback')).toBe('Fallback');
+      expect(getNestedTranslation(mockTranslations, 'missing.key', 'Another default')).toBe(
+        'Another default'
+      );
     });
 
     it('should return default value for non-string values', () => {
-      expect(
-        getNestedTranslation(mockTranslations, 'numberValue', 'Default')
-      ).toBe('Default');
-      expect(
-        getNestedTranslation(mockTranslations, 'booleanValue', 'Default')
-      ).toBe('Default');
-      expect(
-        getNestedTranslation(mockTranslations, 'nullValue', 'Default')
-      ).toBe('Default');
-      expect(
-        getNestedTranslation(mockTranslations, 'undefinedValue', 'Default')
-      ).toBe('Default');
+      expect(getNestedTranslation(mockTranslations, 'numberValue', 'Default')).toBe('Default');
+      expect(getNestedTranslation(mockTranslations, 'booleanValue', 'Default')).toBe('Default');
+      expect(getNestedTranslation(mockTranslations, 'nullValue', 'Default')).toBe('Default');
+      expect(getNestedTranslation(mockTranslations, 'undefinedValue', 'Default')).toBe('Default');
     });
 
     it('should handle empty string values', () => {
       expect(getNestedTranslation(mockTranslations, 'emptyString')).toBe('');
-      expect(
-        getNestedTranslation(mockTranslations, 'emptyString', 'Default')
-      ).toBe('');
+      expect(getNestedTranslation(mockTranslations, 'emptyString', 'Default')).toBe('');
     });
 
     it('should handle single key (no dots)', () => {
@@ -199,53 +167,33 @@ describe('i18n Utils', () => {
         description: 'Simple Description',
       };
 
-      expect(getNestedTranslation(simpleTranslations, 'title')).toBe(
-        'Simple Title'
-      );
-      expect(getNestedTranslation(simpleTranslations, 'description')).toBe(
-        'Simple Description'
-      );
+      expect(getNestedTranslation(simpleTranslations, 'title')).toBe('Simple Title');
+      expect(getNestedTranslation(simpleTranslations, 'description')).toBe('Simple Description');
       expect(getNestedTranslation(simpleTranslations, 'missing')).toBe('');
     });
 
     it('should handle null/undefined translations object', () => {
       expect(getNestedTranslation(null, 'any.key', 'Default')).toBe('Default');
-      expect(getNestedTranslation(undefined, 'any.key', 'Default')).toBe(
-        'Default'
-      );
+      expect(getNestedTranslation(undefined, 'any.key', 'Default')).toBe('Default');
       expect(getNestedTranslation({}, 'any.key', 'Default')).toBe('Default');
     });
 
     it('should handle complex key paths', () => {
+      expect(getNestedTranslation(mockTranslations, 'deeply.nested.object.value')).toBe(
+        'Deep Value'
+      );
       expect(
-        getNestedTranslation(mockTranslations, 'deeply.nested.object.value')
-      ).toBe('Deep Value');
-      expect(
-        getNestedTranslation(
-          mockTranslations,
-          'deeply.nested.object.missing',
-          'Not found'
-        )
+        getNestedTranslation(mockTranslations, 'deeply.nested.object.missing', 'Not found')
       ).toBe('Not found');
       expect(
-        getNestedTranslation(
-          mockTranslations,
-          'deeply.missing.object.value',
-          'Not found'
-        )
+        getNestedTranslation(mockTranslations, 'deeply.missing.object.value', 'Not found')
       ).toBe('Not found');
     });
 
     it('should be case-sensitive', () => {
-      expect(
-        getNestedTranslation(mockTranslations, 'Common.title', 'Not found')
-      ).toBe('Not found');
-      expect(
-        getNestedTranslation(mockTranslations, 'common.Title', 'Not found')
-      ).toBe('Not found');
-      expect(
-        getNestedTranslation(mockTranslations, 'COMMON.TITLE', 'Not found')
-      ).toBe('Not found');
+      expect(getNestedTranslation(mockTranslations, 'Common.title', 'Not found')).toBe('Not found');
+      expect(getNestedTranslation(mockTranslations, 'common.Title', 'Not found')).toBe('Not found');
+      expect(getNestedTranslation(mockTranslations, 'COMMON.TITLE', 'Not found')).toBe('Not found');
     });
   });
 });

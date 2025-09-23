@@ -9,14 +9,8 @@ interface PersonFilterProps {
   onArtistSelect?: (artistId: number | null) => void;
 }
 
-export function PersonFilter({
-  value,
-  onChange,
-  onArtistSelect,
-}: PersonFilterProps) {
-  const icon = (
-    <IconUser style={{ width: rem(18), height: rem(18) }} stroke={1.5} />
-  );
+export function PersonFilter({ value, onChange, onArtistSelect }: PersonFilterProps) {
+  const icon = <IconUser style={{ width: rem(18), height: rem(18) }} stroke={1.5} />;
 
   // Local state for the input value to enable debouncing
   const [localValue, setLocalValue] = useState<string>('');
@@ -92,9 +86,7 @@ export function PersonFilter({
           };
         })
         .filter(
-          (
-            item: any
-          ): item is { value: string; label: string; artistId: number } =>
+          (item: any): item is { value: string; label: string; artistId: number } =>
             Boolean(item.value) && typeof item.artistId === 'number'
         );
 
@@ -133,9 +125,7 @@ export function PersonFilter({
 
   const handleArtistSelect = (selectedValue: string | null) => {
     if (selectedValue) {
-      const selectedArtist = artistOptions.find(
-        person => person.value === selectedValue
-      );
+      const selectedArtist = artistOptions.find(person => person.value === selectedValue);
       if (selectedArtist) {
         // Update the local value with the display name for user-friendly display
         const displayName = selectedArtist.label;

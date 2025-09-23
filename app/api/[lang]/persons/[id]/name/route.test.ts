@@ -5,9 +5,7 @@ import { NextRequest } from 'next/server';
 
 // Mock PersonRepository
 jest.mock('@/app/lib/repositories/person-repository');
-const MockPersonRepository = PersonRepository as jest.MockedClass<
-  typeof PersonRepository
->;
+const MockPersonRepository = PersonRepository as jest.MockedClass<typeof PersonRepository>;
 
 // Mock API logger
 jest.mock('@/app/lib/logger', () => ({
@@ -29,9 +27,7 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
   });
 
   describe('GET', () => {
-    const createMockRequest = (
-      url = 'http://localhost:3000/api/en/persons/123/name'
-    ) => {
+    const createMockRequest = (url = 'http://localhost:3000/api/en/persons/123/name') => {
       return new NextRequest(url);
     };
 
@@ -49,15 +45,15 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       lastModified: '2023-01-01T00:00:00Z',
       birthYear: 1881,
       deathYear: 1973,
-      birthDate: null,
-      deathDate: null,
-      birthPlace: null,
-      deathPlace: null,
-      biography: null,
-      nationality: null,
-      profession: null,
-      title: null,
-      gndLink: null,
+      birthDate: undefined,
+      deathDate: undefined,
+      birthPlace: undefined,
+      deathPlace: undefined,
+      biography: undefined,
+      nationality: undefined,
+      profession: undefined,
+      title: undefined,
+      gndLink: undefined,
       externalUrls: [],
       artworksRef: {
         module: 'Object',
@@ -78,10 +74,7 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       });
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -110,13 +103,8 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
         person: germanPerson,
       });
 
-      const request = createMockRequest(
-        'http://localhost:3000/api/de/persons/123/name'
-      );
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'de' })
-      );
+      const request = createMockRequest('http://localhost:3000/api/de/persons/123/name');
+      const response = await GET(request, createMockContext({ id: '123', lang: 'de' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -139,26 +127,18 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       });
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '999', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '999', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(404);
       expect(responseData.success).toBe(false);
       expect(responseData.error).toBe('Person not found');
-      expect(responseData.message).toBe(
-        'Person with ID 999 does not exist in the database'
-      );
+      expect(responseData.message).toBe('Person with ID 999 does not exist in the database');
     });
 
     it('should handle missing person ID', async () => {
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(400);
@@ -168,8 +148,8 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
     it('should handle person with only name (no first/last)', async () => {
       const personWithOnlyName = {
         ...mockPerson,
-        firstName: null,
-        lastName: null,
+        firstName: undefined,
+        lastName: undefined,
         name: 'Anonymous Artist',
         dates: 'Unknown',
       };
@@ -180,10 +160,7 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       });
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -198,7 +175,7 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       const livingArtist = {
         ...mockPerson,
         dates: '*1980',
-        deathYear: null,
+        deathYear: undefined,
       };
 
       mockPersonRepository.findById.mockResolvedValue({
@@ -207,10 +184,7 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       });
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -227,13 +201,8 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
         person: mockPerson,
       });
 
-      const request = createMockRequest(
-        'http://localhost:3000/api/en/persons/42/name'
-      );
-      const response = await GET(
-        request,
-        createMockContext({ id: '42', lang: 'en' })
-      );
+      const request = createMockRequest('http://localhost:3000/api/en/persons/42/name');
+      const response = await GET(request, createMockContext({ id: '42', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -252,13 +221,8 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
         person: zeroIdPerson,
       });
 
-      const request = createMockRequest(
-        'http://localhost:3000/api/en/persons/0/name'
-      );
-      const response = await GET(
-        request,
-        createMockContext({ id: '0', lang: 'en' })
-      );
+      const request = createMockRequest('http://localhost:3000/api/en/persons/0/name');
+      const response = await GET(request, createMockContext({ id: '0', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -274,10 +238,7 @@ describe('/api/[lang]/persons/[id]/name/route', () => {
       mockPersonRepository.findById.mockRejectedValue(error);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(500);

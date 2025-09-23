@@ -10,11 +10,7 @@ interface MessageBubbleProps {
 
 export function MessageBubble({ message }: MessageBubbleProps) {
   return (
-    <div
-      className={`${styles.message} ${
-        message.isUser ? styles.userMessage : styles.botMessage
-      }`}
-    >
+    <div className={`${styles.message} ${message.isUser ? styles.userMessage : styles.botMessage}`}>
       <Text size="sm">{message.content}</Text>
     </div>
   );

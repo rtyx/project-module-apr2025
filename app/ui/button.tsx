@@ -199,10 +199,7 @@ export function FilterButton({
           backgroundColor: colorScheme === 'dark' ? theme.black : theme.white,
           color: colorScheme === 'dark' ? theme.white : theme.black,
           '&:hover': {
-            backgroundColor:
-              colorScheme === 'dark'
-                ? theme.colors.gray[8]
-                : theme.colors.gray[1],
+            backgroundColor: colorScheme === 'dark' ? theme.colors.gray[8] : theme.colors.gray[1],
           },
         },
       })}

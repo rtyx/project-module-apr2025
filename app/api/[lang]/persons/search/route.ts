@@ -52,8 +52,7 @@ export async function GET(request: NextRequest) {
       // Create display name
       let displayName = '';
       if (person.PerFirstNameTxt && person.PerLastNameTxt) {
-        displayName =
-          `${person.PerFirstNameTxt} ${person.PerLastNameTxt}`.trim();
+        displayName = `${person.PerFirstNameTxt} ${person.PerLastNameTxt}`.trim();
       } else if (person.PerPersonTxt_de) {
         displayName = person.PerPersonTxt_de;
       } else if (person.PerPersonTxt_en) {
@@ -98,9 +97,6 @@ export async function GET(request: NextRequest) {
     });
   } catch (error) {
     apiLogger.error({ error }, 'Error searching persons for autocomplete');
-    return NextResponse.json(
-      { error: 'Failed to search persons' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Failed to search persons' }, { status: 500 });
   }
 }

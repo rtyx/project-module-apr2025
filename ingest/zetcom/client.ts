@@ -32,22 +32,17 @@ export class ZetcomClient {
   async searchModule(moduleName: string, searchQuery: string): Promise<string> {
     const authHeader = `Basic ${Buffer.from(`${this.config.username}:${this.config.password}`).toString('base64')}`;
 
-    const response = await fetch(
-      `${this.baseUrl}/module/${moduleName}/search`,
-      {
-        method: 'POST',
-        headers: {
-          Authorization: authHeader,
-          'Content-Type': 'application/xml',
-        },
-        body: searchQuery,
-      }
-    );
+    const response = await fetch(`${this.baseUrl}/module/${moduleName}/search`, {
+      method: 'POST',
+      headers: {
+        Authorization: authHeader,
+        'Content-Type': 'application/xml',
+      },
+      body: searchQuery,
+    });
 
     if (!response.ok) {
-      throw new Error(
-        `Search failed: ${response.status} ${response.statusText}`
-      );
+      throw new Error(`Search failed: ${response.status} ${response.statusText}`);
     }
 
     return response.text();
@@ -68,9 +63,7 @@ export class ZetcomClient {
     });
 
     if (!response.ok) {
-      throw new Error(
-        `Failed to get artwork ${id}: ${response.status} ${response.statusText}`
-      );
+      throw new Error(`Failed to get artwork ${id}: ${response.status} ${response.statusText}`);
     }
 
     return response.text();

@@ -12,19 +12,13 @@ export async function GET(
   try {
     // Validate the ID parameter
     if (!id) {
-      return NextResponse.json(
-        { error: 'Artwork ID is required' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Artwork ID is required' }, { status: 400 });
     }
 
     // Parse the ID to number
     const artworkId = parseInt(id);
     if (isNaN(artworkId)) {
-      return NextResponse.json(
-        { error: 'Invalid artwork ID format' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Invalid artwork ID format' }, { status: 400 });
     }
 
     // Use the artwork repository to find the artwork
@@ -50,10 +44,7 @@ export async function GET(
       data: result.artwork,
     });
   } catch (error) {
-    apiLogger.error(
-      { error, artworkId: id },
-      'Error fetching artwork from repository'
-    );
+    apiLogger.error({ error, artworkId: id }, 'Error fetching artwork from repository');
 
     // Handle specific error cases
     if (error instanceof Error) {
@@ -62,8 +53,7 @@ export async function GET(
           {
             success: false,
             error: 'Database connection error',
-            message:
-              'Unable to connect to the database. Please try again later.',
+            message: 'Unable to connect to the database. Please try again later.',
           },
           { status: 503 }
         );

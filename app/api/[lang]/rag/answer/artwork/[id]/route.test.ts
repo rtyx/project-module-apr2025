@@ -1,9 +1,6 @@
 import { NextRequest } from 'next/server';
 import { POST } from '@/app/api/[lang]/rag/answer/artwork/[id]/route';
-import {
-  createArtworkContext,
-  handleRAGRequest,
-} from '@/app/api/[lang]/rag/answer/base-handler';
+import { createArtworkContext, handleRAGRequest } from '@/app/api/[lang]/rag/answer/base-handler';
 
 // Mock the base handler functions
 jest.mock('@/app/api/[lang]/rag/answer/base-handler', () => ({
@@ -20,9 +17,7 @@ describe('/api/[lang]/rag/answer/artwork/[id]/route', () => {
   const mockCreateArtworkContext = createArtworkContext as jest.MockedFunction<
     typeof createArtworkContext
   >;
-  const mockHandleRAGRequest = handleRAGRequest as jest.MockedFunction<
-    typeof handleRAGRequest
-  >;
+  const mockHandleRAGRequest = handleRAGRequest as jest.MockedFunction<typeof handleRAGRequest>;
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -84,10 +79,7 @@ describe('/api/[lang]/rag/answer/artwork/[id]/route', () => {
         lang: 'en',
       });
 
-      const response = await POST(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await POST(request, createMockContext({ id: '123', lang: 'en' }));
 
       expect(mockCreateArtworkContext).toHaveBeenCalledWith('123', 'en');
       expect(mockHandleRAGRequest).toHaveBeenCalled();
@@ -132,10 +124,7 @@ describe('/api/[lang]/rag/answer/artwork/[id]/route', () => {
         lang: 'de',
       });
 
-      const response = await POST(
-        request,
-        createMockContext({ id: '456', lang: 'de' })
-      );
+      const response = await POST(request, createMockContext({ id: '456', lang: 'de' }));
 
       expect(mockCreateArtworkContext).toHaveBeenCalledWith('456', 'de');
       expect(response.status).toBe(200);
@@ -218,39 +207,31 @@ describe('/api/[lang]/rag/answer/artwork/[id]/route', () => {
       mockHandleRAGRequest.mockResolvedValue(mockResponse);
 
       // Create request with invalid JSON
-      const request = new NextRequest(
-        'http://localhost:3000/api/en/rag/answer/artwork/123',
-        {
-          method: 'POST',
-          body: 'invalid json{',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-        }
-      );
+      const request = new NextRequest('http://localhost:3000/api/en/rag/answer/artwork/123', {
+        method: 'POST',
+        body: 'invalid json{',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
 
-      const response = await POST(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await POST(request, createMockContext({ id: '123', lang: 'en' }));
 
       expect(mockCreateArtworkContext).toHaveBeenCalledWith('123', 'en');
       expect(response.status).toBe(200);
     });
 
     it('should handle context creation failure', async () => {
-      mockCreateArtworkContext.mockRejectedValue(
-        new Error('Artwork not found')
-      );
+      mockCreateArtworkContext.mockRejectedValue(new Error('Artwork not found'));
 
       const request = createMockRequest({
         q: 'Tell me about this artwork',
         lang: 'en',
       });
 
-      await expect(
-        POST(request, createMockContext({ id: '999', lang: 'en' }))
-      ).rejects.toThrow('Artwork not found');
+      await expect(POST(request, createMockContext({ id: '999', lang: 'en' }))).rejects.toThrow(
+        'Artwork not found'
+      );
 
       expect(mockCreateArtworkContext).toHaveBeenCalledWith('999', 'en');
       expect(mockHandleRAGRequest).not.toHaveBeenCalled();
@@ -273,18 +254,16 @@ describe('/api/[lang]/rag/answer/artwork/[id]/route', () => {
       };
 
       mockCreateArtworkContext.mockResolvedValue(mockArtworkContext);
-      mockHandleRAGRequest.mockRejectedValue(
-        new Error('RAG processing failed')
-      );
+      mockHandleRAGRequest.mockRejectedValue(new Error('RAG processing failed'));
 
       const request = createMockRequest({
         q: 'Tell me about this artwork',
         lang: 'en',
       });
 
-      await expect(
-        POST(request, createMockContext({ id: '123', lang: 'en' }))
-      ).rejects.toThrow('RAG processing failed');
+      await expect(POST(request, createMockContext({ id: '123', lang: 'en' }))).rejects.toThrow(
+        'RAG processing failed'
+      );
 
       expect(mockCreateArtworkContext).toHaveBeenCalledWith('123', 'en');
       expect(mockHandleRAGRequest).toHaveBeenCalled();
@@ -319,19 +298,14 @@ describe('/api/[lang]/rag/answer/artwork/[id]/route', () => {
       const originalRequestBody = {
         q: 'What style is this artwork?',
         lang: 'en',
-        history: [
-          { role: 'user' as const, content: 'Tell me about this piece' },
-        ],
+        history: [{ role: 'user' as const, content: 'Tell me about this piece' }],
         k: 8,
         maxContextTokens: 2000,
       };
 
       const request = createMockRequest(originalRequestBody);
 
-      const response = await POST(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await POST(request, createMockContext({ id: '123', lang: 'en' }));
 
       expect(mockCreateArtworkContext).toHaveBeenCalledWith('123', 'en');
       expect(mockHandleRAGRequest).toHaveBeenCalled();
@@ -364,10 +338,7 @@ describe('/api/[lang]/rag/answer/artwork/[id]/route', () => {
         lang: 'en',
       });
 
-      const response = await POST(
-        request,
-        createMockContext({ id: '42', lang: 'en' })
-      );
+      const response = await POST(request, createMockContext({ id: '42', lang: 'en' }));
 
       expect(mockCreateArtworkContext).toHaveBeenCalledWith('42', 'en');
       expect(response.status).toBe(200);
@@ -411,10 +382,7 @@ describe('/api/[lang]/rag/answer/artwork/[id]/route', () => {
         maxContextTokens: 3000,
       });
 
-      const response = await POST(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await POST(request, createMockContext({ id: '123', lang: 'en' }));
 
       expect(response.status).toBe(200);
     });
@@ -458,10 +426,7 @@ describe('/api/[lang]/rag/answer/artwork/[id]/route', () => {
         lang: 'en',
       });
 
-      const response = await POST(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await POST(request, createMockContext({ id: '123', lang: 'en' }));
 
       expect(response.status).toBe(200);
     });

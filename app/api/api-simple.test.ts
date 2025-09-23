@@ -33,11 +33,7 @@ describe('API Endpoints - Simple Tests', () => {
     });
 
     it('should calculate pagination correctly', () => {
-      const calculatePagination = (
-        page: number,
-        limit: number,
-        total: number
-      ) => {
+      const calculatePagination = (page: number, limit: number, total: number) => {
         return {
           page,
           limit,

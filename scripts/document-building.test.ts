@@ -92,10 +92,7 @@ describe('Document Building Tests', () => {
     });
 
     test('should generate different content for different languages', async () => {
-      const { enDocs, deDocs } = await assertArtworkDocsBothLanguages(
-        buildArtworkDoc,
-        mockArtwork
-      );
+      const { enDocs, deDocs } = await assertArtworkDocsBothLanguages(buildArtworkDoc, mockArtwork);
       const enContent = enDocs.map(d => d.chunk).join(' ');
       const deContent = deDocs.map(d => d.chunk).join(' ');
       expect(enContent).toContain('English');
@@ -105,10 +102,7 @@ describe('Document Building Tests', () => {
     });
 
     test('should generate unique IDs for different languages', async () => {
-      const { enDocs, deDocs } = await assertArtworkDocsBothLanguages(
-        buildArtworkDoc,
-        mockArtwork
-      );
+      const { enDocs, deDocs } = await assertArtworkDocsBothLanguages(buildArtworkDoc, mockArtwork);
       assertUniqueIdsContainLang(enDocs, deDocs);
     });
 
@@ -171,10 +165,7 @@ describe('Document Building Tests', () => {
     });
 
     test('should generate different content for different languages', async () => {
-      const { enDocs, deDocs } = await assertPersonDocsBothLanguages(
-        buildPersonDoc,
-        mockPerson
-      );
+      const { enDocs, deDocs } = await assertPersonDocsBothLanguages(buildPersonDoc, mockPerson);
       const enContent = enDocs.map(d => d.chunk).join(' ');
       const deContent = deDocs.map(d => d.chunk).join(' ');
       expect(enContent).toContain('English');

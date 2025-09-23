@@ -76,9 +76,7 @@ function convertToChunkDocs(
       Object.assign(chunkDoc, {
         ...(sourceData.title ? { title: sourceData.title } : {}),
         ...(sourceData.date ? { yearFrom: sourceData.date } : {}),
-        ...(typeof sourceData.onView === 'boolean'
-          ? { onView: sourceData.onView }
-          : {}),
+        ...(typeof sourceData.onView === 'boolean' ? { onView: sourceData.onView } : {}),
         ...(sourceData.materialTechnique
           ? { materialTechnique: sourceData.materialTechnique }
           : {}),
@@ -103,15 +101,9 @@ function convertToChunkDocs(
     // Add external-specific fields when type is external
     if (type === 'external') {
       Object.assign(chunkDoc, {
-        ...(internalChunk.sourceType
-          ? { sourceType: internalChunk.sourceType }
-          : {}),
-        ...(internalChunk.sourceUrl
-          ? { sourceUrl: internalChunk.sourceUrl }
-          : {}),
-        ...(internalChunk.extractedAt
-          ? { extractedAt: internalChunk.extractedAt }
-          : {}),
+        ...(internalChunk.sourceType ? { sourceType: internalChunk.sourceType } : {}),
+        ...(internalChunk.sourceUrl ? { sourceUrl: internalChunk.sourceUrl } : {}),
+        ...(internalChunk.extractedAt ? { extractedAt: internalChunk.extractedAt } : {}),
       });
     }
 
@@ -139,10 +131,7 @@ function convertToChunkDocs(
  * // Returns optimized array of searchable chunks
  * ```
  */
-export async function buildArtworkDoc(
-  raw: unknown,
-  lang: Lang
-): Promise<ChunkDoc[]> {
+export async function buildArtworkDoc(raw: unknown, lang: Lang): Promise<ChunkDoc[]> {
   try {
     // Transform raw data to clean Artwork interface
     const artwork = transformArtwork(raw as any, lang);
@@ -154,12 +143,7 @@ export async function buildArtworkDoc(
     const optimizedInternalChunks = optimizeChunks(internalChunks);
 
     // Convert to final ChunkDoc format
-    const finalChunks = convertToChunkDocs(
-      optimizedInternalChunks,
-      artwork,
-      'artwork',
-      lang
-    );
+    const finalChunks = convertToChunkDocs(optimizedInternalChunks, artwork, 'artwork', lang);
 
     ragLogger.debug(
       {
@@ -204,10 +188,7 @@ export async function buildArtworkDoc(
  * // Returns optimized array of searchable chunks
  * ```
  */
-export async function buildPersonDoc(
-  raw: unknown,
-  lang: Lang
-): Promise<ChunkDoc[]> {
+export async function buildPersonDoc(raw: unknown, lang: Lang): Promise<ChunkDoc[]> {
   try {
     // Transform raw data to expected format
     const personData = transformPerson(raw as any, lang);
@@ -219,12 +200,7 @@ export async function buildPersonDoc(
     const optimizedInternalChunks = optimizeChunks(internalChunks);
 
     // Convert to final ChunkDoc format
-    const finalChunks = convertToChunkDocs(
-      optimizedInternalChunks,
-      personData,
-      'person',
-      lang
-    );
+    const finalChunks = convertToChunkDocs(optimizedInternalChunks, personData, 'person', lang);
 
     ragLogger.debug(
       {
@@ -263,10 +239,7 @@ export async function buildPersonDoc(
  * @param lang - Language code for content extraction
  * @returns Array of ChunkDoc objects ready for indexing
  */
-export async function buildExternalPersonDoc(
-  raw: unknown,
-  lang: Lang
-): Promise<ChunkDoc[]> {
+export async function buildExternalPersonDoc(raw: unknown, lang: Lang): Promise<ChunkDoc[]> {
   try {
     // Transform raw data to expected format
     const personData = transformPerson(raw as any, lang);
@@ -291,9 +264,7 @@ export async function buildExternalPersonDoc(
 
     // Build external document chunks using the modular system
     // Lazy-load heavy dependency to avoid importing LangChain in unrelated tests
-    const { buildExternalPersonChunks } = await import(
-      '@/transform/builders/external-document'
-    );
+    const { buildExternalPersonChunks } = await import('@/transform/builders/external-document');
     const internalChunks = await buildExternalPersonChunks(
       personId,
       personName,
@@ -314,12 +285,7 @@ export async function buildExternalPersonDoc(
     const optimizedInternalChunks = optimizeChunks(internalChunks);
 
     // Convert to final ChunkDoc format with external type
-    const finalChunks = convertToChunkDocs(
-      optimizedInternalChunks,
-      personData,
-      'external',
-      lang
-    );
+    const finalChunks = convertToChunkDocs(optimizedInternalChunks, personData, 'external', lang);
 
     // Create a useful summary instead of massive arrays
     const chunkTypeCounts = finalChunks.reduce(
@@ -386,9 +352,7 @@ export async function analyzeDocumentBuilding(
     const startTime = Date.now();
 
     const chunks =
-      type === 'artwork'
-        ? await buildArtworkDoc(raw, lang)
-        : await buildPersonDoc(raw, lang);
+      type === 'artwork' ? await buildArtworkDoc(raw, lang) : await buildPersonDoc(raw, lang);
 
     const processingTime = Date.now() - startTime;
 
@@ -396,12 +360,9 @@ export async function analyzeDocumentBuilding(
       processingTime,
       chunksCreated: chunks.length,
       chunkSections: [...new Set(chunks.map(c => c.section))],
-      averageChunkSize:
-        chunks.reduce((sum, c) => sum + c.chunk.length, 0) / chunks.length || 0,
+      averageChunkSize: chunks.reduce((sum, c) => sum + c.chunk.length, 0) / chunks.length || 0,
       totalContentLength: chunks.reduce((sum, c) => sum + c.chunk.length, 0),
-      chunksWithEntities: chunks.filter(
-        c => c.entities && c.entities.length > 0
-      ).length,
+      chunksWithEntities: chunks.filter(c => c.entities && c.entities.length > 0).length,
       priorityDistribution: chunks.reduce(
         (dist, c) => {
           const priority = c.priority || 0;

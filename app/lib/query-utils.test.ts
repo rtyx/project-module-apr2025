@@ -1,8 +1,4 @@
-import {
-  getSearchStrategy,
-  isComplexQuery,
-  sanitizeQuery,
-} from '@/app/lib/query-utils';
+import { getSearchStrategy, isComplexQuery, sanitizeQuery } from '@/app/lib/query-utils';
 
 describe('query-utils', () => {
   describe('isComplexQuery', () => {
@@ -34,9 +30,7 @@ describe('query-utils', () => {
   describe('sanitizeQuery', () => {
     it('should trim whitespace', () => {
       expect(sanitizeQuery('  monet  ')).toBe('monet');
-      expect(sanitizeQuery('  impressionist paintings  ')).toBe(
-        'impressionist paintings'
-      );
+      expect(sanitizeQuery('  impressionist paintings  ')).toBe('impressionist paintings');
     });
 
     it('should handle empty strings', () => {

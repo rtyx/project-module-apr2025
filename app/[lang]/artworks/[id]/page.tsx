@@ -51,11 +51,9 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
   } | null>(null);
 
   const getPageTitle = () => {
-    if (!artwork)
-      return `${t('navigation.artworks', 'Sammlung')} - KUNSTHAUS Zürich`;
+    if (!artwork) return `${t('navigation.artworks', 'Sammlung')} - KUNSTHAUS Zürich`;
 
-    const title =
-      artwork.title || t('artworks.detail.noTitle', 'Unbekannter Titel');
+    const title = artwork.title || t('artworks.detail.noTitle', 'Unbekannter Titel');
     const artist = artwork.personRef?.items?.[0]?.name || '';
 
     if (artist) {
@@ -73,7 +71,6 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
         const resolvedSearchParamsValue = await searchParams;
         const { id, lang } = resolvedParamsValue;
         // Extract backUrl for later use
-        const backUrl = resolvedSearchParamsValue.backUrl;
 
         setResolvedParams(resolvedParamsValue);
         setResolvedSearchParams(resolvedSearchParamsValue);
@@ -200,10 +197,9 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
             <Group gap="xl" align="flex-start">
               {/* Left Column - People */}
               <Box style={{ flex: 1 }}>
-                {artwork.personRef?.items &&
-                  artwork.personRef.items.length > 0 && (
-                    <ArtworkPeopleList people={artwork.personRef.items} />
-                  )}
+                {artwork.personRef?.items && artwork.personRef.items.length > 0 && (
+                  <ArtworkPeopleList people={artwork.personRef.items} />
+                )}
               </Box>
 
               {/* Right Column - Display Status and Location */}
@@ -219,10 +215,7 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
                     </>
                   ) : (
                     <>
-                      <IconEyeOff
-                        size={16}
-                        color="var(--mantine-color-gray-5)"
-                      />
+                      <IconEyeOff size={16} color="var(--mantine-color-gray-5)" />
                       <Text size="xs" c="gray.5" fw={500}>
                         {t('artworks.detail.notOnDisplay')}
                       </Text>
@@ -260,9 +253,7 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
 
             {/* Brief Description */}
             {artwork.briefDescription && (
-              <ArtworkDetailAttribute
-                value={artwork.briefDescription}
-              ></ArtworkDetailAttribute>
+              <ArtworkDetailAttribute value={artwork.briefDescription}></ArtworkDetailAttribute>
             )}
 
             {/* Further Titles */}
@@ -336,23 +327,17 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
                     userSelect: 'none',
                   }}
                   onMouseEnter={e => {
-                    e.currentTarget.style.color =
-                      colorScheme === 'dark' ? '#E9ECEF' : '#373A40';
+                    e.currentTarget.style.color = colorScheme === 'dark' ? '#E9ECEF' : '#373A40';
                   }}
                   onMouseLeave={e => {
-                    e.currentTarget.style.color =
-                      colorScheme === 'dark' ? '#C1C2C5' : '#5C5F66';
+                    e.currentTarget.style.color = colorScheme === 'dark' ? '#C1C2C5' : '#5C5F66';
                   }}
                 >
-                  {showMoreDetails
-                    ? t('common.showLess')
-                    : t('common.showMore')}
+                  {showMoreDetails ? t('common.showLess') : t('common.showMore')}
                   <IconChevronDown
                     size={16}
                     style={{
-                      transform: showMoreDetails
-                        ? 'rotate(180deg)'
-                        : 'rotate(0deg)',
+                      transform: showMoreDetails ? 'rotate(180deg)' : 'rotate(0deg)',
                       transition: 'transform 0.2s ease',
                     }}
                   />
@@ -437,9 +422,7 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
 
                 {/* Content Descriptions */}
                 {artwork.contentDescription && (
-                  <ArtworkContentDescriptions
-                    contentDescription={artwork.contentDescription}
-                  />
+                  <ArtworkContentDescriptions contentDescription={artwork.contentDescription} />
                 )}
               </>
             )}

@@ -4,10 +4,7 @@ import { Suspense } from 'react';
 
 import { ArtworkInfiniteList } from '@/app/ui/artworks/artwork-infinite-list';
 import { ViewSelector } from '@/app/ui/artworks/view-selector';
-import {
-  ArtworkMasonrySkeleton,
-  ArtworkTableSkeleton,
-} from '@/app/ui/skeletons';
+import { ArtworkMasonrySkeleton, ArtworkTableSkeleton } from '@/app/ui/skeletons';
 import { Box, Button, Center, Group, Stack } from '@mantine/core';
 
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
@@ -58,10 +55,7 @@ export default function Page() {
     setProvenanceStatuses,
   } = useArtworksInfiniteSearch();
 
-  const handleYearRangeChange = (
-    fromYear: number | null,
-    toYear: number | null
-  ) => {
+  const handleYearRangeChange = (fromYear: number | null, toYear: number | null) => {
     setFromYear(fromYear);
     setToYear(toYear);
   };
@@ -97,14 +91,8 @@ export default function Page() {
                   }}
                 />
                 <PersonChip personId={person} onClear={() => setArtist(null)} />
-                <CategoriesChip
-                  categories={categories}
-                  onClear={() => setCategories([])}
-                />
-                <KeywordsChip
-                  keywords={keywords}
-                  onClear={() => setKeywords([])}
-                />
+                <CategoriesChip categories={categories} onClear={() => setCategories([])} />
+                <KeywordsChip keywords={keywords} onClear={() => setKeywords([])} />
                 <ArtisticMovementsChip
                   artisticMovements={artisticMovements}
                   onClear={() => setArtisticMovements([])}
@@ -131,10 +119,7 @@ export default function Page() {
                 provenanceStatuses={provenanceStatuses}
                 onProvenanceStatusesChange={setProvenanceStatuses}
               />
-              <ViewSelector
-                value={viewType}
-                onChange={value => setViewType(value)}
-              />
+              <ViewSelector value={viewType} onChange={value => setViewType(value)} />
             </Group>
           </Group>
         </Box>

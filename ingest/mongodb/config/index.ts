@@ -49,9 +49,7 @@ export function validateMongoConfig() {
   });
 
   if (missing.length > 0) {
-    throw new Error(
-      `Missing required MongoDB environment variables: ${missing.join(', ')}`
-    );
+    throw new Error(`Missing required MongoDB environment variables: ${missing.join(', ')}`);
   }
 
   return true;

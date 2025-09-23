@@ -42,8 +42,7 @@ const MIN_CONTENT_LENGTH = 100;
 const getHeaders = memoize((lang: Lang) => ({
   'User-Agent': 'KHZ-RAG/1.0',
   Accept: 'text/html,application/xhtml+xml,application/ld+json,*/*;q=0.8',
-  'Accept-Language':
-    lang === 'de' ? 'de-CH,de;q=0.9,en;q=0.8' : 'en-US,en;q=0.9',
+  'Accept-Language': lang === 'de' ? 'de-CH,de;q=0.9,en;q=0.8' : 'en-US,en;q=0.9',
 }));
 
 // ============================================================================
@@ -65,8 +64,7 @@ export function normalizeUrl(raw: string): string {
 
 function getSelector(url: string): string {
   const u = new URL(url);
-  if (u.hostname.includes('wikipedia.org'))
-    return 'main, .mw-content-ltr, .mw-parser-output';
+  if (u.hostname.includes('wikipedia.org')) return 'main, .mw-content-ltr, .mw-parser-output';
   if (u.hostname.includes('vocab.getty.edu'))
     return 'main, .content, .article, #content, .record, .record-body';
   if (u.hostname.includes('sikart.ch') || u.hostname.includes('sik-isea.ch'))
@@ -74,10 +72,7 @@ function getSelector(url: string): string {
   return 'main, article, .content, .entry-content, .biography, .person-info';
 }
 
-async function extractHtml(
-  url: string,
-  headers: Record<string, string>
-): Promise<string> {
+async function extractHtml(url: string, headers: Record<string, string>): Promise<string> {
   const selector = getSelector(url);
   const loader = new CheerioWebBaseLoader(url, {
     selector: selector as any,
@@ -92,17 +87,13 @@ async function extractHtml(
     .trim();
 }
 
-async function extractJsonLd(
-  url: string,
-  headers: Record<string, string>
-): Promise<string> {
+async function extractJsonLd(url: string, headers: Record<string, string>): Promise<string> {
   const res = await fetch(url, { headers, redirect: 'follow' });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
   const data = await res.json();
   const graph = isArray(data['@graph']) ? data['@graph'] : [data];
-  const node =
-    graph.find((n: any) => n._label || n.prefLabel || n.name) ?? graph[0];
+  const node = graph.find((n: any) => n._label || n.prefLabel || n.name) ?? graph[0];
 
   if (!node) throw new Error('No content found');
 
@@ -115,11 +106,7 @@ async function extractJsonLd(
     .take(5)
     .value();
 
-  return chain([
-    name,
-    bio,
-    aka.length ? `Also known as: ${aka.join(', ')}` : '',
-  ])
+  return chain([name, bio, aka.length ? `Also known as: ${aka.join(', ')}` : ''])
     .filter(Boolean)
     .join('\n\n')
     .trim()
@@ -145,18 +132,14 @@ function stripWikiNoise(text: string): string {
     .trim();
 }
 
-async function extractContent(
-  url: string,
-  lang: Lang
-): Promise<ExtractionResult> {
+async function extractContent(url: string, lang: Lang): Promise<ExtractionResult> {
   const norm = normalizeUrl(url);
   const headers = getHeaders(lang);
 
   try {
     // Try JSON-LD for Getty URLs
     if (norm.includes('vocab.getty.edu') && norm.includes('/ulan/')) {
-      const jsonldUrl =
-        norm.replace('/page/ulan/', '/ulan/').replace(/\/?$/, '') + '.jsonld';
+      const jsonldUrl = norm.replace('/page/ulan/', '/ulan/').replace(/\/?$/, '') + '.jsonld';
       const text = await extractJsonLd(jsonldUrl, headers);
       if (text.length >= MIN_CONTENT_LENGTH) {
         return {
@@ -169,9 +152,7 @@ async function extractContent(
 
     // Try HTML extraction
     const text = await extractHtml(norm, headers);
-    const cleanText = norm.includes('wikipedia.org')
-      ? stripWikiNoise(text)
-      : text;
+    const cleanText = norm.includes('wikipedia.org') ? stripWikiNoise(text) : text;
 
     if (cleanText.length >= MIN_CONTENT_LENGTH) {
       return {
@@ -202,17 +183,13 @@ function convertWikipediaUrl(url: string, lang: Lang): string {
   return url;
 }
 
-function getSourceType(
-  url: string
-): 'wikipedia' | 'gnd' | 'ulan' | 'sikart' | 'other' {
+function getSourceType(url: string): 'wikipedia' | 'gnd' | 'ulan' | 'sikart' | 'other' {
   try {
     const u = new URL(url);
     if (u.hostname.includes('wikipedia.org')) return 'wikipedia';
     if (u.hostname.includes('gnd.net')) return 'gnd';
-    if (u.hostname.includes('getty.edu') && u.pathname.includes('/ulan/'))
-      return 'ulan';
-    if (u.hostname.includes('sikart.ch') || u.hostname.includes('sik-isea.ch'))
-      return 'sikart';
+    if (u.hostname.includes('getty.edu') && u.pathname.includes('/ulan/')) return 'ulan';
+    if (u.hostname.includes('sikart.ch') || u.hostname.includes('sik-isea.ch')) return 'sikart';
     return 'other';
   } catch {
     return 'other';
@@ -304,8 +281,6 @@ export async function buildExternalPersonChunks(
     }
   }
 
-  scriptLogger.info(
-    `Generated ${chunks.length} external chunks for ${personName}`
-  );
+  scriptLogger.info(`Generated ${chunks.length} external chunks for ${personName}`);
   return chunks;
 }

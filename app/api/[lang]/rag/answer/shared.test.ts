@@ -31,9 +31,7 @@ describe('RAG Answer Shared Utilities', () => {
     beforeEach(() => {
       // Clear the internal cache between tests
       jest.doMock('@/app/api/[lang]/rag/answer/shared', () => {
-        const originalModule = jest.requireActual(
-          '@/app/api/[lang]/rag/answer/shared'
-        );
+        const originalModule = jest.requireActual('@/app/api/[lang]/rag/answer/shared');
         return {
           ...originalModule,
           __esModule: true,
@@ -76,20 +74,10 @@ describe('RAG Answer Shared Utilities', () => {
     });
 
     it('should default to context-specific category', async () => {
-      const artworkResult = await classifyQuery(
-        'tell me about this',
-        'en',
-        [],
-        'artwork'
-      );
+      const artworkResult = await classifyQuery('tell me about this', 'en', [], 'artwork');
       expect(artworkResult).toBe('artwork_specific');
 
-      const personResult = await classifyQuery(
-        'tell me about this',
-        'en',
-        [],
-        'person'
-      );
+      const personResult = await classifyQuery('tell me about this', 'en', [], 'person');
       expect(personResult).toBe('person_specific');
     });
 
@@ -102,20 +90,10 @@ describe('RAG Answer Shared Utilities', () => {
     });
 
     it('should handle German patterns correctly', async () => {
-      const result1 = await classifyQuery(
-        'was ist malerei',
-        'de',
-        [],
-        'artwork'
-      );
+      const result1 = await classifyQuery('was ist malerei', 'de', [], 'artwork');
       expect(result1).toBe('general_knowledge');
 
-      const result2 = await classifyQuery(
-        'erkläre expressionismus',
-        'de',
-        [],
-        'artwork'
-      );
+      const result2 = await classifyQuery('erkläre expressionismus', 'de', [], 'artwork');
       expect(result2).toBe('general_knowledge');
     });
 
@@ -130,20 +108,10 @@ describe('RAG Answer Shared Utilities', () => {
     });
 
     it('should handle different context types in cache', async () => {
-      const artworkResult = await classifyQuery(
-        'test query',
-        'en',
-        [],
-        'artwork'
-      );
+      const artworkResult = await classifyQuery('test query', 'en', [], 'artwork');
       expect(artworkResult).toBe('artwork_specific');
 
-      const personResult = await classifyQuery(
-        'test query',
-        'en',
-        [],
-        'person'
-      );
+      const personResult = await classifyQuery('test query', 'en', [], 'person');
       expect(personResult).toBe('person_specific');
     });
   });
@@ -151,12 +119,7 @@ describe('RAG Answer Shared Utilities', () => {
   describe('handleNonRAGQuery', () => {
     describe('greeting responses', () => {
       it('should return English greeting for artwork context', async () => {
-        const result = await handleNonRAGQuery(
-          'hello',
-          'greeting',
-          'en',
-          'artwork'
-        );
+        const result = await handleNonRAGQuery('hello', 'greeting', 'en', 'artwork');
 
         expect(result.citations).toEqual([]);
         expect(result.used.model).toBe('greeting-handler');
@@ -169,12 +132,7 @@ describe('RAG Answer Shared Utilities', () => {
       });
 
       it('should return German greeting for artwork context', async () => {
-        const result = await handleNonRAGQuery(
-          'hallo',
-          'greeting',
-          'de',
-          'artwork'
-        );
+        const result = await handleNonRAGQuery('hallo', 'greeting', 'de', 'artwork');
 
         expect(result.answer).toContain('Kunstwerk');
         expect([
@@ -185,12 +143,7 @@ describe('RAG Answer Shared Utilities', () => {
       });
 
       it('should return person-specific greeting', async () => {
-        const result = await handleNonRAGQuery(
-          'hello',
-          'greeting',
-          'en',
-          'person'
-        );
+        const result = await handleNonRAGQuery('hello', 'greeting', 'en', 'person');
 
         expect(result.answer).toContain('artist');
         expect([
@@ -203,12 +156,7 @@ describe('RAG Answer Shared Utilities', () => {
 
     describe('gratitude responses', () => {
       it('should return English gratitude response', async () => {
-        const result = await handleNonRAGQuery(
-          'thank you',
-          'gratitude',
-          'en',
-          'artwork'
-        );
+        const result = await handleNonRAGQuery('thank you', 'gratitude', 'en', 'artwork');
 
         expect(result.citations).toEqual([]);
         expect(result.used.model).toBe('gratitude-handler');
@@ -220,12 +168,7 @@ describe('RAG Answer Shared Utilities', () => {
       });
 
       it('should return German gratitude response', async () => {
-        const result = await handleNonRAGQuery(
-          'danke',
-          'gratitude',
-          'de',
-          'artwork'
-        );
+        const result = await handleNonRAGQuery('danke', 'gratitude', 'de', 'artwork');
 
         expect([
           'Gern geschehen! Ich helfe gerne weiter.',
@@ -237,9 +180,7 @@ describe('RAG Answer Shared Utilities', () => {
 
     describe('general knowledge responses', () => {
       it('should call LLM for general knowledge questions in English', async () => {
-        mockChatComplete.mockResolvedValue(
-          'Impressionism was an art movement...'
-        );
+        mockChatComplete.mockResolvedValue('Impressionism was an art movement...');
 
         const result = await handleNonRAGQuery(
           'what is impressionism',
@@ -252,8 +193,7 @@ describe('RAG Answer Shared Utilities', () => {
           [
             {
               role: 'system',
-              content:
-                'You are an art expert. Answer general art questions using your knowledge.',
+              content: 'You are an art expert. Answer general art questions using your knowledge.',
             },
             { role: 'user', content: 'what is impressionism' },
           ],
@@ -268,9 +208,7 @@ describe('RAG Answer Shared Utilities', () => {
       });
 
       it('should call LLM for general knowledge questions in German', async () => {
-        mockChatComplete.mockResolvedValue(
-          'Der Impressionismus war eine Kunstrichtung...'
-        );
+        mockChatComplete.mockResolvedValue('Der Impressionismus war eine Kunstrichtung...');
 
         const result = await handleNonRAGQuery(
           'was ist impressionismus',
@@ -294,9 +232,7 @@ describe('RAG Answer Shared Utilities', () => {
           }
         );
 
-        expect(result.answer).toBe(
-          'Der Impressionismus war eine Kunstrichtung...'
-        );
+        expect(result.answer).toBe('Der Impressionismus war eine Kunstrichtung...');
       });
 
       it('should use custom LLM model from environment', async () => {
@@ -305,12 +241,7 @@ describe('RAG Answer Shared Utilities', () => {
 
         mockChatComplete.mockResolvedValue('Art answer');
 
-        await handleNonRAGQuery(
-          'what is art',
-          'general_knowledge',
-          'en',
-          'artwork'
-        );
+        await handleNonRAGQuery('what is art', 'general_knowledge', 'en', 'artwork');
 
         expect(mockChatComplete).toHaveBeenCalledWith(
           expect.anything(),
@@ -498,10 +429,7 @@ describe('RAG Answer Shared Utilities', () => {
         query: {
           bool: {
             must: [{ term: { lang: 'en' } }, { term: { type: 'artwork' } }],
-            should: [
-              { term: { personIds: 456 } },
-              { rank_feature: { field: 'priority' } },
-            ],
+            should: [{ term: { personIds: 456 } }, { rank_feature: { field: 'priority' } }],
             minimum_should_match: 1,
           },
         },
@@ -543,9 +471,9 @@ describe('RAG Answer Shared Utilities', () => {
       };
       mockEsClient.mockReturnValue(mockEsClientInstance);
 
-      await expect(
-        fetchPinnedMany(123, 'en', 'artwork', 'facts')
-      ).rejects.toThrow('ES connection failed');
+      await expect(fetchPinnedMany(123, 'en', 'artwork', 'facts')).rejects.toThrow(
+        'ES connection failed'
+      );
     });
   });
 
@@ -565,12 +493,7 @@ describe('RAG Answer Shared Utilities', () => {
           mockChatComplete.mockResolvedValue('Test response');
         }
 
-        const result = await handleNonRAGQuery(
-          'test query',
-          category,
-          'en',
-          'artwork'
-        );
+        const result = await handleNonRAGQuery('test query', category, 'en', 'artwork');
         expect(result).toHaveProperty('answer');
         expect(result).toHaveProperty('citations');
         expect(result).toHaveProperty('used');

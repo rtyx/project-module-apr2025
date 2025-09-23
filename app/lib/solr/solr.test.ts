@@ -52,8 +52,7 @@ describe('Solr Client', () => {
             recentAcquisition: false,
             thumbnailUrl: 'multimedia/3/multimedia-1214213.small.jpg',
             imageUrl: 'multimedia/3/multimedia-1214213.extra-large.jpg',
-            extraLargeImageUrl:
-              'multimedia/3/multimedia-1214213.extra-large.jpg',
+            extraLargeImageUrl: 'multimedia/3/multimedia-1214213.extra-large.jpg',
             lastModified: new Date(),
             score: 1.0,
             persons: [1],
@@ -227,9 +226,7 @@ describe('Solr Client', () => {
 
       // Check that returned artworks have images
       if (result.artworks.length > 0) {
-        const hasImages = result.artworks.some(
-          (artwork: any) => artwork.imageUrl
-        );
+        const hasImages = result.artworks.some((artwork: any) => artwork.imageUrl);
         expect(hasImages).toBe(true);
       }
     });
@@ -382,14 +379,11 @@ describe('Solr Client', () => {
               titleDate: '1976',
               date: '1976',
               dateSort: 1976,
-              briefDescription:
-                'Blue, green and yellow fluorescent light tubes',
-              materialTechnique:
-                'Blue, green and yellow fluorescent light tubes',
+              briefDescription: 'Blue, green and yellow fluorescent light tubes',
+              materialTechnique: 'Blue, green and yellow fluorescent light tubes',
               dimensions: '',
               duration: '',
-              creditline:
-                'Kunsthaus Zürich, Donated by Mireille Wunderly, 1998',
+              creditline: 'Kunsthaus Zürich, Donated by Mireille Wunderly, 1998',
               inventoryKey: '1162',
               objectNumber: '1162',
               acquisitionYear: '1998',
@@ -408,8 +402,7 @@ describe('Solr Client', () => {
               recentAcquisition: false,
               thumbnailUrl:
                 'https://collection.kunsthaus.ch/multimedia/1/multimedia-1182281.small.jpg',
-              imageUrl:
-                'https://collection.kunsthaus.ch/multimedia/1/multimedia-1182281.large.jpg',
+              imageUrl: 'https://collection.kunsthaus.ch/multimedia/1/multimedia-1182281.large.jpg',
               extraLargeImageUrl: null,
               lastModified: new Date('2023-07-14T06:42:03.310Z'),
               score: 1.0,
@@ -496,9 +489,7 @@ describe('Solr Client', () => {
         expect(firstArtwork.oid).toBe('1162');
         expect(firstArtwork.title).toBe('Untitled. fondly, to Helen');
         expect(firstArtwork.personNames).toContain('Dan Flavin');
-        expect(firstArtwork.thumbnailUrl).toContain(
-          'multimedia-1182281.small.jpg'
-        );
+        expect(firstArtwork.thumbnailUrl).toContain('multimedia-1182281.small.jpg');
 
         // Check second artwork
         const secondArtwork = result.artworks[1];
@@ -744,13 +735,9 @@ describe('Solr Client', () => {
 
       it('should handle error cases gracefully', async () => {
         const errorMessage = 'Solr connection failed';
-        mockSolrClient.findArtworksByIds.mockRejectedValue(
-          new Error(errorMessage)
-        );
+        mockSolrClient.findArtworksByIds.mockRejectedValue(new Error(errorMessage));
 
-        await expect(
-          solrClient.findArtworksByIds([1162, 2019])
-        ).rejects.toThrow(errorMessage);
+        await expect(solrClient.findArtworksByIds([1162, 2019])).rejects.toThrow(errorMessage);
       });
 
       it('should handle network errors', async () => {
@@ -768,9 +755,7 @@ describe('Solr Client', () => {
           total: 'not-a-number',
         };
 
-        mockSolrClient.findArtworksByIds.mockResolvedValue(
-          malformedResponse as any
-        );
+        mockSolrClient.findArtworksByIds.mockResolvedValue(malformedResponse as any);
 
         // The method should handle this gracefully or throw a meaningful error
         const result = await solrClient.findArtworksByIds([1162]);
@@ -1053,9 +1038,7 @@ describe('Solr Client', () => {
       const firstPageIds = firstPage.persons.map(a => a.oid);
       const secondPageIds = secondPage.persons.map(a => a.oid);
 
-      const hasOverlap = firstPageIds.some((id: string) =>
-        secondPageIds.includes(id)
-      );
+      const hasOverlap = firstPageIds.some((id: string) => secondPageIds.includes(id));
       expect(hasOverlap).toBe(false);
     });
 

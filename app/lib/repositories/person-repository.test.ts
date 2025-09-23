@@ -8,9 +8,7 @@ import { Lang } from '@/rag/types';
 
 // Mock the MongoDB collection
 jest.mock('@/ingest/mongodb/config');
-const mockGetCollection = getCollection as jest.MockedFunction<
-  typeof getCollection
->;
+const mockGetCollection = getCollection as jest.MockedFunction<typeof getCollection>;
 
 // Mock the logger
 jest.mock('@/app/lib/logger', () => ({

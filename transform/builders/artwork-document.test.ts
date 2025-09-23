@@ -30,7 +30,7 @@ describe('buildArtworkDocument', () => {
     });
 
     test('should return empty array for artwork without id', async () => {
-      const invalidArtwork = { ...basicArtwork, id: undefined } as Artwork;
+      const invalidArtwork = { ...basicArtwork, id: undefined } as unknown as Artwork;
       const chunks = await buildArtworkDocument(invalidArtwork);
       expect(chunks).toEqual([]);
     });
@@ -51,9 +51,7 @@ describe('buildArtworkDocument', () => {
       const artwork = basicArtwork as Artwork;
       const chunks = await buildArtworkDocument(artwork);
 
-      const descriptionChunk = chunks.find(
-        chunk => chunk.section === 'description'
-      );
+      const descriptionChunk = chunks.find(chunk => chunk.section === 'description');
       expect(descriptionChunk).toBeDefined();
       expect(descriptionChunk?.content).toContain('A simple test artwork');
     });
@@ -63,66 +61,38 @@ describe('buildArtworkDocument', () => {
       const chunks = await buildArtworkDocument(artwork);
 
       // Check facts-physical chunk
-      const factsPhysicalChunk = chunks.find(
-        chunk => chunk.section === 'facts-physical'
-      );
+      const factsPhysicalChunk = chunks.find(chunk => chunk.section === 'facts-physical');
       expect(factsPhysicalChunk).toBeDefined();
       expect(factsPhysicalChunk?.content).toContain('Date: 2020');
       expect(factsPhysicalChunk?.content).toContain('Material: Oil on canvas');
       expect(factsPhysicalChunk?.content).toContain('Dimensions: 100 x 80 cm');
-      expect(factsPhysicalChunk?.content).toContain(
-        'Inscription: Signed and dated'
-      );
+      expect(factsPhysicalChunk?.content).toContain('Inscription: Signed and dated');
 
       // Check facts-identifiers chunk
-      const factsIdentifiersChunk = chunks.find(
-        chunk => chunk.section === 'facts-identifiers'
-      );
+      const factsIdentifiersChunk = chunks.find(chunk => chunk.section === 'facts-identifiers');
       expect(factsIdentifiersChunk).toBeDefined();
-      expect(factsIdentifiersChunk?.content).toContain(
-        'Object number: FULL-001'
-      );
-      expect(factsIdentifiersChunk?.content).toContain(
-        'Inventory number: INV-1004'
-      );
-      expect(factsIdentifiersChunk?.content).toContain(
-        'Encoded ID: encoded-1004'
-      );
-      expect(factsIdentifiersChunk?.content).toContain(
-        'Other number: OTHER-1004'
-      );
+      expect(factsIdentifiersChunk?.content).toContain('Object number: FULL-001');
+      expect(factsIdentifiersChunk?.content).toContain('Inventory number: INV-1004');
+      expect(factsIdentifiersChunk?.content).toContain('Encoded ID: encoded-1004');
+      expect(factsIdentifiersChunk?.content).toContain('Other number: OTHER-1004');
 
       // Check facts-collection chunk
-      const factsCollectionChunk = chunks.find(
-        chunk => chunk.section === 'facts-collection'
-      );
+      const factsCollectionChunk = chunks.find(chunk => chunk.section === 'facts-collection');
       expect(factsCollectionChunk).toBeDefined();
-      expect(factsCollectionChunk?.content).toContain(
-        'Credit: Gift of the Artist'
-      );
-      expect(factsCollectionChunk?.content).toContain(
-        'Location: Gallery A, Room 1'
-      );
-      expect(factsCollectionChunk?.content).toContain(
-        'Collection info: We have 5 artworks'
-      );
-      expect(factsCollectionChunk?.content).toContain(
-        'Object works: We have 1000 paintings'
-      );
+      expect(factsCollectionChunk?.content).toContain('Credit: Gift of the Artist');
+      expect(factsCollectionChunk?.content).toContain('Location: Gallery A, Room 1');
+      expect(factsCollectionChunk?.content).toContain('Collection info: We have 5 artworks');
+      expect(factsCollectionChunk?.content).toContain('Object works: We have 1000 paintings');
 
       // Check facts-classification chunk
       const factsClassificationChunk = chunks.find(
         chunk => chunk.section === 'facts-classification'
       );
       expect(factsClassificationChunk).toBeDefined();
-      expect(factsClassificationChunk?.content).toContain(
-        'Style: Contemporary'
-      );
+      expect(factsClassificationChunk?.content).toContain('Style: Contemporary');
       expect(factsClassificationChunk?.content).toContain('Subject: abstract');
       expect(factsClassificationChunk?.content).toContain('Place: New York');
-      expect(factsClassificationChunk?.content).toContain(
-        'Person depicted: Test Subject'
-      );
+      expect(factsClassificationChunk?.content).toContain('Person depicted: Test Subject');
       expect(factsClassificationChunk?.content).toContain('Type: Painting');
     });
 
@@ -131,36 +101,22 @@ describe('buildArtworkDocument', () => {
       const chunks = await buildArtworkDocument(artwork);
 
       // Check provenance-timeline chunk
-      const provenanceTimelineChunk = chunks.find(
-        chunk => chunk.section === 'provenance-timeline'
-      );
+      const provenanceTimelineChunk = chunks.find(chunk => chunk.section === 'provenance-timeline');
       expect(provenanceTimelineChunk).toBeDefined();
       expect(provenanceTimelineChunk?.content).toContain('Artist Studio, 1950');
-      expect(provenanceTimelineChunk?.content).toContain(
-        'Private Collection, 1960-1980'
-      );
-      expect(provenanceTimelineChunk?.content).toContain(
-        'Museum Collection, 1980-present'
-      );
+      expect(provenanceTimelineChunk?.content).toContain('Private Collection, 1960-1980');
+      expect(provenanceTimelineChunk?.content).toContain('Museum Collection, 1980-present');
 
       // Check provenance-status chunk
-      const provenanceStatusChunk = chunks.find(
-        chunk => chunk.section === 'provenance-status'
-      );
+      const provenanceStatusChunk = chunks.find(chunk => chunk.section === 'provenance-status');
       expect(provenanceStatusChunk).toBeDefined();
-      expect(provenanceStatusChunk?.content).toContain(
-        'Additional provenance information'
-      );
-      expect(provenanceStatusChunk?.content).toContain(
-        'complex provenance history'
-      );
+      expect(provenanceStatusChunk?.content).toContain('Additional provenance information');
+      expect(provenanceStatusChunk?.content).toContain('complex provenance history');
       expect(provenanceStatusChunk?.content).toContain('Status: Owned');
       expect(provenanceStatusChunk?.content).toContain('Category: Acquired');
 
       // Check provenance-actors chunk
-      const provenanceActorsChunk = chunks.find(
-        chunk => chunk.section === 'provenance-actors'
-      );
+      const provenanceActorsChunk = chunks.find(chunk => chunk.section === 'provenance-actors');
       expect(provenanceActorsChunk).toBeDefined();
       expect(provenanceActorsChunk?.entities).toBeDefined();
       expect(provenanceActorsChunk?.entities?.length).toBeGreaterThan(0);
@@ -171,22 +127,16 @@ describe('buildArtworkDocument', () => {
       const chunks = await buildArtworkDocument(artwork);
 
       // Check literature chunk
-      const literatureChunk = chunks.find(
-        chunk => chunk.section === 'literature'
-      );
+      const literatureChunk = chunks.find(chunk => chunk.section === 'literature');
       expect(literatureChunk).toBeDefined();
       expect(literatureChunk?.content).toContain('Smith, John');
       expect(literatureChunk?.content).toContain('Brown, Sarah');
       expect(literatureChunk?.content).toContain('Wilson, Michael');
 
       // Check literature-all chunk
-      const literatureAllChunk = chunks.find(
-        chunk => chunk.section === 'literature-all'
-      );
+      const literatureAllChunk = chunks.find(chunk => chunk.section === 'literature-all');
       expect(literatureAllChunk).toBeDefined();
-      expect(literatureAllChunk?.content).toContain(
-        'Literature and Bibliography'
-      );
+      expect(literatureAllChunk?.content).toContain('Literature and Bibliography');
       expect(literatureAllChunk?.content).toContain('Smith, John');
     });
 
@@ -194,9 +144,7 @@ describe('buildArtworkDocument', () => {
       const artwork = fullArtwork as Artwork;
       const chunks = await buildArtworkDocument(artwork);
 
-      const contentDescChunk = chunks.find(
-        chunk => chunk.section === 'content-description'
-      );
+      const contentDescChunk = chunks.find(chunk => chunk.section === 'content-description');
       expect(contentDescChunk).toBeDefined();
       expect(contentDescChunk?.content).toContain('Contemporary');
       expect(contentDescChunk?.content).toContain('abstract');
@@ -206,9 +154,7 @@ describe('buildArtworkDocument', () => {
       const artwork = fullArtwork as Artwork;
       const chunks = await buildArtworkDocument(artwork);
 
-      const locationChunk = chunks.find(
-        chunk => chunk.section === 'current-location'
-      );
+      const locationChunk = chunks.find(chunk => chunk.section === 'current-location');
       expect(locationChunk).toBeDefined();
       expect(locationChunk?.content).toContain('Gallery A, Room 1');
     });
@@ -217,9 +163,7 @@ describe('buildArtworkDocument', () => {
       const artwork = fullArtwork as Artwork;
       const chunks = await buildArtworkDocument(artwork);
 
-      const objectGroupChunk = chunks.find(
-        chunk => chunk.section === 'object-group'
-      );
+      const objectGroupChunk = chunks.find(chunk => chunk.section === 'object-group');
       expect(objectGroupChunk).toBeDefined();
       expect(objectGroupChunk?.content).toContain('Related artworks: 3 items');
     });
@@ -230,15 +174,9 @@ describe('buildArtworkDocument', () => {
       const artwork = basicArtwork as Artwork;
       const chunks = await buildArtworkDocument(artwork);
 
-      const factsPhysicalChunk = chunks.find(
-        chunk => chunk.section === 'facts-physical'
-      );
-      const factsIdentifiersChunk = chunks.find(
-        chunk => chunk.section === 'facts-identifiers'
-      );
-      const factsCollectionChunk = chunks.find(
-        chunk => chunk.section === 'facts-collection'
-      );
+      const factsPhysicalChunk = chunks.find(chunk => chunk.section === 'facts-physical');
+      const factsIdentifiersChunk = chunks.find(chunk => chunk.section === 'facts-identifiers');
+      const factsCollectionChunk = chunks.find(chunk => chunk.section === 'facts-collection');
       const factsClassificationChunk = chunks.find(
         chunk => chunk.section === 'facts-classification'
       );
@@ -253,15 +191,9 @@ describe('buildArtworkDocument', () => {
       const artwork = basicArtwork as Artwork;
       const chunks = await buildArtworkDocument(artwork);
 
-      const provenanceTimelineChunk = chunks.find(
-        chunk => chunk.section === 'provenance-timeline'
-      );
-      const provenanceStatusChunk = chunks.find(
-        chunk => chunk.section === 'provenance-status'
-      );
-      const provenanceActorsChunk = chunks.find(
-        chunk => chunk.section === 'provenance-actors'
-      );
+      const provenanceTimelineChunk = chunks.find(chunk => chunk.section === 'provenance-timeline');
+      const provenanceStatusChunk = chunks.find(chunk => chunk.section === 'provenance-status');
+      const provenanceActorsChunk = chunks.find(chunk => chunk.section === 'provenance-actors');
 
       expect(provenanceTimelineChunk).toBeUndefined();
       expect(provenanceStatusChunk).toBeUndefined();
@@ -272,12 +204,8 @@ describe('buildArtworkDocument', () => {
       const artwork = basicArtwork as Artwork;
       const chunks = await buildArtworkDocument(artwork);
 
-      const literatureChunk = chunks.find(
-        chunk => chunk.section === 'literature'
-      );
-      const literatureAllChunk = chunks.find(
-        chunk => chunk.section === 'literature-all'
-      );
+      const literatureChunk = chunks.find(chunk => chunk.section === 'literature');
+      const literatureAllChunk = chunks.find(chunk => chunk.section === 'literature-all');
 
       expect(literatureChunk).toBeUndefined();
       expect(literatureAllChunk).toBeUndefined();
@@ -287,9 +215,7 @@ describe('buildArtworkDocument', () => {
       const artwork = basicArtwork as Artwork;
       const chunks = await buildArtworkDocument(artwork);
 
-      const contentDescChunk = chunks.find(
-        chunk => chunk.section === 'content-description'
-      );
+      const contentDescChunk = chunks.find(chunk => chunk.section === 'content-description');
       expect(contentDescChunk).toBeUndefined();
     });
 
@@ -297,9 +223,7 @@ describe('buildArtworkDocument', () => {
       const artwork = basicArtwork as Artwork;
       const chunks = await buildArtworkDocument(artwork);
 
-      const locationChunk = chunks.find(
-        chunk => chunk.section === 'current-location'
-      );
+      const locationChunk = chunks.find(chunk => chunk.section === 'current-location');
       expect(locationChunk).toBeUndefined();
     });
 
@@ -307,9 +231,7 @@ describe('buildArtworkDocument', () => {
       const artwork = basicArtwork as Artwork;
       const chunks = await buildArtworkDocument(artwork);
 
-      const objectGroupChunk = chunks.find(
-        chunk => chunk.section === 'object-group'
-      );
+      const objectGroupChunk = chunks.find(chunk => chunk.section === 'object-group');
       expect(objectGroupChunk).toBeUndefined();
     });
   });
@@ -363,11 +285,7 @@ describe('buildArtworkDocument', () => {
       const provenanceChunks = chunks.filter(
         chunk =>
           chunk.section &&
-          [
-            'provenance-timeline',
-            'provenance-status',
-            'provenance-actors',
-          ].includes(chunk.section)
+          ['provenance-timeline', 'provenance-status', 'provenance-actors'].includes(chunk.section)
       );
       provenanceChunks.forEach(chunk => {
         expect(chunk.priority).toBe(1); // PROVENANCE priority
@@ -381,14 +299,10 @@ describe('buildArtworkDocument', () => {
       const overviewChunk = chunks.find(chunk => chunk.section === 'overview');
       expect(overviewChunk?.boost).toBe(1.8);
 
-      const factsPhysicalChunk = chunks.find(
-        chunk => chunk.section === 'facts-physical'
-      );
+      const factsPhysicalChunk = chunks.find(chunk => chunk.section === 'facts-physical');
       expect(factsPhysicalChunk?.boost).toBe(1.4);
 
-      const literatureAllChunk = chunks.find(
-        chunk => chunk.section === 'literature-all'
-      );
+      const literatureAllChunk = chunks.find(chunk => chunk.section === 'literature-all');
       expect(literatureAllChunk?.boost).toBe(1.5);
     });
   });

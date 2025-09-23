@@ -32,9 +32,7 @@ export function CloudBackground({
 }: CloudBackgroundProps) {
   const { colorScheme } = useMantineColorScheme();
   const { locale } = useTranslations();
-  const [cloudBackgroundUrl, setCloudBackgroundUrl] = useState<string | null>(
-    null
-  );
+  const [cloudBackgroundUrl, setCloudBackgroundUrl] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [_error, setError] = useState<string | null>(null);
 
@@ -51,9 +49,7 @@ export function CloudBackground({
         );
 
         if (!response.ok) {
-          throw new Error(
-            `Failed to fetch cloud background: ${response.status}`
-          );
+          throw new Error(`Failed to fetch cloud background: ${response.status}`);
         }
 
         const data = await response.json();
@@ -100,9 +96,7 @@ export function CloudBackground({
           src={cloudBackgroundUrl}
           onLoad={() => setIsLoading(false)}
           onError={() => {
-            console.warn(
-              `Failed to load cloud background for artwork ${artworkId}`
-            );
+            console.warn(`Failed to load cloud background for artwork ${artworkId}`);
             setError('Failed to load background');
           }}
         />

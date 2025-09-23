@@ -80,10 +80,7 @@ export function createErrorResponse(
 }
 
 // Safe API response parser with proper error handling
-export async function safeParseApiResponse<T>(
-  response: Response,
-  context?: string
-): Promise<T> {
+export async function safeParseApiResponse<T>(response: Response, context?: string): Promise<T> {
   if (!response.ok) {
     let errorMessage = `HTTP ${response.status}: ${response.statusText}`;
 
@@ -203,8 +200,7 @@ export async function withRetry<T>(
     try {
       return await operation();
     } catch (error) {
-      lastError =
-        error instanceof Error ? error : new Error(getErrorMessage(error));
+      lastError = error instanceof Error ? error : new Error(getErrorMessage(error));
 
       if (attempt === maxAttempts) {
         break;

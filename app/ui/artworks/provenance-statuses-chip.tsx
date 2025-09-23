@@ -1,10 +1,4 @@
-import {
-  ActionIcon,
-  Box,
-  Group,
-  Text,
-  useMantineColorScheme,
-} from '@mantine/core';
+import { ActionIcon, Box, Group, Text, useMantineColorScheme } from '@mantine/core';
 import { IconShield, IconX } from '@tabler/icons-react';
 
 interface ProvenanceStatusesChipProps {
@@ -23,9 +17,7 @@ export function ProvenanceStatusesChip({
     return null;
   }
 
-  const icon = (
-    <IconShield size={18} style={{ color: 'var(--mantine-color-gray-6)' }} />
-  );
+  const icon = <IconShield size={18} style={{ color: 'var(--mantine-color-gray-6)' }} />;
 
   const formatProvenanceStatuses = () => {
     if (provenanceStatuses.length === 1) {
@@ -41,8 +33,7 @@ export function ProvenanceStatusesChip({
     <Box
       title={formatProvenanceStatuses()}
       style={{
-        backgroundColor:
-          colorScheme === 'dark' ? 'var(--mantine-color-dark-6)' : 'white',
+        backgroundColor: colorScheme === 'dark' ? 'var(--mantine-color-dark-6)' : 'white',
         borderRadius: '9999px',
         padding: '8px 16px',
         display: 'inline-flex',
@@ -57,8 +48,7 @@ export function ProvenanceStatusesChip({
           size="md"
           fw={500}
           style={{
-            color:
-              colorScheme === 'dark' ? 'white' : 'var(--mantine-color-gray-9)',
+            color: colorScheme === 'dark' ? 'white' : 'var(--mantine-color-gray-9)',
             overflow: 'hidden',
             textOverflow: 'ellipsis',
             whiteSpace: 'nowrap',

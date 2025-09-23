@@ -1,8 +1,8 @@
-import { NextRequest } from 'next/server';
 import { GET } from '@/app/api/[lang]/persons/[id]/route';
-import { getCollection } from '@/ingest/mongodb/config';
-import { transformPerson } from '@/app/lib/mappers/person-mapper';
 import { apiLogger } from '@/app/lib/logger';
+import { transformPerson } from '@/app/lib/mappers/person-mapper';
+import { getCollection } from '@/ingest/mongodb/config';
+import { NextRequest } from 'next/server';
 
 // Mock MongoDB connection
 jest.mock('@/ingest/mongodb/config', () => ({
@@ -22,12 +22,8 @@ jest.mock('@/app/lib/logger', () => ({
 }));
 
 describe('/api/[lang]/persons/[id]/route', () => {
-  const mockGetCollection = getCollection as jest.MockedFunction<
-    typeof getCollection
-  >;
-  const mockTransformPerson = transformPerson as jest.MockedFunction<
-    typeof transformPerson
-  >;
+  const mockGetCollection = getCollection as jest.MockedFunction<typeof getCollection>;
+  const mockTransformPerson = transformPerson as jest.MockedFunction<typeof transformPerson>;
   const mockApiLogger = apiLogger as jest.Mocked<typeof apiLogger>;
 
   beforeEach(() => {
@@ -35,9 +31,7 @@ describe('/api/[lang]/persons/[id]/route', () => {
   });
 
   describe('GET', () => {
-    const createMockRequest = (
-      url = 'http://localhost:3000/api/en/persons/123'
-    ) => {
+    const createMockRequest = (url = 'http://localhost:3000/api/en/persons/123') => {
       return new NextRequest(url);
     };
 
@@ -70,8 +64,9 @@ describe('/api/[lang]/persons/[id]/route', () => {
       firstName: 'Pablo',
       lastName: 'Picasso',
       dates: '1881-1973',
+      nameSort: 'Picasso, Pablo',
       briefDescription: 'Spanish painter and sculptor',
-      nationality: ['Spanish'],
+      nationality: 'Spanish',
       artworksRef: {
         module: 'Object',
         totalSizeLnu: 2,
@@ -95,10 +90,7 @@ describe('/api/[lang]/persons/[id]/route', () => {
       mockTransformPerson.mockReturnValue(mockTransformedPerson);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -125,21 +117,13 @@ describe('/api/[lang]/persons/[id]/route', () => {
       mockGetCollection.mockResolvedValue(mockCollection as any);
       mockTransformPerson.mockReturnValue(mockTransformedPerson);
 
-      const request = createMockRequest(
-        'http://localhost:3000/api/de/persons/123'
-      );
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'de' })
-      );
+      const request = createMockRequest('http://localhost:3000/api/de/persons/123');
+      const response = await GET(request, createMockContext({ id: '123', lang: 'de' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
       expect(responseData.success).toBe(true);
-      expect(mockTransformPerson).toHaveBeenCalledWith(
-        expect.any(Object),
-        'de'
-      );
+      expect(mockTransformPerson).toHaveBeenCalledWith(expect.any(Object), 'de');
     });
 
     it('should handle person not found', async () => {
@@ -147,26 +131,18 @@ describe('/api/[lang]/persons/[id]/route', () => {
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '999', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '999', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(404);
       expect(responseData.success).toBe(false);
       expect(responseData.error).toBe('Person not found');
-      expect(responseData.message).toBe(
-        'Person with ID 999 does not exist in the database'
-      );
+      expect(responseData.message).toBe('Person with ID 999 does not exist in the database');
     });
 
     it('should handle missing ID parameter', async () => {
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(400);
@@ -183,10 +159,7 @@ describe('/api/[lang]/persons/[id]/route', () => {
       });
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(500);
@@ -205,10 +178,7 @@ describe('/api/[lang]/persons/[id]/route', () => {
       mockGetCollection.mockRejectedValue(connectionError);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(503);
@@ -230,10 +200,7 @@ describe('/api/[lang]/persons/[id]/route', () => {
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(500);
@@ -252,10 +219,7 @@ describe('/api/[lang]/persons/[id]/route', () => {
       mockGetCollection.mockRejectedValue(mongoError);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(503);
@@ -270,10 +234,7 @@ describe('/api/[lang]/persons/[id]/route', () => {
       mockTransformPerson.mockReturnValue(mockTransformedPerson);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '42', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '42', lang: 'en' }));
 
       expect(response.status).toBe(200);
       expect(mockCollection.findOne).toHaveBeenCalledWith({
@@ -292,10 +253,7 @@ describe('/api/[lang]/persons/[id]/route', () => {
       mockTransformPerson.mockReturnValue(mockTransformedPerson);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
 
       expect(response.status).toBe(200);
       expect(mockTransformPerson).toHaveBeenCalledWith(
@@ -328,10 +286,7 @@ describe('/api/[lang]/persons/[id]/route', () => {
       mockTransformPerson.mockReturnValue(mockTransformedPerson);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '0', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '0', lang: 'en' }));
 
       expect(response.status).toBe(200);
       expect(mockCollection.findOne).toHaveBeenCalledWith({
@@ -365,10 +320,7 @@ describe('/api/[lang]/persons/[id]/route', () => {
       mockTransformPerson.mockReturnValue(mockTransformedPerson);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
 
       expect(response.status).toBe(200);
       expect(mockTransformPerson).toHaveBeenCalledWith(
@@ -385,10 +337,7 @@ describe('/api/[lang]/persons/[id]/route', () => {
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(500);
@@ -406,10 +355,7 @@ describe('/api/[lang]/persons/[id]/route', () => {
       });
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
       const responseData = await response.json();
 
       expect(response.status).toBe(500);
@@ -424,10 +370,7 @@ describe('/api/[lang]/persons/[id]/route', () => {
       mockTransformPerson.mockReturnValue(mockTransformedPerson);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: 'abc123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: 'abc123', lang: 'en' }));
 
       // Should still try to parse as integer (NaN becomes 0 or causes query issues)
       expect(mockCollection.findOne).toHaveBeenCalledWith({
@@ -446,10 +389,7 @@ describe('/api/[lang]/persons/[id]/route', () => {
       mockTransformPerson.mockReturnValue(mockTransformedPerson);
 
       const request = createMockRequest();
-      const response = await GET(
-        request,
-        createMockContext({ id: '123', lang: 'en' })
-      );
+      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
 
       expect(response.status).toBe(200);
       expect(mockTransformPerson).toHaveBeenCalledWith(

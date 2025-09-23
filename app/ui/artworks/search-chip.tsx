@@ -6,17 +6,6 @@ interface SearchChipProps {
   onClear: () => void;
 }
 
-export function SearchChip({
-  searchTerm,
-  resultCount,
-  onClear,
-}: SearchChipProps) {
-  return (
-    <FilterChip
-      label={searchTerm}
-      count={resultCount}
-      onClear={onClear}
-      variant="search"
-    />
-  );
+export function SearchChip({ searchTerm, resultCount, onClear }: SearchChipProps) {
+  return <FilterChip label={searchTerm} count={resultCount} onClear={onClear} variant="search" />;
 }

@@ -11,9 +11,7 @@ export function ArtworkTable({ artworks }: { artworks: ArtworkCardArtwork[] }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { locale } = useTranslations();
-  const currentUrl = encodeURIComponent(
-    pathname + '?' + searchParams.toString()
-  );
+  const currentUrl = encodeURIComponent(pathname + '?' + searchParams.toString());
 
   function injectNewlineBeforeParenthesis(input: string | null): string {
     if (!input) {
@@ -31,10 +29,7 @@ export function ArtworkTable({ artworks }: { artworks: ArtworkCardArtwork[] }) {
         >
           <Image
             radius="md"
-            src={
-              artwork.imageUrl ||
-              'https://placehold.co/600x400?text=Placeholder'
-            }
+            src={artwork.imageUrl || 'https://placehold.co/600x400?text=Placeholder'}
             h={100}
             w={100}
             fallbackSrc="https://placehold.co/600x400?text=Placeholder"
@@ -53,11 +48,7 @@ export function ArtworkTable({ artworks }: { artworks: ArtworkCardArtwork[] }) {
         </Link>
       </Table.Td>
       <Table.Td>
-        <Text
-          lineClamp={2}
-          className={styles.list}
-          title={artwork.personsDisplay || ''}
-        >
+        <Text lineClamp={2} className={styles.list} title={artwork.personsDisplay || ''}>
           {injectNewlineBeforeParenthesis(artwork.personsDisplay || '')}
         </Text>
       </Table.Td>
@@ -72,9 +63,7 @@ export function ArtworkTable({ artworks }: { artworks: ArtworkCardArtwork[] }) {
         </Text>
       </Table.Td>
       <Table.Td ta="right">
-        <Text title={artwork.objectNumber || ''}>
-          {artwork.objectNumber || ''}
-        </Text>
+        <Text title={artwork.objectNumber || ''}>{artwork.objectNumber || ''}</Text>
       </Table.Td>
     </Table.Tr>
   ));

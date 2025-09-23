@@ -7,13 +7,7 @@
  * @module ui/shared/filter-chip
  */
 
-import {
-  ActionIcon,
-  Box,
-  Group,
-  Text,
-  useMantineColorScheme,
-} from '@mantine/core';
+import { ActionIcon, Box, Group, Text, useMantineColorScheme } from '@mantine/core';
 import { IconX } from '@tabler/icons-react';
 import { ReactNode } from 'react';
 
@@ -71,13 +65,7 @@ interface FilterChipProps {
  * />
  * ```
  */
-export function FilterChip({
-  icon,
-  label,
-  count,
-  onClear,
-  variant = 'default',
-}: FilterChipProps) {
+export function FilterChip({ icon, label, count, onClear, variant = 'default' }: FilterChipProps) {
   const { colorScheme } = useMantineColorScheme();
 
   /**
@@ -119,8 +107,7 @@ export function FilterChip({
   return (
     <Box
       style={{
-        backgroundColor:
-          colorScheme === 'dark' ? 'var(--mantine-color-dark-6)' : 'white',
+        backgroundColor: colorScheme === 'dark' ? 'var(--mantine-color-dark-6)' : 'white',
         borderRadius: '9999px',
         padding: '8px 16px',
         display: 'inline-flex',
@@ -134,8 +121,7 @@ export function FilterChip({
           size="md"
           fw={500}
           style={{
-            color:
-              colorScheme === 'dark' ? 'white' : 'var(--mantine-color-gray-9)',
+            color: colorScheme === 'dark' ? 'white' : 'var(--mantine-color-gray-9)',
           }}
         >
           {getDisplayText()}

@@ -9,17 +9,12 @@ interface IIIFViewerProviderProps {
   currentArtworkId?: string; // Optional: if you want to restrict the viewer to a specific artwork
 }
 
-export function IIIFViewerProvider({
-  children,
-  currentArtworkId,
-}: IIIFViewerProviderProps) {
+export function IIIFViewerProvider({ children, currentArtworkId }: IIIFViewerProviderProps) {
   const { isViewerOpen, artworkId, closeViewer } = useIIIFViewer();
 
   // If currentArtworkId is provided, only show the viewer if it matches
   const shouldShowViewer =
-    isViewerOpen &&
-    artworkId &&
-    (!currentArtworkId || artworkId === currentArtworkId);
+    isViewerOpen && artworkId && (!currentArtworkId || artworkId === currentArtworkId);
 
   return (
     <>
@@ -27,11 +22,7 @@ export function IIIFViewerProvider({
 
       {/* IIIF Viewer Modal */}
       {shouldShowViewer && (
-        <IIIFViewerModal
-          opened={isViewerOpen}
-          onClose={closeViewer}
-          artworkId={artworkId}
-        />
+        <IIIFViewerModal opened={isViewerOpen} onClose={closeViewer} artworkId={artworkId} />
       )}
     </>
   );

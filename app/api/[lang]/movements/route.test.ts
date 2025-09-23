@@ -36,6 +36,7 @@ describe('/api/[lang]/movements API Route', () => {
           countDocuments: mockCountDocuments,
         };
       }
+      return {};
     });
 
     mockGetDb.mockResolvedValue({
@@ -50,6 +51,10 @@ describe('/api/[lang]/movements API Route', () => {
   const createMockRequest = (lang: string = 'en') => {
     return new NextRequest(`http://localhost:3000/api/${lang}/movements`);
   };
+
+  const createMockContext = (lang: string) => ({
+    params: Promise.resolve({ lang }),
+  });
 
   describe('Successful movements retrieval', () => {
     it('should return movements with counts sorted by count descending', async () => {
@@ -76,7 +81,7 @@ describe('/api/[lang]/movements API Route', () => {
         .mockResolvedValueOnce(10); // Expressionism
 
       const request = createMockRequest('de');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('de'));
       const data = await response.json();
 
       expect(response.status).toBe(200);
@@ -106,7 +111,7 @@ describe('/api/[lang]/movements API Route', () => {
         .mockResolvedValue(5);
 
       const request = createMockRequest('de');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const data = await response.json();
 
       expect(response.status).toBe(200);
@@ -126,7 +131,7 @@ describe('/api/[lang]/movements API Route', () => {
       mockCountDocuments.mockResolvedValue(8);
 
       const request = createMockRequest('de');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const data = await response.json();
 
       expect(response.status).toBe(200);
@@ -149,7 +154,7 @@ describe('/api/[lang]/movements API Route', () => {
       mockCountDocuments.mockResolvedValue(0);
 
       const request = createMockRequest('de');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const data = await response.json();
 
       expect(response.status).toBe(200);
@@ -162,7 +167,7 @@ describe('/api/[lang]/movements API Route', () => {
       mockToArray.mockResolvedValue([]);
 
       const request = createMockRequest('en');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const data = await response.json();
 
       expect(response.status).toBe(200);
@@ -172,33 +177,27 @@ describe('/api/[lang]/movements API Route', () => {
 
   describe('Caching headers', () => {
     it('should set appropriate cache headers', async () => {
-      const mockMovements = [
-        { _id: '1', name_en: 'Test', name_de: 'Test', nodeId: 'test1' },
-      ];
+      const mockMovements = [{ _id: '1', name_en: 'Test', name_de: 'Test', nodeId: 'test1' }];
 
       mockToArray.mockResolvedValue(mockMovements);
       mockCountDocuments.mockResolvedValue(1);
 
       const request = createMockRequest('en');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
 
-      expect(response.headers.get('Cache-Control')).toBe(
-        'public, max-age=3600, s-maxage=7200'
-      );
+      expect(response.headers.get('Cache-Control')).toBe('public, max-age=3600, s-maxage=7200');
       expect(response.headers.get('ETag')).toMatch(/^artistic-movements-\d+$/);
     });
 
     it('should include ETag header with timestamp', async () => {
-      const mockMovements = [
-        { _id: '1', name_en: 'Test', name_de: 'Test', nodeId: 'test1' },
-      ];
+      const mockMovements = [{ _id: '1', name_en: 'Test', name_de: 'Test', nodeId: 'test1' }];
 
       mockToArray.mockResolvedValue(mockMovements);
       mockCountDocuments.mockResolvedValue(1);
 
       const beforeTime = Date.now();
       const request = createMockRequest('en');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const afterTime = Date.now();
 
       const etag = response.headers.get('ETag');
@@ -212,15 +211,13 @@ describe('/api/[lang]/movements API Route', () => {
 
   describe('Database query structure', () => {
     it('should query artworks collection with correct movement filter', async () => {
-      const mockMovements = [
-        { _id: '1', name_en: 'Baroque', name_de: 'Barock', nodeId: 'bar1' },
-      ];
+      const mockMovements = [{ _id: '1', name_en: 'Baroque', name_de: 'Barock', nodeId: 'bar1' }];
 
       mockToArray.mockResolvedValue(mockMovements);
       mockCountDocuments.mockResolvedValue(12);
 
       const request = createMockRequest('de');
-      await GET(request);
+      await GET(request, createMockContext('de'));
 
       expect(mockCountDocuments).toHaveBeenCalledWith({
         ObjContentDescriptionGrp: {
@@ -232,15 +229,13 @@ describe('/api/[lang]/movements API Route', () => {
     });
 
     it('should call collections with correct names', async () => {
-      const mockMovements = [
-        { _id: '1', name_en: 'Test', name_de: 'Test', nodeId: 'test1' },
-      ];
+      const mockMovements = [{ _id: '1', name_en: 'Test', name_de: 'Test', nodeId: 'test1' }];
 
       mockToArray.mockResolvedValue(mockMovements);
       mockCountDocuments.mockResolvedValue(1);
 
       const request = createMockRequest('en');
-      await GET(request);
+      await GET(request, createMockContext('de'));
 
       expect(mockCollection).toHaveBeenCalledWith('artistic_movements');
       expect(mockCollection).toHaveBeenCalledWith('artworks');
@@ -261,7 +256,7 @@ describe('/api/[lang]/movements API Route', () => {
       mockCountDocuments.mockResolvedValueOnce(8).mockResolvedValueOnce(12);
 
       const request = createMockRequest('de');
-      await GET(request);
+      await GET(request, createMockContext('de'));
 
       expect(mockCountDocuments).toHaveBeenNthCalledWith(1, {
         ObjContentDescriptionGrp: {
@@ -286,7 +281,7 @@ describe('/api/[lang]/movements API Route', () => {
       mockGetDb.mockRejectedValue(new Error('Database connection failed'));
 
       const request = createMockRequest('en');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const data = await response.json();
 
       expect(response.status).toBe(500);
@@ -297,7 +292,7 @@ describe('/api/[lang]/movements API Route', () => {
       mockToArray.mockRejectedValue(new Error('Query failed'));
 
       const request = createMockRequest('en');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const data = await response.json();
 
       expect(response.status).toBe(500);
@@ -305,15 +300,13 @@ describe('/api/[lang]/movements API Route', () => {
     });
 
     it('should return 500 when artwork count query fails', async () => {
-      const mockMovements = [
-        { _id: '1', name_en: 'Test', name_de: 'Test', nodeId: 'test1' },
-      ];
+      const mockMovements = [{ _id: '1', name_en: 'Test', name_de: 'Test', nodeId: 'test1' }];
 
       mockToArray.mockResolvedValue(mockMovements);
       mockCountDocuments.mockRejectedValue(new Error('Count query failed'));
 
       const request = createMockRequest('en');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const data = await response.json();
 
       expect(response.status).toBe(500);
@@ -332,7 +325,7 @@ describe('/api/[lang]/movements API Route', () => {
         .mockRejectedValueOnce(new Error('Second count failed'));
 
       const request = createMockRequest('en');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const data = await response.json();
 
       expect(response.status).toBe(500);
@@ -345,7 +338,7 @@ describe('/api/[lang]/movements API Route', () => {
       });
 
       const request = createMockRequest('en');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const data = await response.json();
 
       expect(response.status).toBe(500);
@@ -368,7 +361,7 @@ describe('/api/[lang]/movements API Route', () => {
       mockCountDocuments.mockResolvedValue(5);
 
       const request = createMockRequest('en');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
 
       expect(response.status).toBe(200);
       // Note: The route uses German names regardless of language parameter
@@ -382,15 +375,13 @@ describe('/api/[lang]/movements API Route', () => {
     });
 
     it('should work with German language parameter', async () => {
-      const mockMovements = [
-        { _id: '1', name_en: 'Cubism', name_de: 'Kubismus', nodeId: 'cub1' },
-      ];
+      const mockMovements = [{ _id: '1', name_en: 'Cubism', name_de: 'Kubismus', nodeId: 'cub1' }];
 
       mockToArray.mockResolvedValue(mockMovements);
       mockCountDocuments.mockResolvedValue(3);
 
       const request = createMockRequest('de');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
 
       expect(response.status).toBe(200);
       expect(mockCountDocuments).toHaveBeenCalledWith({
@@ -403,15 +394,13 @@ describe('/api/[lang]/movements API Route', () => {
     });
 
     it('should work with other language parameters', async () => {
-      const mockMovements = [
-        { _id: '1', name_en: 'Modern', name_de: 'Modern', nodeId: 'mod1' },
-      ];
+      const mockMovements = [{ _id: '1', name_en: 'Modern', name_de: 'Modern', nodeId: 'mod1' }];
 
       mockToArray.mockResolvedValue(mockMovements);
       mockCountDocuments.mockResolvedValue(1);
 
       const request = createMockRequest('fr');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
 
       expect(response.status).toBe(200);
       // Should still use German names for database queries
@@ -435,7 +424,7 @@ describe('/api/[lang]/movements API Route', () => {
       mockCountDocuments.mockResolvedValue(2);
 
       const request = createMockRequest('de');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const data = await response.json();
 
       expect(response.status).toBe(200);
@@ -443,15 +432,13 @@ describe('/api/[lang]/movements API Route', () => {
     });
 
     it('should handle movements with empty string names', async () => {
-      const mockMovements = [
-        { _id: '1', name_en: '', name_de: '', nodeId: 'empty1' },
-      ];
+      const mockMovements = [{ _id: '1', name_en: '', name_de: '', nodeId: 'empty1' }];
 
       mockToArray.mockResolvedValue(mockMovements);
       mockCountDocuments.mockResolvedValue(1);
 
       const request = createMockRequest('de');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const data = await response.json();
 
       expect(response.status).toBe(200);
@@ -467,12 +454,10 @@ describe('/api/[lang]/movements API Route', () => {
       }));
 
       mockToArray.mockResolvedValue(mockMovements);
-      mockCountDocuments.mockImplementation(() =>
-        Promise.resolve(Math.floor(Math.random() * 50))
-      );
+      mockCountDocuments.mockImplementation(() => Promise.resolve(Math.floor(Math.random() * 50)));
 
       const request = createMockRequest('de');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const data = await response.json();
 
       expect(response.status).toBe(200);
@@ -496,7 +481,7 @@ describe('/api/[lang]/movements API Route', () => {
         .mockResolvedValueOnce(5);
 
       const request = createMockRequest('de');
-      const response = await GET(request);
+      const response = await GET(request, createMockContext('en'));
       const data = await response.json();
 
       expect(response.status).toBe(200);

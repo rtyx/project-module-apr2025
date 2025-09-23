@@ -3,15 +3,7 @@ import { LanguageSwitcher } from '@/app/ui/language-switcher';
 import { SearchModal } from '@/app/ui/search-modal';
 import { ThemeSwitcher } from '@/app/ui/theme-switcher';
 import Image from 'next/image';
-import {
-  Box,
-  Button,
-  Group,
-  Stack,
-  Text,
-  Tooltip,
-  useMantineColorScheme,
-} from '@mantine/core';
+import { Box, Button, Group, Stack, Text, Tooltip, useMantineColorScheme } from '@mantine/core';
 import {
   IconHeart,
   IconLayoutSidebarLeftCollapse,
@@ -138,10 +130,7 @@ export function Sidebar({ onCollapsedChange }: SidebarProps = {}) {
         {/* Search button */}
         <Box className={styles.searchSection}>
           {collapsed ? (
-            <Tooltip
-              label={t('search.placeholder', 'Suchen...')}
-              position="right"
-            >
+            <Tooltip label={t('search.placeholder', 'Suchen...')} position="right">
               <Button
                 variant="filled"
                 size="sm"
@@ -182,11 +171,7 @@ export function Sidebar({ onCollapsedChange }: SidebarProps = {}) {
         <Box className={styles.navSection}>
           <Stack gap="xs">
             {navigationLinks.map(link => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={styles.navLink}
-              >
+              <Link key={link.label} href={link.href} className={styles.navLink}>
                 {collapsed ? (
                   <Tooltip label={link.label} position="right">
                     <Group gap="xs" className={styles.navItem}>
@@ -204,11 +189,7 @@ export function Sidebar({ onCollapsedChange }: SidebarProps = {}) {
               </Link>
             ))}
             {libraryLinks.map(link => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={styles.navLink}
-              >
+              <Link key={link.label} href={link.href} className={styles.navLink}>
                 {collapsed ? (
                   <Tooltip label={link.label} position="right">
                     <Group gap="xs" className={styles.navItem}>
@@ -240,10 +221,7 @@ export function Sidebar({ onCollapsedChange }: SidebarProps = {}) {
       </Stack>
 
       {/* Search Modal */}
-      <SearchModal
-        opened={searchModalOpened}
-        onClose={() => setSearchModalOpened(false)}
-      />
+      <SearchModal opened={searchModalOpened} onClose={() => setSearchModalOpened(false)} />
     </Box>
   );
 }

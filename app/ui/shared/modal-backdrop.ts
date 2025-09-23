@@ -25,10 +25,7 @@ export function useModalBackdrop() {
 
   return {
     overlay: {
-      backgroundColor:
-        colorScheme === 'dark'
-          ? 'rgba(0, 0, 0, 0.85)'
-          : 'rgba(255, 255, 255, 0.85)',
+      backgroundColor: colorScheme === 'dark' ? 'rgba(0, 0, 0, 0.85)' : 'rgba(255, 255, 255, 0.85)',
     },
   };
 }

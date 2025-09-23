@@ -131,8 +131,7 @@ export function ArtworkDetailAttribute({
       {typeof value === 'string' &&
       persons &&
       label &&
-      (label.toLowerCase().includes('künstler') ||
-        label.toLowerCase().includes('person')) ? (
+      (label.toLowerCase().includes('künstler') || label.toLowerCase().includes('person')) ? (
         renderPersonNames(value, persons)
       ) : typeof value === 'string' ? (
         <ArtworkDetailAttributeValue
