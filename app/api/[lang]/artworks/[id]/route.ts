@@ -1,8 +1,6 @@
 import { apiLogger } from '@/app/lib/logger';
 import { Lang } from '@/rag/types';
-import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
-import type { Obj } from '@/app/lib/types';
-import { getCollection } from '@/ingest/mongodb/config';
+import { ArtworkRepository } from '@/app/lib/repositories/artwork-repository';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(
@@ -20,15 +18,23 @@ export async function GET(
       );
     }
 
-    // Fetch artwork data from MongoDB
-    const collection = await getCollection('artworks');
+    // Parse the ID to number
+    const artworkId = parseInt(id);
+    if (isNaN(artworkId)) {
+      return NextResponse.json(
+        { error: 'Invalid artwork ID format' },
+        { status: 400 }
+      );
+    }
 
-    // Find the artwork by ID
-    const rawData = (await collection.findOne({
-      Id: parseInt(id),
-    })) as Obj | null;
+    // Use the artwork repository to find the artwork
+    const repository = new ArtworkRepository();
+    const result = await repository.findById({
+      id: artworkId,
+      lang: lang as Lang,
+    });
 
-    if (!rawData) {
+    if (!result.found) {
       return NextResponse.json(
         {
           success: false,
@@ -39,43 +45,14 @@ export async function GET(
       );
     }
 
-    try {
-      // Convert MongoDB ObjectId to expected format for transformation
-      const objData = {
-        ...rawData,
-        _id: rawData._id ? { $oid: rawData._id.toString() } : undefined,
-      } as any; // Cast to any to handle type compatibility between MongoDB and RawArtworkData
-
-      // Transform the data using the artwork transformation system
-      const data = transformArtwork(objData, lang as Lang);
-
-      return NextResponse.json({
-        success: true,
-        data,
-      });
-    } catch (transformError) {
-      apiLogger.error(
-        { error: transformError, artworkId: id },
-        'Error transforming artwork data'
-      );
-
-      return NextResponse.json(
-        {
-          success: false,
-          error: 'Data transformation failed',
-          message:
-            transformError instanceof Error
-              ? transformError.message
-              : 'Unknown transformation error',
-          artworkId: id,
-        },
-        { status: 500 }
-      );
-    }
+    return NextResponse.json({
+      success: true,
+      data: result.artwork,
+    });
   } catch (error) {
     apiLogger.error(
       { error, artworkId: id },
-      'Error fetching artwork from MongoDB'
+      'Error fetching artwork from repository'
     );
 
     // Handle specific error cases
