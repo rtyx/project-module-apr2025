@@ -11,11 +11,9 @@ function transformToArtworkCard(artwork: Artwork): ArtworkCardArtwork {
   return {
     id: artwork.id,
     title: artwork.title,
-    imageUrl:
-      artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes
-        ?.mediumUri || null,
-    personsDisplay: artwork.personList,
-    movements: [], // Movements not available in full Artwork type
+    imageUrl: artwork.imageUrl,
+    personsDisplay: artwork.personsDisplay,
+    movements: artwork.movements,
     date: artwork.date,
     materialTechnique: artwork.materialTechnique,
     objectNumber: artwork.objectNumber,
@@ -60,9 +58,9 @@ export function RelatedMultimediaObjects({
           ref => ref.mulObjectId
         );
 
-        // Fetch the specific artworks using the by-ids endpoint
+        // Fetch the specific artworks using the artworks endpoint with ids parameter
         const response = await fetch(
-          `/api/artworks/by-ids?ids=${artworkIds.join(',')}`
+          `/api/artworks?ids=${artworkIds.join(',')}`
         );
         if (response.ok) {
           const data = await response.json();

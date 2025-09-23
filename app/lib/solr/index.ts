@@ -1,4 +1,5 @@
 export { solrClient } from './client';
+export { transformSolrArtwork } from './transformer';
 export type {
   SolrSearchParams,
   SolrSearchResponse,

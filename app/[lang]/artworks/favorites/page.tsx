@@ -47,7 +47,7 @@ export default function FavoritesPage() {
 
         const response = await fetch(
           buildApiUrl(
-            `artworks/by-ids?ids=${favoriteIds.join(',')}`,
+            `artworks?ids=${favoriteIds.join(',')}`,
             getSafeLocale(locale)
           )
         );
@@ -77,12 +77,9 @@ export default function FavoritesPage() {
           (artwork: Artwork) => ({
             id: artwork.id,
             title: artwork.title,
-            imageUrl: artwork.multimediaMainImageRef?.items?.[0]
-              ?.thumbnails?.[0]?.sizes?.largeUri
-              ? `/api/zetcom-images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.largeUri}`
-              : null,
-            personsDisplay: artwork.personList,
-            movements: [],
+            imageUrl: artwork.imageUrl,
+            personsDisplay: artwork.personsDisplay,
+            movements: artwork.movements,
           })
         );
 

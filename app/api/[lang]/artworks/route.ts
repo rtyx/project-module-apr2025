@@ -1,9 +1,81 @@
 import { apiLogger } from '@/app/lib/logger';
-import { solrClient } from '@/app/lib/solr';
+import { solrClient, transformSolrArtwork } from '@/app/lib/solr';
+import { Lang } from '@/rag/types';
+import type {
+  ArtworksResponse,
+  ErrorResponse,
+} from '@/app/types/api-responses';
 
-export async function GET(request: Request) {
+export async function GET(
+  request: Request,
+  { params }: { params: Promise<{ lang: string }> }
+): Promise<Response> {
+  const { lang } = await params;
+
+  // Validate and type-cast the lang parameter
+  if (lang !== 'de' && lang !== 'en') {
+    const errorResponse: ErrorResponse = {
+      error: 'Invalid language parameter',
+      message: 'Language must be "de" or "en"',
+    };
+    return Response.json(errorResponse, { status: 400 });
+  }
+
+  const typedLang = lang as Lang;
   const { searchParams } = new URL(request.url);
 
+  // Check if this is a request for specific artwork IDs
+  const idsParam = searchParams.get('ids');
+
+  if (idsParam !== null) {
+    // Handle artwork by IDs request
+    try {
+      const ids = idsParam
+        .split(',')
+        .map(id => id.trim())
+        .filter(id => id.length > 0)
+        .map(id => parseInt(id))
+        .filter(id => !isNaN(id));
+
+      if (ids.length === 0) {
+        const response: ArtworksResponse = {
+          artworks: [],
+          total: 0,
+        };
+        return Response.json(response);
+      }
+
+      // Use Solr client to fetch artworks by IDs
+      const result = await solrClient.findArtworksByIds(ids);
+
+      // Transform Solr artworks to match our existing Artwork interface
+      const artworks = result.artworks.map(transformSolrArtwork);
+
+      const response: ArtworksResponse = {
+        artworks,
+        total: result.total,
+      };
+      return Response.json(response);
+    } catch (error) {
+      apiLogger.error(
+        {
+          error: error instanceof Error ? error.message : 'Unknown error',
+          idsParam,
+          stack: error instanceof Error ? error.stack : undefined,
+        },
+        'Error fetching artworks by IDs from Solr'
+      );
+
+      const errorResponse: ErrorResponse = {
+        error: 'Failed to fetch artworks',
+        message: 'An internal server error occurred while fetching artworks',
+        details: { idsParam },
+      };
+      return Response.json(errorResponse, { status: 500 });
+    }
+  }
+
+  // Handle regular search request
   const page = parseInt(searchParams.get('page') || '1');
   const pageSize = parseInt(searchParams.get('pageSize') || '12');
   const q = searchParams.get('q');
@@ -43,59 +115,7 @@ export async function GET(request: Request) {
     const result = await solrClient.searchArtworks(solrParams);
 
     // Transform Solr artworks to match our existing Artwork interface
-    const artworks = result.artworks.map((solrArtwork: any) => ({
-      id: parseInt(solrArtwork.oid) || 0,
-      title: solrArtwork.title,
-      titleDate: solrArtwork.titleDate,
-      titleFurther: solrArtwork.titleFurther,
-      date: solrArtwork.date,
-      dateSort: solrArtwork.dateSort,
-      briefDescription: solrArtwork.briefDescription,
-      materialTechnique: solrArtwork.materialTechnique,
-      dimensions: solrArtwork.dimensions,
-      duration: solrArtwork.duration,
-      creditline: solrArtwork.creditline,
-      inventoryKey: solrArtwork.inventoryKey,
-      objectNumber: solrArtwork.objectNumber,
-      acquisitionYear: solrArtwork.acquisitionYear,
-      personSort: solrArtwork.personSort,
-      personList: solrArtwork.personList,
-      multiplePersons: solrArtwork.multiplePersons,
-      categoryId: null, // Will be mapped from category string if needed
-      systematicId: null, // Will be mapped from systematic string if needed
-      lastModified: solrArtwork.lastModified,
-      provenanceLiterature: null,
-      aboutProvenance: null,
-      multimediaReference: null,
-      briefDescriptionSource: null,
-      provenanceWithoutDate: null,
-      provenanceText: solrArtwork.provenance?.join('; ') || null,
-      inscription: null,
-      currentLocation: solrArtwork.location?.join(', ') || null,
-      persons: solrArtwork.persons,
-      personsDisplay: solrArtwork.personNames?.join(', ') || null,
-      keywords: solrArtwork.keywords,
-      movements: solrArtwork.artisticMovements,
-      place: null,
-      technique: solrArtwork.materialTechnique,
-      credit: solrArtwork.creditline,
-      imageUrl: solrArtwork.imageUrl,
-      // Additional Solr-specific fields
-      thumbnailUrl: solrArtwork.thumbnailUrl,
-      extraLargeImageUrl: solrArtwork.extraLargeImageUrl,
-      score: solrArtwork.score,
-      encodedId: solrArtwork.encodedId,
-      onView: solrArtwork.onView,
-      recentAcquisition: solrArtwork.recentAcquisition,
-      literature: solrArtwork.literature,
-      source: solrArtwork.source,
-      onViewTest: solrArtwork.onViewTest,
-      groupRefs: solrArtwork.groupRefs,
-      personDates: solrArtwork.personDates,
-      oid: solrArtwork.oid,
-      systematic: solrArtwork.systematic,
-      category: solrArtwork.category,
-    }));
+    const artworks = result.artworks.map(transformSolrArtwork);
 
     return Response.json({
       artworks,

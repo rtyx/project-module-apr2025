@@ -8,6 +8,15 @@ export interface Artwork {
   id: number;
   onView: boolean;
 
+  // Image URL for frontend compatibility
+  imageUrl: string | null;
+
+  // Artistic movements for frontend compatibility
+  movements: string[];
+
+  // Person display for frontend compatibility
+  personsDisplay: string;
+
   title: string;
   titleFurther: string;
   titleDate: string;
