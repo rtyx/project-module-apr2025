@@ -1,0 +1,504 @@
+[
+  {
+    "query": "Find artworks by Claude Monet",
+    "judgments": [
+      {
+        "doc_id": "artwork-2816-en-facts-collection-7",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-2737-en-facts-collection-7",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-2599-en-facts-collection-7",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-754997-en-facts-collection-6",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-2206-en-facts-collection-8",
+        "relevance": 3
+      },
+      {
+        "doc_id": "person-1427-en-bio-0",
+        "relevance": 2
+      },
+      {
+        "doc_id": "artwork-2599-en-provenance-actors-12",
+        "relevance": 1
+      },
+      {
+        "doc_id": "artwork-2737-en-provenance-actors-12",
+        "relevance": 1
+      },
+      {
+        "doc_id": "artwork-2206-en-literature-all-2",
+        "relevance": 1
+      },
+      {
+        "doc_id": "artwork-2599-en-literature-5",
+        "relevance": 1
+      }
+    ]
+  },
+  {
+    "query": "Who was Pablo Picasso?",
+    "judgments": [
+      {
+        "doc_id": "person-1492-en-bio-0",
+        "relevance": 3
+      },
+      {
+        "doc_id": "external-1492-en-bio-436",
+        "relevance": 3
+      },
+      {
+        "doc_id": "external-1492-en-bio-174",
+        "relevance": 2
+      },
+      {
+        "doc_id": "artwork-2258-en-provenance-actors-11",
+        "relevance": 1
+      },
+      {
+        "doc_id": "artwork-2106-en-provenance-actors-12",
+        "relevance": 1
+      },
+      {
+        "doc_id": "artwork-2962-en-provenance-actors-12",
+        "relevance": 1
+      },
+      {
+        "doc_id": "artwork-2892-en-provenance-actors-11",
+        "relevance": 1
+      },
+      {
+        "doc_id": "artwork-105032-en-provenance-actors-9",
+        "relevance": 1
+      },
+      {
+        "doc_id": "artwork-2860-en-provenance-actors-11",
+        "relevance": 1
+      },
+      {
+        "doc_id": "artwork-2329-en-provenance-actors-13",
+        "relevance": 1
+      }
+    ]
+  },
+  {
+    "query": "Show me paintings by Vincent van Gogh",
+    "judgments": [
+      {
+        "doc_id": "artwork-604960-en-facts-collection-7",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-951-en-facts-collection-7",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-604961-en-facts-collection-7",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-740-en-facts-collection-7",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-586968-en-facts-collection-7",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-604962-en-facts-collection-7",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-872-en-facts-collection-7",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-586967-en-facts-collection-7",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-8539-en-facts-collection-7",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-1316-en-facts-collection-7",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-586966-en-facts-collection-7",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-604963-en-facts-collection-7",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-805958-en-facts-collection-7",
+        "relevance": 3
+      },
+      {
+        "doc_id": "person-4254-en-bio-0",
+        "relevance": 1
+      },
+      {
+        "doc_id": "external-4254-en-bio-1",
+        "relevance": 1
+      },
+      {
+        "doc_id": "external-4254-en-bio-0",
+        "relevance": 1
+      },
+      {
+        "doc_id": "external-1101-en-bio-13",
+        "relevance": 1
+      },
+      {
+        "doc_id": "artwork-1065-en-facts-collection-6",
+        "relevance": 0
+      },
+      {
+        "doc_id": "artwork-249-en-facts-collection-6",
+        "relevance": 0
+      },
+      {
+        "doc_id": "artwork-3560-en-facts-collection-6",
+        "relevance": 0
+      },
+      {
+        "doc_id": "artwork-3903-en-facts-collection-6",
+        "relevance": 0
+      },
+      {
+        "doc_id": "artwork-3340-en-facts-collection-6",
+        "relevance": 0
+      },
+      {
+        "doc_id": "artwork-3095-en-facts-collection-9",
+        "relevance": 0
+      }
+    ]
+  },
+  {
+    "query": "What Swiss artists are in the collection?",
+    "judgments": [
+      {
+        "doc_id": "artwork-2063-en-literature-4",
+        "relevance": 2
+      },
+      {
+        "doc_id": "artwork-3219-en-facts-collection-6",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-2063-en-literature-all-1",
+        "relevance": 2
+      },
+      {
+        "doc_id": "artwork-278948-en-literature-4",
+        "relevance": 2
+      },
+      {
+        "doc_id": "artwork-3002-en-literature-all-5",
+        "relevance": 2
+      },
+      {
+        "doc_id": "artwork-1726-en-literature-4",
+        "relevance": 2
+      },
+      {
+        "doc_id": "artwork-3218-en-facts-collection-6",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-3509-en-facts-collection-5",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-3573-en-facts-collection-6",
+        "relevance": 3
+      },
+      {
+        "doc_id": "external-851-en-bio-68",
+        "relevance": 1
+      }
+    ]
+  },
+  {
+    "query": "Find Expressionist artworks",
+    "judgments": [
+      {
+        "doc_id": "artwork-14808-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-760980-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-1033-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-1202-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-2350-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-2246-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-3708-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-4817-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-759984-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "external-218-en-bio-59",
+        "relevance": 1
+      }
+    ]
+  },
+  {
+    "query": "Show me Cubist paintings",
+    "judgments": [
+      {
+        "doc_id": "artwork-820981-en-overview-0",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-4445-en-overview-0",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-6981-en-overview-0",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-4705-en-facts-classification-4",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-6500-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-6981-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-4291-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "external-1492-en-bio-304",
+        "relevance": 1
+      },
+      {
+        "doc_id": "external-1492-en-bio-256",
+        "relevance": 1
+      },
+      {
+        "doc_id": "external-1492-en-bio-250",
+        "relevance": 1
+      }
+    ]
+  },
+  {
+    "query": "What artworks are by female artists?",
+    "judgments": [
+      {
+        "doc_id": "artwork-317947-en-provenance-actors-9",
+        "relevance": 3
+      },
+      {
+        "doc_id": "external-1144-en-bio-11",
+        "relevance": 2
+      },
+      {
+        "doc_id": "external-348-en-bio-36",
+        "relevance": 2
+      },
+      {
+        "doc_id": "external-348-en-bio-15",
+        "relevance": 2
+      },
+      {
+        "doc_id": "external-1144-en-bio-24",
+        "relevance": 2
+      },
+      {
+        "doc_id": "external-348-en-bio-16",
+        "relevance": 2
+      },
+      {
+        "doc_id": "external-1144-en-bio-20",
+        "relevance": 2
+      },
+      {
+        "doc_id": "external-348-en-bio-32",
+        "relevance": 2
+      },
+      {
+        "doc_id": "external-3975-en-bio-165",
+        "relevance": 2
+      },
+      {
+        "doc_id": "external-348-en-bio-11",
+        "relevance": 2
+      }
+    ]
+  },
+  {
+    "query": "Find portraits in the collection",
+    "judgments": [
+      {
+        "doc_id": "artwork-690-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-2293-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-366-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-89-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-1777-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-3845-en-facts-classification-2",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-1490-en-facts-classification-3",
+        "relevance": 2
+      },
+      {
+        "doc_id": "artwork-1944-en-facts-classification-3",
+        "relevance": 2
+      },
+      {
+        "doc_id": "artwork-1174-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-3594-en-facts-classification-3",
+        "relevance": 3
+      }
+    ]
+  },
+  {
+    "query": "Show me landscape paintings",
+    "judgments": [
+      {
+        "doc_id": "artwork-997961-en-overview-0",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-997961-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-2483-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-3507-en-overview-0",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-2887-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-4363-en-overview-0",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-3806-en-facts-classification-3",
+        "relevance": 3
+      },
+      {
+        "doc_id": "external-204-en-bio-5",
+        "relevance": 1
+      },
+      {
+        "doc_id": "external-204-en-bio-31",
+        "relevance": 1
+      },
+      {
+        "doc_id": "external-204-en-bio-29",
+        "relevance": 1
+      }
+    ]
+  },
+  {
+    "query": "What artworks were created in the 19th century?",
+    "judgments": [
+      {
+        "doc_id": "artwork-3647-en-facts-collection-6",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-1433-en-facts-collection-6",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-104961-en-facts-collection-4",
+        "relevance": 3
+      },
+      {
+        "doc_id": "artwork-2008-en-object-group-8",
+        "relevance": 2
+      },
+      {
+        "doc_id": "artwork-2148-en-object-group-8",
+        "relevance": 2
+      },
+      {
+        "doc_id": "artwork-4472-en-object-group-9",
+        "relevance": 2
+      },
+      {
+        "doc_id": "artwork-7581-en-object-group-8",
+        "relevance": 2
+      },
+      {
+        "doc_id": "artwork-3337-en-literature-5",
+        "relevance": 1
+      },
+      {
+        "doc_id": "external-789-en-bio-87",
+        "relevance": 1
+      },
+      {
+        "doc_id": "external-789-en-bio-14",
+        "relevance": 1
+      }
+    ]
+  }
+]

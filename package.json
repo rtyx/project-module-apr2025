@@ -43,6 +43,8 @@
     "eval:k6": "k6 run --out json=evaluation/k6/k6-results.json evaluation/k6/k6-api-test.ts",
     "eval:k6:summary": "k6 run --out json=evaluation/k6/k6-results.json --summary-export=evaluation/k6/k6-summary.json evaluation/k6/k6-api-test.ts",
     "eval:k6:report": "k6 run --out json=evaluation/k6/k6-results.json --summary-export=evaluation/k6/k6-summary.json evaluation/k6/k6-api-test.ts && node evaluation/k6/generate-report.mjs",
+    "eval:ndcg": "tsx evaluation/ndcg/ndcg.ts",
+    "eval:ndcg:report": "tsx evaluation/ndcg/ndcg.ts && node evaluation/ndcg/generate-report.mjs",
     "prepare": "husky"
   },
   "dependencies": {

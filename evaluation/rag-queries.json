@@ -1,0 +1,62 @@
+[
+  {
+    "id": "q1",
+    "text": "Find artworks by Claude Monet",
+    "language": "en",
+    "searchType": "known-item"
+  },
+  {
+    "id": "q2",
+    "text": "Who was Pablo Picasso?",
+    "language": "en",
+    "searchType": "known-item"
+  },
+  {
+    "id": "q3",
+    "text": "Show me paintings by Vincent van Gogh",
+    "language": "en",
+    "searchType": "known-item"
+  },
+  {
+    "id": "q4",
+    "text": "What Swiss artists are in the collection?",
+    "language": "en",
+    "searchType": "exploratory"
+  },
+  {
+    "id": "q5",
+    "text": "Find Expressionist artworks",
+    "language": "en",
+    "searchType": "exploratory"
+  },
+  {
+    "id": "q6",
+    "text": "Show me Cubist paintings",
+    "language": "en",
+    "searchType": "exploratory"
+  },
+  {
+    "id": "q7",
+    "text": "What artworks are by female artists?",
+    "language": "en",
+    "searchType": "exploratory"
+  },
+  {
+    "id": "q8",
+    "text": "Find portraits in the collection",
+    "language": "en",
+    "searchType": "exploratory"
+  },
+  {
+    "id": "q9",
+    "text": "Show me landscape paintings",
+    "language": "en",
+    "searchType": "exploratory"
+  },
+  {
+    "id": "q10",
+    "text": "What artworks were created in the 19th century?",
+    "language": "en",
+    "searchType": "exploratory"
+  }
+]

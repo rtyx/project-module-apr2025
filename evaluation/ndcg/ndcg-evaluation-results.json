@@ -1,0 +1,11 @@
+{
+  "timestamp": "2025-09-23T13:16:23.370Z",
+  "winner": "hybrid",
+  "scores": {
+    "lexical-only": 0.10377038888641939,
+    "vector-only": 0.44136151002428037,
+    "hybrid": 0.44136151002428037
+  },
+  "summary": "=== Search Method Comparison Results ===\n\nPerformance Ranking:\n1. vector-only: NDCG@5=0.4414\n2. hybrid: NDCG@5=0.4414\n3. lexical-only: NDCG@5=0.1038\n\nWinner: hybrid (NDCG@5: 0.4414)\n\nImprovements vs Lexical-Only:\n- vector-only: +325.3%\n- hybrid: +325.3%",
+  "executionTimeMs": 8808
+}
