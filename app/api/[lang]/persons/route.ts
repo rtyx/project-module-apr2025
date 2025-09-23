@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
     const result = await solrClient.searchPersons(solrParams);
 
     // Transform Solr persons to match our existing Person interface
-    const persons = result.artworks.map((solrArtist: any) => ({
+    const persons = result.persons.map((solrArtist: any) => ({
       id: parseInt(solrArtist.oid) || 0,
       name: solrArtist.name || '',
       dates: solrArtist.date || '',

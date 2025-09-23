@@ -35,20 +35,35 @@ describe('/api/[lang]/persons/route', () => {
     };
 
     const mockSolrPerson = {
+      id: '12345',
       oid: '12345',
       name: 'Pablo Picasso',
+      nameDe: 'Pablo Picasso',
+      nameEn: 'Pablo Picasso',
       date: '1881-1973',
       birthYear: 1881,
-      objects: [
-        { id: '1', title: 'Artwork 1' },
-        { id: '2', title: 'Artwork 2' },
-      ],
+      deathYear: 1973,
+      objects: [1, 2],
+      modified: new Date('2023-01-01T00:00:00Z'),
+      score: 0.95,
+      lang: ['en', 'de'],
     };
 
-    const mockSolrResponse = {
-      artworks: [mockSolrPerson], // Note: Solr uses 'artworks' field name for persons too
-      total: 1,
-    };
+    const createMockResponse = (
+      persons: any[],
+      total: number = persons.length
+    ) => ({
+      persons,
+      total,
+      start: 0,
+      pageSize: 20,
+      facets: {
+        birthYears: [],
+        deathYears: [],
+      },
+    });
+
+    const mockSolrResponse = createMockResponse([mockSolrPerson]);
 
     it('should return persons successfully with default parameters', async () => {
       mockSolrClient.searchPersons.mockResolvedValue(mockSolrResponse);
@@ -123,10 +138,9 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should handle pagination with page parameter', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue({
-        ...mockSolrResponse,
-        total: 50,
-      });
+      mockSolrClient.searchPersons.mockResolvedValue(
+        createMockResponse([mockSolrPerson], 50)
+      );
 
       const request = createMockRequest({ page: '3' });
       const response = await GET(request);
@@ -201,10 +215,9 @@ describe('/api/[lang]/persons/route', () => {
         objects: null,
       };
 
-      mockSolrClient.searchPersons.mockResolvedValue({
-        artworks: [personWithoutObjects],
-        total: 1,
-      });
+      mockSolrClient.searchPersons.mockResolvedValue(
+        createMockResponse([personWithoutObjects])
+      );
 
       const request = createMockRequest();
       const response = await GET(request);
@@ -220,10 +233,9 @@ describe('/api/[lang]/persons/route', () => {
         name: null,
       };
 
-      mockSolrClient.searchPersons.mockResolvedValue({
-        artworks: [personWithoutName],
-        total: 1,
-      });
+      mockSolrClient.searchPersons.mockResolvedValue(
+        createMockResponse([personWithoutName])
+      );
 
       const request = createMockRequest();
       const response = await GET(request);
@@ -241,10 +253,9 @@ describe('/api/[lang]/persons/route', () => {
         birthYear: null,
       };
 
-      mockSolrClient.searchPersons.mockResolvedValue({
-        artworks: [personWithoutDates],
-        total: 1,
-      });
+      mockSolrClient.searchPersons.mockResolvedValue(
+        createMockResponse([personWithoutDates])
+      );
 
       const request = createMockRequest();
       const response = await GET(request);
@@ -261,10 +272,9 @@ describe('/api/[lang]/persons/route', () => {
         oid: 'invalid-id',
       };
 
-      mockSolrClient.searchPersons.mockResolvedValue({
-        artworks: [personWithInvalidId],
-        total: 1,
-      });
+      mockSolrClient.searchPersons.mockResolvedValue(
+        createMockResponse([personWithInvalidId])
+      );
 
       const request = createMockRequest();
       const response = await GET(request);
@@ -278,18 +288,18 @@ describe('/api/[lang]/persons/route', () => {
       const persons = [
         mockSolrPerson,
         {
+          ...mockSolrPerson,
           oid: '67890',
           name: 'Claude Monet',
           date: '1840-1926',
           birthYear: 1840,
-          objects: [{ id: '3', title: 'Water Lilies' }],
+          objects: [3],
         },
       ];
 
-      mockSolrClient.searchPersons.mockResolvedValue({
-        artworks: persons,
-        total: 2,
-      });
+      mockSolrClient.searchPersons.mockResolvedValue(
+        createMockResponse(persons, 2)
+      );
 
       const request = createMockRequest();
       const response = await GET(request);
@@ -302,12 +312,7 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should handle empty results', async () => {
-      const emptyResponse = {
-        artworks: [],
-        total: 0,
-      };
-
-      mockSolrClient.searchPersons.mockResolvedValue(emptyResponse);
+      mockSolrClient.searchPersons.mockResolvedValue(createMockResponse([], 0));
 
       const request = createMockRequest({ q: 'nonexistent' });
       const response = await GET(request);
@@ -363,10 +368,9 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should calculate total pages correctly', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue({
-        artworks: [mockSolrPerson],
-        total: 55,
-      });
+      mockSolrClient.searchPersons.mockResolvedValue(
+        createMockResponse([mockSolrPerson], 55)
+      );
 
       const request = createMockRequest({ pageSize: '10' });
       const response = await GET(request);
@@ -444,10 +448,9 @@ describe('/api/[lang]/persons/route', () => {
         objects: undefined,
       };
 
-      mockSolrClient.searchPersons.mockResolvedValue({
-        artworks: [personWithUndefinedObjects],
-        total: 1,
-      });
+      mockSolrClient.searchPersons.mockResolvedValue(
+        createMockResponse([personWithUndefinedObjects])
+      );
 
       const request = createMockRequest();
       const response = await GET(request);
@@ -458,10 +461,9 @@ describe('/api/[lang]/persons/route', () => {
     });
 
     it('should use correct pagination calculation with limit', async () => {
-      mockSolrClient.searchPersons.mockResolvedValue({
-        artworks: [mockSolrPerson],
-        total: 25,
-      });
+      mockSolrClient.searchPersons.mockResolvedValue(
+        createMockResponse([mockSolrPerson], 25)
+      );
 
       const request = createMockRequest({ page: '2', limit: '15' });
       const response = await GET(request);
