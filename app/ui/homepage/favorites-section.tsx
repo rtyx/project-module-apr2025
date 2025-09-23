@@ -36,9 +36,7 @@ export function FavoritesSection() {
 
         // Fetch artworks for limited favorite IDs with 514px thumbnails
         const artworkPromises = limitedFavoriteIds.map(id =>
-          fetch(
-            buildApiUrl(`artworks/${id}?imgSize=514`, getSafeLocale(locale))
-          )
+          fetch(buildApiUrl(`artworks/${id}`, getSafeLocale(locale)))
             .then(response => response.json())
             .then(data => (data.success ? data.data : null))
             .catch(error => {

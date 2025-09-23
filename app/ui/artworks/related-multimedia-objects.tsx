@@ -62,7 +62,7 @@ export function RelatedMultimediaObjects({
 
         // Fetch the specific artworks using the by-ids endpoint
         const response = await fetch(
-          `/api/artworks/by-ids?ids=${artworkIds.join(',')}&imgSize=400`
+          `/api/artworks/by-ids?ids=${artworkIds.join(',')}`
         );
         if (response.ok) {
           const data = await response.json();

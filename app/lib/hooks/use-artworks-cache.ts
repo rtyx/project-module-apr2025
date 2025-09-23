@@ -12,7 +12,6 @@ export interface ArtworksSearchParams {
   person?: string;
   categories?: string[];
   keywords?: string[];
-  imgSize?: string;
 }
 
 export function useArtworksSearch(
@@ -52,11 +51,6 @@ export function useArtworksSearch(
           }
         }
       });
-
-      // Set default imgSize if not provided
-      if (!params.imgSize) {
-        searchParams.set('imgSize', '514');
-      }
 
       const response = await fetch(
         buildApiUrl(

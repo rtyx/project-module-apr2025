@@ -12,7 +12,6 @@ export interface ArtworksInfiniteParams {
   keywords?: string[];
   artisticMovements?: string[];
   provenanceStatuses?: string[];
-  imgSize?: string;
 }
 
 export function useArtworksInfinite(
@@ -79,11 +78,6 @@ export function useArtworksInfinite(
 
       // Always request artworks with images
       searchParams.set('withImages', 'true');
-
-      // Use 514px thumbnails by default for better performance in grid view
-      if (!params.imgSize) {
-        searchParams.set('imgSize', '514');
-      }
 
       const response = await fetch(
         buildApiUrl(

@@ -37,12 +37,7 @@ function ThemeCard({ theme }: ThemeCardProps) {
   useEffect(() => {
     if (theme.artworkId) {
       setLoading(true);
-      fetch(
-        buildApiUrl(
-          `artworks/${theme.artworkId}?imgSize=514`,
-          getSafeLocale(locale)
-        )
-      )
+      fetch(buildApiUrl(`artworks/${theme.artworkId}`, getSafeLocale(locale)))
         .then(response => response.json())
         .then(data => {
           if (data.success && data.data?.imageUrl) {
