@@ -1,8 +1,7 @@
 import { apiLogger } from '@/app/lib/logger';
 import { solrClient } from '@/app/lib/solr';
-import { NextRequest } from 'next/server';
 
-export async function GET(_request: NextRequest) {
+export async function GET() {
   try {
     // Get provenance statuses from Solr facets
     const result = await solrClient.searchArtworks({

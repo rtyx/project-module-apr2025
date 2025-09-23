@@ -1,6 +1,7 @@
 # UML Class Diagram
 
-This diagram shows the core classes and interfaces in the Gazing Head system with their relationships, methods, and attributes.
+This diagram shows the core classes and interfaces in the Gazing Head system with their relationships, methods, and
+attributes.
 
 ```mermaid
 classDiagram
@@ -325,4 +326,5 @@ classDiagram
 5. **Template Method**: Common processing pipeline with specialized steps
 6. **Dependency Injection**: Service composition for testability
 
-This architecture provides separation of concerns, testability, and extensibility while maintaining performance for real-time cultural heritage search applications.
+This architecture provides separation of concerns, testability, and extensibility while maintaining performance for
+real-time cultural heritage search applications.

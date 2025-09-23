@@ -48,7 +48,10 @@
         "LabelTxt_de": "Dauerleihgabe",
         "LabelTxt_en": "Permanent loan"
       },
-      "LocationRoomVoc": { "LabelTxt_de": "Raum 5", "LabelTxt_en": "Room 5" },
+      "LocationRoomVoc": {
+        "LabelTxt_de": "Raum 5",
+        "LabelTxt_en": "Room 5"
+      },
       "LocationTxt_de": "Dauerleihgabe",
       "LocationTxt_en": "Permanent loan"
     }
@@ -122,16 +125,32 @@
     ]
   },
   "ObjOwnershipGrp": [
-    { "ObjProvenanceTxt": " Galerie Beyeler, Kauf, 1963 ", "ObjSortLnu": 5 },
+    {
+      "ObjProvenanceTxt": " Galerie Beyeler, Kauf, 1963 ",
+      "ObjSortLnu": 5
+    },
     {
       "ObjProvenanceTxt": "Alberto Giacometti-Stiftung, Zürich, 16.12.1965, Übernahme\n",
       "ObjSortLnu": 7
     },
-    { "ObjProvenanceTxt": "Galerie Maeght, Paris, Kauf", "ObjSortLnu": 2 }
+    {
+      "ObjProvenanceTxt": "Galerie Maeght, Paris, Kauf",
+      "ObjSortLnu": 2
+    }
   ],
   "ObjContentDescriptionGrp": [
-    { "ObjArtisticCurrencVoc": { "LabelTxt_de": "Surrealismus" } },
-    { "ObjKeyWordVoc": { "LabelTxt_de": "Kopf" } },
-    { "ObjPersonTxt_de": "Diego" }
+    {
+      "ObjArtisticCurrencVoc": {
+        "LabelTxt_de": "Surrealismus"
+      }
+    },
+    {
+      "ObjKeyWordVoc": {
+        "LabelTxt_de": "Kopf"
+      }
+    },
+    {
+      "ObjPersonTxt_de": "Diego"
+    }
   ]
 }

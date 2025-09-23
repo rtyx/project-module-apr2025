@@ -1,6 +1,7 @@
 # Transform Directory
 
-This directory contains the data transformation pipeline that converts raw museum collection data into structured, searchable document chunks for the RAG system.
+This directory contains the data transformation pipeline that converts raw museum collection data into structured,
+searchable document chunks for the RAG system.
 
 ## Structure
 
@@ -19,7 +20,8 @@ This directory contains the data transformation pipeline that converts raw museu
 
 Transforms artwork data into searchable chunks:
 
-- **Section Processing**: Facts (physical, identifiers, collection, classification), descriptions, provenance, literature
+- **Section Processing**: Facts (physical, identifiers, collection, classification), descriptions, provenance,
+  literature
 - **Entity Extraction**: Identifies people, places, and institutions from provenance data
 - **Multilingual Support**: Handles German and English content appropriately
 - **Semantic Chunking**: Creates focused chunks for different aspects of artworks
@@ -122,4 +124,5 @@ Comprehensive test coverage includes:
 - **Snapshot Tests**: Output format stability verification
 - **Fixture Tests**: Real data processing validation
 
-This transformation pipeline ensures that raw museum data becomes highly searchable, semantically organized, and optimized for the RAG system's question-answering capabilities.
+This transformation pipeline ensures that raw museum data becomes highly searchable, semantically organized, and
+optimized for the RAG system's question-answering capabilities.

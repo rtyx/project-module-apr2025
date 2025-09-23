@@ -1,8 +1,8 @@
 import { apiLogger } from '@/app/lib/logger';
 import { solrClient, transformSolrArtwork } from '@/app/lib/solr';
 import {
-  searchArtworks,
   type ArtworkSearchParams,
+  searchArtworks,
 } from '@/app/lib/search-service';
 import { Lang } from '@/rag/types';
 import type {

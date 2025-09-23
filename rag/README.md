@@ -1,6 +1,7 @@
 # RAG Directory
 
-This directory contains the Retrieval-Augmented Generation (RAG) system that powers the intelligent museum assistant chatbot for answering questions about artworks and artists.
+This directory contains the Retrieval-Augmented Generation (RAG) system that powers the intelligent museum assistant
+chatbot for answering questions about artworks and artists.
 
 ## Structure
 
@@ -85,4 +86,5 @@ The main `index.ts` orchestrates the complete RAG workflow:
 - **API Endpoints**: RESTful interfaces for frontend consumption
 - **Multilingual Support**: German/English language switching
 
-This RAG system enables sophisticated, context-aware conversations about the Kunsthaus Zürich collection while maintaining accuracy through proper source attribution and intelligent content selection.
+This RAG system enables sophisticated, context-aware conversations about the Kunsthaus Zürich collection while
+maintaining accuracy through proper source attribution and intelligent content selection.

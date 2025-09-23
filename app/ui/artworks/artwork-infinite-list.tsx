@@ -1,5 +1,4 @@
 import { Box } from '@mantine/core';
-import { useRef } from 'react';
 import { ArtworkCardArtwork } from './artwork-card';
 import { ArtworkMasonry } from './artwork-masonry';
 import { ArtworkTable } from './artwork-table';

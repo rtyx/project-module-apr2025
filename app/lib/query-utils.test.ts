@@ -1,7 +1,7 @@
 import {
+  getSearchStrategy,
   isComplexQuery,
   sanitizeQuery,
-  getSearchStrategy,
 } from '@/app/lib/query-utils';
 
 describe('query-utils', () => {

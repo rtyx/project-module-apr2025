@@ -5,7 +5,6 @@ import {
   systemPrompt,
   userPrompt,
 } from '@/prompts';
-import type { Lang } from '@/rag/types';
 
 describe('Prompts Module', () => {
   describe('sanitizeQuestion', () => {

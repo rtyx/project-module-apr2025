@@ -1,10 +1,10 @@
 import { apiLogger } from '@/app/lib/logger';
 import type {
   SolrArtwork,
-  SolrSearchParams,
-  SolrSearchResponse,
   SolrPerson,
   SolrPersonSearchResponse,
+  SolrSearchParams,
+  SolrSearchResponse,
 } from './types';
 
 /**
@@ -239,6 +239,78 @@ export class SolrClient {
   }
 
   /**
+   * Find artworks by their IDs using Solr
+   *
+   * Queries the Solr index for specific artwork IDs using the oid field.
+   * This is useful for fetching multiple artworks by their numeric IDs.
+   *
+   * @param ids - Array of artwork IDs to find
+   * @returns Promise<SolrSearchResponse> - Search results with artworks
+   *
+   * @example
+   * ```typescript
+   * const results = await client.findArtworksByIds([1162, 2019, 2163]);
+   * ```
+   */
+  async findArtworksByIds(ids: number[]): Promise<SolrSearchResponse> {
+    if (ids.length === 0) {
+      return {
+        artworks: [],
+        total: 0,
+        start: 0,
+        pageSize: 0,
+        facets: {
+          artisticMovements: [],
+          categories: [],
+          provenanceCategories: [],
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
+        },
+      };
+    }
+
+    const searchParams = new URLSearchParams();
+
+    // Base search parameters
+    searchParams.set('q', '*:*');
+    searchParams.set('fq', 'type:Object');
+    searchParams.set('fq', `oid:(${ids.join(' OR ')})`);
+    searchParams.set('rows', ids.length.toString());
+    searchParams.set('fl', '*,score');
+    searchParams.set('wt', 'json');
+
+    const url = `${this.baseUrl}?${searchParams.toString()}`;
+
+    try {
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error(
+          `Solr find by IDs failed: ${response.status} ${response.statusText}`
+        );
+      }
+
+      const data = await response.json();
+      return this.parseSolrResponse(data);
+    } catch (error) {
+      apiLogger.error({ error, ids }, 'Error finding artworks by IDs in Solr');
+      throw new Error(
+        `Failed to find artworks by IDs in Solr: ${error instanceof Error ? error.message : 'Unknown error'}`
+      );
+    }
+  }
+
+  /**
+   * Get base URL for debugging
+   */
+  getBaseUrl(): string {
+    return this.baseUrl;
+  }
+
+  /**
    * Parse Solr response into standardized format
    *
    * Transforms raw Solr response data into our application's standard format,
@@ -379,78 +451,6 @@ export class SolrClient {
       }
     }
     return result;
-  }
-
-  /**
-   * Find artworks by their IDs using Solr
-   *
-   * Queries the Solr index for specific artwork IDs using the oid field.
-   * This is useful for fetching multiple artworks by their numeric IDs.
-   *
-   * @param ids - Array of artwork IDs to find
-   * @returns Promise<SolrSearchResponse> - Search results with artworks
-   *
-   * @example
-   * ```typescript
-   * const results = await client.findArtworksByIds([1162, 2019, 2163]);
-   * ```
-   */
-  async findArtworksByIds(ids: number[]): Promise<SolrSearchResponse> {
-    if (ids.length === 0) {
-      return {
-        artworks: [],
-        total: 0,
-        start: 0,
-        pageSize: 0,
-        facets: {
-          artisticMovements: [],
-          categories: [],
-          provenanceCategories: [],
-          keywords: [],
-          locations: [],
-          systematics: [],
-          birthYears: [],
-          deathYears: [],
-        },
-      };
-    }
-
-    const searchParams = new URLSearchParams();
-
-    // Base search parameters
-    searchParams.set('q', '*:*');
-    searchParams.set('fq', 'type:Object');
-    searchParams.set('fq', `oid:(${ids.join(' OR ')})`);
-    searchParams.set('rows', ids.length.toString());
-    searchParams.set('fl', '*,score');
-    searchParams.set('wt', 'json');
-
-    const url = `${this.baseUrl}?${searchParams.toString()}`;
-
-    try {
-      const response = await fetch(url);
-
-      if (!response.ok) {
-        throw new Error(
-          `Solr find by IDs failed: ${response.status} ${response.statusText}`
-        );
-      }
-
-      const data = await response.json();
-      return this.parseSolrResponse(data);
-    } catch (error) {
-      apiLogger.error({ error, ids }, 'Error finding artworks by IDs in Solr');
-      throw new Error(
-        `Failed to find artworks by IDs in Solr: ${error instanceof Error ? error.message : 'Unknown error'}`
-      );
-    }
-  }
-
-  /**
-   * Get base URL for debugging
-   */
-  getBaseUrl(): string {
-    return this.baseUrl;
   }
 }
 

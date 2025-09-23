@@ -98,4 +98,5 @@ Tests for the main indexing script operations and checkpointing.
 - **Error Recovery**: Robust error handling and retry logic
 - **Progress Tracking**: Detailed logging and status reporting
 
-These scripts form the backbone of the data processing pipeline that transforms raw museum collection data into a searchable, semantically-aware knowledge base for the RAG system.
+These scripts form the backbone of the data processing pipeline that transforms raw museum collection data into a
+searchable, semantically-aware knowledge base for the RAG system.

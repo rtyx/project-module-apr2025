@@ -1,5 +1,5 @@
 import { searchArtworks } from '@/app/lib/search-service';
-import { solrClient, transformSolrArtwork } from '@/app/lib/solr';
+import { solrClient } from '@/app/lib/solr';
 import { performSemanticSearch } from '@/app/lib/semantic-search';
 import { getSearchStrategy } from '@/app/lib/query-utils';
 

@@ -1,6 +1,7 @@
 # RAG Pipeline Flow Diagram
 
-This diagram shows the complete RAG (Retrieval-Augmented Generation) pipeline implementation based on the actual codebase.
+This diagram shows the complete RAG (Retrieval-Augmented Generation) pipeline implementation based on the actual
+codebase.
 
 ```mermaid
 flowchart TD
@@ -143,4 +144,5 @@ The system processes different types of content chunks:
 - **Person Chunks**: Biographical information, works, relationships
 - **External Chunks**: Wikipedia articles, authority file data (GND, ULAN)
 
-Each chunk type has specific priority levels and section-based boosting factors to ensure relevant content surfaces first in search results.
+Each chunk type has specific priority levels and section-based boosting factors to ensure relevant content surfaces
+first in search results.

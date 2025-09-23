@@ -100,7 +100,7 @@ export function ChatContainer({
           ]
         : []),
     ],
-    [messages, isChatLoading, loadingStage]
+    [messages, isChatLoading, loadingStage, t]
   );
 
   /**

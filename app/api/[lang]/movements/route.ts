@@ -22,7 +22,7 @@
  */
 import { apiLogger } from '@/app/lib/logger';
 import { getDb } from '@/ingest/mongodb/config';
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 
 /** Document structure for artistic movements in MongoDB */
 interface MovementDocument {
@@ -56,7 +56,7 @@ interface MovementDocument {
  * }
  * ```
  */
-export async function GET(_request: NextRequest) {
+export async function GET() {
   try {
     // Connect to MongoDB and get collections
     const db = await getDb();

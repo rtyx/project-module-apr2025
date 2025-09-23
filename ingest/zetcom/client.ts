@@ -77,35 +77,6 @@ export class ZetcomClient {
   }
 
   /**
-   * Private helper method to export any module item
-   */
-  private async exportModuleItem(
-    moduleName: string,
-    id: string,
-    exportId: string
-  ): Promise<ArrayBuffer> {
-    const authHeader = `Basic ${Buffer.from(`${this.config.username}:${this.config.password}`).toString('base64')}`;
-    const url = `${this.baseUrl}/module/${moduleName}/${id}/export/${exportId}`;
-
-    const response = await fetch(url, {
-      method: 'GET',
-      headers: {
-        Authorization: authHeader,
-        Accept: 'application/octet-stream',
-      },
-    });
-
-    if (!response.ok) {
-      throw new Error(
-        `Failed to export ${moduleName} ${id}: ${response.status} ${response.statusText}`
-      );
-    }
-
-    // Export methods only return binary data as application/octet-stream
-    return response.arrayBuffer();
-  }
-
-  /**
    * Get an Object using the export endpoint
    * This bypasses XML parsing and gets the data in the requested format
    * Default exportId is provided by Kunsthaus Zürich
@@ -208,6 +179,35 @@ export class ZetcomClient {
       isValid: errors.length === 0,
       errors,
     };
+  }
+
+  /**
+   * Private helper method to export any module item
+   */
+  private async exportModuleItem(
+    moduleName: string,
+    id: string,
+    exportId: string
+  ): Promise<ArrayBuffer> {
+    const authHeader = `Basic ${Buffer.from(`${this.config.username}:${this.config.password}`).toString('base64')}`;
+    const url = `${this.baseUrl}/module/${moduleName}/${id}/export/${exportId}`;
+
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        Authorization: authHeader,
+        Accept: 'application/octet-stream',
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        `Failed to export ${moduleName} ${id}: ${response.status} ${response.statusText}`
+      );
+    }
+
+    // Export methods only return binary data as application/octet-stream
+    return response.arrayBuffer();
   }
 }
 

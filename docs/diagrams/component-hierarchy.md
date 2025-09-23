@@ -1,6 +1,7 @@
 # Component Hierarchy Diagram
 
-This diagram shows the React component hierarchy and page structure based on the actual Next.js App Router implementation.
+This diagram shows the React component hierarchy and page structure based on the actual Next.js App Router
+implementation.
 
 ```mermaid
 graph TD
@@ -265,4 +266,5 @@ Each main route has its dedicated page component:
 - **Chip Components** - Active filter displays
 - **Search Modal** - Global search interface
 
-This component hierarchy supports a scalable, maintainable React application with clear separation of concerns and reusable component patterns.
+This component hierarchy supports a scalable, maintainable React application with clear separation of concerns and
+reusable component patterns.

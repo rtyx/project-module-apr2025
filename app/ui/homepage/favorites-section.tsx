@@ -74,7 +74,7 @@ export function FavoritesSection() {
     };
 
     fetchFavorites();
-  }, [isLoaded, getFavoriteIds, removeFavorite]);
+  }, [isLoaded, getFavoriteIds, removeFavorite, locale]);
 
   // Don't render anything if not loaded or no favorites
   if (!isLoaded || getFavoriteIds().length === 0) {

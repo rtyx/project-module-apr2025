@@ -2,13 +2,11 @@ import { GET } from '@/app/api/[lang]/persons/route';
 import { apiLogger } from '@/app/lib/logger';
 import { solrClient } from '@/app/lib/solr';
 import {
-  createMockSolrPersonSearchResponse,
-  createSinglePersonResponse,
-  createMultiplePersonsResponse,
   createEmptyPersonResponse,
-  PersonTestScenarios,
-  MockPersonData,
+  createMultiplePersonsResponse,
+  createSinglePersonResponse,
   ExpectedPersonData,
+  PersonTestScenarios,
 } from '@/app/lib/solr/test-utils';
 import { NextRequest } from 'next/server';
 

@@ -156,4 +156,5 @@ Query → Query Analysis → Semantic Search → Embedding Generation → Hybrid
 - **Comprehensive Logging**: All search operations are logged for debugging
 - **Type Safety**: Full TypeScript support with proper error types
 
-This architecture ensures optimal search performance while maintaining the flexibility to handle both simple and complex user queries effectively.
+This architecture ensures optimal search performance while maintaining the flexibility to handle both simple and complex
+user queries effectively.

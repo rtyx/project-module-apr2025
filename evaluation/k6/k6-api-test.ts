@@ -38,25 +38,27 @@
  * - Check success rate: > 99%
  */
 
-import http from 'k6/http';
+import http, { Response } from 'k6/http';
 import { check, sleep } from 'k6';
 import { SharedArray } from 'k6/data';
-import { Response } from 'k6/http';
 
 // Type definitions for k6 and our API responses
 interface Artwork {
   id: number;
+
   [key: string]: unknown;
 }
 
 interface ArtworkResponse {
   artworks: Artwork[];
   total: number;
+
   [key: string]: unknown;
 }
 
 interface Person {
   id: number;
+
   [key: string]: unknown;
 }
 
@@ -66,26 +68,31 @@ interface PersonResponse {
     total: number;
     [key: string]: unknown;
   };
+
   [key: string]: unknown;
 }
 
 interface Movement {
   id: number;
+
   [key: string]: unknown;
 }
 
 interface MovementResponse {
   data: Movement[];
+
   [key: string]: unknown;
 }
 
 interface RAGQuery {
   query: string;
+
   [key: string]: unknown;
 }
 
 interface RAGResponse {
   answer: string;
+
   [key: string]: unknown;
 }
 

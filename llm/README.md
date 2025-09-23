@@ -49,4 +49,5 @@ const response = await chatComplete(
 );
 ```
 
-This client is designed to support the RAG (Retrieval-Augmented Generation) system and other LLM-powered features in the application.
+This client is designed to support the RAG (Retrieval-Augmented Generation) system and other LLM-powered features in the
+application.

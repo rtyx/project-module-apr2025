@@ -15,7 +15,6 @@
  * @module RAGBaseHandler
  */
 
-import { apiLogger } from '@/app/lib/logger';
 import { getCollection } from '@/ingest/mongodb/config';
 import { answerRag } from '@/rag';
 import type { Lang } from '@/rag/types';

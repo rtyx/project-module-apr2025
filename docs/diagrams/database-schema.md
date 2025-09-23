@@ -1,6 +1,7 @@
 # Database Schema Diagram
 
-This diagram shows the database schemas for both MongoDB collections and Elasticsearch indices based on the actual data models.
+This diagram shows the database schemas for both MongoDB collections and Elasticsearch indices based on the actual data
+models.
 
 ```mermaid
 erDiagram
@@ -210,4 +211,5 @@ The chunk documents are organized by section types with different priorities:
 | `literature`          | Scholarly references | 1        | 1.0x         |
 | `bio`                 | Person biography     | 2        | 1.3x         |
 
-This multi-layered architecture ensures both authoritative data preservation in MongoDB and optimized search performance through Elasticsearch's specialized indices.
+This multi-layered architecture ensures both authoritative data preservation in MongoDB and optimized search performance
+through Elasticsearch's specialized indices.

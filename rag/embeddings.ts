@@ -1,6 +1,7 @@
 export interface Embeddings {
-  embed(texts: string[]): Promise<number[][]>;
   dims: number;
+
+  embed(texts: string[]): Promise<number[][]>;
 }
 
 export class OpenAIEmbeddings implements Embeddings {

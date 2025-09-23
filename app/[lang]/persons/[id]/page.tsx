@@ -14,53 +14,14 @@ import {
   Text,
   Title,
 } from '@mantine/core';
-import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+export { generateMetadata } from './page-metadata';
 
 interface PersonPageProps {
   params: Promise<{
     id: string;
     lang: string;
   }>;
-}
-
-export async function generateMetadata({
-  params,
-}: PersonPageProps): Promise<Metadata> {
-  try {
-    const { id, lang } = await params;
-    const artistId = parseInt(id);
-
-    if (isNaN(artistId)) {
-      return { title: 'Person Not Found' };
-    }
-
-    // Fetch person data for metadata
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/${lang}/persons/${artistId}`,
-      {
-        cache: 'no-store',
-      }
-    );
-
-    if (!response.ok) {
-      return { title: 'Person Not Found' };
-    }
-
-    const data = await response.json();
-    const person = data.data; // Note: API returns { success: true, data: person }
-
-    if (!person) {
-      return { title: 'Person Not Found' };
-    }
-
-    return {
-      title: `${person.name || 'Unknown Person'} - KUNSTHAUS`,
-      description: `View information about ${person.name || 'this person'} at KUNSTHAUS`,
-    };
-  } catch (_error) {
-    return { title: 'Person - KUNSTHAUS' };
-  }
 }
 
 export default async function PersonPage({ params }: PersonPageProps) {

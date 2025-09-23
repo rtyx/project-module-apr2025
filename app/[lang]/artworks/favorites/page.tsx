@@ -105,7 +105,7 @@ export default function FavoritesPage() {
     };
 
     fetchFavorites();
-  }, [isLoaded, getFavoriteIds]);
+  }, [isLoaded, getFavoriteIds, locale]);
 
   if (loading) {
     return (

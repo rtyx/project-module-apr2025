@@ -1,15 +1,15 @@
 import { apiLogger } from '@/app/lib/logger';
 import { getDb } from '@/ingest/mongodb/config';
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 
 interface KeywordDocument {
-  _id?: any;
+  _id?: string;
   name_en: string;
   name_de: string;
   nodeId?: string;
 }
 
-export async function GET(_request: NextRequest) {
+export async function GET() {
   try {
     // Get keywords from MongoDB
     const db = await getDb();

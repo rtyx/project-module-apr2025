@@ -72,7 +72,8 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
         const resolvedParamsValue = await params;
         const resolvedSearchParamsValue = await searchParams;
         const { id, lang } = resolvedParamsValue;
-        const { backUrl: _backUrl = '/artworks' } = resolvedSearchParamsValue;
+        // Extract backUrl for later use
+        const backUrl = resolvedSearchParamsValue.backUrl;
 
         setResolvedParams(resolvedParamsValue);
         setResolvedSearchParams(resolvedSearchParamsValue);
@@ -95,7 +96,7 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
         }
 
         setArtwork(data.data);
-      } catch (_err) {
+      } catch {
         setError(true);
       } finally {
         setLoading(false);

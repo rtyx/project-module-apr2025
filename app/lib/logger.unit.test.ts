@@ -1,9 +1,9 @@
 import {
-  logger,
-  createModuleLogger,
-  artworkLogger,
-  ragLogger,
   apiLogger,
+  artworkLogger,
+  createModuleLogger,
+  logger,
+  ragLogger,
 } from './logger';
 
 describe('Logger', () => {

@@ -1,15 +1,11 @@
 import {
   solrClient,
-  transformSolrArtwork,
   type SolrSearchParams,
+  transformSolrArtwork,
 } from '@/app/lib/solr';
-import {
-  performSemanticSearch,
-  type SemanticSearchConfig,
-} from '@/app/lib/semantic-search';
+import { performSemanticSearch } from '@/app/lib/semantic-search';
 import { getSearchStrategy, sanitizeQuery } from '@/app/lib/query-utils';
 import { Lang } from '@/rag/types';
-import _ from 'lodash';
 
 /**
  * Search parameters for artwork search

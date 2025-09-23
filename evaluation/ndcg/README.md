@@ -1,6 +1,7 @@
 # NDCG@5 Search Quality Evaluation
 
-This directory contains comprehensive search quality evaluation tools using NDCG@5 (Normalized Discounted Cumulative Gain) scoring to measure search result relevance and accuracy.
+This directory contains comprehensive search quality evaluation tools using NDCG@5 (Normalized Discounted Cumulative
+Gain) scoring to measure search result relevance and accuracy.
 
 ## Quick Start
 
@@ -19,7 +20,8 @@ node evaluation/ndcg/generate-report.mjs
 
 The evaluation tests **10 carefully curated queries** across different search scenarios:
 
-- **Artist Queries** - "Find artworks by Claude Monet", "Who was Pablo Picasso?", "Show me paintings by Vincent van Gogh"
+- **Artist Queries** - "Find artworks by Claude Monet", "Who was Pablo Picasso?", "Show me paintings by Vincent van
+  Gogh"
 - **Style Queries** - "Find Expressionist artworks", "Show me Cubist paintings"
 - **Subject Queries** - "Find portraits in the collection", "Show me landscape paintings"
 - **Demographic Queries** - "What Swiss artists are in the collection?", "What artworks are by female artists?"

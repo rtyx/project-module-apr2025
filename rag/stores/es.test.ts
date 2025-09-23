@@ -3,17 +3,16 @@ import {
   bulkUpsert,
   closeESClient,
   ensureIndex,
+  ES_INDEX,
   esClient,
   type ESFilters,
-  ES_INDEX,
   forceRecreateIndex,
   hybridSearch,
   knnSearch,
   lexicalSearch,
   refreshIndex,
-  type SearchResult,
-  weightedMerge,
   rrfMerge,
+  weightedMerge,
 } from '@/rag/stores/es';
 import { Client } from '@elastic/elasticsearch';
 import { esLogger } from '@/app/lib/logger';

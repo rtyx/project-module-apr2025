@@ -2,15 +2,13 @@ import '@mantine/core/styles.css';
 import '@mantine/core/styles/Chip.css';
 import '@mantine/core/styles/Chip.layer.css';
 import '@mantine/dates/styles.css';
-import React from 'react';
-import { Suspense } from 'react';
+import React, { Suspense } from 'react';
 import { defaultLocale, Locale, locales } from '../i18n/settings';
 import { AppShellWrapper } from '../ui/app-shell-wrapper';
 import { LocaleProvider } from './locale-provider';
+import { generateStaticParams } from './layout-utils';
 
-export async function generateStaticParams() {
-  return locales.map(locale => ({ lang: locale }));
-}
+export { generateStaticParams };
 
 export default async function LocaleLayout({
   children,

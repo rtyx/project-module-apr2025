@@ -5,8 +5,11 @@
  * Usage: node evaluation/ndcg/generate-report.mjs
  */
 
-import { readFileSync, writeFileSync, readdirSync } from 'fs';
-import { join, dirname } from 'path';
+/* eslint-env node */
+/* global console, process */
+
+import { readFileSync, writeFileSync } from 'fs';
+import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -17,17 +20,21 @@ const resultsDir = __dirname;
 const resultFile = join(resultsDir, 'ndcg-evaluation-results.json');
 
 if (!readFileSync(resultFile, 'utf8')) {
-  console.log('❌ No NDCG evaluation results found. Run "pnpm eval:ndcg" first.');
+  console.log(
+    '❌ No NDCG evaluation results found. Run "pnpm eval:ndcg" first.'
+  );
   process.exit(1);
 }
 const outputFile = join(resultsDir, 'ndcg-performance-report.md');
 
 try {
   const results = JSON.parse(readFileSync(resultFile, 'utf8'));
-  const judgments = JSON.parse(readFileSync(join(resultsDir, 'judgments.json'), 'utf8'));
+  const judgments = JSON.parse(
+    readFileSync(join(resultsDir, 'judgments.json'), 'utf8')
+  );
 
   // Calculate per-query breakdown
-  const queryBreakdown = calculateQueryBreakdown(judgments, results);
+  const queryBreakdown = calculateQueryBreakdown(judgments);
 
   // Generate markdown report
   const report = `# NDCG@5 Search Quality Evaluation Report
@@ -49,8 +56,8 @@ try {
 
 | Method | NDCG@5 Score | Improvement vs Lexical |
 |--------|--------------|------------------------|
-| **Hybrid** | ${(results.scores.hybrid * 100).toFixed(2)}% | +${(((results.scores.hybrid / results.scores['lexical-only']) - 1) * 100).toFixed(1)}% |
-| **Vector-only** | ${(results.scores['vector-only'] * 100).toFixed(2)}% | +${(((results.scores['vector-only'] / results.scores['lexical-only']) - 1) * 100).toFixed(1)}% |
+| **Hybrid** | ${(results.scores.hybrid * 100).toFixed(2)}% | +${((results.scores.hybrid / results.scores['lexical-only'] - 1) * 100).toFixed(1)}% |
+| **Vector-only** | ${(results.scores['vector-only'] * 100).toFixed(2)}% | +${((results.scores['vector-only'] / results.scores['lexical-only'] - 1) * 100).toFixed(1)}% |
 | **Lexical-only** | ${(results.scores['lexical-only'] * 100).toFixed(2)}% | baseline |
 
 ## 📈 Per-Query Performance Analysis
@@ -61,14 +68,18 @@ ${queryBreakdown.map(q => `| ${q.query} | ${(q.ndcg * 100).toFixed(1)}% | ${q.st
 
 ## 🔍 Detailed Query Analysis
 
-${queryBreakdown.map(q => `
+${queryBreakdown
+  .map(
+    q => `
 ### ${q.query}
 - **NDCG@5 Score**: ${(q.ndcg * 100).toFixed(2)}%
 - **Status**: ${q.status}
 - **Key Issues**: ${q.issues}
 - **Top Results**: ${q.topResults.slice(0, 3).join(', ')}
 - **Relevance Distribution**: ${q.relevanceDistribution}
-`).join('\n')}
+`
+  )
+  .join('\n')}
 
 ## 🚨 Critical System Issues Identified
 
@@ -131,18 +142,18 @@ ${getLowIssues(queryBreakdown)}
   process.exit(1);
 }
 
-function calculateQueryBreakdown(judgments, results) {
-  return judgments.map((query, index) => {
+function calculateQueryBreakdown(judgments) {
+  return judgments.map((query) => {
     // Calculate NDCG@5 for this query based on judgments
     const ndcg = calculateQueryNDCGFromJudgments(query);
-    
+
     return {
       query: query.query,
       ndcg: ndcg,
       status: getStatus(ndcg),
       issues: getIssues(query.query, ndcg),
       topResults: ['Result 1', 'Result 2', 'Result 3'], // Placeholder since we don't have actual results
-      relevanceDistribution: getRelevanceDistribution(query.judgments)
+      relevanceDistribution: getRelevanceDistribution(query.judgments),
     };
   });
 }
@@ -152,34 +163,24 @@ function calculateQueryNDCGFromJudgments(query) {
   const topJudgments = query.judgments
     .sort((a, b) => b.relevance - a.relevance)
     .slice(0, 5);
-  
+
   const relevanceScores = topJudgments.map(j => j.relevance);
   return calculateNDCG(relevanceScores);
 }
 
-function calculateQueryNDCG(query, actualQuery) {
-  if (!actualQuery?.results) return 0;
-  
-  const relevanceScores = actualQuery.results.slice(0, 5).map(result => {
-    const judgment = query.judgments.find(j => j.doc_id === result.id);
-    return judgment ? judgment.relevance : 0;
-  });
-  
-  return calculateNDCG(relevanceScores);
-}
 
 function calculateNDCG(relevanceScores) {
   if (relevanceScores.length === 0) return 0;
-  
+
   const dcg = relevanceScores.reduce((sum, rel, i) => {
-    return sum + (rel / Math.log2(i + 2));
+    return sum + rel / Math.log2(i + 2);
   }, 0);
-  
+
   const idealScores = [...relevanceScores].sort((a, b) => b - a);
   const idcg = idealScores.reduce((sum, rel, i) => {
-    return sum + (rel / Math.log2(i + 2));
+    return sum + rel / Math.log2(i + 2);
   }, 0);
-  
+
   return idcg === 0 ? 0 : dcg / idcg;
 }
 
@@ -193,7 +194,7 @@ function getStatus(ndcg) {
 
 function getIssues(query, ndcg) {
   const issues = [];
-  
+
   if (query.includes('van Gogh')) {
     issues.push('Token confusion (van vs van Gogh)');
   }
@@ -212,13 +213,13 @@ function getIssues(query, ndcg) {
   if (query.includes('paintings')) {
     issues.push('No medium filtering');
   }
-  
+
   if (ndcg < 0.3) {
     issues.push('Critical system failure');
   } else if (ndcg < 0.6) {
     issues.push('Significant improvement needed');
   }
-  
+
   return issues.length > 0 ? issues.join(', ') : 'None identified';
 }
 
@@ -231,38 +232,45 @@ function getRelevanceDistribution(judgments) {
 function getCriticalIssues(queryBreakdown) {
   const critical = queryBreakdown.filter(q => q.ndcg < 0.3);
   if (critical.length === 0) return 'None identified.';
-  
+
   return critical.map(q => `- **${q.query}**: ${q.issues}`).join('\n');
 }
 
 function getMediumIssues(queryBreakdown) {
   const medium = queryBreakdown.filter(q => q.ndcg >= 0.3 && q.ndcg < 0.6);
   if (medium.length === 0) return 'None identified.';
-  
+
   return medium.map(q => `- **${q.query}**: ${q.issues}`).join('\n');
 }
 
 function getLowIssues(queryBreakdown) {
   const low = queryBreakdown.filter(q => q.ndcg >= 0.6);
   if (low.length === 0) return 'None identified.';
-  
+
   return low.map(q => `- **${q.query}**: ${q.issues}`).join('\n');
 }
 
 function getCategoryScore(queryBreakdown, category) {
   const categoryQueries = {
-    artist: ['Claude Monet', 'Pablo Picasso', 'Vincent van Gogh', 'Swiss artists', 'female artists'],
+    artist: [
+      'Claude Monet',
+      'Pablo Picasso',
+      'Vincent van Gogh',
+      'Swiss artists',
+      'female artists',
+    ],
     style: ['Expressionist artworks', 'Cubist paintings'],
     subject: ['portraits', 'landscape paintings'],
-    temporal: ['19th century']
+    temporal: ['19th century'],
   };
-  
-  const matching = queryBreakdown.filter(q => 
+
+  const matching = queryBreakdown.filter(q =>
     categoryQueries[category].some(cat => q.query.includes(cat))
   );
-  
+
   if (matching.length === 0) return 0;
-  
-  const avgScore = matching.reduce((sum, q) => sum + q.ndcg, 0) / matching.length;
+
+  const avgScore =
+    matching.reduce((sum, q) => sum + q.ndcg, 0) / matching.length;
   return (avgScore * 100).toFixed(1);
 }

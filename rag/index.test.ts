@@ -1,5 +1,8 @@
-import { answerRag } from './index';
 import type { AnswerParams } from './index';
+import { answerRag } from './index';
+import { hybridSearch } from './stores/es';
+import { formatContext, userPrompt } from '../prompts';
+import { selectContext } from './synthesize/select';
 
 // Mock the ES store functions
 jest.mock('./stores/es', () => ({
@@ -18,15 +21,6 @@ jest.mock('../prompts', () => ({
 jest.mock('./synthesize/select', () => ({
   selectContext: jest.fn(),
 }));
-
-import { hybridSearch } from './stores/es';
-import {
-  formatContext,
-  sanitizeQuestion,
-  systemPrompt,
-  userPrompt,
-} from '../prompts';
-import { selectContext } from './synthesize/select';
 
 const mockHybridSearch = hybridSearch as jest.MockedFunction<
   typeof hybridSearch

@@ -1,6 +1,7 @@
 # System Architecture Diagram
 
-This diagram shows the overall system architecture of the Gazing Head platform based on the actual codebase implementation.
+This diagram shows the overall system architecture of the Gazing Head platform based on the actual codebase
+implementation.
 
 ```mermaid
 graph TB

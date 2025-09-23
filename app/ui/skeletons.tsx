@@ -8,11 +8,11 @@ import {
   Skeleton,
   Stack,
   Table,
-  TableThead,
   TableTbody,
-  TableTr,
-  TableTh,
   TableTd,
+  TableTh,
+  TableThead,
+  TableTr,
 } from '@mantine/core';
 import styles from './artworks/artwork-masonry.module.css';
 

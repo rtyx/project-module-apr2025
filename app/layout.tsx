@@ -6,11 +6,7 @@ import '@mantine/core/styles/Chip.css';
 import '@mantine/core/styles/Chip.layer.css';
 import '@mantine/dates/styles.css';
 import { Providers } from './providers';
-
-export const metadata = {
-  title: 'KUNSTHAUS - Sammlung Online',
-  description: 'Entdecken Sie die digitale Sammlung des Kunsthaus Zürich',
-};
+export { metadata } from './layout-metadata';
 
 export default function RootLayout({
   children,

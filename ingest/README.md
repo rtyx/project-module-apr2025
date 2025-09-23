@@ -1,6 +1,7 @@
 # Ingest Directory
 
-This directory contains data ingestion tools for populating the application database with artworks and person data from external sources.
+This directory contains data ingestion tools for populating the application database with artworks and person data from
+external sources.
 
 ## Structure
 
@@ -59,4 +60,5 @@ Requires environment variables for Zetcom API access:
 - `ZETCOM_PASSWORD`
 - `ZETCOM_APPLICATION`
 
-This system enables the application to maintain an up-to-date local database of museum collection data while providing efficient querying and search capabilities.
+This system enables the application to maintain an up-to-date local database of museum collection data while providing
+efficient querying and search capabilities.

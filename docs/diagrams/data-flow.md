@@ -220,4 +220,5 @@ Data Changes → Background Processing → Index Updates → Cache Invalidation 
 - **Dynamic filtering** with immediate UI feedback
 - **Background sync** for data consistency
 
-This data flow architecture ensures reliable, performant access to cultural heritage content while maintaining data authority and supporting advanced AI-powered discovery features.
+This data flow architecture ensures reliable, performant access to cultural heritage content while maintaining data
+authority and supporting advanced AI-powered discovery features.

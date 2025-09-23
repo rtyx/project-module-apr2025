@@ -1,6 +1,5 @@
 import { performSemanticSearch } from '@/app/lib/semantic-search';
 import { hybridSearch } from '@/rag/stores/es';
-import { OpenAIEmbeddings } from '@/rag/embeddings';
 import { apiLogger } from '@/app/lib/logger';
 
 // Mock dependencies

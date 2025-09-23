@@ -135,7 +135,8 @@ All main API routes support language-specific access with `lang` parameter (`en`
 
 #### Artwork Routes
 
-- `GET /api/[lang]/artworks` - List artworks with filtering and pagination, or get multiple artworks by IDs (use `ids` query parameter)
+- `GET /api/[lang]/artworks` - List artworks with filtering and pagination, or get multiple artworks by IDs (use `ids`
+  query parameter)
 - `GET /api/[lang]/artworks/[id]` - Get specific artwork details
 - `GET /api/[lang]/artworks/count` - Get total artwork count
 
@@ -201,4 +202,5 @@ All main API routes support language-specific access with `lang` parameter (`en`
 3. Zetcom service fetches from museum API
 4. Image streamed back through proxy
 
-This architecture ensures scalable, maintainable API design with proper separation of concerns and support for internationalization.
+This architecture ensures scalable, maintainable API design with proper separation of concerns and support for
+internationalization.

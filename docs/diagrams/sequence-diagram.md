@@ -327,4 +327,5 @@ sequenceDiagram
     App-->>Docker: All systems operational
 ```
 
-These sequence diagrams illustrate the complex interactions and data flows within the Gazing Head system, showing how the various components coordinate to provide fast, accurate, and culturally-sensitive responses to user queries.
+These sequence diagrams illustrate the complex interactions and data flows within the Gazing Head system, showing how
+the various components coordinate to provide fast, accurate, and culturally-sensitive responses to user queries.
