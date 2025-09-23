@@ -125,6 +125,7 @@ async function performSolrArtworkSearch(params: ArtworkSearchParams): Promise<Ar
     query: query || undefined,
     pageSize,
     start: (page - 1) * pageSize,
+    lang,
     ...filters,
   };
 

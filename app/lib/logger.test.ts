@@ -36,8 +36,16 @@ describe('Logger Module', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     // Reset environment variables
-    delete (process.env as any).NODE_ENV;
-    delete (process.env as any).RAG_DEBUG;
+    Object.defineProperty(process.env, 'NODE_ENV', {
+      value: undefined,
+      writable: true,
+      configurable: true,
+    });
+    Object.defineProperty(process.env, 'RAG_DEBUG', {
+      value: undefined,
+      writable: true,
+      configurable: true,
+    });
     // Mock window to control browser detection
     delete (global as any).window;
   });

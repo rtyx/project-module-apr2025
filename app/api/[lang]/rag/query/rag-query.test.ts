@@ -188,7 +188,25 @@ describe('/api/[lang]/rag/query/route', () => {
         50,
         expect.objectContaining({ lang: 'en' })
       );
-      expect(mockRrfMerge).toHaveBeenCalledWith(mockSearchResults.knn, mockSearchResults.bm25, 5);
+      expect(mockRrfMerge).toHaveBeenCalledWith(
+        {
+          hits: mockSearchResults.knn.map(result => ({
+            _id: result.id,
+            _score: result.score,
+            _source: result.src,
+            highlight: result.hi,
+          })),
+        },
+        {
+          hits: mockSearchResults.bm25.map(result => ({
+            _id: result.id,
+            _score: result.score,
+            _source: result.src,
+            highlight: (result as any).hi,
+          })),
+        },
+        5
+      );
     });
 
     it('should handle German language query', async () => {
@@ -238,7 +256,25 @@ describe('/api/[lang]/rag/query/route', () => {
       const response = await POST(request);
 
       expect(response.status).toBe(200);
-      expect(mockRrfMerge).toHaveBeenCalledWith(mockSearchResults.knn, mockSearchResults.bm25, 15);
+      expect(mockRrfMerge).toHaveBeenCalledWith(
+        {
+          hits: mockSearchResults.knn.map(result => ({
+            _id: result.id,
+            _score: result.score,
+            _source: result.src,
+            highlight: result.hi,
+          })),
+        },
+        {
+          hits: mockSearchResults.bm25.map(result => ({
+            _id: result.id,
+            _score: result.score,
+            _source: result.src,
+            highlight: (result as any).hi,
+          })),
+        },
+        15
+      );
     });
 
     it('should enforce k parameter limits', async () => {
@@ -250,7 +286,25 @@ describe('/api/[lang]/rag/query/route', () => {
       const response = await POST(request);
 
       expect(response.status).toBe(200);
-      expect(mockRrfMerge).toHaveBeenCalledWith(mockSearchResults.knn, mockSearchResults.bm25, 20); // Capped at 20
+      expect(mockRrfMerge).toHaveBeenCalledWith(
+        {
+          hits: mockSearchResults.knn.map(result => ({
+            _id: result.id,
+            _score: result.score,
+            _source: result.src,
+            highlight: result.hi,
+          })),
+        },
+        {
+          hits: mockSearchResults.bm25.map(result => ({
+            _id: result.id,
+            _score: result.score,
+            _source: result.src,
+            highlight: (result as any).hi,
+          })),
+        },
+        20 // Capped at 20
+      );
     });
 
     it('should handle custom filters', async () => {
@@ -428,7 +482,25 @@ describe('/api/[lang]/rag/query/route', () => {
       const response = await POST(request);
 
       expect(response.status).toBe(200);
-      expect(mockRrfMerge).toHaveBeenCalledWith(mockSearchResults.knn, mockSearchResults.bm25, 8); // Default k=8
+      expect(mockRrfMerge).toHaveBeenCalledWith(
+        {
+          hits: mockSearchResults.knn.map(result => ({
+            _id: result.id,
+            _score: result.score,
+            _source: result.src,
+            highlight: result.hi,
+          })),
+        },
+        {
+          hits: mockSearchResults.bm25.map(result => ({
+            _id: result.id,
+            _score: result.score,
+            _source: result.src,
+            highlight: (result as any).hi,
+          })),
+        },
+        8 // Default k=8
+      );
     });
 
     it('should handle non-finite k values', async () => {
@@ -440,7 +512,25 @@ describe('/api/[lang]/rag/query/route', () => {
       const response = await POST(request);
 
       expect(response.status).toBe(200);
-      expect(mockRrfMerge).toHaveBeenCalledWith(mockSearchResults.knn, mockSearchResults.bm25, 8); // Default k=8
+      expect(mockRrfMerge).toHaveBeenCalledWith(
+        {
+          hits: mockSearchResults.knn.map(result => ({
+            _id: result.id,
+            _score: result.score,
+            _source: result.src,
+            highlight: result.hi,
+          })),
+        },
+        {
+          hits: mockSearchResults.bm25.map(result => ({
+            _id: result.id,
+            _score: result.score,
+            _source: result.src,
+            highlight: (result as any).hi,
+          })),
+        },
+        8 // Default k=8
+      );
     });
   });
 });

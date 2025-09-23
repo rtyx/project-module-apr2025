@@ -189,7 +189,7 @@ describe('Context Selection Module', () => {
         id: 'test-id',
         type: 'artwork',
         sourceId: 123,
-        lang: 'de',
+        lang: 'en',
         title: 'Test Artwork Title',
         text: 'Test chunk content',
         score: 0.95,

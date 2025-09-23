@@ -1,10 +1,8 @@
 import { apiLogger } from '@/app/lib/logger';
 import { solrClient } from '@/app/lib/solr';
 
-export async function GET(request: Request, { params }: { params: Promise<{ lang: string }> }) {
+export async function GET(request: Request) {
   try {
-    const { lang } = await params;
-
     // Get provenance statuses from Solr facets
     const result = await solrClient.searchArtworks({
       query: '*:*',
@@ -12,7 +10,14 @@ export async function GET(request: Request, { params }: { params: Promise<{ lang
     });
 
     // Extract provenance categories from facets
-    const provenanceStatuses = result.facets.provenanceCategories.map(facet => ({
+    const provenanceCategories = result.facets.provenanceCategories;
+
+    // Check if provenance categories exist (but allow empty arrays)
+    if (!provenanceCategories) {
+      throw new Error('No provenance categories found in Solr response');
+    }
+
+    const provenanceStatuses = provenanceCategories.map(facet => ({
       name: facet.value,
       count: facet.count,
     }));

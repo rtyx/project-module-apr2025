@@ -535,7 +535,7 @@ describe('RAG Answer Base Handler', () => {
       };
 
       const mockCollection = createMockCollection();
-      mockCollection.findOne.mockResolvedValue(mockRawData);
+      (mockCollection.findOne as jest.Mock).mockResolvedValue(mockRawData);
 
       mockGetCollection.mockResolvedValue(mockCollection as any);
       mockTransformArtwork.mockReturnValue(mockTransformedArtwork);
@@ -557,7 +557,7 @@ describe('RAG Answer Base Handler', () => {
 
     it('should throw error when artwork not found', async () => {
       const mockCollection = createMockCollection();
-      mockCollection.findOne.mockResolvedValue(null);
+      (mockCollection.findOne as jest.Mock).mockResolvedValue(null);
 
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
@@ -579,7 +579,7 @@ describe('RAG Answer Base Handler', () => {
       };
 
       const mockCollection = createMockCollection();
-      mockCollection.findOne.mockResolvedValue(mockRawData);
+      (mockCollection.findOne as jest.Mock).mockResolvedValue(mockRawData);
 
       mockGetCollection.mockResolvedValue(mockCollection as any);
 
@@ -638,7 +638,7 @@ describe('RAG Answer Base Handler', () => {
       };
 
       const mockCollection = createMockCollection();
-      mockCollection.findOne.mockResolvedValue(mockRawData);
+      (mockCollection.findOne as jest.Mock).mockResolvedValue(mockRawData);
 
       mockGetCollection.mockResolvedValue(mockCollection as any);
       mockTransformPerson.mockReturnValue(mockTransformedPerson);
@@ -659,7 +659,7 @@ describe('RAG Answer Base Handler', () => {
 
     it('should throw error when person not found', async () => {
       const mockCollection = createMockCollection();
-      mockCollection.findOne.mockResolvedValue(null);
+      (mockCollection.findOne as jest.Mock).mockResolvedValue(null);
 
       mockGetCollection.mockResolvedValue(mockCollection as any);
 

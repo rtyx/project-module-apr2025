@@ -7,6 +7,7 @@ export interface SolrSearchParams {
   pageSize?: number;
   start?: number;
   sort?: string;
+  lang?: string;
   filters?: Record<string, string[]>;
   dateFrom?: number;
   dateTo?: number;

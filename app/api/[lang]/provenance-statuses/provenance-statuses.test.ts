@@ -60,7 +60,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET(request);
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -86,7 +86,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
 
       const request = createMockRequest('http://localhost:3000/api/de/provenance-statuses');
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET(request);
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -115,7 +115,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockResolvedValue(emptySolrResponse);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET(request);
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -144,7 +144,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockResolvedValue(singleStatusResponse);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET(request);
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -181,7 +181,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockResolvedValue(zeroCountResponse);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET(request);
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -195,7 +195,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockRejectedValue(connectionError);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET(request);
       const responseData = await response.json();
 
       expect(response.status).toBe(500);
@@ -211,7 +211,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockRejectedValue(serviceError);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET(request);
       const responseData = await response.json();
 
       expect(response.status).toBe(500);
@@ -231,7 +231,6 @@ describe('/api/[lang]/provenance-statuses/route', () => {
         facets: {
           artisticMovements: [],
           categories: [],
-          provenanceCategories: [],
           keywords: [],
           locations: [],
           systematics: [],
@@ -243,7 +242,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockResolvedValue(malformedResponse as any);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET(request);
       const data = await response.json();
 
       expect(response.status).toBe(500);
@@ -259,7 +258,6 @@ describe('/api/[lang]/provenance-statuses/route', () => {
         facets: {
           artisticMovements: [],
           categories: [],
-          provenanceCategories: [],
           keywords: [],
           locations: [],
           systematics: [],
@@ -271,7 +269,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockResolvedValue(missingCategoriesResponse as any);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET(request);
       const data = await response.json();
 
       expect(response.status).toBe(500);
@@ -302,7 +300,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockResolvedValue(largeFacetResponse);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET(request);
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -336,7 +334,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockResolvedValue(specialCharResponse);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET(request);
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -352,7 +350,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockRejectedValue(timeoutError);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET(request);
       const responseData = await response.json();
 
       expect(response.status).toBe(500);
@@ -367,7 +365,7 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
 
       const request = createMockRequest();
-      await GET(request, createMockContext('en'));
+      await GET(request);
 
       expect(mockSolrClient.searchArtworks).toHaveBeenCalledTimes(1);
       expect(mockSolrClient.searchArtworks).toHaveBeenCalledWith({
