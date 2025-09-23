@@ -28,6 +28,9 @@ graph TB
     %% Business Logic Layer
     subgraph "Business Logic Layer"
         RAGPipeline[🔄 RAG Pipeline]
+        SearchService[🔍 Search Service<br/>Unified search orchestration]
+        SemanticSearch[🧠 Semantic Search<br/>RAG-based discovery]
+        QueryUtils[⚙️ Query Utils<br/>Query analysis]
         DataMappers[📊 Data Mappers]
         Transformers[⚙️ Content Transformers]
         ChunkBuilders[📄 Document Chunk Builders]
@@ -58,9 +61,15 @@ graph TB
     APIRoutes --> ImageProxy
 
     RAGEndpoint --> RAGPipeline
-    ArtworkAPI --> DataMappers
+    ArtworkAPI --> SearchService
     PersonAPI --> DataMappers
     ImageProxy --> Zetcom
+
+    SearchService --> QueryUtils
+    SearchService --> SemanticSearch
+    SearchService --> DataMappers
+    SemanticSearch --> Elasticsearch
+    SemanticSearch --> OpenAI
 
     RAGPipeline --> OpenAI
     RAGPipeline --> Elasticsearch
@@ -89,7 +98,7 @@ graph TB
     class User,Zetcom,OpenAI external
     class NextJS,I18N,IIIF frontend
     class APIRoutes,RAGEndpoint,ArtworkAPI,PersonAPI,ImageProxy api
-    class RAGPipeline,DataMappers,Transformers,ChunkBuilders logic
+    class RAGPipeline,SearchService,SemanticSearch,QueryUtils,DataMappers,Transformers,ChunkBuilders logic
     class MongoDB,Elasticsearch data
     class Docker,MongoExpress,Kibana infra
 ```
@@ -115,6 +124,9 @@ The Gazing Head system implements a modern three-tier architecture with the foll
 ### Business Logic Layer
 
 - **RAG Pipeline** for retrieval-augmented generation
+- **Search Service** for unified search orchestration and query routing
+- **Semantic Search** for RAG-based artwork discovery using embeddings
+- **Query Utils** for query analysis and search strategy determination
 - **Data mappers** for transforming raw data to application models
 - **Content transformers** for processing museum data
 - **Document chunk builders** for optimizing content for search

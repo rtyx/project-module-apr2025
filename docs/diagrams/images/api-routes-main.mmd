@@ -13,11 +13,9 @@ graph TD
 
             subgraph "Artworks"
                 L -- "/artworks" --> AW
-                AW("artworks") --> AW_GET["GET / (list with filters)"]
+                AW("artworks") --> AW_GET["GET / (list with filters or ids param)"]
                 AW -- "/:id" --> AW_ID
                 AW_ID(":id") --> AW_ID_GET["GET /:id (fetch one)"]
-                AW -- "/by-ids" --> AW_BY_IDS
-                AW_BY_IDS("by-ids") --> AW_BY_IDS_POST["POST / (fetch many)"]
                 AW -- "/count" --> AW_COUNT
                 AW_COUNT("count") --> AW_COUNT_GET["GET / (count with filters)"]
             end

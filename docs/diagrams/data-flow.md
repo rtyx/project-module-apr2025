@@ -44,6 +44,9 @@ flowchart TD
     %% Business Logic
     subgraph "Business Logic Layer"
         DataMappers[📊 Data Mappers<br/>Raw to app models]
+        SearchService[🔍 Search Service<br/>Unified search orchestration]
+        SemanticSearch[🧠 Semantic Search<br/>RAG-based discovery]
+        QueryUtils[⚙️ Query Utils<br/>Query analysis & strategy]
         SearchEngine[🔍 Search Engine<br/>Hybrid BM25 + Vector]
         RAGPipeline[🧠 RAG Pipeline<br/>Retrieval + Generation]
         ContextSelector[📋 Context Selector<br/>Relevance ranking]
@@ -100,10 +103,16 @@ flowchart TD
     ZetcomAPI --> ImageProxy
 
     %% Business Logic Flow
-    ArtworkAPI --> DataMappers
+    ArtworkAPI --> SearchService
     PersonAPI --> DataMappers
     SearchAPI --> SearchEngine
     RAGAPI --> RAGPipeline
+
+    SearchService --> QueryUtils
+    SearchService --> SemanticSearch
+    SearchService --> DataMappers
+    SemanticSearch --> SearchEngine
+    SemanticSearch --> OpenAIAPI
 
     RAGPipeline --> ContextSelector
     RAGPipeline --> OpenAIAPI
@@ -141,7 +150,7 @@ flowchart TD
     class ZetcomClient,DataIngestion,DataTransformation,ChunkGeneration,EmbeddingGeneration ingestion
     class MongoDB,ArtworkCollection,PersonCollection,Elasticsearch,ChunkIndex storage
     class ArtworkAPI,PersonAPI,SearchAPI,RAGAPI,ImageProxy api
-    class DataMappers,SearchEngine,RAGPipeline,ContextSelector,ResponseFormatter logic
+    class DataMappers,SearchService,SemanticSearch,QueryUtils,SearchEngine,RAGPipeline,ContextSelector,ResponseFormatter logic
     class ReactQuery,ArtworkHooks,PersonHooks,RAGHooks,CacheLayer frontend
     class ArtworkList,PersonList,ChatInterface,FilterComponents,ImageViewer ui
 ```
@@ -158,7 +167,9 @@ External APIs → Content Enhancement → Chunk Generation → Elasticsearch
 ### 2. Search & Discovery Flow
 
 ```
-User Query → API Processing → Hybrid Search → Result Ranking → UI Display
+User Query → Search Service → Query Analysis → Strategy Selection
+├─ Simple Query → Direct Solr Search → Result Ranking → UI Display
+└─ Complex Query → Semantic Search → RAG Discovery → Solr Retrieval → Result Ranking → UI Display
 ```
 
 ### 3. RAG Question-Answering Flow

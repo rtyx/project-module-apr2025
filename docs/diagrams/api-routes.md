@@ -43,6 +43,13 @@ graph TB
             LLMService[🤖 LLM Service<br/>OpenAI GPT-4o-mini]
         end
 
+        %% Search Services
+        subgraph "Search Services"
+            SearchService[🔍 Search Service<br/>Unified search orchestration]
+            SemanticSearch[🧠 Semantic Search<br/>RAG-based artwork discovery]
+            QueryUtils[⚙️ Query Utils<br/>Query analysis & strategy]
+        end
+
         %% Transform Services
         subgraph "Transform Services"
             DataMappers[📊 Data Mappers<br/>Raw to App models]
@@ -66,8 +73,13 @@ graph TB
     Client --> ImageProxy
 
     %% Artwork API Flow
-    ArtworkRoutes --> MongoService
-    ArtworkRoutes --> DataMappers
+    ArtworkRoutes --> SearchService
+    SearchService --> QueryUtils
+    SearchService --> SemanticSearch
+    SearchService --> MongoService
+    SearchService --> DataMappers
+    SemanticSearch --> ESService
+    SemanticSearch --> EmbeddingService
     MongoService --> MongoDB
 
     %% Person API Flow
@@ -101,6 +113,7 @@ graph TB
     classDef client fill:#e1f5fe
     classDef routes fill:#e8f5e8
     classDef services fill:#fff3e0
+    classDef search fill:#e3f2fd
     classDef ai fill:#f3e5f5
     classDef data fill:#ffebee
     classDef external fill:#f1f8e9
@@ -108,6 +121,7 @@ graph TB
     class Client client
     class ArtworkRoutes,PersonRoutes,RAGRoutes,CategoryRoutes,ProvenanceRoutes,ImageProxy routes
     class MongoService,ESService,ZetcomService,DataMappers,ChunkBuilders services
+    class SearchService,SemanticSearch,QueryUtils search
     class EmbeddingService,LLMService ai
     class MongoDB,Elasticsearch,ZetcomAPI data
     class OpenAI external
@@ -121,9 +135,8 @@ All main API routes support language-specific access with `lang` parameter (`en`
 
 #### Artwork Routes
 
-- `GET /api/[lang]/artworks` - List artworks with filtering and pagination
+- `GET /api/[lang]/artworks` - List artworks with filtering and pagination, or get multiple artworks by IDs (use `ids` query parameter)
 - `GET /api/[lang]/artworks/[id]` - Get specific artwork details
-- `POST /api/[lang]/artworks/by-ids` - Get multiple artworks by IDs
 - `GET /api/[lang]/artworks/count` - Get total artwork count
 
 #### Person Routes
@@ -167,9 +180,11 @@ All main API routes support language-specific access with `lang` parameter (`en`
 
 1. Client sends search query
 2. Route handler processes language and filters
-3. Elasticsearch service performs hybrid search
-4. Results ranked and filtered
-5. Mapped results returned to client
+3. Search service analyzes query complexity
+4. For complex queries: Semantic search via RAG system
+5. For simple queries: Direct Solr search
+6. Results ranked, filtered, and paginated
+7. Mapped results returned to client
 
 ### RAG Flow
 

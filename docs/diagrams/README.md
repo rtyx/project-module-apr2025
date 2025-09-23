@@ -91,7 +91,13 @@ A quick-view of the collections and key fields in the MongoDB database.
 
 ![Database Schema](database-schema.png)
 
-### 13. Sequence Diagrams (Specific)
+### 13. Search Architecture
+
+The refactored search system with intelligent query routing and unified orchestration.
+
+![Search Architecture](search-architecture.png)
+
+### 14. Sequence Diagrams (Specific)
 
 Detailed sequences for specific operations.
 
