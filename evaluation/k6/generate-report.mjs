@@ -5,6 +5,8 @@
  * Usage: node evaluation/k6/generate-report.mjs
  */
 
+/* eslint-env node */
+
 import { readFileSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -118,7 +120,7 @@ function getCheckResults(summary) {
 
   const checks = Object.entries(summary.root_group.checks);
   const totalChecks = checks.length;
-  const passedChecks = checks.filter(([_, check]) => check.fails === 0).length;
+  const passedChecks = checks.filter(([, check]) => check.fails === 0).length;
 
   return `**Overall Check Results**: ${passedChecks}/${totalChecks} passed (${((passedChecks / totalChecks) * 100).toFixed(1)}%)
 
