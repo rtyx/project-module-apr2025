@@ -1,9 +1,7 @@
 import { apiLogger } from '@/app/lib/logger';
+import { PersonRepository } from '@/app/lib/repositories/person-repository';
 import { Lang } from '@/rag/types';
-import { transformPerson } from '@/app/lib/mappers/person-mapper';
-import { getCollection } from '@/ingest/mongodb/config';
 import { NextRequest, NextResponse } from 'next/server';
-import { RawPersonData } from '@/ingest/mongodb/types/person';
 
 export async function GET(
   request: NextRequest,
@@ -20,15 +18,14 @@ export async function GET(
       );
     }
 
-    // Fetch person data from MongoDB
-    const collection = await getCollection('persons');
+    // Use the person repository to fetch and transform person data
+    const personRepository = new PersonRepository();
+    const result = await personRepository.findById({
+      id: parseInt(id),
+      lang: lang as Lang,
+    });
 
-    // Find the person by ID
-    const personData = (await collection.findOne({
-      Id: parseInt(id),
-    })) as any; // TODO: type as RawPersonDoc when person-transform is created
-
-    if (!personData) {
+    if (!result.found) {
       return NextResponse.json(
         {
           success: false,
@@ -39,12 +36,9 @@ export async function GET(
       );
     }
 
-    // Transform the data using the clean models system
-    const data = transformPerson(personData as RawPersonData, lang as Lang);
-
     return NextResponse.json({
       success: true,
-      data,
+      data: result.person,
     });
   } catch (error) {
     apiLogger.error(

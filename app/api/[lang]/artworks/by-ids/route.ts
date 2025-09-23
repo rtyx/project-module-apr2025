@@ -1,13 +1,10 @@
 import { apiLogger } from '@/app/lib/logger';
+import { ArtworkRepository } from '@/app/lib/repositories/artwork-repository';
 import { Lang } from '@/rag/types';
-import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
-import type { Artwork } from '@/app/types/artwork';
 import type {
   ArtworksResponse,
   ErrorResponse,
 } from '@/app/types/api-responses';
-import { getCollection } from '@/ingest/mongodb/config';
-import { RawArtworkData } from '@/ingest/mongodb/types/artwork';
 
 export async function GET(
   request: Request,
@@ -52,46 +49,16 @@ export async function GET(
       return Response.json(response);
     }
 
-    // Fetch artworks from MongoDB using the $in operator for efficient querying
-    const collection = await getCollection('artworks');
-
-    const rawArtworks = (await collection
-      .find({ Id: { $in: ids } })
-      .toArray()) as unknown as RawArtworkData[];
-
-    // Transform the artworks using the existing transformation system
-    const artworks: Artwork[] = rawArtworks
-      .map((rawArtwork): Artwork | null => {
-        try {
-          // Convert MongoDB ObjectId to expected format for transformation
-          const objData: RawArtworkData = {
-            ...rawArtwork,
-            _id: rawArtwork._id
-              ? { $oid: rawArtwork._id.toString() }
-              : undefined,
-          };
-
-          // Transform the data using the artwork transformation system
-          return transformArtwork(objData, typedLang);
-        } catch (transformError) {
-          apiLogger.warn(
-            {
-              error:
-                transformError instanceof Error
-                  ? transformError.message
-                  : 'Unknown error',
-              artworkId: rawArtwork.Id,
-            },
-            `Failed to transform artwork ${rawArtwork.Id}`
-          );
-          return null; // Return null for failed transformations
-        }
-      })
-      .filter((artwork): artwork is Artwork => artwork !== null); // Type-safe filter
+    // Use the artwork repository to fetch and transform artworks
+    const artworkRepository = new ArtworkRepository();
+    const result = await artworkRepository.findByIds({
+      ids,
+      lang: typedLang,
+    });
 
     const response: ArtworksResponse = {
-      artworks,
-      total: artworks.length,
+      artworks: result.artworks,
+      total: result.total,
     };
     return Response.json(response);
   } catch (error) {

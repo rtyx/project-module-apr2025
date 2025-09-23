@@ -1,5 +1,6 @@
 import { apiLogger } from '@/app/lib/logger';
-import { getCollection } from '@/ingest/mongodb/config';
+import { PersonRepository } from '@/app/lib/repositories/person-repository';
+import { Lang } from '@/rag/types';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(
@@ -17,26 +18,14 @@ export async function GET(
       );
     }
 
-    // Fetch person data from MongoDB
-    const collection = await getCollection('persons');
+    // Use the person repository to fetch person data
+    const personRepository = new PersonRepository();
+    const result = await personRepository.findById({
+      id: parseInt(id),
+      lang: lang as Lang,
+    });
 
-    // Find the person by ID and only return the name fields
-    const personData = await collection.findOne(
-      { Id: parseInt(id) },
-      {
-        projection: {
-          Id: 1,
-          PerPersonTxt_de: 1,
-          PerPersonTxt_en: 1,
-          PerFirstNameTxt: 1,
-          PerLastNameTxt: 1,
-          PerDateTxt_de: 1,
-          PerDateTxt_en: 1,
-        },
-      }
-    );
-
-    if (!personData) {
+    if (!result.found || !result.person) {
       return NextResponse.json(
         {
           success: false,
@@ -47,23 +36,19 @@ export async function GET(
       );
     }
 
-    // Build display name similar to the search endpoint
+    // Build display name from the transformed person data
     let displayName = '';
 
-    if (personData.PerFirstNameTxt && personData.PerLastNameTxt) {
+    if (result.person.firstName && result.person.lastName) {
       displayName =
-        `${personData.PerFirstNameTxt} ${personData.PerLastNameTxt}`.trim();
+        `${result.person.firstName} ${result.person.lastName}`.trim();
     } else {
-      // Use localized person text
-      const personText =
-        lang === 'en' ? personData.PerPersonTxt_en : personData.PerPersonTxt_de;
-      displayName = personText || '';
+      displayName = result.person.name || '';
     }
 
     // Add birth/death dates if available
-    if (personData.PerDateTxt_de || personData.PerDateTxt_en) {
-      const dateText =
-        personData.PerDateTxt_de || personData.PerDateTxt_en || '';
+    if (result.person.dates) {
+      const dateText = result.person.dates;
       if (dateText.trim()) {
         // Extract just the years from the date text, removing places
         const yearMatch = dateText.match(/(\d{4})[^–]*–[^(\d{4})]*(\d{4})/);
@@ -83,7 +68,7 @@ export async function GET(
     return NextResponse.json({
       success: true,
       data: {
-        id: personData.Id,
+        id: result.person.id,
         name: displayName,
       },
     });
