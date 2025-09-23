@@ -5,8 +5,6 @@ jest.mock('./index', () => ({
   solrClient: {
     searchArtworks: jest.fn(),
     searchPersons: jest.fn(),
-    getArtworkById: jest.fn(),
-    getArtistById: jest.fn(),
   },
 }));
 
@@ -132,26 +130,6 @@ describe('Solr Client', () => {
         );
         expect(hasImages).toBe(true);
       }
-    });
-
-    it('should get artwork by ID', async () => {
-      const mockArtwork = {
-        id: 'object-1',
-        oid: '1',
-        title: 'Test Artwork',
-        date: 1956,
-        category: 'painting',
-        personList: 'Test Artist (1900 – 1980)',
-        imageUrl: 'multimedia/1/test-image.jpg',
-        score: 1.0,
-      };
-
-      mockSolrClient.getArtworkById.mockResolvedValue(mockArtwork);
-
-      const artwork = await solrClient.getArtworkById('1');
-
-      expect(artwork).toBeDefined();
-      expect(artwork?.oid).toBe('1');
     });
 
     it('should handle date range filters', async () => {
@@ -340,28 +318,6 @@ describe('Solr Client', () => {
       expect(hasPicasso).toBe(true);
     });
 
-    it('should get person by ID', async () => {
-      const mockPerson = {
-        id: 'person-1',
-        oid: '1',
-        name: 'Pablo Picasso',
-        date: '1881 Málaga  – 1973 Mougins',
-        birthYear: 1881,
-        deathYear: 1973,
-        objects: [500],
-        score: 1.0,
-      };
-
-      mockSolrClient.getArtistById.mockResolvedValue(mockPerson);
-
-      const person = await solrClient.getArtistById('1');
-
-      expect(person).toBeDefined();
-      expect(person?.oid).toBe('1');
-      expect(person?.name).toBeDefined();
-      expect(person?.birthYear).toBeDefined();
-    });
-
     it('should return person with proper data structure', async () => {
       const mockResponse = {
         artworks: [
@@ -504,22 +460,6 @@ describe('Solr Client', () => {
         expect(typeof birthYear.value).toBe('number');
         expect(typeof birthYear.count).toBe('number');
       }
-    });
-  });
-
-  describe('Error Handling', () => {
-    it('should handle invalid person ID gracefully', async () => {
-      mockSolrClient.getArtistById.mockResolvedValue(null);
-
-      const person = await solrClient.getArtistById('invalid-id');
-      expect(person).toBeNull();
-    });
-
-    it('should handle invalid artwork ID gracefully', async () => {
-      mockSolrClient.getArtworkById.mockResolvedValue(null);
-
-      const artwork = await solrClient.getArtworkById('invalid-id');
-      expect(artwork).toBeNull();
     });
   });
 });
