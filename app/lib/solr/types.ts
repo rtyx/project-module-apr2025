@@ -42,6 +42,34 @@ export interface SolrSearchResponse {
   facets: SolrFacets;
 }
 
+export interface SolrPerson {
+  id: string;
+  oid: string;
+  name: string | null;
+  nameDe: string | null;
+  nameEn: string | null;
+  date: string | null;
+  birthYear: number | null;
+  deathYear: number | null;
+  objects: number[];
+  modified: Date | null;
+  score: number | null;
+  lang: string[];
+}
+
+export interface SolrPersonFacets {
+  birthYears: SolrFacet[];
+  deathYears: SolrFacet[];
+}
+
+export interface SolrPersonSearchResponse {
+  persons: SolrPerson[];
+  total: number;
+  start: number;
+  pageSize: number;
+  facets: SolrPersonFacets;
+}
+
 export interface SolrArtwork {
   id: string;
   oid: string;
