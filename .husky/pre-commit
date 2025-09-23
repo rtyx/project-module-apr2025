@@ -1,2 +1,7 @@
+# Run TypeScript check
+echo "🔍 Running TypeScript check..."
+pnpm exec tsc --noEmit
+
 # Run lint-staged for formatting and linting
+echo "🔧 Running lint-staged..."
 pnpm exec lint-staged
