@@ -131,16 +131,10 @@ function transformPersonDates(raw: RawPersonData, lang: Lang) {
  */
 function transformPersonBio(raw: RawPersonData, lang: Lang) {
   return {
-    biography: pickPersonLangField(raw, FIELD_NAMES.BIOGRAPHY, lang, undefined) as
-      | string
-      | undefined,
-    nationality: pickPersonLangField(raw, FIELD_NAMES.NATIONALITY, lang, undefined) as
-      | string
-      | undefined,
-    profession: pickPersonLangField(raw, FIELD_NAMES.PROFESSION, lang, undefined) as
-      | string
-      | undefined,
-    title: pickPersonLangField(raw, FIELD_NAMES.TITLE, lang, undefined) as string | undefined,
+    biography: pickPersonLangField(raw, FIELD_NAMES.BIOGRAPHY, lang) as string | undefined,
+    nationality: pickPersonLangField(raw, FIELD_NAMES.NATIONALITY, lang) as string | undefined,
+    profession: pickPersonLangField(raw, FIELD_NAMES.PROFESSION, lang) as string | undefined,
+    title: pickPersonLangField(raw, FIELD_NAMES.TITLE, lang) as string | undefined,
   };
 }
 
