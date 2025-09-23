@@ -1,6 +1,7 @@
 import { GET } from '@/app/api/[lang]/artworks/route';
 import { apiLogger } from '@/app/lib/logger';
 import { solrClient } from '@/app/lib/solr';
+import { hybridSearch } from '@/rag/stores/es';
 
 // Mock Solr client and transformer
 jest.mock('@/app/lib/solr', () => ({
@@ -141,15 +142,33 @@ jest.mock('@/app/lib/solr', () => ({
 jest.mock('@/app/lib/logger', () => ({
   apiLogger: {
     error: jest.fn(),
+    info: jest.fn(),
   },
+}));
+
+// Mock RAG system dependencies
+jest.mock('@/rag/stores/es', () => ({
+  hybridSearch: jest.fn(),
+}));
+
+jest.mock('@/rag/embeddings', () => ({
+  OpenAIEmbeddings: jest.fn().mockImplementation(() => ({
+    embed: jest.fn().mockResolvedValue([[0.1, 0.2, 0.3]]), // Mock embedding vector
+  })),
 }));
 
 describe('/api/[lang]/artworks/route', () => {
   const mockSolrClient = solrClient as jest.Mocked<typeof solrClient>;
   const mockApiLogger = apiLogger as jest.Mocked<typeof apiLogger>;
+  const mockHybridSearch = hybridSearch as jest.MockedFunction<
+    typeof hybridSearch
+  >;
 
   beforeEach(() => {
     jest.clearAllMocks();
+
+    // Setup default mock for hybridSearch to return empty results
+    mockHybridSearch.mockResolvedValue([]);
   });
 
   describe('GET', () => {
@@ -257,18 +276,47 @@ describe('/api/[lang]/artworks/route', () => {
       });
     });
 
-    it('should handle search query parameter', async () => {
-      mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
+    it('should handle complex search query parameter with semantic search', async () => {
+      // Mock semantic search to return some artwork IDs
+      mockHybridSearch.mockResolvedValue([
+        {
+          id: 'doc1',
+          score: 0.9,
+          src: {
+            type: 'artwork',
+            sourceId: 12345,
+            lang: 'en',
+            title: 'Test Artwork',
+            chunk: 'Test content',
+          },
+        },
+      ]);
+
+      mockSolrClient.findArtworksByIds.mockResolvedValue(mockSolrResponse);
 
       const request = createMockRequest({ q: 'impressionist paintings' });
       const response = await GET(request, createMockContext({ lang: 'en' }));
 
       expect(response.status).toBe(200);
+      // Should use semantic search for complex queries
+      expect(mockHybridSearch).toHaveBeenCalled();
+      expect(mockSolrClient.findArtworksByIds).toHaveBeenCalledWith([12345]);
+    });
+
+    it('should handle simple search query parameter with regular Solr search', async () => {
+      mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
+
+      const request = createMockRequest({ q: 'monet' });
+      const response = await GET(request, createMockContext({ lang: 'en' }));
+
+      expect(response.status).toBe(200);
+      // Should use regular Solr search for simple queries
       expect(mockSolrClient.searchArtworks).toHaveBeenCalledWith(
         expect.objectContaining({
-          query: 'impressionist paintings',
+          query: 'monet',
         })
       );
+      expect(mockHybridSearch).not.toHaveBeenCalled();
     });
 
     it('should handle pagination parameters', async () => {
