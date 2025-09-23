@@ -177,23 +177,6 @@ export class SolrClient {
   }
 
   /**
-   * Retrieve a single artwork by its unique ID
-   *
-   * @param id - The artwork's unique identifier
-   * @returns Promise<SolrArtwork | null> - The artwork data or null if not found
-   */
-  async getArtworkById(id: string): Promise<SolrArtwork | null> {
-    const params: SolrSearchParams = {
-      query: `oid:"${id}"`,
-      pageSize: 1,
-      start: 0,
-    };
-
-    const response = await this.searchArtworks(params);
-    return response.artworks[0] || null;
-  }
-
-  /**
    * Search persons/artists using Solr
    *
    * Performs full-text search against the person collection, including biographical
@@ -249,20 +232,6 @@ export class SolrClient {
         `Failed to search persons in Solr: ${error instanceof Error ? error.message : 'Unknown error'}`
       );
     }
-  }
-
-  /**
-   * Get person by ID
-   */
-  async getArtistById(id: string): Promise<any | null> {
-    const params: SolrSearchParams = {
-      query: `oid:"${id}"`,
-      pageSize: 1,
-      start: 0,
-    };
-
-    const response = await this.searchPersons(params);
-    return response.artworks[0] || null;
   }
 
   /**
