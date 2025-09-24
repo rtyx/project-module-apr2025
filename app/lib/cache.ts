@@ -56,7 +56,7 @@ interface CacheEntry<T> {
  */
 class SimpleCache {
   /** Internal Map storing cache entries */
-  private cache = new Map<string, CacheEntry<any>>();
+  private readonly cache = new Map<string, CacheEntry<any>>();
 
   /**
    * Store data in cache with specified TTL
@@ -198,7 +198,7 @@ if (typeof window === 'undefined' && process.env.NODE_ENV !== 'test') {
     () => {
       const cleaned = cache.cleanup();
       if (cleaned > 0) {
-        console.log(`Cache cleanup: removed ${cleaned} expired entries`);
+        // Cache cleanup: removed expired entries
       }
     },
     5 * 60 * 1000 // 5 minutes
