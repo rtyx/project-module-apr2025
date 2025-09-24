@@ -130,8 +130,6 @@ export type AnswerParams = {
   pinned?: any[];
   /** Previous conversation messages for context */
   history?: Array<{ role: 'user' | 'assistant'; content: string }>;
-  /** Additional metadata note to include in context */
-  metaNote?: string;
   /** Current artwork context for artwork-specific queries */
   currentArtwork?: {
     id: number;
@@ -269,7 +267,7 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
   const ctxDocs = selectContext(pool, config.ctxBudget);
 
   const { formatted, citations } = formatContextSafely(ctxDocs);
-  const contextWithMeta = params.metaNote ? params.metaNote + formatted : formatted;
+  const contextWithMeta = formatted;
 
   if (ctxDocs.length === 0) {
     return createEmptyResponse(config);
