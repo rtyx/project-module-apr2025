@@ -15,7 +15,6 @@ import {
   Title,
 } from '@mantine/core';
 import { notFound } from 'next/navigation';
-export { generateMetadata } from './page-metadata';
 
 interface PersonPageProps {
   params: Promise<{
@@ -96,7 +95,7 @@ export default async function PersonPage({ params }: PersonPageProps) {
                 {person.externalUrls && person.externalUrls.length > 0 && (
                   <Box>
                     {person.externalUrls.map((externalUrl, index) => (
-                      <Text key={index}>
+                      <Text key={`${externalUrl.url}-${index}`}>
                         <a
                           href={externalUrl.url}
                           target="_blank"
