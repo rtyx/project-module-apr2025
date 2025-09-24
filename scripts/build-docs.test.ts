@@ -328,7 +328,7 @@ describe('Document Building Utilities', () => {
         name: undefined,
       } as any);
 
-      const result = await buildExternalPersonDoc(mockPersonData, 'en');
+      await buildExternalPersonDoc(mockPersonData, 'en');
 
       expect(mockBuildExternalPersonChunks).toHaveBeenCalledWith(54321, 'Unknown Person', [], 'en');
     });
@@ -339,7 +339,7 @@ describe('Document Building Utilities', () => {
         id: undefined,
       } as any);
 
-      const result = await buildExternalPersonDoc(mockPersonData, 'en');
+      await buildExternalPersonDoc(mockPersonData, 'en');
 
       expect(mockBuildExternalPersonChunks).toHaveBeenCalledWith(0, 'Test Person', [], 'en');
     });

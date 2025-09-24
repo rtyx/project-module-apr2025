@@ -51,7 +51,7 @@ describe('Indexing Script Tests', () => {
 
   // Normalize ES client responses across versions (handle both with/without body)
   function body<T = any>(res: any): T {
-    return res && res.body ? (res.body as T) : (res as T);
+    return (res?.body as T) ?? (res as T);
   }
 
   beforeAll(async () => {
@@ -63,7 +63,7 @@ describe('Indexing Script Tests', () => {
       db = mongoClient.db(process.env.MONGODB_DB_NAME || 'khz');
     } catch (error) {
       console.log('MongoDB not available for testing, skipping integration tests');
-      return;
+      throw error;
     }
 
     // Skip tests if Elasticsearch is not available
