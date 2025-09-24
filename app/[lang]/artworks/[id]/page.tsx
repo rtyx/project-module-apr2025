@@ -77,9 +77,7 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
         setResolvedSearchParams(resolvedSearchParamsValue);
 
         // Fetch artwork data
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/${lang}/artworks/${id}`
-        );
+        const response = await fetch(`/api/${lang}/artworks/${id}`);
 
         if (!response.ok) {
           setError(true);
