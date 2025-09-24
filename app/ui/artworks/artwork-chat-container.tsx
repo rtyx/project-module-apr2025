@@ -1,22 +1,26 @@
 'use client';
 
-import { ArtworkComposer } from './artwork-composer';
 import { ChatContainer } from '../shared/chat-container';
+import { ArtworkComposer } from './artwork-composer';
 
 interface ArtworkChatContainerProps {
-  artworkId: string;
-  artworkTitle?: string;
+  readonly artworkId: string;
+  readonly artworkTitle?: string;
 }
 
 export function ArtworkChatContainer({ artworkId, artworkTitle }: ArtworkChatContainerProps) {
   return (
     <ChatContainer
-      endpointPath={`rag/answer/artwork/${encodeURIComponent(artworkId)}`}
+      endpointPath="rag/answer"
+      context={{
+        type: 'artwork',
+        id: artworkId,
+      }}
       renderComposer={({ ask, isLoading }) => (
         <ArtworkComposer
           artworkId={artworkId}
           artworkTitle={artworkTitle}
-          onSendMessage={content => void ask(content)}
+          onSendMessage={content => ask(content)}
           isLoading={isLoading}
         />
       )}

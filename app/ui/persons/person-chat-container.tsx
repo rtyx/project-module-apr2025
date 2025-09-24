@@ -12,14 +12,18 @@ interface PersonChatContainerProps {
 export function PersonChatContainer({ personId, personName }: PersonChatContainerProps) {
   return (
     <ChatContainer
-      endpointPath={`rag/answer/person/${encodeURIComponent(personId)}`}
+      endpointPath="rag/answer"
+      context={{
+        type: 'person',
+        id: personId,
+      }}
       wrapperClassName={styles.composerContainer}
       wrapperStyle={{ height: '100%' }}
       renderComposer={({ ask, isLoading }) => (
         <PersonComposer
           personId={personId}
           personName={personName}
-          onSendMessage={content => void ask(content)}
+          onSendMessage={content => ask(content)}
           isLoading={isLoading}
         />
       )}
