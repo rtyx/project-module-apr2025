@@ -288,17 +288,11 @@ async function deleteExistingIndex(es: Client, indexName: string): Promise<void>
         }
       }
     } catch (error) {
-      try {
-        const exists = await es.indices.exists({ index: indexName });
-        if (exists) {
-          await es.indices.delete({ index: indexName });
-          logOperation('info', 'directIndexDeleted', { index: indexName });
-        }
-      } catch (deleteError) {
-        logOperation('warn', 'indexDeletionFailed', {
-          index: indexName,
-          error: deleteError,
-        });
+      logOperation('warn', 'aliasDeletionFailed', { error, index: indexName });
+      const exists = await es.indices.exists({ index: indexName });
+      if (exists) {
+        await es.indices.delete({ index: indexName });
+        logOperation('info', 'directIndexDeleted', { index: indexName });
       }
     }
   });
