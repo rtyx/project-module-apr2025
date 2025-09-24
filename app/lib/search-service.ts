@@ -167,9 +167,7 @@ function applyFilters(artworks: any[], filters: Partial<ArtworkSearchParams>): a
 
   // Apply artist filter
   if (filters.artistId) {
-    filtered = filtered.filter(
-      artwork => artwork.persons && artwork.persons.includes(filters.artistId)
-    );
+    filtered = filtered.filter(artwork => artwork.persons?.includes(filters.artistId));
   }
 
   return filtered;
