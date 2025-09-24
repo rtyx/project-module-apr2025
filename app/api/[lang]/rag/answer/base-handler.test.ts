@@ -174,10 +174,10 @@ describe('RAG Answer Base Handler', () => {
         filters: {
           lang: 'en',
           type: ['artwork', 'person', 'external'],
+          personIds: ['456'],
         },
         pinned: [],
         history: [],
-        metaNote: '',
         currentArtwork: {
           id: 123,
           title: 'Test Artwork',
@@ -226,7 +226,6 @@ describe('RAG Answer Base Handler', () => {
         },
         pinned: [],
         history: [],
-        metaNote: '',
         currentPerson: {
           id: 456,
           name: 'Test Artist',
