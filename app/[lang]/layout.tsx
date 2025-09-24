@@ -6,9 +6,6 @@ import React, { Suspense } from 'react';
 import { defaultLocale, Locale, locales } from '../i18n/settings';
 import { AppShellWrapper } from '../ui/app-shell-wrapper';
 import { LocaleProvider } from './locale-provider';
-import { generateStaticParams } from './layout-utils';
-
-export { generateStaticParams };
 
 export default async function LocaleLayout({
   children,
