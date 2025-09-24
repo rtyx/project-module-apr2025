@@ -255,12 +255,15 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
   if (!q) throw new Error('Empty query');
 
   const mode = answerMode(q);
-  const lengthHint =
-    mode === 'value'
-      ? 'Return only the value, no extra words.'
-      : mode === 'brief'
-        ? 'Answer in 1–2 natural sentences.'
-        : 'Answer in 2–4 compact sentences using the description plus any clearly relevant facts.';
+  let lengthHint: string;
+  if (mode === 'value') {
+    lengthHint = 'Return only the value, no extra words.';
+  } else if (mode === 'brief') {
+    lengthHint = 'Answer in 1–2 natural sentences.';
+  } else {
+    lengthHint =
+      'Answer in 2–4 compact sentences using the description plus any clearly relevant facts.';
+  }
 
   const lang = params.lang === 'de' ? 'de' : 'en';
   // Allow tuning via environment with safe bounds
@@ -377,17 +380,23 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
   });
 
   // Enhanced post-filtering with external content boost
-  const allowedTypes = params.filters?.type
-    ? Array.isArray(params.filters.type)
-      ? new Set(params.filters.type)
-      : new Set([params.filters.type])
-    : null;
+  let allowedTypes: Set<string> | null = null;
+  if (params.filters?.type) {
+    if (Array.isArray(params.filters.type)) {
+      allowedTypes = new Set(params.filters.type);
+    } else {
+      allowedTypes = new Set([params.filters.type]);
+    }
+  }
 
-  const allowedIds = params.filters?.sourceId
-    ? Array.isArray(params.filters.sourceId)
-      ? new Set(params.filters.sourceId.map((x: any) => Number(x)))
-      : new Set([Number(params.filters.sourceId)])
-    : null;
+  let allowedIds: Set<number> | null = null;
+  if (params.filters?.sourceId) {
+    if (Array.isArray(params.filters.sourceId)) {
+      allowedIds = new Set(params.filters.sourceId.map((x: any) => Number(x)));
+    } else {
+      allowedIds = new Set([Number(params.filters.sourceId)]);
+    }
+  }
 
   // Boost external content scores to ensure they get included
   const boostedFused = fused.map(d => {
