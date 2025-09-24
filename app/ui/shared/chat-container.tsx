@@ -25,6 +25,15 @@ import type { ChatMessage, Citation, Turn } from '../artworks/types';
 interface ChatContainerProps {
   /** API endpoint path for chat requests */
   readonly endpointPath: string;
+  /** Context information for the RAG request */
+  readonly context: {
+    /** Type of context (artwork, person, or general) */
+    type: 'artwork' | 'person' | 'general';
+    /** Entity ID (required for artwork/person contexts) */
+    id?: string;
+    /** Language preference */
+    lang?: 'en' | 'de';
+  };
   /** Function that renders the message composer component */
   readonly renderComposer: (args: {
     /** Function to send a new message */
@@ -69,6 +78,7 @@ interface ChatContainerProps {
  */
 export function ChatContainer({
   endpointPath,
+  context,
   renderComposer,
   wrapperClassName,
   wrapperStyle,
@@ -111,7 +121,10 @@ export function ChatContainer({
    */
   async function ask(content: string) {
     const userMessage: ChatMessage = {
-      id: crypto.randomUUID(),
+      id:
+        typeof crypto !== 'undefined'
+          ? crypto.randomUUID()
+          : Math.random().toString(36).substring(2, 15),
       content,
       isUser: true,
       timestamp: new Date(),
@@ -130,7 +143,14 @@ export function ChatContainer({
       const res = await fetch(buildApiUrl(endpointPath, currentLang), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ q: content, lang: currentLang, history }),
+        body: JSON.stringify({
+          q: content,
+          context: {
+            ...context,
+            lang: currentLang,
+          },
+          history,
+        }),
       });
       if (!res.ok) throw new Error(await res.text());
       const json = (await res.json()) as {
@@ -139,7 +159,10 @@ export function ChatContainer({
       };
 
       const aiMessage: ChatMessage = {
-        id: crypto.randomUUID(),
+        id:
+          typeof crypto !== 'undefined'
+            ? crypto.randomUUID()
+            : Math.random().toString(36).substring(2, 15),
         content: json.answer || '(No answer)',
         isUser: false,
         timestamp: new Date(),
@@ -148,7 +171,10 @@ export function ChatContainer({
       setMessages(prev => [...prev, aiMessage]);
     } catch (err: any) {
       const aiError: ChatMessage = {
-        id: crypto.randomUUID(),
+        id:
+          typeof crypto !== 'undefined'
+            ? crypto.randomUUID()
+            : Math.random().toString(36).substring(2, 15),
         content: `Sorry, I ran into an error: ${err?.message || err}`,
         isUser: false,
         timestamp: new Date(),
@@ -175,7 +201,7 @@ export function ChatContainer({
         </ThreadViewport>
       )}
 
-      {renderComposer({ ask: (content: string) => void ask(content), isLoading: isChatLoading })}
+      {renderComposer({ ask, isLoading: isChatLoading })}
     </div>
   );
 }
