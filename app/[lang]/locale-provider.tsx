@@ -1,21 +1,13 @@
 'use client';
 
-import { createContext, ReactNode, useContext, useMemo } from 'react';
+import { createContext, ReactNode, useMemo } from 'react';
 import { Locale } from '../i18n/settings';
 
 interface LocaleContextType {
   locale: Locale;
 }
 
-const LocaleContext = createContext<LocaleContextType | undefined>(undefined);
-
-export function useLocale() {
-  const context = useContext(LocaleContext);
-  if (context === undefined) {
-    throw new Error('useLocale must be used within a LocaleProvider');
-  }
-  return context;
-}
+export const LocaleContext = createContext<LocaleContextType | undefined>(undefined);
 
 interface LocaleProviderProps {
   readonly children: ReactNode;
