@@ -4,7 +4,7 @@ import { Text } from '@mantine/core';
 type Ownership = Artwork['ownership'][0];
 
 interface ArtworkProvenanceProps {
-  ownership: Ownership[];
+  readonly ownership: Ownership[];
 }
 
 export function ArtworkProvenance({ ownership }: ArtworkProvenanceProps) {

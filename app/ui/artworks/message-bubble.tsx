@@ -5,7 +5,7 @@ import styles from './artwork-composer.module.css';
 import { ChatMessage } from './types';
 
 interface MessageBubbleProps {
-  message: ChatMessage;
+  readonly message: ChatMessage;
 }
 
 export function MessageBubble({ message }: MessageBubbleProps) {

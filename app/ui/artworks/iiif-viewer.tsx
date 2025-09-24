@@ -16,14 +16,14 @@ import styles from './iiif-viewer.module.css';
 let OpenSeadragon: any = null;
 
 interface IIIFViewerProps {
-  artworkId: string;
-  title?: string;
-  className?: string;
-  height?: number;
-  showControls?: boolean;
-  showFullscreenButton?: boolean;
-  fallbackImageUrl?: string;
-  forceFullscreenStyle?: boolean;
+  readonly artworkId: string;
+  readonly title?: string;
+  readonly className?: string;
+  readonly height?: number;
+  readonly showControls?: boolean;
+  readonly showFullscreenButton?: boolean;
+  readonly fallbackImageUrl?: string;
+  readonly forceFullscreenStyle?: boolean;
 }
 
 export function IIIFViewer({
@@ -123,14 +123,14 @@ export function IIIFViewer({
         });
 
         viewer.addHandler('open-failed', (event: any) => {
-          console.error('Failed to load image:', event);
+          // Failed to load image
           setError('Failed to load the image');
           setIsLoading(false);
         });
 
         osdViewerRef.current = viewer;
       } catch (err) {
-        console.error('Error initializing viewer:', err);
+        // Error initializing viewer
         setError(`Failed to load viewer: ${err instanceof Error ? err.message : 'Unknown error'}`);
         setIsLoading(false);
       }
@@ -179,7 +179,7 @@ export function IIIFViewer({
           setIsFullscreen(true);
         })
         .catch(err => {
-          console.error('Error attempting to enable fullscreen:', err);
+          // Error attempting to enable fullscreen
         });
     } else {
       document
@@ -188,7 +188,7 @@ export function IIIFViewer({
           setIsFullscreen(false);
         })
         .catch(err => {
-          console.error('Error attempting to exit fullscreen:', err);
+          // Error attempting to exit fullscreen
         });
     }
   };

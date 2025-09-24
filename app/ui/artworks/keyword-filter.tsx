@@ -4,8 +4,8 @@ import { MultiSelect } from '@mantine/core';
 import { IconTag } from '@tabler/icons-react';
 
 interface KeywordFilterProps {
-  value: string[];
-  onChange: (value: string[]) => void;
+  readonly value: string[];
+  readonly onChange: (value: string[]) => void;
 }
 
 export function KeywordFilter({ value, onChange }: Readonly<KeywordFilterProps>) {

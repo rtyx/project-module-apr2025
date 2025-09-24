@@ -5,10 +5,10 @@ import React, { useState } from 'react';
 import styles from './artwork-composer.module.css';
 
 interface ArtworkComposerProps {
-  artworkId: string;
-  artworkTitle?: string;
-  onSendMessage: (content: string) => void;
-  isLoading: boolean;
+  readonly artworkId: string;
+  readonly artworkTitle?: string;
+  readonly onSendMessage: (content: string) => void;
+  readonly isLoading: boolean;
 }
 
 export function ArtworkComposer({
