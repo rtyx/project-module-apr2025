@@ -41,7 +41,7 @@ import React from 'react';
 
 /** Props interface for the basic Button component */
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  children: React.ReactNode;
+  readonly children: React.ReactNode;
 }
 
 /**
@@ -79,13 +79,13 @@ export function Button({ children, className, ...rest }: ButtonProps) {
 /** Props interface for the BackButton component */
 interface BackButtonProps {
   /** URL to navigate to when clicked */
-  href: string;
+  readonly href: string;
   /** Size of the button icon */
-  size?: ActionIconProps['size'];
+  readonly size?: ActionIconProps['size'];
   /** Visual variant style */
-  variant?: ActionIconProps['variant'];
+  readonly variant?: ActionIconProps['variant'];
   /** Additional CSS classes */
-  className?: string;
+  readonly className?: string;
 }
 
 /**
@@ -134,15 +134,15 @@ export function BackButton({
 /** Props interface for the FilterButton component */
 interface FilterButtonProps {
   /** Function called when button is clicked */
-  onClick: () => void;
+  readonly onClick: () => void;
   /** Size of the button */
-  size?: MantineSize;
+  readonly size?: MantineSize;
   /** Visual variant style (currently not used, always 'subtle') */
-  variant?: 'subtle' | 'outline' | 'filled' | 'light' | 'default' | 'gradient';
+  readonly variant?: 'subtle' | 'outline' | 'filled' | 'light' | 'default' | 'gradient';
   /** Additional CSS classes */
-  className?: string;
+  readonly className?: string;
   /** Whether filters are currently active (currently not used for styling) */
-  hasActiveFilters?: boolean;
+  readonly hasActiveFilters?: boolean;
 }
 
 /**

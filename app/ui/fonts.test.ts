@@ -144,7 +144,7 @@ describe('Fonts Configuration', () => {
       ];
 
       const actualFiles = callArgs.src.map((font: any) => font.path);
-      expect(actualFiles.sort()).toEqual(expectedFiles.sort());
+      expect(actualFiles.toSorted()).toEqual(expectedFiles.toSorted());
     });
   });
 });
