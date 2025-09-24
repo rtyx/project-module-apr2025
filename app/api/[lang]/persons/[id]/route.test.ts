@@ -370,7 +370,7 @@ describe('/api/[lang]/persons/[id]/route', () => {
       mockTransformPerson.mockReturnValue(mockTransformedPerson);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: 'abc123', lang: 'en' }));
+      await GET(request, createMockContext({ id: 'abc123', lang: 'en' }));
 
       // Should still try to parse as integer (NaN becomes 0 or causes query issues)
       expect(mockCollection.findOne).toHaveBeenCalledWith({
