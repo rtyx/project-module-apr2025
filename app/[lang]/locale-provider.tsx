@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, ReactNode, useContext } from 'react';
+import { createContext, ReactNode, useContext, useMemo } from 'react';
 import { Locale } from '../i18n/settings';
 
 interface LocaleContextType {
@@ -18,10 +18,11 @@ export function useLocale() {
 }
 
 interface LocaleProviderProps {
-  children: ReactNode;
-  locale: Locale;
+  readonly children: ReactNode;
+  readonly locale: Locale;
 }
 
 export function LocaleProvider({ children, locale }: LocaleProviderProps) {
-  return <LocaleContext.Provider value={{ locale }}>{children}</LocaleContext.Provider>;
+  const value = useMemo(() => ({ locale }), [locale]);
+  return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }
