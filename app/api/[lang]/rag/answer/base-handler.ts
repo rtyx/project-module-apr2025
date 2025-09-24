@@ -153,11 +153,12 @@ async function handleArtworkRAG(
   const filters = {
     lang,
     type: ['artwork', 'person', 'external'],
+    personIds: context.personIds?.map(String) || [],
   };
 
   const pinned: string[] = [];
 
-  const artworkContext = {
+  const currentArtwork = {
     id: context.id,
     title: artworkTitle || '',
     artist: primaryArtist || '',
@@ -172,8 +173,7 @@ async function handleArtworkRAG(
     filters,
     pinned,
     history,
-    metaNote: '', // Clear metaNote since it's now in artworkContext
-    currentArtwork: artworkContext, // Pass artwork context to be included in prompt
+    currentArtwork,
   });
   return Response.json(result);
 }
@@ -227,7 +227,6 @@ async function handlePersonRAG(
     filters,
     pinned: [], // Remove pinned docs - let natural search ranking work
     history,
-    metaNote: '', // Clear metaNote since it's now in personContext
     currentPerson: personContext, // Pass person context to be included in prompt
   });
   return Response.json(result);
@@ -254,7 +253,13 @@ function createArtworkMetadata(artwork: any, lang: Lang): string {
   let metadata = 'Meta:\n';
 
   if (artwork?.onView !== undefined) {
-    metadata += `${l.onView}: ${artwork.onView ? (lang === 'de' ? 'Ja' : 'Yes') : lang === 'de' ? 'Nein' : 'No'}\n`;
+    let onViewText: string;
+    if (artwork.onView) {
+      onViewText = lang === 'de' ? 'Ja' : 'Yes';
+    } else {
+      onViewText = lang === 'de' ? 'Nein' : 'No';
+    }
+    metadata += `${l.onView}: ${onViewText}\n`;
   }
 
   if (artwork?.dimensions) {
