@@ -83,7 +83,7 @@ function pickLangField<T>(
   defaultValue?: T
 ): T | undefined {
   const primaryField = safeGet(obj, createLangField(fieldPrefix, lang), defaultValue);
-  if (primaryField !== undefined && primaryField !== '') {
+  if (primaryField !== undefined && primaryField !== '' && typeof primaryField !== 'object') {
     return primaryField;
   }
   const fallbackField = safeGet(
@@ -91,7 +91,7 @@ function pickLangField<T>(
     createLangField(fieldPrefix, getFallbackLanguage(lang)),
     defaultValue
   );
-  return fallbackField !== '' ? fallbackField : defaultValue;
+  return fallbackField !== '' && typeof fallbackField !== 'object' ? fallbackField : defaultValue;
 }
 
 /**
@@ -184,7 +184,7 @@ function transformLocationFields(raw: RawArtworkData, lang: Lang) {
 function transformPersonFields(raw: RawArtworkData, lang: Lang) {
   return {
     personListLabel: pickLangField(raw, FIELD_NAMES.PERSON_LIST, lang, '') || '',
-    personList: pickLangField(raw, FIELD_NAMES.PERSON_LIST, lang, undefined),
+    personList: pickLangField<string>(raw, FIELD_NAMES.PERSON_LIST, lang),
     personMasonry: pickLangField(raw, FIELD_NAMES.PERSON_MASONRY, lang, '') || '',
     multiplePersons: raw.ObjMultiplePersonsBoo || false,
     duration: pickLangField(raw, FIELD_NAMES.DURATION, lang, null) as string | null,
@@ -285,7 +285,7 @@ function createModuleRef(moduleData: any, defaultModule: string) {
 /**
  * Transform multimedia items with proper typing
  */
-function transformMultimediaItems(items: RawMultimediaItem[] = [], lang: Lang) {
+function transformMultimediaItems(items: RawMultimediaItem[], lang: Lang) {
   return map(items, item => ({
     referencedId: item.ReferencedId || 0,
     thumbnails: map(item.Thumbnails || [], thumb => ({
@@ -296,9 +296,7 @@ function transformMultimediaItems(items: RawMultimediaItem[] = [], lang: Lang) {
         smallUri: safeGet(thumb.Sizes, FIELD_NAMES.SMALL_URI, ''),
         mediumUri: safeGet(thumb.Sizes, FIELD_NAMES.MEDIUM_URI, ''),
         largeUri: safeGet(thumb.Sizes, FIELD_NAMES.LARGE_URI, ''),
-        extraLargeUri: safeGet(thumb.Sizes, FIELD_NAMES.EXTRA_LARGE_URI, undefined) as
-          | string
-          | undefined,
+        extraLargeUri: safeGet(thumb.Sizes, FIELD_NAMES.EXTRA_LARGE_URI) as string | undefined,
       },
     })),
     photocredit: item.MulPhotocreditTxt || '',
@@ -313,7 +311,7 @@ function transformMultimediaItems(items: RawMultimediaItem[] = [], lang: Lang) {
 /**
  * Transform person reference items with proper typing
  */
-function transformPersonItems(items: RawPersonItem[] = [], lang: Lang) {
+function transformPersonItems(items: RawPersonItem[], lang: Lang) {
   return map(items, item => ({
     perDate: pickLangField(item, FIELD_NAMES.PER_DATE, lang, '') || '',
     linkLabel: pickLangField(item, FIELD_NAMES.LINK_LABEL, lang, '') || '',
@@ -341,7 +339,7 @@ function transformOwnership(items: RawOwnership[] = []) {
 /**
  * Transform content description items
  */
-function transformContentDescription(items: RawContentDescription[] = [], lang: Lang) {
+function transformContentDescription(items: RawContentDescription[], lang: Lang) {
   if (!items || items.length === 0) {
     return [];
   }
@@ -372,7 +370,7 @@ function transformVocab(vocabItem: any, lang: Lang): Vocab | null {
 /**
  * Transform ownership status items
  */
-function transformOwnershipStatus(items: RawOwnershipStatus[] = [], lang: Lang) {
+function transformOwnershipStatus(items: RawOwnershipStatus[], lang: Lang) {
   if (!items || items.length === 0) {
     return [];
   }
@@ -389,14 +387,15 @@ function transformCurrentLocation(raw: RawArtworkData, lang: Lang) {
   const locationGroup = safeGet(raw, 'ObjCurrentLocationGrp[0]', {}) as RawCurrentLocation;
 
   return {
-    location:
-      typeof locationGroup.LocationVoc === 'string'
-        ? locationGroup.LocationVoc
-        : (locationGroup.LocationVoc
-            ? pickLangField(locationGroup.LocationVoc, FIELD_NAMES.LABEL, lang, '')
-            : '') ||
-          pickLangField(locationGroup, FIELD_NAMES.LOCATION_TEXT, lang, '') ||
-          '',
+    location: (() => {
+      if (typeof locationGroup.LocationVoc === 'string') {
+        return locationGroup.LocationVoc;
+      }
+      if (locationGroup.LocationVoc) {
+        return pickLangField(locationGroup.LocationVoc, FIELD_NAMES.LABEL, lang, '') || '';
+      }
+      return pickLangField(locationGroup, FIELD_NAMES.LOCATION_TEXT, lang, '') || '';
+    })(),
     room: locationGroup.LocationRoomVoc
       ? {
           nodeId: locationGroup.LocationRoomVoc.NodeId || 0,
