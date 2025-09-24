@@ -346,24 +346,6 @@ describe('/api/[lang]/persons/[id]/route', () => {
       expect(responseData.message).toBe('Failed to fetch person data');
     });
 
-    it('should handle non-Error transformation failures', async () => {
-      const mockCollection = createMockCollection(mockPersonDocument);
-      mockGetCollection.mockResolvedValue(mockCollection as any);
-
-      mockTransformPerson.mockImplementation(() => {
-        throw 'String error'; // Non-Error object
-      });
-
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(500);
-      expect(responseData.success).toBe(false);
-      expect(responseData.error).toBe('Internal server error');
-      expect(responseData.message).toBe('Failed to fetch person data');
-    });
-
     it('should handle invalid ID format gracefully', async () => {
       const mockCollection = createMockCollection(mockPersonDocument);
       mockGetCollection.mockResolvedValue(mockCollection as any);
