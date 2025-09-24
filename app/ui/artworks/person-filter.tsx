@@ -15,7 +15,6 @@ export function PersonFilter({ value, onChange, onArtistSelect }: PersonFilterPr
   // Local state for the input value to enable debouncing
   const [localValue, setLocalValue] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState(''); // Start with empty to show initial results
-  const [error, setError] = useState<string | null>(null);
 
   // Sync with external value changes
   useEffect(() => {
@@ -72,37 +71,32 @@ export function PersonFilter({ value, onChange, onArtistSelect }: PersonFilterPr
       return []; // Always return an array
     }
 
-    try {
-      const persons = data.data;
-      const processed = persons
-        .map((person: any) => {
-          // The API now returns the display name directly in the 'name' field
-          const displayName = person?.name || '';
+    const persons = data.data;
+    const processed = persons
+      .map((person: any) => {
+        // The API now returns the display name directly in the 'name' field
+        const displayName = person?.name || '';
 
-          return {
-            value: person.id.toString(), // Use person ID as value
-            label: displayName, // Use display name as label
-            artistId: person.id,
-          };
-        })
-        .filter(
-          (item: any): item is { value: string; label: string; artistId: number } =>
-            Boolean(item.value) && typeof item.artistId === 'number'
-        );
+        return {
+          value: person.id.toString(), // Use person ID as value
+          label: displayName, // Use display name as label
+          artistId: person.id,
+        };
+      })
+      .filter(
+        (item: any): item is { value: string; label: string; artistId: number } =>
+          Boolean(item.value) && typeof item.artistId === 'number'
+      );
 
-      // Remove duplicates based on artistId
-      const uniquePersons = new Map();
-      processed.forEach((person: any) => {
-        if (!uniquePersons.has(person.artistId)) {
-          uniquePersons.set(person.artistId, person);
-        }
-      });
+    // Remove duplicates based on artistId
+    const uniquePersons = new Map();
+    processed.forEach((person: any) => {
+      if (!uniquePersons.has(person.artistId)) {
+        uniquePersons.set(person.artistId, person);
+      }
+    });
 
-      return Array.from(uniquePersons.values());
-    } catch (err) {
-      setError('Error processing person data');
-      return [];
-    }
+    return Array.from(uniquePersons.values());
   }, [data]);
 
   // Update localValue when artistOptions change and we have an person ID value
