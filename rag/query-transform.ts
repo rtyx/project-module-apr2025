@@ -103,11 +103,12 @@ export async function transformQuery(
   history: Array<{ role: 'user' | 'assistant'; content: string }> = []
 ): Promise<string> {
   // Build context message
-  const contextString = context.personId
-    ? `Person: ${context.name || ''} (${context.dates || ''})`
-    : context.artworkId
-      ? `Artwork: ${context.title || ''} by ${context.artist || ''}`
-      : '';
+  let contextString = '';
+  if (context.personId) {
+    contextString = `Person: ${context.name || ''} (${context.dates || ''})`;
+  } else if (context.artworkId) {
+    contextString = `Artwork: ${context.title || ''} by ${context.artist || ''}`;
+  }
 
   // Convert history to LangChain messages
   const messages: BaseMessage[] = [];
