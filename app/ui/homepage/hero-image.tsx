@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import classes from './hero-image.module.css';
 
 interface HeroImageProps {
-  artworkId: number;
+  readonly artworkId: number;
 }
 
 export function HeroImage({ artworkId }: HeroImageProps) {

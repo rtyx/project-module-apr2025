@@ -17,7 +17,7 @@ interface Theme {
 }
 
 interface ThemeCardProps {
-  theme: Theme;
+  readonly theme: Theme;
 }
 
 function ThemeCard({ theme }: ThemeCardProps) {

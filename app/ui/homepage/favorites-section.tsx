@@ -38,7 +38,7 @@ export function FavoritesSection() {
             .then(response => response.json())
             .then(data => (data.success ? data.data : null))
             .catch(error => {
-              console.error(`Failed to fetch artwork ${id}:`, error);
+              // Failed to fetch artwork
               return null;
             })
         );
@@ -61,7 +61,7 @@ export function FavoritesSection() {
 
         setFavoriteArtworks(transformedArtworks);
       } catch (error) {
-        console.error('Failed to fetch favorite artworks:', error);
+        // Failed to fetch favorite artworks
         setFavoriteArtworks([]);
       } finally {
         setLoading(false);
