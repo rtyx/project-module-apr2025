@@ -2,7 +2,6 @@ import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { LanguageSwitcher } from '@/app/ui/language-switcher';
 import { SearchModal } from '@/app/ui/search-modal';
 import { ThemeSwitcher } from '@/app/ui/theme-switcher';
-import Image from 'next/image';
 import { Box, Button, Group, Stack, Text, Tooltip, useMantineColorScheme } from '@mantine/core';
 import {
   IconHeart,
@@ -12,12 +11,13 @@ import {
   IconSearch,
   IconUsers,
 } from '@tabler/icons-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import styles from './sidebar.module.css';
 
 interface SidebarProps {
-  onCollapsedChange?: (collapsed: boolean) => void;
+  readonly onCollapsedChange?: (collapsed: boolean) => void;
 }
 
 export function Sidebar({ onCollapsedChange }: SidebarProps = {}) {

@@ -21,9 +21,9 @@ import { useModalBackdrop } from './shared/modal-backdrop';
  */
 interface SearchModalProps {
   /** Whether the modal is currently open */
-  opened: boolean;
+  readonly opened: boolean;
   /** Callback fired when the modal should be closed */
-  onClose: () => void;
+  readonly onClose: () => void;
 }
 
 /**
