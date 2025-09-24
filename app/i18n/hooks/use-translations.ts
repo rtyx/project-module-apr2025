@@ -16,7 +16,7 @@ export function useTranslations() {
   const locale = useMemo(() => {
     const paramLocale = params?.lang;
     if (typeof paramLocale === 'string' && isValidLocale(paramLocale)) {
-      return paramLocale as Locale;
+      return paramLocale;
     }
     return defaultLocale;
   }, [params?.lang]);
@@ -32,7 +32,7 @@ export function useTranslations() {
         const trans = await getTranslations(locale);
         setTranslations(trans);
       } catch (error) {
-        console.error('Failed to load translations:', error);
+        console.error('Error loading translations:', error);
       } finally {
         setIsLoading(false);
       }
