@@ -1,8 +1,8 @@
 /**
  * External document builder tests
  */
-import { buildExternalPersonChunks, normalizeUrl } from '@/transform/builders/external-document';
 import type { Lang } from '@/rag/types';
+import { buildExternalPersonChunks, normalizeUrl } from '@/transform/builders/external-document';
 
 // Mock the dependencies that cause Jest issues
 jest.mock('@langchain/community/document_loaders/web/cheerio', () => {
@@ -59,7 +59,7 @@ global.fetch = jest.fn().mockImplementation((url: string) => {
     ok: false,
     status: 404,
   });
-}) as jest.Mock;
+});
 
 describe('External Document Builder', () => {
   const testUrls = [
