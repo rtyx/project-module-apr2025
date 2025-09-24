@@ -88,9 +88,7 @@ function initClient(): Promise<MongoClient> {
  * @returns Promise that resolves to a connected MongoClient instance
  */
 function getClientPromiseInternal(): Promise<MongoClient> {
-  if (!clientPromise) {
-    clientPromise = initClient();
-  }
+  clientPromise ??= initClient();
   return clientPromise;
 }
 
