@@ -148,7 +148,7 @@ describe('RAG Answer API Route', () => {
       });
 
       const response = await POST(mockRequest);
-      const data = await response.json();
+      await response.json();
 
       expect(response.status).toBe(200);
       expect(mockAnswerRag).toHaveBeenCalledWith({
@@ -365,7 +365,7 @@ describe('RAG Answer API Route', () => {
         }),
       });
 
-      const response = await POST(mockRequest);
+      await POST(mockRequest);
 
       expect(mockAnswerRag).toHaveBeenCalledWith({
         q: 'Tell me about this artwork',
@@ -455,7 +455,7 @@ describe('RAG Answer API Route', () => {
         }),
       });
 
-      const response = await POST(mockRequest);
+      await POST(mockRequest);
 
       expect(mockAnswerRag).toHaveBeenCalledWith({
         q: 'Tell me about this artwork',
@@ -493,7 +493,7 @@ describe('RAG Answer API Route', () => {
         }),
       });
 
-      const response = await POST(mockRequest);
+      await POST(mockRequest);
 
       expect(mockAnswerRag).toHaveBeenCalledWith({
         q: 'Tell me about this artwork',
@@ -527,7 +527,7 @@ describe('RAG Answer API Route', () => {
         }),
       });
 
-      const response = await POST(mockRequest);
+      await POST(mockRequest);
 
       expect(mockAnswerRag).toHaveBeenCalledWith({
         q: 'Tell me about this artwork',
@@ -563,7 +563,7 @@ describe('RAG Answer API Route', () => {
         }),
       });
 
-      const response = await POST(mockRequest);
+      await POST(mockRequest);
 
       expect(mockAnswerRag).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -596,7 +596,7 @@ describe('RAG Answer API Route', () => {
         }),
       });
 
-      const response1 = await POST(mockRequest1);
+      await POST(mockRequest1);
 
       expect(mockAnswerRag).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -615,7 +615,7 @@ describe('RAG Answer API Route', () => {
         }),
       });
 
-      const response2 = await POST(mockRequest2);
+      await POST(mockRequest2);
 
       expect(mockAnswerRag).toHaveBeenCalledWith(
         expect.objectContaining({
