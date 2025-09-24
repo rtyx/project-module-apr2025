@@ -133,7 +133,8 @@ export class SolrClient {
     if (params.filters) {
       Object.entries(params.filters).forEach(([key, value]) => {
         if (value && Array.isArray(value) && value.length > 0) {
-          searchParams.append('fq', `${key}:(${value.map(v => `"${v}"`).join(' OR ')})`);
+          const quotedValues = value.map(v => `"${v}"`).join(' OR ');
+          searchParams.append('fq', `${key}:(${quotedValues})`);
         }
       });
     }
