@@ -68,7 +68,7 @@ export interface ArtworkSearchResult {
  * ```
  */
 export async function searchArtworks(params: ArtworkSearchParams): Promise<ArtworkSearchResult> {
-  const { query, page: _page, pageSize: _pageSize, lang: _lang, ...filters } = params;
+  const { query } = params;
   const sanitizedQuery = sanitizeQuery(query || '');
   const strategy = getSearchStrategy(sanitizedQuery);
 
