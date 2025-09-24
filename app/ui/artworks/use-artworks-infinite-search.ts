@@ -39,10 +39,7 @@ interface ArtworksInfiniteSearchActions {
 export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
   ArtworksInfiniteSearchActions {
   // URL state management with next-usequerystate
-  const [pageSize, setPageSize] = useQueryState(
-    'pageSize',
-    parseAsInteger.withDefault(24) // Increased page size for better infinite scroll experience
-  );
+  const [pageSize, setPageSize] = useQueryState('pageSize', parseAsInteger.withDefault(24));
   const [search, setSearch] = useQueryState(
     'search',
     parseAsString.withDefault('').withOptions({
@@ -62,10 +59,7 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
     })
   );
 
-  const [viewType, setViewType] = useQueryState(
-    'view',
-    parseAsString.withDefault('grid') // Default to grid view for masonry layout
-  );
+  const [viewType, setViewType] = useQueryState('view', parseAsString.withDefault('grid'));
   const [person, setArtist] = useQueryState(
     'person',
     parseAsInteger.withOptions({
@@ -186,15 +180,23 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
     setPageSize: enhancedSetPageSize,
     setViewType: enhancedSetViewType,
     handleFilterReset,
-    fetchNextPage,
+    fetchNextPage: (options?: any) => {
+      void fetchNextPage(options);
+    },
     // Filter actions
     setSearch: enhancedSetSearch,
-    setFromYear,
-    setToYear,
+    setFromYear: (value: number | null) => {
+      void setFromYear(value);
+    },
+    setToYear: (value: number | null) => {
+      void setToYear(value);
+    },
     setArtist: enhancedSetArtist,
     setCategories: enhancedSetCategories,
     setKeywords: enhancedSetKeywords,
-    setArtisticMovements: setArtisticMovements,
+    setArtisticMovements: (value: string[]) => {
+      void setArtisticMovements(value);
+    },
     setProvenanceStatuses: enhancedSetProvenanceStatuses,
   };
 }
