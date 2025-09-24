@@ -124,7 +124,9 @@ describe('External Document Builder', () => {
           const relatedChunks = chunks.filter(chunk => chunk.sourceUrl?.includes(hostname));
           console.log(`${testUrl.label}: ${relatedChunks.length} chunks`);
         } catch (e) {
-          console.log(`${testUrl.label}: URL parsing failed`);
+          console.log(
+            `${testUrl.label}: URL parsing failed - ${e instanceof Error ? e.message : 'Unknown error'}`
+          );
         }
       });
     });
@@ -148,7 +150,9 @@ describe('External Document Builder', () => {
           const relatedChunks = chunks.filter(chunk => chunk.sourceUrl?.includes(hostname));
           console.log(`${testUrl.label}: ${relatedChunks.length} chunks`);
         } catch (e) {
-          console.log(`${testUrl.label}: URL parsing failed`);
+          console.log(
+            `${testUrl.label}: URL parsing failed - ${e instanceof Error ? e.message : 'Unknown error'}`
+          );
         }
       });
 
