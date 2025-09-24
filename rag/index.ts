@@ -254,7 +254,67 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
   const q = sanitizeQuestion(params.q || '');
   if (!q) throw new Error('Empty query');
 
-  const mode = answerMode(q);
+  const config = buildRagConfig(params);
+  const llm = createLLM();
+  const embeddings = createEmbeddings();
+
+  const searchQuery = enhanceQuery(q, params);
+  const queryEmbedding = await getCachedEmbedding(searchQuery, embeddings);
+  const searchResults = await performSearch(searchQuery, queryEmbedding, config);
+
+  const documents = convertSearchResults(searchResults);
+  const fused = normalizeDocuments(documents);
+  const scoped = applyFilters(fused, params);
+  const pool = buildDocumentPool(scoped, fused, params);
+  const ctxDocs = selectContext(pool, config.ctxBudget);
+
+  const { formatted, citations } = formatContextSafely(ctxDocs);
+  const contextWithMeta = params.metaNote ? params.metaNote + formatted : formatted;
+
+  if (ctxDocs.length === 0) {
+    return createEmptyResponse(config);
+  }
+
+  const conversationContext = buildConversationContext(q, config.lengthHint, params.history);
+  const usr = userPrompt(conversationContext, contextWithMeta);
+
+  const runnable = createRunnableChain(
+    llm,
+    config.lang,
+    params.currentArtwork,
+    params.currentPerson
+  );
+  const sessionId = `khz:${config.lang}:${params.currentArtwork?.id ?? 'generic'}`;
+  const response = await runnable.invoke({ user: usr }, { configurable: { sessionId } });
+
+  const answer = String(response.content ?? '');
+  const referencedCitations = filterReferencedCitations(answer, citations);
+
+  return {
+    answer,
+    citations: referencedCitations,
+    used: {
+      lang: config.lang,
+      k: config.k,
+      ctxBudget: config.ctxBudget,
+      recall: config.recall,
+      model: process.env.LLM_MODEL || 'gpt-4o-mini',
+    },
+  };
+}
+
+interface RagConfig {
+  lang: Lang;
+  k: number;
+  recall: number;
+  ctxBudget: number;
+  lengthHint: string;
+  filters: Record<string, any>;
+}
+
+function buildRagConfig(params: AnswerParams): RagConfig {
+  const mode = answerMode(params.q || '');
+
   let lengthHint: string;
   if (mode === 'value') {
     lengthHint = 'Return only the value, no extra words.';
@@ -266,12 +326,11 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
   }
 
   const lang = params.lang === 'de' ? 'de' : 'en';
-  // Allow tuning via environment with safe bounds
   const defaultK = Number(process.env.RAG_DEFAULT_K || 12);
   const k = Number.isFinite(params.k)
     ? Math.max(8, Math.min(24, params.k as number))
     : Math.max(8, Math.min(24, defaultK));
-  const recall = 20; // Slightly higher recall for better coverage
+
   const defaultCtx = Number(process.env.RAG_DEFAULT_CTX || 2500);
   const ctxBudget = Number.isFinite(params.maxContextTokens)
     ? Math.max(1200, Math.min(7000, params.maxContextTokens as number))
@@ -280,22 +339,26 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
   const filters: Record<string, any> = { ...(params.filters || {}) };
   if (!filters.lang) filters.lang = lang;
 
-  // shared LLM + embeddings
-  const llm = new ChatOpenAI({
+  return { lang, k, recall: 20, ctxBudget, lengthHint, filters };
+}
+
+function createLLM(): ChatOpenAI {
+  return new ChatOpenAI({
     model: process.env.LLM_MODEL || 'gpt-4o-mini',
     temperature: 0.1,
     maxTokens: Number(process.env.LLM_MAX_OUTPUT_TOKENS || 512),
   });
+}
 
-  const embeddings = new LCOpenAIEmbeddings({
+function createEmbeddings(): LCOpenAIEmbeddings {
+  return new LCOpenAIEmbeddings({
     apiKey: process.env.OPENAI_API_KEY,
     model: process.env.EMBED_MODEL || 'text-embedding-3-small',
   });
+}
 
-  // Simple query enhancement for better search results
+function enhanceQuery(q: string, params: AnswerParams): string {
   let searchQuery = q;
-
-  // Enhance artwork questions with more specific terms
   if (/\b(what.*about|describe|tell.*about)\b/i.test(q) && params.currentArtwork) {
     searchQuery = `${q} ${params.currentArtwork.title} ${params.currentArtwork.artist} artwork description`;
   }
@@ -304,15 +367,21 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
     ragLogger.debug({ original: q, enhanced: searchQuery }, 'Query enhancement');
   }
 
-  // Get cached embedding for the query
-  const queryEmbedding = await getCachedEmbedding(searchQuery, embeddings);
+  return searchQuery;
+}
 
-  // Use direct hybrid search with better external content balance
-  const searchResults = await hybridSearch(searchQuery, queryEmbedding, recall, filters, {
-    vectorWeight: 0.6, // Slightly lower vector weight to help lexical search
-    lexicalWeight: 0.4, // Higher lexical weight to better match specific terms
-    maxResults: recall,
-  });
+async function performSearch(searchQuery: string, queryEmbedding: number[], config: RagConfig) {
+  const searchResults = await hybridSearch(
+    searchQuery,
+    queryEmbedding,
+    config.recall,
+    config.filters,
+    {
+      vectorWeight: 0.6,
+      lexicalWeight: 0.4,
+      maxResults: config.recall,
+    }
+  );
 
   if (RAG_DEBUG) {
     const peek =
@@ -329,8 +398,11 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
     ragLogger.debug({ externalCount }, 'external document count in search results');
   }
 
-  // Convert search results to documents
-  let documents = searchResults.map(
+  return searchResults;
+}
+
+function convertSearchResults(searchResults: any[]) {
+  return searchResults.map(
     result =>
       new Document({
         pageContent: result.src?.chunk || '',
@@ -352,11 +424,10 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
         },
       })
   );
+}
 
-  // Skip exact-name boost for maximum speed
-
-  // normalize -> your internal doc shape
-  const fused = documents.map(doc => {
+function normalizeDocuments(documents: Document[]) {
+  return documents.map(doc => {
     const md: any = doc.metadata || {};
     return {
       id: md.id,
@@ -378,30 +449,27 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
       },
     };
   });
+}
 
-  // Enhanced post-filtering with external content boost
+function applyFilters(fused: any[], params: AnswerParams) {
   let allowedTypes: Set<string> | null = null;
   if (params.filters?.type) {
-    if (Array.isArray(params.filters.type)) {
-      allowedTypes = new Set(params.filters.type);
-    } else {
-      allowedTypes = new Set([params.filters.type]);
-    }
+    allowedTypes = Array.isArray(params.filters.type)
+      ? new Set(params.filters.type)
+      : new Set([params.filters.type]);
   }
 
   let allowedIds: Set<number> | null = null;
   if (params.filters?.sourceId) {
-    if (Array.isArray(params.filters.sourceId)) {
-      allowedIds = new Set(params.filters.sourceId.map((x: any) => Number(x)));
-    } else {
-      allowedIds = new Set([Number(params.filters.sourceId)]);
-    }
+    const ids = Array.isArray(params.filters.sourceId)
+      ? params.filters.sourceId.map((x: any) => Number(x))
+      : [Number(params.filters.sourceId)];
+    allowedIds = new Set(ids);
   }
 
-  // Boost external content scores to ensure they get included
   const boostedFused = fused.map(d => {
     if (d.type === 'external') {
-      return { ...d, score: d.score * 1.2 }; // 20% boost for external content
+      return { ...d, score: d.score * 1.2 };
     }
     return d;
   });
@@ -416,7 +484,7 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
     ragLogger.debug(
       {
         scopedPool: scoped
-          .map(d => `${d.type}:${d.sourceId}:${(d as any).section}`)
+          .map(d => `${d.type}:${d.sourceId}:${d.section}`)
           .slice(0, 10)
           .join(' | '),
         totalScoped: scoped.length,
@@ -425,7 +493,10 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
     );
   }
 
-  // pinned + dedupe
+  return scoped;
+}
+
+function buildDocumentPool(scoped: any[], fused: any[], params: AnswerParams) {
   const basePool = scoped.length ? scoped : fused;
   const pinned = (params.pinned ?? []).map((src: any) => ({
     id: src.id,
@@ -439,15 +510,10 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
     metadata: src,
   }));
   const seenKey = new Set(pinned.map(d => `${d.type}:${d.sourceId}:${d.section}`));
-  const pool = [
-    ...pinned,
-    ...basePool.filter(d => !seenKey.has(`${d.type}:${d.sourceId}:${(d as any).section}`)),
-  ];
+  return [...pinned, ...basePool.filter(d => !seenKey.has(`${d.type}:${d.sourceId}:${d.section}`))];
+}
 
-  const ctxDocs = selectContext(pool, ctxBudget);
-
-  // Always construct prompts (even if no context) so tests can assert prompt behavior
-  // Build formatted context and prompts early
+function formatContextSafely(ctxDocs: any[]) {
   let formatted = '';
   let citations: any[] = [];
   try {
@@ -457,58 +523,33 @@ export async function answerRag(params: AnswerParams): Promise<AnswerResult> {
   } catch {
     // ignore format errors here; they will surface in below logic if used
   }
-  const contextWithMeta = params.metaNote ? params.metaNote + formatted : formatted;
+  return { formatted, citations };
+}
 
-  // Call systemPrompt to include current context in prompt even if we end up returning early
-  try {
-    systemPrompt(lang, params.currentArtwork, params.currentPerson);
-  } catch {
-    void 0; // no-op to satisfy no-empty rule
+function buildConversationContext(
+  q: string,
+  lengthHint: string,
+  history?: Array<{ role: 'user' | 'assistant'; content: string }>
+) {
+  if (history && history.length > 0) {
+    const historyText = history.map(t => `${t.role}: ${t.content}`).join('\n');
+    return `Previous conversation:\n${historyText}\n\nCurrent question: ${q}\n\nLength: ${lengthHint}`;
   }
+  return `${q}\n\nLength: ${lengthHint}`;
+}
 
-  // Prepare conversation text (used later if we proceed to LLM)
-  let conversationContext = `${q}\n\nLength: ${lengthHint}`;
-  if (params.history && params.history.length > 0) {
-    const historyText = params.history.map(t => `${t.role}: ${t.content}`).join('\n');
-    conversationContext = `Previous conversation:\n${historyText}\n\nCurrent question: ${q}\n\nLength: ${lengthHint}`;
-  }
-  // Build user prompt regardless of context availability
-  const usr = userPrompt(conversationContext, contextWithMeta);
-
-  if (ctxDocs.length === 0) {
-    return {
-      answer:
-        lang === 'de'
-          ? 'Ich finde dazu in diesem Korpus keine ausreichenden Informationen.'
-          : "I don't have enough information in the corpus to answer that.",
-      citations: [],
-      used: {
-        lang,
-        k,
-        ctxBudget,
-        recall,
-        model: process.env.LLM_MODEL || 'gpt-4o-mini',
-      },
-    };
-  }
-
-  // message-history aware call
-  const runnable = createRunnableChain(llm, lang, params.currentArtwork, params.currentPerson);
-  const sessionId = `khz:${lang}:${params.currentArtwork?.id ?? 'generic'}`;
-  const response = await runnable.invoke({ user: usr }, { configurable: { sessionId } });
-
-  const answer = String((response as any).content ?? '');
-
-  const referencedCitations = filterReferencedCitations(answer, citations);
-
+function createEmptyResponse(config: RagConfig): AnswerResult {
   return {
-    answer,
-    citations: referencedCitations,
+    answer:
+      config.lang === 'de'
+        ? 'Ich finde dazu in diesem Korpus keine ausreichenden Informationen.'
+        : "I don't have enough information in the corpus to answer that.",
+    citations: [],
     used: {
-      lang,
-      k,
-      ctxBudget,
-      recall,
+      lang: config.lang,
+      k: config.k,
+      ctxBudget: config.ctxBudget,
+      recall: config.recall,
       model: process.env.LLM_MODEL || 'gpt-4o-mini',
     },
   };
