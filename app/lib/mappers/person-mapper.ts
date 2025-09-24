@@ -255,7 +255,7 @@ function transformPersonThumbnail(thumb: RawThumbnail) {
       smallUri: safePersonGet(thumb.Sizes, FIELD_NAMES.SMALL_URI, ''),
       mediumUri: safePersonGet(thumb.Sizes, FIELD_NAMES.MEDIUM_URI, ''),
       largeUri: safePersonGet(thumb.Sizes, FIELD_NAMES.LARGE_URI, ''),
-      extraLargeUri: safePersonGet(thumb.Sizes, FIELD_NAMES.EXTRA_LARGE_URI) as string | undefined,
+      extraLargeUri: safePersonGet(thumb.Sizes, FIELD_NAMES.EXTRA_LARGE_URI, ''),
     },
   };
 }
