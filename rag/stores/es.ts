@@ -168,9 +168,18 @@ export function esClient(): Client {
     const username = process.env.ES_USERNAME;
     const password = process.env.ES_PASSWORD;
 
+    let auth;
+    if (apiKey) {
+      auth = { apiKey };
+    } else if (username && password) {
+      auth = { username, password };
+    } else {
+      auth = undefined;
+    }
+
     _esClient = new Client({
       node,
-      auth: apiKey ? { apiKey } : username && password ? { username, password } : undefined,
+      auth,
       requestTimeout: 30000,
       pingTimeout: 3000,
       maxRetries: 3,
