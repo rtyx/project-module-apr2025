@@ -2,9 +2,9 @@ import { IconCalendar } from '@tabler/icons-react';
 import { FilterChip } from '../shared';
 
 interface YearChipProps {
-  fromYear: number | null;
-  toYear: number | null;
-  onClear: () => void;
+  readonly fromYear: number | null;
+  readonly toYear: number | null;
+  readonly onClear: () => void;
 }
 
 export function YearChip({ fromYear, toYear, onClear }: YearChipProps) {

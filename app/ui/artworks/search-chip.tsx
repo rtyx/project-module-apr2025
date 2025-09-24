@@ -1,9 +1,9 @@
 import { FilterChip } from '../shared';
 
 interface SearchChipProps {
-  searchTerm: string;
-  resultCount: number;
-  onClear: () => void;
+  readonly searchTerm: string;
+  readonly resultCount: number;
+  readonly onClear: () => void;
 }
 
 export function SearchChip({ searchTerm, resultCount, onClear }: SearchChipProps) {

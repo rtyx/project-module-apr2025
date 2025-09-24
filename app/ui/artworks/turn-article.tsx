@@ -4,9 +4,9 @@ import React from 'react';
 import styles from './artwork-composer.module.css';
 
 interface TurnArticleProps {
-  role: 'user' | 'assistant';
-  id: string;
-  children: React.ReactNode;
+  readonly role: 'user' | 'assistant';
+  readonly id: string;
+  readonly children: React.ReactNode;
 }
 
 export function TurnArticle({ role, id, children }: TurnArticleProps) {

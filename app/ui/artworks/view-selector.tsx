@@ -2,10 +2,10 @@ import { Button, MantineSize, Tooltip, useMantineColorScheme } from '@mantine/co
 import { IconLayoutGrid, IconListDetails } from '@tabler/icons-react';
 
 interface ViewSelectorProps {
-  value: 'grid' | 'table';
-  onChange: (value: 'grid' | 'table') => void;
-  size?: MantineSize;
-  className?: string;
+  readonly value: 'grid' | 'table';
+  readonly onChange: (value: 'grid' | 'table') => void;
+  readonly size?: MantineSize;
+  readonly className?: string;
 }
 
 export function ViewSelector({ value, onChange, size = 'md', className }: ViewSelectorProps) {
