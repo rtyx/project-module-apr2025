@@ -4,9 +4,9 @@ import { Box, Button, Group, Text, TextInput } from '@mantine/core';
 import { IconSearch, IconX } from '@tabler/icons-react';
 
 interface PersonsFiltersProps {
-  search: string;
-  onSearchChange: (value: string) => void;
-  isExploratoryMode: boolean;
+  readonly search: string;
+  readonly onSearchChange: (value: string) => void;
+  readonly isExploratoryMode: boolean;
 }
 
 export function PersonsFilters({ search, onSearchChange, isExploratoryMode }: PersonsFiltersProps) {

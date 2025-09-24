@@ -6,7 +6,7 @@ import { Card, SimpleGrid, Stack, Text } from '@mantine/core';
 import Link from 'next/link';
 
 interface PersonsGridProps {
-  persons: Person[];
+  readonly persons: Person[];
 }
 
 export function PersonsGrid({ persons }: PersonsGridProps) {

@@ -1,17 +1,17 @@
 'use client';
 
-import { Box, Center, Loader, Text } from '@mantine/core';
-import { PersonsTable } from './table';
-import { PersonsGrid } from './persons-grid';
 import type { Person } from '@/app/types/person';
+import { Box, Center, Loader, Text } from '@mantine/core';
 import { useIntersectionLoadMore } from '../shared/use-intersection-load-more';
+import { PersonsGrid } from './persons-grid';
+import { PersonsTable } from './table';
 
 interface PersonsInfiniteListProps {
-  persons: Person[];
-  viewType: 'table' | 'grid';
-  hasNextPage: boolean;
-  isFetchingNextPage: boolean;
-  onLoadMore: () => void;
+  readonly persons: Person[];
+  readonly viewType: 'table' | 'grid';
+  readonly hasNextPage: boolean;
+  readonly isFetchingNextPage: boolean;
+  readonly onLoadMore: () => void;
 }
 
 export function PersonsInfiniteList({

@@ -6,7 +6,7 @@ import { Stack, Table, Text } from '@mantine/core';
 import Link from 'next/link';
 
 interface PersonsTableProps {
-  persons: Person[];
+  readonly persons: Person[];
 }
 
 export function PersonsTable({ persons }: PersonsTableProps) {
