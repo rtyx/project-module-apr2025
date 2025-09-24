@@ -24,18 +24,18 @@ import type { ChatMessage, Citation, Turn } from '../artworks/types';
  */
 interface ChatContainerProps {
   /** API endpoint path for chat requests */
-  endpointPath: string;
+  readonly endpointPath: string;
   /** Function that renders the message composer component */
-  renderComposer: (args: {
+  readonly renderComposer: (args: {
     /** Function to send a new message */
-    ask: (content: string) => void;
+    readonly ask: (content: string) => void;
     /** Whether a request is currently in progress */
-    isLoading: boolean;
+    readonly isLoading: boolean;
   }) => React.ReactNode;
   /** Optional CSS class for the wrapper */
-  wrapperClassName?: string;
+  readonly wrapperClassName?: string;
   /** Optional inline styles for the wrapper */
-  wrapperStyle?: React.CSSProperties;
+  readonly wrapperStyle?: React.CSSProperties;
 }
 
 /**
@@ -175,7 +175,7 @@ export function ChatContainer({
         </ThreadViewport>
       )}
 
-      {renderComposer({ ask, isLoading: isChatLoading })}
+      {renderComposer({ ask: (content: string) => void ask(content), isLoading: isChatLoading })}
     </div>
   );
 }

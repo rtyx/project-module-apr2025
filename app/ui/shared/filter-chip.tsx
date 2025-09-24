@@ -16,15 +16,15 @@ import { ReactNode } from 'react';
  */
 interface FilterChipProps {
   /** Optional icon to display before the label */
-  icon?: ReactNode;
+  readonly icon?: ReactNode;
   /** Text label for the filter */
-  label: string;
+  readonly label: string;
   /** Optional count to show in parentheses after the label */
-  count?: number;
+  readonly count?: number;
   /** Callback fired when the clear (X) button is clicked */
-  onClear: () => void;
+  readonly onClear: () => void;
   /** Visual variant of the chip */
-  variant?: 'default' | 'search' | 'filter';
+  readonly variant?: 'default' | 'search' | 'filter';
 }
 
 /**
