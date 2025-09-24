@@ -2,8 +2,8 @@ import { ActionIcon, Box, Group, Text, useMantineColorScheme } from '@mantine/co
 import { IconShield, IconX } from '@tabler/icons-react';
 
 interface ProvenanceStatusesChipProps {
-  provenanceStatuses: string[];
-  onClear: () => void;
+  readonly provenanceStatuses: string[];
+  readonly onClear: () => void;
 }
 
 export function ProvenanceStatusesChip({

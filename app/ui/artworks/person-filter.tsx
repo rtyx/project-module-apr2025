@@ -4,9 +4,9 @@ import { IconUser } from '@tabler/icons-react';
 import { useEffect, useMemo, useState } from 'react';
 
 interface PersonFilterProps {
-  value: number | null;
-  onChange: (value: number) => void;
-  onArtistSelect?: (artistId: number | null) => void;
+  readonly value: number | null;
+  readonly onChange: (value: number) => void;
+  readonly onArtistSelect?: (artistId: number | null) => void;
 }
 
 export function PersonFilter({ value, onChange, onArtistSelect }: PersonFilterProps) {

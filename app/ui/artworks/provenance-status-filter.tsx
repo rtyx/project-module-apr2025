@@ -4,8 +4,8 @@ import { MultiSelect } from '@mantine/core';
 import { IconShield } from '@tabler/icons-react';
 
 interface ProvenanceStatusFilterProps {
-  value: string[];
-  onChange: (value: string[]) => void;
+  readonly value: string[];
+  readonly onChange: (value: string[]) => void;
 }
 
 export function ProvenanceStatusFilter({ value, onChange }: ProvenanceStatusFilterProps) {

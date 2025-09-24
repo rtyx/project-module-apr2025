@@ -3,9 +3,9 @@ import { IconUser } from '@tabler/icons-react';
 import { FilterChip } from '../shared';
 
 interface PersonChipProps {
-  personId: number | null;
-  personName?: string;
-  onClear: () => void;
+  readonly personId: number | null;
+  readonly personName?: string;
+  readonly onClear: () => void;
 }
 
 export function PersonChip({ personId, personName, onClear }: PersonChipProps) {

@@ -33,7 +33,7 @@ interface MultimediaObjectReference {
 }
 
 interface RelatedMultimediaObjectsProps {
-  multimediaObjectReferences: MultimediaObjectReference[];
+  readonly multimediaObjectReferences: MultimediaObjectReference[];
 }
 
 export function RelatedMultimediaObjects({
