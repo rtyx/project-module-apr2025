@@ -217,7 +217,7 @@ describe('/api/[lang]/rag/query/route', () => {
       });
 
       const response = await POST(request);
-      const responseData = await response.json();
+      await response.json();
 
       expect(response.status).toBe(200);
       expect(mockKnnSearch).toHaveBeenCalledWith(
