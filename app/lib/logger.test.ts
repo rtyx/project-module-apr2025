@@ -289,7 +289,7 @@ describe('Logger Module', () => {
         writable: true,
       });
       // Re-import to test environment detection
-      await jest.isolateModules(async () => {
+      jest.isolateModules(async () => {
         const { logger } = await import('./logger');
         expect(logger).toBeDefined();
       });
@@ -305,7 +305,7 @@ describe('Logger Module', () => {
         value: 'production',
         writable: true,
       });
-      await jest.isolateModules(async () => {
+      jest.isolateModules(async () => {
         const { logger } = await import('./logger');
         expect(logger).toBeDefined();
       });
@@ -321,7 +321,7 @@ describe('Logger Module', () => {
         value: 'test',
         writable: true,
       });
-      await jest.isolateModules(async () => {
+      jest.isolateModules(async () => {
         const { logger } = await import('./logger');
         expect(logger).toBeDefined();
       });
@@ -333,7 +333,7 @@ describe('Logger Module', () => {
 
     it('should handle RAG debug flag', async () => {
       process.env.RAG_DEBUG = '1';
-      await jest.isolateModules(async () => {
+      jest.isolateModules(async () => {
         const { logger } = await import('./logger');
         expect(logger).toBeDefined();
       });
@@ -341,7 +341,7 @@ describe('Logger Module', () => {
 
     it('should handle browser environment detection', async () => {
       (global as any).window = {};
-      await jest.isolateModules(async () => {
+      jest.isolateModules(async () => {
         const { logger } = await import('./logger');
         expect(logger).toBeDefined();
       });
