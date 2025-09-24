@@ -365,6 +365,7 @@ describe('Indexing Script Tests', () => {
       } catch (error) {
         // Index might not exist, that's okay for this test
         console.log('Elasticsearch index not available for testing');
+        console.error('ES search error:', (error as Error)?.message);
         // Skip this test if Elasticsearch is not available
         return;
       }
@@ -417,6 +418,7 @@ describe('Indexing Script Tests', () => {
       } catch (error) {
         // Index might not exist, that's okay for this test
         console.log('Elasticsearch index not available for testing');
+        console.error('ES search error:', (error as Error)?.message);
         // Skip this test if Elasticsearch is not available
         return;
       }
