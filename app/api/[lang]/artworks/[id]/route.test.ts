@@ -33,19 +33,6 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       params: Promise.resolve(params),
     });
 
-    const mockArtworkDocument = {
-      _id: { $oid: '507f1f77bcf86cd799439011' },
-      Id: 123,
-      ObjTitleTxt: 'Test Artwork',
-      ObjPersonRef: {
-        Items: [{ ReferencedId: 456 }],
-      },
-      ObjDateTxt: '1920',
-      ObjBriefDescriptionClb: 'A beautiful test artwork',
-      ObjDimensionsTxt: '100 x 80 cm',
-      ObjCategoryRef: { Items: [{ Name: 'Painting' }] },
-    };
-
     const mockTransformedArtwork = {
       id: 123,
       title: 'Test Artwork',
@@ -57,11 +44,13 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       onView: true,
     };
 
-    const createMockRepository = (result: any) => {
+    const createMockRepository = (result: { artwork: unknown; found: boolean }) => {
       const mockRepository = {
         findById: jest.fn().mockResolvedValue(result),
       };
-      MockedArtworkRepository.mockImplementation(() => mockRepository as any);
+      MockedArtworkRepository.mockImplementation(
+        () => mockRepository as unknown as ArtworkRepository
+      );
       return mockRepository;
     };
 
@@ -105,7 +94,7 @@ describe('/api/[lang]/artworks/[id]/route', () => {
     });
 
     it('should handle artwork not found', async () => {
-      const mockRepository = createMockRepository({
+      createMockRepository({
         artwork: null,
         found: false,
       });
@@ -134,7 +123,9 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       const mockRepository = {
         findById: jest.fn().mockRejectedValue(transformationError),
       };
-      MockedArtworkRepository.mockImplementation(() => mockRepository as any);
+      MockedArtworkRepository.mockImplementation(
+        () => mockRepository as unknown as ArtworkRepository
+      );
 
       const request = createMockRequest();
       const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
@@ -156,7 +147,9 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       const mockRepository = {
         findById: jest.fn().mockRejectedValue(connectionError),
       };
-      MockedArtworkRepository.mockImplementation(() => mockRepository as any);
+      MockedArtworkRepository.mockImplementation(
+        () => mockRepository as unknown as ArtworkRepository
+      );
 
       const request = createMockRequest();
       const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
@@ -180,7 +173,9 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       const mockRepository = {
         findById: jest.fn().mockRejectedValue(connectionError),
       };
-      MockedArtworkRepository.mockImplementation(() => mockRepository as any);
+      MockedArtworkRepository.mockImplementation(
+        () => mockRepository as unknown as ArtworkRepository
+      );
 
       const request = createMockRequest();
       const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
@@ -199,7 +194,9 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       const mockRepository = {
         findById: jest.fn().mockRejectedValue(timeoutError),
       };
-      MockedArtworkRepository.mockImplementation(() => mockRepository as any);
+      MockedArtworkRepository.mockImplementation(
+        () => mockRepository as unknown as ArtworkRepository
+      );
 
       const request = createMockRequest();
       const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
@@ -232,7 +229,9 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       const mockRepository = {
         findById: jest.fn().mockRejectedValue(queryError),
       };
-      MockedArtworkRepository.mockImplementation(() => mockRepository as any);
+      MockedArtworkRepository.mockImplementation(
+        () => mockRepository as unknown as ArtworkRepository
+      );
 
       const request = createMockRequest();
       const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
@@ -254,7 +253,9 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       const mockRepository = {
         findById: jest.fn().mockRejectedValue(nonErrorException),
       };
-      MockedArtworkRepository.mockImplementation(() => mockRepository as any);
+      MockedArtworkRepository.mockImplementation(
+        () => mockRepository as unknown as ArtworkRepository
+      );
 
       const request = createMockRequest();
       const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
