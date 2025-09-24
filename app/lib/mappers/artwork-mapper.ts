@@ -296,7 +296,7 @@ function transformMultimediaItems(items: RawMultimediaItem[], lang: Lang) {
         smallUri: safeGet(thumb.Sizes, FIELD_NAMES.SMALL_URI, ''),
         mediumUri: safeGet(thumb.Sizes, FIELD_NAMES.MEDIUM_URI, ''),
         largeUri: safeGet(thumb.Sizes, FIELD_NAMES.LARGE_URI, ''),
-        extraLargeUri: safeGet(thumb.Sizes, FIELD_NAMES.EXTRA_LARGE_URI) as string | undefined,
+        extraLargeUri: safeGet(thumb.Sizes, FIELD_NAMES.EXTRA_LARGE_URI, ''),
       },
     })),
     photocredit: item.MulPhotocreditTxt || '',
