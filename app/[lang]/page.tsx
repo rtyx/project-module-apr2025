@@ -1,8 +1,7 @@
 import { redirect } from 'next/navigation';
+import { Suspense } from 'react';
 import { defaultLocale } from '../i18n/settings';
 import { HomePage } from '../ui/homepage';
-import { Suspense } from 'react';
-export { generateMetadata } from './page-metadata';
 
 export default async function LocalePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
