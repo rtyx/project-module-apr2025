@@ -3,10 +3,9 @@
  * RAG Indexing Script
  *
  * Usage:
- *   pnpm tsx scripts/build-index.ts                    # Normal indexing (all languages)
+ *   pnpm tsx scripts/build-index.ts                    # Normal indexing
  *   pnpm tsx scripts/build-index.ts --force-recreate   # Force recreate index with correct mapping
- *   pnpm tsx scripts/build-index.ts --person-id 347    # Reindex only person 347 (all languages)
- *   pnpm tsx scripts/build-index.ts --artwork-id 123   # Reindex only artwork 123 (all languages)
+ *   pnpm tsx scripts/build-index.ts --person-id 347    # Reindex only person 347
  *   pnpm tsx scripts/build-index.ts --test-mode        # Test mode: index only Giacometti and Picasso with their artworks
  *
  * Environment variables:
@@ -17,10 +16,10 @@
  *   - EMBED_DIMS: Embedding dimensions
  */
 import { scriptLogger } from '@/app/lib/logger';
-import { buildArtworkDoc, buildExternalPersonDoc, buildPersonDoc } from '@/scripts/build-docs';
 import { OpenAIEmbeddings } from '@/rag/embeddings';
 import { bulkUpsert, ensureIndex, refreshIndex } from '@/rag/stores/es';
 import type { Lang } from '@/rag/types';
+import { buildArtworkDoc, buildExternalPersonDoc, buildPersonDoc } from '@/scripts/build-docs';
 import 'dotenv/config';
 import { promises as fs } from 'fs';
 import { MongoClient } from 'mongodb';
@@ -229,17 +228,18 @@ async function getTestModeData(db: any): Promise<{
     .toArray();
 
   scriptLogger.info(
-    `Found ${testPersons.length} test persons: ${testPersons.map((p: any) => `${p.name || p.NameTxt} (ID: ${p.Id})`).join(', ')}`
+    `Found ${testPersons.length} test persons: ${testPersons.map((p: any) => (p.name || p.NameTxt) + ' (ID: ' + p.Id + ')').join(', ')}`
   );
 
   // Extract artwork IDs from the person records
   const artworkIds: number[] = [];
   testPersons.forEach((person: any) => {
     // Extract artwork IDs from PerObjectRef.Items
-    if (person.PerObjectRef && person.PerObjectRef.Items) {
-      const ids = person.PerObjectRef.Items.map((item: any) => item.ReferencedId).filter(
+    const ids =
+      person.PerObjectRef?.Items?.map((item: any) => item.ReferencedId).filter(
         (id: any) => id != null
-      );
+      ) || [];
+    if (ids.length > 0) {
       artworkIds.push(...ids);
       scriptLogger.info(
         `Found ${ids.length} artwork IDs for person ${person.Id}: ${ids.slice(0, 5).join(', ')}${ids.length > 5 ? '...' : ''}`
@@ -277,10 +277,10 @@ async function buildDocsForPersonWithExternal(
 ): Promise<any[]> {
   return (async () => {
     const docs: any[] = [];
-    const personDocs = await buildPersonDoc(person, lang as Lang);
+    const personDocs = await buildPersonDoc(person, lang);
     docs.push(...personDocs);
     try {
-      const externalDocs = await buildExternalPerson(person, lang as Lang);
+      const externalDocs = await buildExternalPerson(person, lang);
       docs.push(...externalDocs);
     } catch (error) {
       scriptLogger.warn(
@@ -291,104 +291,11 @@ async function buildDocsForPersonWithExternal(
   })();
 }
 
-async function reindexSingleItem(
-  embeddings: OpenAIEmbeddings,
-  client: MongoClient,
-  db: any,
-  options: {
-    personId?: number;
-    artworkId?: number;
-  }
-): Promise<void> {
-  const { personId, artworkId } = options;
-
-  if (personId) {
-    scriptLogger.info(`🔄 Reindexing person ${personId}...`);
-
-    // Find the person
-    const person = await db.collection('persons').findOne({ Id: personId });
-    if (!person) {
-      scriptLogger.error(`Person with ID ${personId} not found`);
-      return;
-    }
-
-    const langs = DEFAULT_LANGS;
-    let totalProcessed = 0;
-
-    for (const lang of langs) {
-      const docs = await buildDocsForPersonWithExternal(
-        person,
-        lang as Lang,
-        buildExternalPersonDoc
-      );
-      if (docs.length === 0) continue;
-
-      const batches = chunk(docs, EMBED_BATCH);
-      scriptLogger.info(
-        `Processing ${docs.length} chunks in ${batches.length} batches for ${lang}`
-      );
-
-      for (const batch of batches) {
-        const result = await processBatch(batch, embeddings);
-        if (result.success) {
-          totalProcessed += result.processed;
-          scriptLogger.info(`✓ Processed batch of ${result.processed} chunks`);
-        } else {
-          scriptLogger.error(`✗ Failed to process batch`);
-        }
-      }
-    }
-
-    scriptLogger.info(
-      `✅ Completed reindexing person ${personId}: ${totalProcessed} chunks processed`
-    );
-  }
-
-  if (artworkId) {
-    scriptLogger.info(`🔄 Reindexing artwork ${artworkId}...`);
-
-    // Find the artwork
-    const artwork = await db.collection('artworks').findOne({ Id: artworkId });
-    if (!artwork) {
-      scriptLogger.error(`Artwork with ID ${artworkId} not found`);
-      return;
-    }
-
-    const langs = DEFAULT_LANGS;
-    let totalProcessed = 0;
-
-    for (const lang of langs) {
-      const docs = await buildArtworkDoc(artwork, lang as Lang);
-
-      if (docs.length > 0) {
-        const batches = chunk(docs, EMBED_BATCH);
-        scriptLogger.info(
-          `Processing ${docs.length} chunks in ${batches.length} batches for ${lang}`
-        );
-
-        for (const batch of batches) {
-          const result = await processBatch(batch, embeddings);
-          if (result.success) {
-            totalProcessed += result.processed;
-            scriptLogger.info(`✓ Processed batch of ${result.processed} chunks`);
-          } else {
-            scriptLogger.error(`✗ Failed to process batch`);
-          }
-        }
-      }
-    }
-
-    scriptLogger.info(
-      `✅ Completed reindexing artwork ${artworkId}: ${totalProcessed} chunks processed`
-    );
-  }
-}
-
 async function main() {
-  const { forceRecreate, personId, artworkId, testMode } = parseArgs();
+  const { forceRecreate, testMode } = parseArgs();
 
   const embeddings = new OpenAIEmbeddings(
-    process.env.OPENAI_API_KEY!,
+    process.env.OPENAI_API_KEY,
     process.env.EMBED_MODEL,
     Number(process.env.EMBED_DIMS || 1536)
   );
@@ -416,21 +323,6 @@ async function main() {
   const client = new MongoClient(MONGO_URL);
   await client.connect();
   const db = client.db(DB_NAME);
-
-  // Handle single item reindexing
-  if (personId || artworkId) {
-    await reindexSingleItem(embeddings, client, db, {
-      personId,
-      artworkId,
-    });
-
-    // Refresh the index
-    await refreshIndex();
-    await client.close();
-
-    scriptLogger.info(`🎉 Single item reindexing complete!`);
-    return;
-  }
 
   // Load data based on mode
   let artworks: any[], persons: any[];
