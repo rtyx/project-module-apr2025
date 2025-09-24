@@ -5,10 +5,10 @@ import React, { useState } from 'react';
 import styles from './person-composer.module.css';
 
 interface PersonComposerProps {
-  personId: string;
-  personName?: string;
-  onSendMessage: (content: string) => void;
-  isLoading: boolean;
+  readonly personId: string;
+  readonly personName?: string;
+  readonly onSendMessage: (content: string) => void;
+  readonly isLoading: boolean;
 }
 
 export function PersonComposer({

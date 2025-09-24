@@ -5,8 +5,8 @@ import { PersonComposer } from './person-composer';
 import styles from './person-composer.module.css';
 
 interface PersonChatContainerProps {
-  personId: string;
-  personName?: string;
+  readonly personId: string;
+  readonly personName?: string;
 }
 
 export function PersonChatContainer({ personId, personName }: PersonChatContainerProps) {

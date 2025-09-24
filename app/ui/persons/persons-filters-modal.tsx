@@ -6,8 +6,8 @@ import { Button, Group, Modal, Radio, Stack, Text } from '@mantine/core';
 import { useState } from 'react';
 
 interface PersonsFiltersModalProps {
-  sort?: string;
-  onSortChange?: (sort: string) => void;
+  readonly sort?: string;
+  readonly onSortChange?: (sort: string) => void;
 }
 
 export function PersonsFiltersModal({

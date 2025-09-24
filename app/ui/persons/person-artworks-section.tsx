@@ -6,7 +6,7 @@ import { ArtworkMasonry } from '@/app/ui/artworks/artwork-masonry';
 import { Stack, Text, Title } from '@mantine/core';
 
 export interface PersonArtworksSectionProps {
-  objects: Person['artworksRef'];
+  readonly objects: Person['artworksRef'];
 }
 
 export function PersonArtworksSection({ objects }: PersonArtworksSectionProps) {
