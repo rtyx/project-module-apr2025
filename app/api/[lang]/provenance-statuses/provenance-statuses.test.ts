@@ -29,10 +29,6 @@ describe('/api/[lang]/provenance-statuses/route', () => {
       return new Request(url);
     };
 
-    const createMockContext = (lang: string) => ({
-      params: Promise.resolve({ lang }),
-    });
-
     const mockSolrResponse = {
       artworks: [], // We only need facets, not actual results
       total: 0,
