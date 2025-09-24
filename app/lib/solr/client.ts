@@ -67,87 +67,11 @@ export class SolrClient {
   async searchArtworks(params: SolrSearchParams): Promise<SolrSearchResponse> {
     const searchParams = new URLSearchParams();
 
-    // Base search parameters
-    searchParams.set('q', params.query || '*:*');
-    searchParams.set('fq', 'type:Object');
-    searchParams.set('rows', params.pageSize?.toString() || '18');
-    searchParams.set('start', params.start?.toString() || '0');
-    searchParams.set('sort', params.sort || 'last_modified_sml desc');
-
-    // Faceting - only request essential facets
-    searchParams.set('facet', 'true');
-    searchParams.append('facet.field', 'category_en_s');
-    searchParams.append('facet.field', 'key_word_de_ss');
-    searchParams.append('facet.field', 'art_currenc_de_ss');
-    searchParams.append('facet.field', 'category_provenance_de_s');
-    searchParams.set('facet.sort', 'index');
-    searchParams.set('facet.mincount', '0');
-    searchParams.set('facet.limit', '50');
-
-    // Output format
-    searchParams.set('fl', '*,score');
-
-    // Add custom filters
-    if (params.filters) {
-      Object.entries(params.filters).forEach(([key, value]) => {
-        if (value && Array.isArray(value) && value.length > 0) {
-          searchParams.append('fq', `${key}:(${value.map(v => `"${v}"`).join(' OR ')})`);
-        }
-      });
-    }
-
-    // Add date range filter
-    if (params.dateFrom || params.dateTo) {
-      let dateFilter = '';
-      if (params.dateFrom && params.dateTo) {
-        dateFilter = `date_n:[${params.dateFrom} TO ${params.dateTo}]`;
-      } else if (params.dateFrom) {
-        dateFilter = `date_n:[${params.dateFrom} TO *]`;
-      } else if (params.dateTo) {
-        dateFilter = `date_n:[* TO ${params.dateTo}]`;
-      }
-      if (dateFilter) {
-        searchParams.append('fq', dateFilter);
-      }
-    }
-
-    // Add person filter - map to person_ns field
-    if (params.artistId) {
-      searchParams.append('fq', `person_ns:${params.artistId}`);
-    }
-
-    // Add category filter - map to category_en_s field
-    if (params.categories && params.categories.length > 0) {
-      const categoryFilter = params.categories.map((cat: string) => `"${cat}"`).join(' OR ');
-      searchParams.append('fq', `category_en_s:(${categoryFilter})`);
-    }
-
-    // Add keyword filter - map to key_word_de_ss field
-    if (params.keywords && params.keywords.length > 0) {
-      const keywordFilter = params.keywords.map((keyword: string) => `"${keyword}"`).join(' OR ');
-      searchParams.append('fq', `key_word_de_ss:(${keywordFilter})`);
-    }
-
-    // Add artistic movements filter - map to art_currenc_de_ss field
-    if (params.artisticMovements && params.artisticMovements.length > 0) {
-      const movementFilter = params.artisticMovements
-        .map((movement: string) => `"${movement}"`)
-        .join(' OR ');
-      searchParams.append('fq', `art_currenc_de_ss:(${movementFilter})`);
-    }
-
-    // Add provenance status filter - map to category_provenance_de_s field
-    if (params.provenanceStatuses && params.provenanceStatuses.length > 0) {
-      const provenanceFilter = params.provenanceStatuses
-        .map((status: string) => `"${status}"`)
-        .join(' OR ');
-      searchParams.append('fq', `category_provenance_de_s:(${provenanceFilter})`);
-    }
-
-    // Add image filter
-    if (params.withImages === 'true') {
-      searchParams.append('fq', 'img_s:*');
-    }
+    this.addBaseSearchParams(searchParams, params);
+    this.addFacetingParams(searchParams);
+    this.addCustomFilters(searchParams, params);
+    this.addDateRangeFilter(searchParams, params);
+    this.addSpecificFilters(searchParams, params);
 
     const url = `${this.baseUrl}?${searchParams.toString()}`;
 
@@ -165,6 +89,112 @@ export class SolrClient {
       throw new Error(
         `Failed to search Solr: ${error instanceof Error ? error.message : 'Unknown error'}`
       );
+    }
+  }
+
+  /**
+   * Add base search parameters to the search parameters
+   *
+   * @param searchParams - The URL search parameters
+   * @param params - The search parameters
+   */
+  private addBaseSearchParams(searchParams: URLSearchParams, params: SolrSearchParams): void {
+    searchParams.set('q', params.query || '*:*');
+    searchParams.set('fq', 'type:Object');
+    searchParams.set('rows', params.pageSize?.toString() || '18');
+    searchParams.set('start', params.start?.toString() || '0');
+    searchParams.set('sort', params.sort || 'last_modified_sml desc');
+    searchParams.set('fl', '*,score');
+  }
+
+  /**
+   * Add faceting parameters to the search parameters
+   *
+   * @param searchParams - The URL search parameters
+   */
+  private addFacetingParams(searchParams: URLSearchParams): void {
+    searchParams.set('facet', 'true');
+    searchParams.append('facet.field', 'category_en_s');
+    searchParams.append('facet.field', 'key_word_de_ss');
+    searchParams.append('facet.field', 'art_currenc_de_ss');
+    searchParams.append('facet.field', 'category_provenance_de_s');
+    searchParams.set('facet.sort', 'index');
+    searchParams.set('facet.mincount', '0');
+    searchParams.set('facet.limit', '50');
+  }
+
+  /**
+   * Add custom filters to the search parameters
+   *
+   * @param searchParams - The URL search parameters
+   * @param params - The search parameters
+   */
+  private addCustomFilters(searchParams: URLSearchParams, params: SolrSearchParams): void {
+    if (params.filters) {
+      Object.entries(params.filters).forEach(([key, value]) => {
+        if (value && Array.isArray(value) && value.length > 0) {
+          searchParams.append('fq', `${key}:(${value.map(v => `"${v}"`).join(' OR ')})`);
+        }
+      });
+    }
+  }
+
+  /**
+   * Add date range filter to the search parameters
+   *
+   * @param searchParams - The URL search parameters
+   * @param params - The search parameters
+   */
+  private addDateRangeFilter(searchParams: URLSearchParams, params: SolrSearchParams): void {
+    if (!params.dateFrom && !params.dateTo) return;
+
+    let dateFilter = '';
+    if (params.dateFrom && params.dateTo) {
+      dateFilter = `date_n:[${params.dateFrom} TO ${params.dateTo}]`;
+    } else if (params.dateFrom) {
+      dateFilter = `date_n:[${params.dateFrom} TO *]`;
+    } else if (params.dateTo) {
+      dateFilter = `date_n:[* TO ${params.dateTo}]`;
+    }
+
+    if (dateFilter) {
+      searchParams.append('fq', dateFilter);
+    }
+  }
+
+  /**
+   * Add specific filters to the search parameters
+   *
+   * @param searchParams - The URL search parameters
+   * @param params - The search parameters
+   */
+  private addSpecificFilters(searchParams: URLSearchParams, params: SolrSearchParams): void {
+    if (params.artistId) {
+      searchParams.append('fq', `person_ns:${params.artistId}`);
+    }
+
+    if (params.categories?.length) {
+      const categoryFilter = params.categories.map(cat => `"${cat}"`).join(' OR ');
+      searchParams.append('fq', `category_en_s:(${categoryFilter})`);
+    }
+
+    if (params.keywords?.length) {
+      const keywordFilter = params.keywords.map(keyword => `"${keyword}"`).join(' OR ');
+      searchParams.append('fq', `key_word_de_ss:(${keywordFilter})`);
+    }
+
+    if (params.artisticMovements?.length) {
+      const movementFilter = params.artisticMovements.map(movement => `"${movement}"`).join(' OR ');
+      searchParams.append('fq', `art_currenc_de_ss:(${movementFilter})`);
+    }
+
+    if (params.provenanceStatuses?.length) {
+      const provenanceFilter = params.provenanceStatuses.map(status => `"${status}"`).join(' OR ');
+      searchParams.append('fq', `category_provenance_de_s:(${provenanceFilter})`);
+    }
+
+    if (params.withImages === 'true') {
+      searchParams.append('fq', 'img_s:*');
     }
   }
 
