@@ -67,7 +67,7 @@ function pickPersonLangField<T>(
   defaultValue?: T
 ): T | undefined {
   const primaryField = safePersonGet(obj, createLangField(fieldPrefix, lang), defaultValue);
-  if (primaryField !== undefined && primaryField !== '') {
+  if (primaryField !== undefined && primaryField !== '' && typeof primaryField !== 'object') {
     return primaryField;
   }
   const fallbackField = safePersonGet(
@@ -75,7 +75,7 @@ function pickPersonLangField<T>(
     createLangField(fieldPrefix, getFallbackLanguage(lang)),
     defaultValue
   );
-  return fallbackField !== '' ? fallbackField : defaultValue;
+  return fallbackField !== '' && typeof fallbackField !== 'object' ? fallbackField : defaultValue;
 }
 
 /**
@@ -104,7 +104,7 @@ function extractPersonId(raw: RawPersonData): number {
  */
 function transformPersonNames(raw: RawPersonData, lang: Lang) {
   return {
-    name: pickPersonLangField(raw, FIELD_NAMES.PERSON_NAME, lang, '') || '',
+    name: pickPersonLangField<string>(raw, FIELD_NAMES.PERSON_NAME, lang) || '',
     nameSort: raw.PerPersonSortTxt || '',
     firstName: raw.PerFirstNameTxt,
     lastName: raw.PerLastNameTxt,
@@ -116,7 +116,7 @@ function transformPersonNames(raw: RawPersonData, lang: Lang) {
  */
 function transformPersonDates(raw: RawPersonData, lang: Lang) {
   return {
-    dates: pickPersonLangField(raw, FIELD_NAMES.DATE, lang, '') || '',
+    dates: pickPersonLangField<string>(raw, FIELD_NAMES.DATE, lang) || '',
     birthYear: raw.PerBirthYearTxt,
     deathYear: raw.PerDeathYearTxt,
     birthDate: raw.PerBirthDateTxt,
@@ -131,10 +131,10 @@ function transformPersonDates(raw: RawPersonData, lang: Lang) {
  */
 function transformPersonBio(raw: RawPersonData, lang: Lang) {
   return {
-    biography: pickPersonLangField(raw, FIELD_NAMES.BIOGRAPHY, lang) as string | undefined,
-    nationality: pickPersonLangField(raw, FIELD_NAMES.NATIONALITY, lang) as string | undefined,
-    profession: pickPersonLangField(raw, FIELD_NAMES.PROFESSION, lang) as string | undefined,
-    title: pickPersonLangField(raw, FIELD_NAMES.TITLE, lang) as string | undefined,
+    biography: pickPersonLangField<string>(raw, FIELD_NAMES.BIOGRAPHY, lang),
+    nationality: pickPersonLangField<string>(raw, FIELD_NAMES.NATIONALITY, lang),
+    profession: pickPersonLangField<string>(raw, FIELD_NAMES.PROFESSION, lang),
+    title: pickPersonLangField<string>(raw, FIELD_NAMES.TITLE, lang),
   };
 }
 
@@ -147,10 +147,11 @@ function transformPersonLinks(raw: RawPersonData, lang: Lang) {
   // Process URL group if present
   if (raw.PerURLGrp && Array.isArray(raw.PerURLGrp)) {
     raw.PerURLGrp.forEach(urlItem => {
-      const urlText = pickPersonLangField(urlItem, FIELD_NAMES.OBJ_ADDRESS, lang, '') as string;
+      const urlText = pickPersonLangField<string>(urlItem, FIELD_NAMES.OBJ_ADDRESS, lang);
       if (urlText && typeof urlText === 'string') {
         // Extract URL and label from HTML link
-        const match = urlText.match(/<a[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/);
+        const regex = /<a[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/;
+        const match = regex.exec(urlText);
         if (match) {
           externalUrls.push({
             url: match[1],
@@ -221,12 +222,12 @@ function transformPersonPersonsRef(raw: RawPersonData, lang: Lang) {
 /**
  * Transform object items (artworks by this person)
  */
-function transformPersonObjectItems(items: RawObjectItem[] = [], lang: Lang) {
+function transformPersonObjectItems(items: RawObjectItem[], lang: Lang) {
   return map(items, item => ({
     referencedId: item.ReferencedId || 0,
     dateYear: item.ObjDateYearFromTxt,
     onView: item.ObjOnViewBoo || false,
-    title: pickPersonLangField(item, FIELD_NAMES.LINK_LABEL, lang, '') || '',
+    title: pickPersonLangField<string>(item, FIELD_NAMES.LINK_LABEL, lang) || '',
     thumbnails: map(item.Thumbnails || [], thumb => transformPersonThumbnail(thumb)),
   }));
 }
@@ -234,11 +235,11 @@ function transformPersonObjectItems(items: RawObjectItem[] = [], lang: Lang) {
 /**
  * Transform person relation items
  */
-function transformPersonRelationItems(items: RawPersonRelationItem[] = [], lang: Lang) {
+function transformPersonRelationItems(items: RawPersonRelationItem[], lang: Lang) {
   return map(items, item => ({
     referencedId: item.ReferencedId || 0,
-    name: pickPersonLangField(item, FIELD_NAMES.LINK_LABEL, lang, '') || '',
-    relation: pickPersonLangField(item, FIELD_NAMES.RELATION, lang) as string | undefined,
+    name: pickPersonLangField<string>(item, FIELD_NAMES.LINK_LABEL, lang) || '',
+    relation: pickPersonLangField<string>(item, FIELD_NAMES.RELATION, lang),
   }));
 }
 
@@ -254,9 +255,7 @@ function transformPersonThumbnail(thumb: RawThumbnail) {
       smallUri: safePersonGet(thumb.Sizes, FIELD_NAMES.SMALL_URI, ''),
       mediumUri: safePersonGet(thumb.Sizes, FIELD_NAMES.MEDIUM_URI, ''),
       largeUri: safePersonGet(thumb.Sizes, FIELD_NAMES.LARGE_URI, ''),
-      extraLargeUri: safePersonGet(thumb.Sizes, FIELD_NAMES.EXTRA_LARGE_URI, undefined) as
-        | string
-        | undefined,
+      extraLargeUri: safePersonGet(thumb.Sizes, FIELD_NAMES.EXTRA_LARGE_URI) as string | undefined,
     },
   };
 }
