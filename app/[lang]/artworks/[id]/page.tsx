@@ -17,6 +17,7 @@ import { useEffect, useState } from 'react';
 
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { usePageTitle } from '@/app/lib/hooks/use-page-title';
+import type { Artwork } from '@/app/types/artwork';
 import { ArtworkChatContainer } from '@/app/ui/artworks/artwork-chat-container';
 import { ArtworkContentDescriptions } from '@/app/ui/artworks/artwork-content-descriptions';
 import { ArtworkDetailAttribute } from '@/app/ui/artworks/artwork-detail-attribute';
@@ -38,7 +39,7 @@ interface PageProps {
 export default function ArtworkDetail({ params, searchParams }: PageProps) {
   const { t } = useTranslations();
   const { colorScheme } = useMantineColorScheme();
-  const [artwork, setArtwork] = useState<any>(null);
+  const [artwork, setArtwork] = useState<Artwork | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [showMoreDetails, setShowMoreDetails] = useState(false);
@@ -54,7 +55,7 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
     if (!artwork) return `${t('navigation.artworks', 'Sammlung')} - KUNSTHAUS Zürich`;
 
     const title = artwork.title || t('artworks.detail.noTitle', 'Unbekannter Titel');
-    const artist = artwork.personRef?.items?.[0]?.name || '';
+    const artist = artwork.personRef?.items?.[0]?.linkLabel || '';
 
     if (artist) {
       return `${title} ${t('common.by', 'von')} ${artist} - KUNSTHAUS Zürich`;
