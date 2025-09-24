@@ -58,7 +58,11 @@ interface Checkpoint {
   phaseLastId?: Record<string, string | null>;
 }
 
-// Parse command line arguments
+/**
+ * Parse command line arguments
+ *
+ * @returns The parsed arguments
+ */
 function parseArgs() {
   const args = process.argv.slice(2);
   const forceRecreate = args.includes('--force-recreate');
@@ -87,7 +91,11 @@ function parseArgs() {
   return { forceRecreate, personId, artworkId, testMode };
 }
 
-// Generate phases for all languages
+/**
+ * Generate phases for all languages
+ *
+ * @returns The phases
+ */
 function generatePhases(): string[] {
   // All languages: artworks-en → artworks-de → persons-en → persons-de → external-en → external-de
   return [
@@ -97,6 +105,11 @@ function generatePhases(): string[] {
   ];
 }
 
+/**
+ * Load checkpoint from file
+ *
+ * @returns The checkpoint
+ */
 async function loadCheckpoint(): Promise<Checkpoint | null> {
   try {
     const data = await fs.readFile(CHECKPOINT_FILE, 'utf-8');
@@ -106,21 +119,45 @@ async function loadCheckpoint(): Promise<Checkpoint | null> {
   }
 }
 
+/**
+ * Save checkpoint to file
+ *
+ * @param checkpoint - The checkpoint
+ */
 async function saveCheckpoint(checkpoint: Checkpoint): Promise<void> {
   await fs.writeFile(CHECKPOINT_FILE, JSON.stringify(checkpoint, null, 2));
 }
 
+/**
+ * Chunk an array into smaller arrays
+ *
+ * @param arr - The array to chunk
+ * @param size - The size of the chunks
+ * @returns The chunked arrays
+ */
 function chunk<T>(arr: T[], size: number): T[][] {
   const out: T[][] = [];
   for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
   return out;
 }
 
-// Exponential backoff with jitter
+/**
+ * Delay for a given number of milliseconds
+ *
+ * @param ms - The number of milliseconds to delay
+ */
 async function delay(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+/**
+ * Exponential backoff with jitter
+ *
+ * @param fn - The function to execute
+ * @param attempt - The attempt number
+ * @param maxAttempts - The maximum number of attempts
+ * @returns The result of the function
+ */
 async function exponentialBackoff<T>(
   fn: () => Promise<T>,
   attempt: number = 1,
@@ -163,6 +200,11 @@ async function exponentialBackoff<T>(
   }
 }
 
+/**
+ * Validate checkpoint
+ *
+ * @param checkpoint - The checkpoint
+ */
 function validateCheckpoint(checkpoint: Checkpoint): void {
   const { phase, currentBatchIndex, artworksProcessed, personsProcessed } = checkpoint;
 
@@ -183,7 +225,13 @@ function validateCheckpoint(checkpoint: Checkpoint): void {
   }
 }
 
-// Get the next phase in sequence
+/**
+ * Get the next phase in sequence
+ *
+ * @param currentPhase - The current phase
+ * @param phases - The phases
+ * @returns The next phase
+ */
 function getNextPhase(currentPhase: string, phases: string[]): string | null {
   const currentIndex = phases.indexOf(currentPhase);
   if (currentIndex === -1 || currentIndex === phases.length - 1) {
@@ -192,7 +240,13 @@ function getNextPhase(currentPhase: string, phases: string[]): string | null {
   return phases[currentIndex + 1];
 }
 
-// Process one batch: embed + bulk upsert
+/**
+ * Process one batch: embed + bulk upsert
+ *
+ * @param batch - The batch
+ * @param embeddings - The embeddings
+ * @returns The processed batch
+ */
 async function processBatch(
   batch: any[],
   embeddings: OpenAIEmbeddings
@@ -213,7 +267,12 @@ async function processBatch(
   }
 }
 
-// Filter data for test mode (Giacometti and Picasso subset)
+/**
+ * Filter data for test mode (Giacometti and Picasso subset)
+ *
+ * @param db - The database
+ * @returns The test mode data
+ */
 async function getTestModeData(db: any): Promise<{
   artworks: any[];
   persons: any[];
@@ -269,7 +328,14 @@ async function getTestModeData(db: any): Promise<{
   };
 }
 
-// Reindex a single person or artwork
+/**
+ * Reindex a single person or artwork
+ *
+ * @param person - The person
+ * @param lang - The language
+ * @param buildExternalPerson - The build external person function
+ * @returns The built docs
+ */
 async function buildDocsForPersonWithExternal(
   person: unknown,
   lang: Lang,
@@ -291,26 +357,70 @@ async function buildDocsForPersonWithExternal(
   })();
 }
 
+/**
+ * Main function
+ */
 async function main() {
   const { forceRecreate, testMode } = parseArgs();
+  const embeddings = createEmbeddings();
 
-  const embeddings = new OpenAIEmbeddings(
+  await setupIndex(embeddings, forceRecreate);
+  const checkpoint = await loadCheckpoint();
+  const startTime = new Date().toISOString();
+
+  logCheckpointInfo(checkpoint);
+
+  const client = new MongoClient(MONGO_URL);
+  await client.connect();
+  const db = client.db(DB_NAME);
+
+  const { artworks, persons } = await loadData(db, testMode);
+  const currentCheckpoint = initializeCheckpoint(checkpoint, startTime);
+
+  const phases = generatePhases();
+  logProcessingInfo(phases, testMode);
+
+  await processPhases(phases, currentCheckpoint, artworks, persons, embeddings);
+  await finalizeProcessing(currentCheckpoint);
+
+  await client.close();
+  logCompletion(currentCheckpoint);
+}
+
+/**
+ * Create embeddings
+ *
+ * @returns The embeddings
+ */
+function createEmbeddings(): OpenAIEmbeddings {
+  return new OpenAIEmbeddings(
     process.env.OPENAI_API_KEY,
     process.env.EMBED_MODEL,
     Number(process.env.EMBED_DIMS || 1536)
   );
+}
 
+/**
+ * Setup index
+ *
+ * @param embeddings - The embeddings
+ * @param forceRecreate - The force recreate
+ */
+async function setupIndex(embeddings: OpenAIEmbeddings, forceRecreate: boolean): Promise<void> {
   if (forceRecreate) {
     scriptLogger.info('🔄 Force recreating Elasticsearch index...');
     await ensureIndex(embeddings.dims, true);
   } else {
     await ensureIndex(embeddings.dims);
   }
+}
 
-  // Load checkpoint if exists
-  const checkpoint = await loadCheckpoint();
-  const startTime = new Date().toISOString();
-
+/**
+ * Log checkpoint info
+ *
+ * @param checkpoint - The checkpoint
+ */
+function logCheckpointInfo(checkpoint: Checkpoint | null): void {
   if (checkpoint) {
     scriptLogger.info(`Found checkpoint from ${checkpoint.lastRun}`);
     scriptLogger.info(`Resuming from phase: ${checkpoint.phase}`);
@@ -319,30 +429,36 @@ async function main() {
     );
     scriptLogger.info(`Current batch: ${checkpoint.currentBatchIndex + 1}`);
   }
+}
 
-  const client = new MongoClient(MONGO_URL);
-  await client.connect();
-  const db = client.db(DB_NAME);
-
-  // Load data based on mode
-  let artworks: any[], persons: any[];
-
+/**
+ * Load data
+ *
+ * @param db - The database
+ * @param testMode - The test mode
+ * @returns The loaded data
+ */
+async function loadData(db: any, testMode: boolean): Promise<{ artworks: any[]; persons: any[] }> {
   if (testMode) {
     scriptLogger.info('🧪 Test mode enabled: Loading Giacometti and Picasso subset...');
     const testData = await getTestModeData(db);
-    artworks = testData.artworks;
-    persons = testData.persons;
-  } else {
-    artworks = await db.collection('artworks').find().toArray();
-    persons = await db.collection('persons').find().toArray();
+    return { artworks: testData.artworks, persons: testData.persons };
   }
 
-  scriptLogger.info(
-    `Found ${artworks.length} artworks and ${persons.length} persons${testMode ? ' (test mode)' : ''}`
-  );
+  const artworks = await db.collection('artworks').find().toArray();
+  const persons = await db.collection('persons').find().toArray();
+  return { artworks, persons };
+}
 
-  // Initialize or validate checkpoint
-  let currentCheckpoint: Checkpoint = checkpoint || {
+/**
+ * Initialize checkpoint
+ *
+ * @param checkpoint - The checkpoint
+ * @param startTime - The start time
+ * @returns The initialized checkpoint
+ */
+function initializeCheckpoint(checkpoint: Checkpoint | null, startTime: string): Checkpoint {
+  const currentCheckpoint: Checkpoint = checkpoint || {
     lastRun: startTime,
     totalProcessed: 0,
     phase: generatePhases()[0],
@@ -356,16 +472,40 @@ async function main() {
     validateCheckpoint(checkpoint);
   }
 
-  // Generate phases for this run (no 'complete' phase here)
-  const phases = generatePhases();
+  return currentCheckpoint;
+}
 
+/**
+ * Log processing info
+ *
+ * @param phases - The phases
+ * @param testMode - The test mode
+ */
+function logProcessingInfo(phases: string[], testMode: boolean): void {
   scriptLogger.info(`\n🎯 Processing phases: ${phases.join(' → ')}`);
   if (testMode) {
     scriptLogger.info(`🧪 TEST MODE: Processing only Giacometti and Picasso data`);
   }
   scriptLogger.info(`🌍 Multi-language mode: ${DEFAULT_LANGS.join(', ').toUpperCase()}`);
+}
 
-  // Process each phase
+/**
+ * Process phases
+ *
+ * @param phases - The phases
+ * @param currentCheckpoint - The current checkpoint
+ * @param artworks - The artworks
+ * @param persons - The persons
+ * @param embeddings - The embeddings
+ * @returns The processed phases
+ */
+async function processPhases(
+  phases: string[],
+  currentCheckpoint: Checkpoint,
+  artworks: any[],
+  persons: any[],
+  embeddings: OpenAIEmbeddings
+): Promise<void> {
   let phaseIndex = phases.indexOf(currentCheckpoint.phase);
   if (phaseIndex === -1) phaseIndex = 0;
 
@@ -381,84 +521,128 @@ async function main() {
       currentCheckpoint.phase = phase;
     }
 
-    let docs: any[];
-    if (type === 'artworks') {
-      const artworkDocs = await Promise.all(artworks.map(a => buildArtworkDoc(a, lang as Lang)));
-      docs = artworkDocs.flat();
-    } else if (type === 'persons') {
-      const personDocs = await Promise.all(persons.map(p => buildPersonDoc(p, lang as Lang)));
-      docs = personDocs.flat();
-    } else if (type === 'external') {
-      // Process external content for persons only (for now)
-      scriptLogger.info(`Processing external content for ${persons.length} persons...`);
-      const externalDocs = await Promise.all(
-        persons.map(person =>
-          buildDocsForPersonWithExternal(person, lang as Lang, buildExternalPersonDoc)
-        )
-      );
-      docs = externalDocs.flat();
-      scriptLogger.info(`Generated ${docs.length} external content chunks`);
-    } else {
-      docs = [];
-    }
+    const docs = await generateDocsForPhase(type, lang, artworks, persons);
+    const completedPhase = await processPhaseBatches(docs, currentCheckpoint, embeddings, type);
 
-    const batches = chunk(docs, EMBED_BATCH);
-    scriptLogger.info(`${docs.length} chunks → ${batches.length} batches @ ${EMBED_BATCH}/batch`);
-
-    let completedPhase = true;
-
-    // Process batches with resume support
-    for (let bi = currentCheckpoint.currentBatchIndex; bi < batches.length; bi++) {
-      const batch = batches[bi];
-      scriptLogger.info(`Processing batch ${bi + 1}/${batches.length} (${batch.length} chunks)`);
-
-      const result = await processBatch(batch, embeddings);
-
-      if (result.success) {
-        // Update progress
-        currentCheckpoint.totalProcessed += result.processed;
-        if (type === 'artworks') {
-          currentCheckpoint.artworksProcessed += result.processed;
-        } else {
-          currentCheckpoint.personsProcessed += result.processed;
-        }
-        currentCheckpoint.currentBatchIndex = bi + 1;
-
-        // Save checkpoint
-        await saveCheckpoint(currentCheckpoint);
-
-        scriptLogger.info(
-          `✓ Batch ${bi + 1} completed (+${result.processed}) - Total: ${currentCheckpoint.totalProcessed}`
-        );
-      } else {
-        scriptLogger.warn(`✗ Batch ${bi + 1} failed, will retry this batch on next run`);
-        completedPhase = false;
-        // Don't update batch index, retry this batch next time
-        break;
-      }
-
-      // Optional small delay between batches if configured
-      if (bi < batches.length - 1 && BATCH_DELAY > 0) {
-        await delay(BATCH_DELAY);
-      }
-    }
-
-    // Only move to next phase if we finished all batches
-    if (completedPhase && currentCheckpoint.currentBatchIndex >= batches.length) {
+    if (completedPhase && currentCheckpoint.currentBatchIndex >= chunk(docs, EMBED_BATCH).length) {
       const next = getNextPhase(phase, phases);
       currentCheckpoint.phase = next ?? 'complete';
-      currentCheckpoint.currentBatchIndex = 0; // Reset for next phase
+      currentCheckpoint.currentBatchIndex = 0;
       await saveCheckpoint(currentCheckpoint);
     } else {
-      // We didn't finish the phase (e.g., transient failure). Save and stop.
       await saveCheckpoint(currentCheckpoint);
       break;
     }
   }
+}
 
-  // If we got through all phases, mark as complete
+/**
+ * Generate docs for phase
+ *
+ * @param type - The type
+ * @param lang - The language
+ * @param artworks - The artworks
+ * @param persons - The persons
+ * @returns The generated docs
+ */
+async function generateDocsForPhase(
+  type: string,
+  lang: string,
+  artworks: any[],
+  persons: any[]
+): Promise<any[]> {
+  if (type === 'artworks') {
+    const artworkDocs = await Promise.all(artworks.map(a => buildArtworkDoc(a, lang as Lang)));
+    return artworkDocs.flat();
+  } else if (type === 'persons') {
+    const personDocs = await Promise.all(persons.map(p => buildPersonDoc(p, lang as Lang)));
+    return personDocs.flat();
+  } else if (type === 'external') {
+    scriptLogger.info(`Processing external content for ${persons.length} persons...`);
+    const externalDocs = await Promise.all(
+      persons.map(person =>
+        buildDocsForPersonWithExternal(person, lang as Lang, buildExternalPersonDoc)
+      )
+    );
+    const docs = externalDocs.flat();
+    scriptLogger.info(`Generated ${docs.length} external content chunks`);
+    return docs;
+  }
+  return [];
+}
+
+/**
+ * Process phase batches
+ *
+ * @param docs - The docs
+ * @param currentCheckpoint - The current checkpoint
+ * @param embeddings - The embeddings
+ * @param type - The type
+ * @returns The processed batches
+ */
+async function processPhaseBatches(
+  docs: any[],
+  currentCheckpoint: Checkpoint,
+  embeddings: OpenAIEmbeddings,
+  type: string
+): Promise<boolean> {
+  const batches = chunk(docs, EMBED_BATCH);
+  scriptLogger.info(`${docs.length} chunks → ${batches.length} batches @ ${EMBED_BATCH}/batch`);
+
+  for (let bi = currentCheckpoint.currentBatchIndex; bi < batches.length; bi++) {
+    const batch = batches[bi];
+    scriptLogger.info(`Processing batch ${bi + 1}/${batches.length} (${batch.length} chunks)`);
+
+    const result = await processBatch(batch, embeddings);
+
+    if (result.success) {
+      updateCheckpointProgress(currentCheckpoint, result.processed, type);
+      currentCheckpoint.currentBatchIndex = bi + 1;
+      await saveCheckpoint(currentCheckpoint);
+
+      scriptLogger.info(
+        `✓ Batch ${bi + 1} completed (+${result.processed}) - Total: ${currentCheckpoint.totalProcessed}`
+      );
+    } else {
+      scriptLogger.warn(`✗ Batch ${bi + 1} failed, will retry this batch on next run`);
+      return false;
+    }
+
+    if (bi < batches.length - 1 && BATCH_DELAY > 0) {
+      await delay(BATCH_DELAY);
+    }
+  }
+
+  return true;
+}
+
+/**
+ * Update checkpoint progress
+ *
+ * @param currentCheckpoint - The current checkpoint
+ * @param processed - The processed
+ * @param type - The type
+ */
+function updateCheckpointProgress(
+  currentCheckpoint: Checkpoint,
+  processed: number,
+  type: string
+): void {
+  currentCheckpoint.totalProcessed += processed;
+  if (type === 'artworks') {
+    currentCheckpoint.artworksProcessed += processed;
+  } else {
+    currentCheckpoint.personsProcessed += processed;
+  }
+}
+
+/**
+ * Finalize processing
+ *
+ * @param currentCheckpoint - The current checkpoint
+ */
+async function finalizeProcessing(currentCheckpoint: Checkpoint): Promise<void> {
   if (currentCheckpoint.phase === 'complete') {
-    // Clear checkpoint on completion
     try {
       await fs.unlink(CHECKPOINT_FILE);
       scriptLogger.info('\n✓ Checkpoint file cleared');
@@ -467,10 +651,15 @@ async function main() {
     }
   }
 
-  // Single refresh at the end
   await refreshIndex();
+}
 
-  await client.close();
+/**
+ * Log completion
+ *
+ * @param currentCheckpoint - The current checkpoint
+ */
+function logCompletion(currentCheckpoint: Checkpoint): void {
   scriptLogger.info(`\n🎉 RAG index build complete!`);
   scriptLogger.info(`Total chunks processed: ${currentCheckpoint.totalProcessed}`);
   scriptLogger.info(`Artworks: ${currentCheckpoint.artworksProcessed}`);
