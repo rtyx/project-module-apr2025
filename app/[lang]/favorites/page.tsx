@@ -1,6 +1,5 @@
 import { Container, Text } from '@mantine/core';
 import { Suspense } from 'react';
-export { generateMetadata } from './metadata';
 
 export default function FavoritesPage() {
   return (
