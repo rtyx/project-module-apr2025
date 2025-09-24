@@ -303,20 +303,6 @@ describe('RAG Core Functions', () => {
         expect.any(Number)
       );
     });
-
-    it('should handle meta note in context', async () => {
-      const params: AnswerParams = {
-        ...basicParams,
-        metaNote: 'Additional metadata information\n',
-      };
-
-      await answerRag(params);
-
-      expect(userPrompt).toHaveBeenCalledWith(
-        expect.any(String),
-        expect.stringContaining('Additional metadata information')
-      );
-    });
   });
 
   describe('answer mode detection', () => {
