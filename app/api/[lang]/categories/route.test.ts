@@ -1,6 +1,5 @@
 import { GET } from '@/app/api/[lang]/categories/route';
-import { solrClient } from '@/app/lib/solr';
-import { NextRequest } from 'next/server';
+import { solrClient, SolrSearchResponse } from '@/app/lib/solr';
 
 // Mock Solr client
 jest.mock('@/app/lib/solr', () => ({
@@ -23,18 +22,17 @@ describe('/api/[lang]/categories API Route', () => {
     jest.clearAllMocks();
   });
 
-  const createMockRequest = (lang: string = 'en') => {
-    return new NextRequest(`http://localhost:3000/api/${lang}/categories`);
-  };
-
-  const createMockContext = (lang: string) => ({
-    params: Promise.resolve({ lang }),
-  });
-
   describe('Successful categories retrieval', () => {
     it('should return categories from Solr facets with proper formatting', async () => {
-      const mockSolrResponse = {
+      const mockSolrResponse: SolrSearchResponse = {
         facets: {
+          artisticMovements: [],
+          provenanceCategories: [],
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
           categories: [
             { value: 'Painting', count: 150 },
             { value: 'Sculpture', count: 75 },
@@ -43,12 +41,13 @@ describe('/api/[lang]/categories API Route', () => {
         },
         artworks: [],
         total: 0,
+        start: 0,
+        pageSize: 1,
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
 
-      const request = createMockRequest('en');
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET();
       const data = await response.json();
 
       expect(response.status).toBe(200);
@@ -67,16 +66,26 @@ describe('/api/[lang]/categories API Route', () => {
     });
 
     it('should handle empty categories list', async () => {
-      const mockSolrResponse = {
-        facets: { categories: [] },
+      const mockSolrResponse: SolrSearchResponse = {
+        facets: {
+          categories: [],
+          artisticMovements: [],
+          provenanceCategories: [],
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
+        },
         artworks: [],
         total: 0,
+        start: 0,
+        pageSize: 1,
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
 
-      const request = createMockRequest('en');
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET();
       const data = await response.json();
 
       expect(response.status).toBe(200);
@@ -86,16 +95,26 @@ describe('/api/[lang]/categories API Route', () => {
 
   describe('Caching and headers', () => {
     it('should set appropriate cache headers and ETag', async () => {
-      const mockSolrResponse = {
-        facets: { categories: [{ value: 'Test Category', count: 1 }] },
+      const mockSolrResponse: SolrSearchResponse = {
+        facets: {
+          categories: [{ value: 'Test Category', count: 1 }],
+          artisticMovements: [],
+          provenanceCategories: [],
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
+        },
         artworks: [],
         total: 0,
+        start: 0,
+        pageSize: 1,
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
 
-      const request = createMockRequest('en');
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET();
 
       expect(response.headers.get('Cache-Control')).toBe('public, max-age=3600, s-maxage=7200');
       expect(response.headers.get('ETag')).toMatch(/^categories-\d+$/);
@@ -106,8 +125,7 @@ describe('/api/[lang]/categories API Route', () => {
     it('should return 500 when Solr search fails', async () => {
       mockSolrClient.searchArtworks.mockRejectedValue(new Error('Solr connection failed'));
 
-      const request = createMockRequest('en');
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET();
       const data = await response.json();
 
       expect(response.status).toBe(500);
@@ -119,10 +137,11 @@ describe('/api/[lang]/categories API Route', () => {
         facets: null,
         artworks: [],
         total: 0,
+        start: 0,
+        pageSize: 1,
       } as any);
 
-      const request = createMockRequest('en');
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET();
       const data = await response.json();
 
       expect(response.status).toBe(500);
@@ -132,24 +151,32 @@ describe('/api/[lang]/categories API Route', () => {
 
   describe('Edge cases', () => {
     it('should handle categories with various data types and edge cases', async () => {
-      const mockSolrResponse = {
+      const mockSolrResponse: SolrSearchResponse = {
         facets: {
           categories: [
             { value: 'Valid Category', count: 10 },
-            { value: undefined, count: 5 },
-            { value: null, count: 3 },
+            { value: undefined as unknown as string, count: 5 },
+            { value: null as unknown as string, count: 3 },
             { value: '', count: 2 },
             { value: 'A'.repeat(100), count: 1 }, // Long name
           ],
+          artisticMovements: [],
+          provenanceCategories: [],
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
         },
         artworks: [],
         total: 0,
+        start: 0,
+        pageSize: 1,
       };
 
       mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
 
-      const request = createMockRequest('en');
-      const response = await GET(request, createMockContext('en'));
+      const response = await GET();
       const data = await response.json();
 
       expect(response.status).toBe(200);
