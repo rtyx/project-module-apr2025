@@ -1,5 +1,5 @@
 import { roughTokens } from '@/transform/chunk';
-import type { ContextDoc } from '../../prompts';
+import type { ContextDoc } from '@/prompts';
 import type { Lang } from '../types';
 
 /** Select top docs within a rough token budget. */
@@ -19,7 +19,7 @@ export function selectContext(
   // Sort by score desc if present, else keep order
   // Only include documents with reasonable relevance scores
   const filtered = docs.filter(d => !d.score || d.score >= 0.1); // Basic quality threshold
-  const sorted = filtered.sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+  const sorted = filtered.toSorted((a, b) => (b.score ?? 0) - (a.score ?? 0));
   const out: ContextDoc[] = [];
   let used = 0;
 
