@@ -19,24 +19,37 @@ export async function GET() {
     // Get all keywords
     const keywords = await keywordsCollection.find({}).toArray();
 
-    // Get count of artworks for each keyword
-    const keywordsWithCounts = await Promise.all(
-      keywords.map(async keyword => {
-        const count = await artworksCollection.countDocuments({
-          ObjContentDescriptionGrp: {
-            $elemMatch: {
-              'ObjKeyWordVoc.LabelTxt_de': keyword.name_de,
+    // Get counts for all keywords in a single aggregation query
+    const keywordCounts = await artworksCollection
+      .aggregate([
+        {
+          $unwind: '$ObjContentDescriptionGrp',
+        },
+        {
+          $match: {
+            'ObjContentDescriptionGrp.ObjKeyWordVoc.LabelTxt_de': {
+              $in: keywords.map(k => k.name_de).filter(Boolean),
             },
           },
-        });
+        },
+        {
+          $group: {
+            _id: '$ObjContentDescriptionGrp.ObjKeyWordVoc.LabelTxt_de',
+            count: { $sum: 1 },
+          },
+        },
+      ])
+      .toArray();
 
-        return {
-          id: keyword.nodeId || keyword.name_de,
-          name: keyword.name_de || keyword.name_en,
-          count: count,
-        };
-      })
-    );
+    // Create count map
+    const countMap = new Map(keywordCounts.map(item => [item._id, item.count]));
+
+    // Combine keywords with their counts
+    const keywordsWithCounts = keywords.map(keyword => ({
+      id: keyword.nodeId || keyword.name_de,
+      name: keyword.name_de || keyword.name_en,
+      count: countMap.get(keyword.name_de) || 0,
+    }));
 
     // Sort by count descending, then by name
     const sortedKeywords = keywordsWithCounts.sort((a, b) => {
