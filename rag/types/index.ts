@@ -4,7 +4,6 @@ export type SourceType = 'artwork' | 'person' | 'external';
 export interface ChunkDoc {
   id: string;
   type: SourceType;
-  sourceId: number | string;
   lang: Lang;
   chunk: string;
   tokens?: number;
@@ -13,6 +12,7 @@ export interface ChunkDoc {
   onView?: boolean;
   personSort?: string;
   personIds?: number[];
+  artworkIds?: number[];
   categories?: string[];
   systematics?: string[];
   section?:
