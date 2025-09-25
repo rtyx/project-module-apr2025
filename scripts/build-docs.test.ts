@@ -124,7 +124,7 @@ describe('Document Building Utilities', () => {
       expect(result[0]).toMatchObject({
         id: 'artwork-12345-en-title-0',
         type: 'artwork',
-        sourceId: 12345,
+        artworkIds: [12345],
         lang: 'en',
         chunk: 'First chunk content',
         section: 'title',
@@ -222,7 +222,7 @@ describe('Document Building Utilities', () => {
       expect(result[0]).toMatchObject({
         id: 'person-54321-en-title-0',
         type: 'person',
-        sourceId: 54321,
+        personIds: [54321],
         lang: 'en',
         chunk: 'First chunk content',
         section: 'title',
@@ -304,7 +304,6 @@ describe('Document Building Utilities', () => {
       expect(result[0]).toMatchObject({
         id: 'external-54321-en-title-0',
         type: 'external',
-        sourceId: 54321,
         lang: 'en',
         chunk: 'First chunk content',
       });

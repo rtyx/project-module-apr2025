@@ -239,14 +239,14 @@ describe('Document Building Tests', () => {
       enDocs.forEach(doc => {
         expect(doc).toHaveProperty('id');
         expect(doc).toHaveProperty('type');
-        expect(doc).toHaveProperty('sourceId');
+        expect(doc).toHaveProperty('artworkIds');
         expect(doc).toHaveProperty('lang');
         expect(doc).toHaveProperty('chunk');
         expect(doc).toHaveProperty('section');
         expect(doc).toHaveProperty('priority');
         expect(typeof doc.id).toBe('string');
         expect(typeof doc.type).toBe('string');
-        expect(typeof doc.sourceId).toBe('number');
+        expect(Array.isArray(doc.artworkIds)).toBe(true);
         expect(typeof doc.lang).toBe('string');
         expect(typeof doc.chunk).toBe('string');
         expect(typeof doc.section).toBe('string');
@@ -257,7 +257,7 @@ describe('Document Building Tests', () => {
       deDocs.forEach(doc => {
         expect(doc).toHaveProperty('id');
         expect(doc).toHaveProperty('type');
-        expect(doc).toHaveProperty('sourceId');
+        expect(doc).toHaveProperty('personIds');
         expect(doc).toHaveProperty('lang');
         expect(doc).toHaveProperty('chunk');
         expect(doc).toHaveProperty('section');
