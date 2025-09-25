@@ -3,6 +3,7 @@ import { apiLogger } from '@/app/lib/logger';
 import { searchArtworks } from '@/app/lib/search-service';
 import { solrClient } from '@/app/lib/solr';
 import { createMockArtwork } from '@/app/lib/utils/mock-helpers';
+import { NextRequest } from 'next/server';
 
 // Mock Solr client and transformer
 jest.mock('@/app/lib/solr', () => ({
@@ -104,7 +105,7 @@ describe('/api/[lang]/artworks/route', () => {
       Object.entries(searchParams).forEach(([key, value]) => {
         url.searchParams.set(key, value);
       });
-      return new Request(url.toString());
+      return new NextRequest(url.toString());
     };
 
     const createMockContext = (params: { lang: string }) => ({
