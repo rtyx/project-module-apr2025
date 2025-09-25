@@ -154,7 +154,7 @@ describe('Elasticsearch Store', () => {
     it('should build filter for single values', () => {
       const filters: ESFilters = {
         type: 'artwork',
-        sourceId: 123,
+        artworkIds: 123,
         lang: 'en',
       };
 
@@ -162,7 +162,7 @@ describe('Elasticsearch Store', () => {
 
       expect(result).toEqual([
         { terms: { type: ['artwork'] } },
-        { terms: { sourceId: [123] } },
+        { terms: { artworkIds: [123] } },
         { terms: { lang: ['en'] } },
       ]);
     });
@@ -170,7 +170,7 @@ describe('Elasticsearch Store', () => {
     it('should build filter for array values', () => {
       const filters: ESFilters = {
         type: ['artwork', 'person'],
-        sourceId: [123, 456],
+        artworkIds: [123, 456],
         lang: ['en', 'de'],
       };
 
@@ -178,7 +178,7 @@ describe('Elasticsearch Store', () => {
 
       expect(result).toEqual([
         { terms: { type: ['artwork', 'person'] } },
-        { terms: { sourceId: [123, 456] } },
+        { terms: { artworkIds: [123, 456] } },
         { terms: { lang: ['en', 'de'] } },
       ]);
     });
@@ -186,7 +186,7 @@ describe('Elasticsearch Store', () => {
     it('should filter out null/undefined values', () => {
       const filters: ESFilters = {
         type: ['artwork', null as any, 'person'],
-        sourceId: undefined,
+        artworkIds: undefined,
         lang: 'en',
       };
 
