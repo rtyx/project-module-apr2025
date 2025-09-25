@@ -2,7 +2,7 @@ import { getSearchStrategy } from '@/app/lib/query-utils';
 import { searchArtworks } from '@/app/lib/search-service';
 import { performSemanticSearch } from '@/app/lib/semantic-search';
 import { solrClient } from '@/app/lib/solr';
-import { createMockSolrArtwork } from '@/app/lib/utils/mock-helpers';
+import { createMockArtwork } from '@/app/lib/utils/mock-helpers';
 
 // Mock dependencies
 jest.mock('@/app/lib/solr', () => ({
@@ -11,7 +11,7 @@ jest.mock('@/app/lib/solr', () => ({
     findArtworksByIds: jest.fn(),
   },
   transformSolrArtwork: jest.fn((artwork: any) => ({
-    id: artwork.oid,
+    id: artwork.id,
     title: artwork.title,
   })),
 }));
@@ -32,12 +32,11 @@ describe('search-service', () => {
   >;
   const mockGetSearchStrategy = getSearchStrategy as jest.MockedFunction<typeof getSearchStrategy>;
 
-  const mockSolrArtwork = createMockSolrArtwork({
-    oid: '12345',
+  const mockSolrArtwork = createMockArtwork({
+    id: 12345,
     title: 'Test Artwork',
-    dateSort: 1900,
+    dateSort: '1900',
     imageUrl: 'test.jpg',
-    persons: [123],
   });
 
   const mockSolrResponse = {
@@ -117,8 +116,8 @@ describe('search-service', () => {
       });
 
       const artworksWithDifferentYears = [
-        { ...mockSolrArtwork, oid: '12345', dateSort: 1850 },
-        { ...mockSolrArtwork, oid: '67890', dateSort: 1950 },
+        { ...mockSolrArtwork, id: 12345, dateSort: '1850' },
+        { ...mockSolrArtwork, id: 67890, dateSort: '1950' },
       ];
 
       mockSolrClient.findArtworksByIds.mockResolvedValue({
@@ -147,8 +146,8 @@ describe('search-service', () => {
       });
 
       const artworksWithDifferentImages = [
-        { ...mockSolrArtwork, oid: '12345', imageUrl: 'test.jpg' },
-        { ...mockSolrArtwork, oid: '67890', imageUrl: null },
+        { ...mockSolrArtwork, id: 12345, imageUrl: 'test.jpg' },
+        { ...mockSolrArtwork, id: 67890, imageUrl: null },
       ];
 
       mockSolrClient.findArtworksByIds.mockResolvedValue({
@@ -176,8 +175,8 @@ describe('search-service', () => {
       });
 
       const artworksWithDifferentArtists = [
-        { ...mockSolrArtwork, oid: '12345', persons: [123] },
-        { ...mockSolrArtwork, oid: '67890', persons: [456] },
+        { ...mockSolrArtwork, id: 12345 },
+        { ...mockSolrArtwork, id: 67890 },
       ];
 
       mockSolrClient.findArtworksByIds.mockResolvedValue({
@@ -223,7 +222,7 @@ describe('search-service', () => {
         total: 25,
         artworks: Array.from({ length: 25 }, (_, i) => ({
           ...mockSolrArtwork,
-          oid: i.toString(),
+          id: i,
         })),
       };
       mockSolrClient.searchArtworks.mockResolvedValue(largeResponse);
