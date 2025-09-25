@@ -93,3 +93,17 @@ export function isSupportedLocale(locale: string): locale is SupportedLocale {
 export function getSafeLocale(locale?: string): SupportedLocale {
   return locale && isSupportedLocale(locale) ? locale : 'de';
 }
+
+/**
+ * Build absolute API URL for server-side rendering
+ * Uses NEXTAUTH_URL as the base URL for server-side requests
+ */
+export function buildAbsoluteApiUrl(path: ApiPath, locale: SupportedLocale = 'de'): string {
+  if (!process.env.NEXTAUTH_URL) {
+    throw new Error('NEXTAUTH_URL is not set');
+  }
+
+  const relativeUrl = buildApiUrl(path, locale);
+  const baseUrl = process.env.NEXTAUTH_URL;
+  return `${baseUrl}${relativeUrl}`;
+}
