@@ -7,7 +7,8 @@ export const ES_INDEX = 'khz-chunks';
 // TypeScript interfaces
 export interface ESFilters {
   type?: string | string[];
-  sourceId?: number | number[] | string | string[];
+  personIds?: number | number[];
+  artworkIds?: number | number[];
   lang?: string | string[];
   section?: string | string[];
   sourceType?: string | string[];
@@ -206,7 +207,8 @@ async function withESOperation<T>(
   try {
     const result = await fn();
 
-    if (process.env.NODE_ENV !== 'production') {
+    // Only log info messages if LOG_LEVEL allows it (not set to 'error')
+    if (process.env.NODE_ENV !== 'production' && process.env.LOG_LEVEL !== 'error') {
       logOperation('info', operation, {
         ...context,
         duration: Date.now() - startTime,
@@ -254,7 +256,34 @@ export function buildFilterClauses(filters?: ESFilters) {
   };
 
   addTerms('type', filters.type);
-  addTerms('sourceId', filters.sourceId);
+
+  // Handle entity-specific filtering with OR logic
+  // Find documents that match EITHER personIds OR artworkIds (or both)
+  const entityFilters = [];
+  if (filters.personIds != null) {
+    const personArr = Array.isArray(filters.personIds)
+      ? filters.personIds.filter(v => v != null)
+      : [filters.personIds];
+    if (personArr.length > 0) {
+      entityFilters.push({ terms: { personIds: personArr } });
+    }
+  }
+  if (filters.artworkIds != null) {
+    const artworkArr = Array.isArray(filters.artworkIds)
+      ? filters.artworkIds.filter(v => v != null)
+      : [filters.artworkIds];
+    if (artworkArr.length > 0) {
+      entityFilters.push({ terms: { artworkIds: artworkArr } });
+    }
+  }
+
+  // If we have entity filters, combine them with OR logic
+  if (entityFilters.length === 1) {
+    must.push(entityFilters[0]);
+  } else if (entityFilters.length > 1) {
+    must.push({ bool: { should: entityFilters, minimum_should_match: 1 } });
+  }
+
   addTerms('lang', filters.lang);
   if (filters.section) addTerms('section', filters.section);
   if (filters.sourceType) addTerms('sourceType', filters.sourceType);
