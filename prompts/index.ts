@@ -20,6 +20,7 @@ export interface ContextDoc {
 }
 
 export function sanitizeQuestion(q: string): string {
+  if (q == null) return '';
   return q.replace(/\s+/g, ' ').trim();
 }
 
