@@ -89,6 +89,11 @@
       "highResolutionView": "Hochauflösende Ansicht",
       "provenanceStatus": "Provenienzstatus",
       "otherNumber": "Werkverzeichnis"
+    },
+    "notFound": {
+      "title": "Kunstwerk nicht gefunden",
+      "description": "Das gesuchte Kunstwerk existiert nicht oder wurde entfernt.",
+      "backToArtworks": "Zurück zur Sammlung"
     }
   },
   "persons": {
