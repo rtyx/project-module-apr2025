@@ -406,18 +406,17 @@ export class SolrClient {
    */
   private parseSolrArtistResponse(solrData: RawSolrResponse): SolrPersonSearchResponse {
     const response = solrData.response;
-    const _facets = solrData.facet_counts?.facet_fields || {};
 
     const persons: SolrPerson[] = response.docs.map((doc: RawSolrDocument) => ({
       id: doc.id,
       oid: doc.oid,
-      name: doc.title_s || null, // Using title_s as name fallback
-      nameDe: doc.title_s || null,
-      nameEn: doc.title_s || null,
+      name: doc.name_en_s || doc.name_de_s || null,
+      nameDe: doc.name_de_s || null,
+      nameEn: doc.name_en_s || null,
       date: doc.date_en_s || doc.date_de_s || null,
-      birthYear: null, // birth_year_n not available in RawSolrDocument
+      birthYear: doc.birth_year_n || null,
       deathYear: null, // death_year_n not available in RawSolrDocument
-      objects: [], // objects_ns not available in RawSolrDocument
+      objects: doc.objects_ns || [],
       modified: doc.modified ? new Date(doc.modified) : null,
       score: doc.score || null,
       lang: doc.lang || [],
