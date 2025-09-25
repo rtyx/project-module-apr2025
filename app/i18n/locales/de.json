@@ -106,7 +106,10 @@
     "search": "Personen durchsuchen",
     "list": {
       "empty": "Keine Personen gefunden",
-      "loading": "Personen werden geladen..."
+      "loading": "Personen werden geladen...",
+      "results": "Resultate",
+      "noResults": "Keine Resultate gefunden",
+      "resetFilters": "Filter zurücksetzen"
     },
     "detail": {
       "biography": "Biografie",

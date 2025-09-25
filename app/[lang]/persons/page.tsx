@@ -68,15 +68,21 @@ export default function Page() {
 
         <Box>
           <Group justify="space-between" mb="xl">
-            <Box>{!search ? null : <Title>{total} Resultate</Title>}</Box>
+            <Box>
+              {!search ? null : (
+                <Title>
+                  {total} {t('persons.list.results')}
+                </Title>
+              )}
+            </Box>
           </Group>
         </Box>
         <Space h={12} />
         {(!persons || persons.length === 0) && !loading && (
           <Center h={300}>
             <Stack>
-              Keine Resultate gefunden
-              <Button onClick={handleFilterReset}>Filter zurücksetzen</Button>
+              {t('persons.list.noResults')}
+              <Button onClick={handleFilterReset}>{t('persons.list.resetFilters')}</Button>
             </Stack>
           </Center>
         )}
