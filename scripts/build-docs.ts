@@ -20,19 +20,10 @@ import { ragLogger } from '@/app/lib/logger';
 import { transformArtwork } from '@/app/lib/mappers/artwork-mapper';
 import { transformPerson } from '@/app/lib/mappers/person-mapper';
 import type { ChunkDoc, Lang } from '@/rag/types';
-
-// Import the specialized document builders
 import { optimizeChunks } from '@/transform/builders';
 import { buildArtworkDocument } from '@/transform/builders/artwork-document';
 import { buildPersonDocument } from '@/transform/builders/person-document';
 import type { InternalChunkDoc } from '@/transform/types';
-
-// ============================================================================
-// Utility Functions
-// ============================================================================
-
-// Conversion functions removed - we now work directly with transformed data
-// and pass it to the document builders which expect the transformed format
 
 /**
  * Converts internal chunk documents to the final ChunkDoc format.
@@ -54,7 +45,7 @@ function convertToChunkDocs(
   return internalChunks.map((internalChunk, index) => {
     const chunkDoc: ChunkDoc = {
       id: `${type}-${sourceData.id || 'unknown'}-${lang}-${internalChunk.section || 'content'}-${index}`,
-      type: type as 'artwork' | 'person' | 'external',
+      type: type,
       lang,
       chunk: internalChunk.content,
       priority: internalChunk.priority || 1,
@@ -137,15 +128,11 @@ function convertToChunkDocs(
   });
 }
 
-// ============================================================================
-// Main Entry Points
-// ============================================================================
-
 /**
  * Builds document chunks for an artwork.
  *
  * This is the main public API function for artwork document building.
- * It mappers the raw data and delegates to the specialized document builder.
+ * It collects the raw data and delegates to the specialized document builder.
  *
  * @param raw - Raw artwork data from the database
  * @param lang - Language code for content extraction
@@ -154,7 +141,7 @@ function convertToChunkDocs(
  * @example
  * ```typescript
  * const chunks = await buildArtworkDoc(artworkData, 'en');
- * // Returns optimized array of searchable chunks
+ * // Returns an optimized array of searchable chunks
  * ```
  */
 export async function buildArtworkDoc(raw: unknown, lang: Lang): Promise<ChunkDoc[]> {
@@ -211,12 +198,12 @@ export async function buildArtworkDoc(raw: unknown, lang: Lang): Promise<ChunkDo
  * @example
  * ```typescript
  * const chunks = await buildPersonDoc(personData, 'en');
- * // Returns optimized array of searchable chunks
+ * // Returns an optimized array of searchable chunks
  * ```
  */
 export async function buildPersonDoc(raw: unknown, lang: Lang): Promise<ChunkDoc[]> {
   try {
-    // Transform raw data to expected format
+    // Transform raw data to the expected format
     const personData = transformPerson(raw as any, lang);
 
     // Build document chunks using the modular system with LangChain
@@ -267,7 +254,7 @@ export async function buildPersonDoc(raw: unknown, lang: Lang): Promise<ChunkDoc
  */
 export async function buildExternalPersonDoc(raw: unknown, lang: Lang): Promise<ChunkDoc[]> {
   try {
-    // Transform raw data to expected format
+    // Transform raw data to the expected format
     const personData = transformPerson(raw as any, lang);
 
     // Extract external URLs from person data (assuming they exist)
@@ -347,10 +334,6 @@ export async function buildExternalPersonDoc(raw: unknown, lang: Lang): Promise<
     return [];
   }
 }
-
-// ============================================================================
-// Debugging and Development Utilities
-// ============================================================================
 
 /**
  * Development utility to analyze a document building operation.
