@@ -17,6 +17,9 @@ export interface Artwork {
   // Person display for frontend compatibility
   personsDisplay: string;
 
+  // Person IDs for filtering
+  persons: number[];
+
   title: string;
   titleFurther: string;
   titleDate: string;

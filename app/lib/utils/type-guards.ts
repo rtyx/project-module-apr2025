@@ -5,16 +5,9 @@
  * at runtime. These utilities work with existing type definitions in the project.
  */
 
-import type { SolrArtwork, SolrSearchResponse } from '@/app/lib/solr/types';
+import type { SolrSearchResponse } from '@/app/lib/solr/types';
 import type { Artwork } from '@/app/types/artwork';
 import type { Person } from '@/app/types/person';
-
-/**
- * Type guard to check if an object is a valid SolrArtwork
- */
-export function isValidSolrArtwork(obj: any): obj is SolrArtwork {
-  return typeof obj === 'object' && obj !== null && 'oid' in obj && typeof obj.oid === 'string';
-}
 
 /**
  * Type guard to check if an object is a valid SolrSearchResponse
@@ -66,16 +59,6 @@ export function isError(obj: any): obj is Error {
     obj instanceof Error ||
     (typeof obj === 'object' && obj !== null && 'message' in obj && typeof obj.message === 'string')
   );
-}
-
-/**
- * Assert that an object is a SolrArtwork, throwing if not
- */
-export function assertSolrArtwork(obj: any): SolrArtwork {
-  if (!isValidSolrArtwork(obj)) {
-    throw new Error('Invalid SolrArtwork object');
-  }
-  return obj;
 }
 
 /**

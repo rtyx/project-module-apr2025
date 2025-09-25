@@ -175,8 +175,8 @@ describe('search-service', () => {
       });
 
       const artworksWithDifferentArtists = [
-        { ...mockSolrArtwork, id: 12345 },
-        { ...mockSolrArtwork, id: 67890 },
+        { ...mockSolrArtwork, id: 12345, persons: [123] }, // This should pass the filter
+        { ...mockSolrArtwork, id: 67890, persons: [456] }, // This should be filtered out
       ];
 
       mockSolrClient.findArtworksByIds.mockResolvedValue({

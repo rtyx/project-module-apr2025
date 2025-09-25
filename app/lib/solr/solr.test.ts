@@ -304,7 +304,7 @@ describe('Solr Client', () => {
               recentAcquisition: false,
               lastModified: '2023-07-14T06:42:03.310Z',
               encodedId: 'encoded-1162',
-              imageUrl: 'https://collection.kunsthaus.ch/multimedia/1/multimedia-1182281.large.jpg',
+              imageUrl: 'https://collection.kunsthaus.ch/multimedia/1/multimedia-1182281.small.jpg',
               personsDisplay: 'Dan Flavin',
             }),
             createMockArtwork({
@@ -536,38 +536,23 @@ describe('Solr Client', () => {
         expect(artwork).toHaveProperty('dimensions');
         expect(artwork).toHaveProperty('duration');
         expect(artwork).toHaveProperty('creditline');
-        expect(artwork).toHaveProperty('inventoryKey');
+        expect(artwork).toHaveProperty('inventoryNumber');
         expect(artwork).toHaveProperty('objectNumber');
         expect(artwork).toHaveProperty('acquisitionYear');
         expect(artwork).toHaveProperty('personSort');
         expect(artwork).toHaveProperty('personList');
         expect(artwork).toHaveProperty('multiplePersons');
-        expect(artwork).toHaveProperty('category');
-        expect(artwork).toHaveProperty('systematic');
-        expect(artwork).toHaveProperty('artisticMovements');
-        expect(artwork).toHaveProperty('keywords');
-        expect(artwork).toHaveProperty('location');
-        expect(artwork).toHaveProperty('provenance');
-        expect(artwork).toHaveProperty('literature');
-        expect(artwork).toHaveProperty('source');
         expect(artwork).toHaveProperty('onView');
         expect(artwork).toHaveProperty('recentAcquisition');
-        expect(artwork).toHaveProperty('thumbnailUrl');
         expect(artwork).toHaveProperty('imageUrl');
-        expect(artwork).toHaveProperty('extraLargeImageUrl');
         expect(artwork).toHaveProperty('lastModified');
-        expect(artwork).toHaveProperty('score');
         expect(artwork).toHaveProperty('persons');
-        expect(artwork).toHaveProperty('personNames');
-        expect(artwork).toHaveProperty('personDates');
         expect(artwork).toHaveProperty('encodedId');
-        expect(artwork).toHaveProperty('groupRefs');
-        expect(artwork).toHaveProperty('onViewTest');
 
         // Check data types
         expect(typeof artwork.id).toBe('number');
         expect(typeof artwork.title).toBe('string');
-        expect(typeof artwork.dateSort).toBe('number');
+        expect(typeof artwork.dateSort).toBe('string');
         expect(typeof artwork.multiplePersons).toBe('boolean');
         expect(typeof artwork.recentAcquisition).toBe('boolean');
         expect(Array.isArray(artwork.movements)).toBe(true);

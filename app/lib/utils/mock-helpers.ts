@@ -8,7 +8,6 @@
 /* eslint-env jest */
 import type { ArtworkRepository } from '@/app/lib/repositories/artwork-repository';
 import type { PersonRepository } from '@/app/lib/repositories/person-repository';
-import type { SolrArtwork } from '@/app/lib/solr/types';
 import type { Artwork } from '@/app/types/artwork';
 import type { Person } from '@/app/types/person';
 import { jest } from '@jest/globals';
@@ -45,6 +44,9 @@ export function createMockArtwork(overrides: Partial<Artwork> = {}): Artwork {
     imageUrl: 'https://example.com/image.jpg',
     movements: ['Impressionism'],
     personsDisplay: 'Test Artist',
+
+    // Person IDs for filtering
+    persons: [123],
     title: 'Test Artwork',
     titleFurther: 'Test Title Further',
     titleDate: '1920',
@@ -232,52 +234,4 @@ export function createMockCollection<T = unknown>(): jest.Mocked<{
     drop: jest.fn(),
     rename: jest.fn(),
   } as any;
-}
-
-/**
- * Creates a complete SolrArtwork mock object with all required properties
- */
-export function createMockSolrArtwork(overrides: Partial<SolrArtwork> = {}): SolrArtwork {
-  return {
-    id: '12345',
-    oid: '12345',
-    title: 'Test Artwork',
-    titleDate: null,
-    titleFurther: null,
-    date: null,
-    dateSort: null,
-    briefDescription: null,
-    materialTechnique: null,
-    dimensions: null,
-    duration: null,
-    creditline: null,
-    inventoryKey: null,
-    objectNumber: null,
-    acquisitionYear: null,
-    personSort: null,
-    personList: null,
-    multiplePersons: null,
-    category: null,
-    systematic: null,
-    artisticMovements: [],
-    keywords: [],
-    location: [],
-    provenance: [],
-    literature: null,
-    source: [],
-    onView: null,
-    recentAcquisition: null,
-    thumbnailUrl: null,
-    imageUrl: null,
-    extraLargeImageUrl: null,
-    lastModified: null,
-    score: null,
-    persons: [],
-    personNames: [],
-    personDates: [],
-    encodedId: null,
-    groupRefs: [],
-    onViewTest: null,
-    ...overrides,
-  };
 }

@@ -18,7 +18,7 @@ export function createMockPerson(overrides: Partial<Person> = {}): Person {
     nameSort: 'Pablo Picasso',
     dates: '1881-1973',
     birthYear: 1881,
-    lastModified: '2023-01-01T00:00:00Z',
+    lastModified: '2023-01-01T00:00:00.000Z',
     gndLink: undefined,
     externalUrls: [],
     artworksRef: {

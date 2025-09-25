@@ -41,6 +41,9 @@ export function transformRawSolrDocumentToArtwork(rawDoc: RawSolrDocument): Artw
     // Person display for frontend compatibility
     personsDisplay: rawDoc.person_list_en_s || '',
 
+    // Person IDs for filtering
+    persons: rawDoc.person_ns || [],
+
     // Basic information
     title: rawDoc.title_s || '',
     titleFurther: rawDoc.title_further_en_s || '',
