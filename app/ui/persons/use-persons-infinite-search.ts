@@ -2,6 +2,7 @@
 
 import { usePersonsInfinite } from '@/app/lib/hooks/use-persons-infinite';
 import { parseAsString, useQueryState } from 'next-usequerystate';
+import { Person } from '../../types/person';
 
 export function usePersonsInfiniteSearch() {
   const [viewType, setViewType] = useQueryState('view', parseAsString.withDefault('table'));
@@ -32,8 +33,8 @@ export function usePersonsInfiniteSearch() {
     sort: sort || 'last_modified_sml desc',
   });
 
-  const persons = data?.pages.flatMap(page => page.data) || [];
-  const total = data?.pages[0]?.pagination?.total || 0;
+  const persons: Person[] = data?.pages.flatMap(page => page.data) || [];
+  const total: number = data?.pages[0]?.pagination?.total || 0;
 
   const handleFilterReset = () => {
     setSearch(null);
