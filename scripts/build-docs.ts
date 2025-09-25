@@ -55,7 +55,6 @@ function convertToChunkDocs(
     const chunkDoc: ChunkDoc = {
       id: `${type}-${sourceData.id || 'unknown'}-${lang}-${internalChunk.section || 'content'}-${index}`,
       type: type as 'artwork' | 'person' | 'external',
-      sourceId: sourceData.id || 0,
       lang,
       chunk: internalChunk.content,
       priority: internalChunk.priority || 1,
@@ -67,13 +66,18 @@ function convertToChunkDocs(
 
     // Add artwork-specific fields when type is artwork
     if (type === 'artwork') {
-      // Extract person IDs from personRef
+      // Extract person IDs from personRef (ObjPersonRef in raw data)
       const personIds =
         sourceData.personRef?.items
           ?.map((item: any) => item.referencedId)
           .filter((id: any) => id != null) || [];
 
       Object.assign(chunkDoc, {
+        // Entity-specific IDs (replaces ambiguous sourceId)
+        artworkIds: [sourceData.id].filter(id => id != null),
+        ...(personIds.length > 0 ? { personIds } : {}),
+
+        // Artwork metadata
         ...(sourceData.title ? { title: sourceData.title } : {}),
         ...(sourceData.date ? { yearFrom: sourceData.date } : {}),
         ...(typeof sourceData.onView === 'boolean' ? { onView: sourceData.onView } : {}),
@@ -87,20 +91,42 @@ function convertToChunkDocs(
           ? { currentLocation: sourceData.currentLocation.location }
           : {}),
         ...(sourceData.creditline ? { creditline: sourceData.creditline } : {}),
-        ...(personIds.length > 0 ? { personIds } : {}),
       });
     }
 
     // Add person-specific fields when type is person
     if (type === 'person') {
+      // Extract artwork IDs from objectRef (PerObjectRef in raw data)
+      const artworkIds =
+        sourceData.objectRef?.items
+          ?.map((item: any) => item.referencedId)
+          .filter((id: any) => id != null) || [];
+
       Object.assign(chunkDoc, {
+        // Entity-specific IDs (replaces ambiguous sourceId)
+        personIds: [sourceData.id].filter(id => id != null),
+        ...(artworkIds.length > 0 ? { artworkIds } : {}),
+
+        // Person metadata
         ...(sourceData.nameSort ? { personSort: sourceData.nameSort } : {}),
       });
     }
 
     // Add external-specific fields when type is external
     if (type === 'external') {
+      // External documents inherit person relationships
+      // Extract artwork IDs from person's objectRef (PerObjectRef in raw data)
+      const artworkIds =
+        sourceData.objectRef?.items
+          ?.map((item: any) => item.referencedId)
+          .filter((id: any) => id != null) || [];
+
       Object.assign(chunkDoc, {
+        // Entity-specific IDs (external docs about this person)
+        personIds: [sourceData.id].filter(id => id != null),
+        ...(artworkIds.length > 0 ? { artworkIds } : {}),
+
+        // External metadata
         ...(internalChunk.sourceType ? { sourceType: internalChunk.sourceType } : {}),
         ...(internalChunk.sourceUrl ? { sourceUrl: internalChunk.sourceUrl } : {}),
         ...(internalChunk.extractedAt ? { extractedAt: internalChunk.extractedAt } : {}),
@@ -296,16 +322,12 @@ export async function buildExternalPersonDoc(raw: unknown, lang: Lang): Promise<
       {} as Record<string, number>
     );
 
-    const uniqueSourceIds = [...new Set(finalChunks.map(c => c.sourceId))];
-
     ragLogger.debug(
       {
         personId,
         personName,
         finalChunksCount: finalChunks.length,
         chunkTypeCounts,
-        uniqueSourceIds: uniqueSourceIds.length,
-        sourceIds: uniqueSourceIds.slice(0, 5), // Show first 5 source IDs
       },
       'Generated final external chunks'
     );
