@@ -5,25 +5,35 @@
  * for testing Solr integration across the application.
  */
 
-import type { SolrPerson, SolrPersonSearchResponse } from './types';
+import type { Person } from '../../types/person';
+import type { SolrPersonSearchResponse } from './types';
 
 /**
- * Creates a complete mock SolrPerson object with all required fields
+ * Creates a complete mock Person object with all required fields
  */
-export function createMockSolrPerson(overrides: Partial<SolrPerson> = {}): SolrPerson {
+export function createMockPerson(overrides: Partial<Person> = {}): Person {
   return {
-    id: '12345',
-    oid: '12345',
+    id: 12345,
     name: 'Pablo Picasso',
-    nameDe: 'Pablo Picasso',
-    nameEn: 'Pablo Picasso',
-    date: '1881-1973',
+    nameSort: 'Pablo Picasso',
+    dates: '1881-1973',
     birthYear: 1881,
-    deathYear: 1973,
-    objects: [1, 2],
-    modified: new Date('2023-01-01T00:00:00Z'),
-    score: 0.95,
-    lang: ['en', 'de'],
+    lastModified: '2023-01-01T00:00:00Z',
+    gndLink: undefined,
+    externalUrls: [],
+    artworksRef: {
+      module: 'Object',
+      totalSizeLnu: 2,
+      items: [
+        { referencedId: 1, dateYear: '', onView: false, title: '', thumbnails: [] },
+        { referencedId: 2, dateYear: '', onView: false, title: '', thumbnails: [] },
+      ],
+    },
+    personsRef: {
+      module: 'Person',
+      totalSizeLnu: 0,
+      items: [],
+    },
     ...overrides,
   };
 }
@@ -32,7 +42,7 @@ export function createMockSolrPerson(overrides: Partial<SolrPerson> = {}): SolrP
  * Creates a complete mock SolrPersonSearchResponse with all required fields
  */
 export function createMockSolrPersonSearchResponse(
-  persons: SolrPerson[] = [],
+  persons: Person[] = [],
   total: number = persons.length,
   overrides: Partial<SolrPersonSearchResponse> = {}
 ): SolrPersonSearchResponse {
@@ -53,10 +63,10 @@ export function createMockSolrPersonSearchResponse(
  * Creates a mock SolrPersonSearchResponse with a single person
  */
 export function createSinglePersonResponse(
-  personOverrides: Partial<SolrPerson> = {},
+  personOverrides: Partial<Person> = {},
   total: number = 1
 ): SolrPersonSearchResponse {
-  const person = createMockSolrPerson(personOverrides);
+  const person = createMockPerson(personOverrides);
   return createMockSolrPersonSearchResponse([person], total);
 }
 
@@ -64,10 +74,10 @@ export function createSinglePersonResponse(
  * Creates a mock SolrPersonSearchResponse with multiple persons
  */
 export function createMultiplePersonsResponse(
-  persons: Partial<SolrPerson>[],
+  persons: Partial<Person>[],
   total?: number
 ): SolrPersonSearchResponse {
-  const mockPersons = persons.map(personOverrides => createMockSolrPerson(personOverrides));
+  const mockPersons = persons.map(personOverrides => createMockPerson(personOverrides));
   return createMockSolrPersonSearchResponse(mockPersons, total);
 }
 
@@ -85,48 +95,62 @@ export const PersonTestScenarios = {
   /**
    * Person without objects
    */
-  personWithoutObjects: (): Partial<SolrPerson> => ({
-    objects: [],
+  personWithoutObjects: (): Partial<Person> => ({
+    artworksRef: {
+      module: 'Object',
+      totalSizeLnu: 0,
+      items: [],
+    },
   }),
 
   /**
    * Person without name
    */
-  personWithoutName: (): Partial<SolrPerson> => ({
-    name: null,
+  personWithoutName: (): Partial<Person> => ({
+    name: '',
+    nameSort: '',
   }),
 
   /**
    * Person without dates
    */
-  personWithoutDates: (): Partial<SolrPerson> => ({
-    date: null,
-    birthYear: null,
+  personWithoutDates: (): Partial<Person> => ({
+    dates: '',
+    birthYear: undefined,
   }),
 
   /**
    * Person with invalid ID
    */
-  personWithInvalidId: (): Partial<SolrPerson> => ({
-    oid: 'invalid-id',
+  personWithInvalidId: (): Partial<Person> => ({
+    id: 0,
   }),
 
   /**
    * Person with undefined objects array
    */
-  personWithUndefinedObjects: (): Partial<SolrPerson> => ({
-    objects: undefined,
+  personWithUndefinedObjects: (): Partial<Person> => ({
+    artworksRef: {
+      module: 'Object',
+      totalSizeLnu: 0,
+      items: [],
+    },
   }),
 
   /**
    * Claude Monet person
    */
-  claudeMonet: (): Partial<SolrPerson> => ({
-    oid: '67890',
+  claudeMonet: (): Partial<Person> => ({
+    id: 67890,
     name: 'Claude Monet',
-    date: '1840-1926',
+    nameSort: 'Claude Monet',
+    dates: '1840-1926',
     birthYear: 1840,
-    objects: [3],
+    artworksRef: {
+      module: 'Object',
+      totalSizeLnu: 1,
+      items: [{ referencedId: 3, dateYear: '', onView: false, title: '', thumbnails: [] }],
+    },
   }),
 };
 
@@ -134,15 +158,13 @@ export const PersonTestScenarios = {
  * Common mock data for testing
  */
 export const MockPersonData = {
-  pabloPicasso: createMockSolrPerson(),
-  claudeMonet: createMockSolrPerson(PersonTestScenarios.claudeMonet()),
-  personWithoutObjects: createMockSolrPerson(PersonTestScenarios.personWithoutObjects()),
-  personWithoutName: createMockSolrPerson(PersonTestScenarios.personWithoutName()),
-  personWithoutDates: createMockSolrPerson(PersonTestScenarios.personWithoutDates()),
-  personWithInvalidId: createMockSolrPerson(PersonTestScenarios.personWithInvalidId()),
-  personWithUndefinedObjects: createMockSolrPerson(
-    PersonTestScenarios.personWithUndefinedObjects()
-  ),
+  pabloPicasso: createMockPerson(),
+  claudeMonet: createMockPerson(PersonTestScenarios.claudeMonet()),
+  personWithoutObjects: createMockPerson(PersonTestScenarios.personWithoutObjects()),
+  personWithoutName: createMockPerson(PersonTestScenarios.personWithoutName()),
+  personWithoutDates: createMockPerson(PersonTestScenarios.personWithoutDates()),
+  personWithInvalidId: createMockPerson(PersonTestScenarios.personWithInvalidId()),
+  personWithUndefinedObjects: createMockPerson(PersonTestScenarios.personWithUndefinedObjects()),
 };
 
 /**
@@ -155,10 +177,26 @@ export const ExpectedPersonData = {
     dates: '1881-1973',
     birthYear: 1881,
     nameSort: 'Pablo Picasso',
+    lastModified: '2023-01-01T00:00:00.000Z',
     artworksRef: {
       module: 'Object',
       totalSizeLnu: 2,
-      items: [],
+      items: [
+        {
+          referencedId: 1,
+          dateYear: '',
+          onView: false,
+          title: '',
+          thumbnails: [],
+        },
+        {
+          referencedId: 2,
+          dateYear: '',
+          onView: false,
+          title: '',
+          thumbnails: [],
+        },
+      ],
     },
     externalUrls: [],
     personsRef: {
@@ -173,10 +211,19 @@ export const ExpectedPersonData = {
     dates: '1840-1926',
     birthYear: 1840,
     nameSort: 'Claude Monet',
+    lastModified: '2023-01-01T00:00:00.000Z',
     artworksRef: {
       module: 'Object',
       totalSizeLnu: 1,
-      items: [],
+      items: [
+        {
+          referencedId: 3,
+          dateYear: '',
+          onView: false,
+          title: '',
+          thumbnails: [],
+        },
+      ],
     },
     externalUrls: [],
     personsRef: {

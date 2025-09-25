@@ -5,72 +5,87 @@
  * that convert raw Solr data into our application's standardized data structures.
  */
 
-import { transformSolrArtwork, transformSolrPerson } from './transformer';
-import { SolrArtwork, SolrPerson } from './types';
+import { transformRawSolrDocumentToArtwork, transformRawSolrDocumentToPerson } from './transformer';
+import { RawSolrDocument } from './types';
 
 describe('transformer', () => {
-  describe('transformSolrArtwork', () => {
-    it('should transform a complete SolrArtwork object correctly', () => {
-      const solrArtwork: SolrArtwork = {
+  describe('transformRawSolrDocumentToArtwork', () => {
+    it('should transform a complete RawSolrDocument object correctly', () => {
+      const rawDoc: RawSolrDocument = {
         id: 'artwork-123',
+        type: 'Object',
         oid: '12345',
-        title: 'Mona Lisa',
-        titleDate: '1503-1519',
-        titleFurther: 'Portrait of Lisa Gherardini',
-        date: '1503-1519',
-        dateSort: 1503,
-        briefDescription: 'Famous portrait by Leonardo da Vinci',
-        materialTechnique: 'Oil on poplar panel',
-        dimensions: '77 × 53 cm',
-        duration: null,
-        creditline: 'Musée du Louvre, Paris',
-        inventoryKey: 'INV-001',
-        objectNumber: '779',
-        acquisitionYear: '1797',
-        personSort: 'Leonardo da Vinci',
-        personList: 'Leonardo da Vinci',
-        multiplePersons: false,
-        category: 'Painting',
-        systematic: 'Renaissance',
-        artisticMovements: ['Renaissance', 'High Renaissance'],
-        keywords: ['portrait', 'woman', 'smile'],
-        location: ['Musée du Louvre', 'Paris'],
-        provenance: ['Royal Collection', 'Napoleon'],
-        literature: 'Vasari, Lives of the Artists',
-        source: ['Museum records'],
-        onView: 'yes',
-        recentAcquisition: false,
-        thumbnailUrl: 'https://example.com/thumb.jpg',
-        imageUrl: 'https://example.com/image.jpg',
-        extraLargeImageUrl: 'https://example.com/large.jpg',
-        lastModified: new Date('2023-01-01T00:00:00Z'),
+        lang: ['en'],
+        modified: '2023-01-01T00:00:00Z',
+        thumb_s: 'thumb.jpg',
+        img_s: 'image.jpg',
+        title_s: 'Mona Lisa',
+        person_ns: [123, 456],
+        number_s: '779',
+        acquisition_year_s: '1797',
+        literature_s: 'Vasari, Lives of the Artists',
+        provenance_ss: ['Royal Collection', 'Napoleon'],
+        source_ss: ['Museum records'],
+        encoded_id_s: 'encoded-123',
+        group_ref_ns: [789],
+        on_view_test_s: 'yes',
+        recent_acquisition_s: 'false',
+        date_n: 1503,
+        on_view_s_en_s: 'true',
+        person_name_en_ss: ['Leonardo da Vinci'],
+        person_date_en_ss: ['1452-1519'],
+        title_further_en_s: 'Portrait of Lisa Gherardini',
+        material_tech_en_s: 'Oil on poplar panel',
+        creditline_en_s: 'Musée du Louvre, Paris',
+        person_masonry_en_s: 'Leonardo da Vinci',
+        title_date_en_s: '1503-1519',
+        person_list_en_s: 'Leonardo da Vinci',
+        date_en_s: '1503-1519',
+        category_en_s: 'Painting',
+        name_en_s: 'Leonardo da Vinci',
+        name_de_s: 'Leonardo da Vinci',
+        birth_year_n: 1452,
+        objects_ns: [123, 456],
+        systematics_en_s: 'Renaissance',
+        art_currenc_en_ss: ['Renaissance', 'High Renaissance'],
+        location_en_ss: ['Musée du Louvre', 'Paris'],
+        key_word_de_ss: ['portrait', 'woman', 'smile'],
+        on_view_s_de_s: 'ja',
+        person_name_de_ss: ['Leonardo da Vinci'],
+        person_date_de_ss: ['1452-1519'],
+        title_further_de_s: 'Porträt der Lisa Gherardini',
+        material_tech_de_s: 'Öl auf Pappelholz',
+        creditline_de_s: 'Musée du Louvre, Paris',
+        person_masonry_de_s: 'Leonardo da Vinci',
+        title_date_de_s: '1503-1519',
+        person_list_de_s: 'Leonardo da Vinci',
+        date_de_s: '1503-1519',
+        category_de_s: 'Gemälde',
+        systematics_de_s: 'Renaissance',
+        art_currenc_de_ss: ['Renaissance', 'Hochrenaissance'],
+        location_de_ss: ['Musée du Louvre', 'Paris'],
+        _version_: 1,
         score: 0.95,
-        persons: [123, 456],
-        personNames: ['Leonardo da Vinci'],
-        personDates: ['1452-1519'],
-        encodedId: 'encoded-123',
-        groupRefs: [789],
-        onViewTest: 'yes',
       };
 
-      const result = transformSolrArtwork(solrArtwork);
+      const result = transformRawSolrDocumentToArtwork(rawDoc);
 
       expect(result).toEqual({
         id: 12345,
-        onView: 'yes',
-        imageUrl: 'https://example.com/image.jpg',
+        onView: true,
+        imageUrl: 'https://collection.kunsthaus.ch/image.jpg',
         movements: ['Renaissance', 'High Renaissance'],
         personsDisplay: 'Leonardo da Vinci',
         title: 'Mona Lisa',
         titleFurther: 'Portrait of Lisa Gherardini',
         titleDate: '1503-1519',
         date: '1503-1519',
-        dateSort: 1503,
+        dateSort: '1503',
         personSort: 'Leonardo da Vinci',
-        briefDescription: 'Famous portrait by Leonardo da Vinci',
+        briefDescription: null,
         briefDescriptionSource: null,
         materialTechnique: 'Oil on poplar panel',
-        dimensions: '77 × 53 cm',
+        dimensions: '',
         creditline: 'Musée du Louvre, Paris',
         inscription: '',
         inscriptionsMarks: '',
@@ -88,7 +103,7 @@ describe('transformer', () => {
         personListLabel: '',
         personList: 'Leonardo da Vinci',
         personMasonry: '',
-        multiplePersons: false,
+        multiplePersons: true,
         duration: null,
         objectWorksCount: '',
         personWorksCount: '',
@@ -102,7 +117,7 @@ describe('transformer', () => {
         otherNumber: null,
         bernerAmpel: null,
         locationCount: 0,
-        lastModified: new Date('2023-01-01T00:00:00Z'),
+        lastModified: '2023-01-01T00:00:00Z',
         multimediaRef: {
           module: '',
           totalSizeLnu: 0,
@@ -118,13 +133,13 @@ describe('transformer', () => {
                 {
                   default: true,
                   sizes: {
-                    extraSmallUri: 'https://example.com/thumb.jpg',
-                    smallUri: 'https://example.com/thumb.jpg',
-                    mediumUri: 'https://example.com/image.jpg',
-                    largeUri: 'https://example.com/image.jpg',
-                    extraLargeUri: 'https://example.com/large.jpg',
+                    extraSmallUri: 'https://collection.kunsthaus.ch/thumb.jpg',
+                    smallUri: 'https://collection.kunsthaus.ch/thumb.jpg',
+                    mediumUri: 'https://collection.kunsthaus.ch/image.jpg',
+                    largeUri: 'https://collection.kunsthaus.ch/image.jpg',
+                    extraLargeUri: '',
                   },
-                  lastModified: new Date('2023-01-01T00:00:00Z'),
+                  lastModified: '2023-01-01T00:00:00Z',
                 },
               ],
               photocredit: '',
@@ -160,12 +175,12 @@ describe('transformer', () => {
         },
         objectAMulRef: [],
         objectBMulRef: [],
-        inventoryNumber: 'INV-001',
+        inventoryNumber: '779',
       });
     });
 
-    it('should handle minimal SolrArtwork object with null values', () => {
-      const solrArtwork: SolrArtwork = {
+    it('should handle minimal RawSolrDocument object with null values', () => {
+      const rawDoc: RawSolrDocument = {
         id: 'artwork-456',
         oid: '456',
         title: null,
@@ -207,7 +222,7 @@ describe('transformer', () => {
         onViewTest: null,
       };
 
-      const result = transformSolrArtwork(solrArtwork);
+      const result = transformRawSolrDocumentToArtwork(rawDoc);
 
       expect(result.id).toBe(456);
       expect(result.title).toBe('');
@@ -219,7 +234,7 @@ describe('transformer', () => {
     });
 
     it('should handle empty string values correctly', () => {
-      const solrArtwork: SolrArtwork = {
+      const rawDoc: RawSolrDocument = {
         id: 'artwork-789',
         oid: '789',
         title: '',
@@ -261,7 +276,7 @@ describe('transformer', () => {
         onViewTest: '',
       };
 
-      const result = transformSolrArtwork(solrArtwork);
+      const result = transformRawSolrDocumentToArtwork(rawDoc);
 
       expect(result.title).toBe('');
       expect(result.onView).toBe(false);
@@ -270,7 +285,7 @@ describe('transformer', () => {
     });
 
     it('should handle invalid oid gracefully', () => {
-      const solrArtwork: SolrArtwork = {
+      const rawDoc: RawSolrDocument = {
         id: 'artwork-invalid',
         oid: 'invalid',
         title: 'Test Artwork',
@@ -312,30 +327,72 @@ describe('transformer', () => {
         onViewTest: null,
       };
 
-      const result = transformSolrArtwork(solrArtwork);
+      const result = transformRawSolrDocumentToArtwork(rawDoc);
 
       expect(result.id).toBe(0);
     });
   });
 
-  describe('transformSolrPerson', () => {
-    it('should transform a complete SolrPerson object correctly', () => {
-      const solrPerson: SolrPerson = {
+  describe('transformRawSolrDocumentToPerson', () => {
+    it('should transform a complete RawSolrDocument object correctly', () => {
+      const rawDoc: RawSolrDocument = {
         id: 'person-123',
+        type: 'Person',
         oid: '12345',
-        name: 'Leonardo da Vinci',
-        nameDe: 'Leonardo da Vinci',
-        nameEn: 'Leonardo da Vinci',
-        date: '1452-1519',
-        birthYear: 1452,
-        deathYear: 1519,
-        objects: [1001, 1002, 1003],
-        modified: new Date('2023-01-01T00:00:00Z'),
-        score: 0.98,
         lang: ['en', 'de'],
+        modified: '2023-01-01T00:00:00Z',
+        thumb_s: null,
+        img_s: null,
+        title_s: null,
+        person_ns: [1001, 1002, 1003],
+        number_s: null,
+        acquisition_year_s: null,
+        literature_s: null,
+        provenance_ss: [],
+        source_ss: [],
+        encoded_id_s: null,
+        group_ref_ns: [],
+        on_view_test_s: null,
+        recent_acquisition_s: null,
+        date_n: null,
+        on_view_s_en_s: null,
+        person_name_en_ss: ['Leonardo da Vinci'],
+        person_date_en_ss: ['1452-1519'],
+        title_further_en_s: null,
+        material_tech_en_s: null,
+        creditline_en_s: null,
+        person_masonry_en_s: null,
+        title_date_en_s: null,
+        person_list_en_s: null,
+        date_en_s: '1452-1519',
+        category_en_s: null,
+        name_en_s: 'Leonardo da Vinci',
+        name_de_s: 'Leonardo da Vinci',
+        birth_year_n: 1452,
+        objects_ns: [1001, 1002, 1003],
+        systematics_en_s: null,
+        art_currenc_en_ss: [],
+        location_en_ss: [],
+        key_word_de_ss: [],
+        on_view_s_de_s: null,
+        person_name_de_ss: ['Leonardo da Vinci'],
+        person_date_de_ss: ['1452-1519'],
+        title_further_de_s: null,
+        material_tech_de_s: null,
+        creditline_de_s: null,
+        person_masonry_de_s: null,
+        title_date_de_s: null,
+        person_list_de_s: null,
+        date_de_s: '1452-1519',
+        category_de_s: null,
+        systematics_de_s: null,
+        art_currenc_de_ss: [],
+        location_de_ss: [],
+        _version_: 1,
+        score: 0.98,
       };
 
-      const result = transformSolrPerson(solrPerson);
+      const result = transformRawSolrDocumentToPerson(rawDoc);
 
       expect(result).toEqual({
         id: 12345,
@@ -343,7 +400,7 @@ describe('transformer', () => {
         nameSort: 'Leonardo da Vinci',
         dates: '1452-1519',
         birthYear: 1452,
-        lastModified: '2023-01-01T00:00:00.000Z',
+        lastModified: '2023-01-01T00:00:00Z',
         gndLink: undefined,
         externalUrls: [],
         artworksRef: {
@@ -381,8 +438,8 @@ describe('transformer', () => {
       });
     });
 
-    it('should handle minimal SolrPerson object with null values', () => {
-      const solrPerson: SolrPerson = {
+    it('should handle minimal RawSolrDocument object with null values', () => {
+      const rawDoc: RawSolrDocument = {
         id: 'person-456',
         oid: '456',
         name: null,
@@ -397,7 +454,7 @@ describe('transformer', () => {
         lang: [],
       };
 
-      const result = transformSolrPerson(solrPerson);
+      const result = transformRawSolrDocumentToPerson(rawDoc);
 
       expect(result).toEqual({
         id: 456,
@@ -422,7 +479,7 @@ describe('transformer', () => {
     });
 
     it('should handle empty string values correctly', () => {
-      const solrPerson: SolrPerson = {
+      const rawDoc: RawSolrDocument = {
         id: 'person-789',
         oid: '789',
         name: '',
@@ -437,7 +494,7 @@ describe('transformer', () => {
         lang: [],
       };
 
-      const result = transformSolrPerson(solrPerson);
+      const result = transformRawSolrDocumentToPerson(rawDoc);
 
       expect(result.name).toBe('');
       expect(result.nameSort).toBe('');
@@ -446,7 +503,7 @@ describe('transformer', () => {
     });
 
     it('should handle invalid oid gracefully', () => {
-      const solrPerson: SolrPerson = {
+      const rawDoc: RawSolrDocument = {
         id: 'person-invalid',
         oid: 'invalid',
         name: 'Test Person',
@@ -461,13 +518,13 @@ describe('transformer', () => {
         lang: [],
       };
 
-      const result = transformSolrPerson(solrPerson);
+      const result = transformRawSolrDocumentToPerson(rawDoc);
 
       expect(result.id).toBe(0);
     });
 
     it('should handle objects array correctly', () => {
-      const solrPerson: SolrPerson = {
+      const rawDoc: RawSolrDocument = {
         id: 'person-objects',
         oid: '999',
         name: 'Artist with Objects',
@@ -482,7 +539,7 @@ describe('transformer', () => {
         lang: ['en'],
       };
 
-      const result = transformSolrPerson(solrPerson);
+      const result = transformRawSolrDocumentToPerson(rawDoc);
 
       expect(result.artworksRef.totalSizeLnu).toBe(2);
       expect(result.artworksRef.items).toHaveLength(2);
@@ -491,7 +548,7 @@ describe('transformer', () => {
     });
 
     it('should handle undefined objects array', () => {
-      const solrPerson: SolrPerson = {
+      const rawDoc: RawSolrDocument = {
         id: 'person-no-objects',
         oid: '888',
         name: 'Artist without Objects',
@@ -506,7 +563,7 @@ describe('transformer', () => {
         lang: [],
       };
 
-      const result = transformSolrPerson(solrPerson);
+      const result = transformRawSolrDocumentToPerson(rawDoc);
 
       expect(result.artworksRef.totalSizeLnu).toBe(0);
       expect(result.artworksRef.items).toEqual([]);
@@ -515,7 +572,7 @@ describe('transformer', () => {
 
   describe('edge cases', () => {
     it('should handle very large oid values', () => {
-      const solrArtwork: SolrArtwork = {
+      const rawDoc: RawSolrDocument = {
         id: 'artwork-large',
         oid: '999999999999',
         title: 'Large ID Artwork',
@@ -557,13 +614,13 @@ describe('transformer', () => {
         onViewTest: null,
       };
 
-      const result = transformSolrArtwork(solrArtwork);
+      const result = transformRawSolrDocumentToArtwork(rawDoc);
 
       expect(result.id).toBe(999999999999);
     });
 
     it('should handle zero oid values', () => {
-      const solrPerson: SolrPerson = {
+      const rawDoc: RawSolrDocument = {
         id: 'person-zero',
         oid: '0',
         name: 'Zero ID Person',
@@ -578,7 +635,7 @@ describe('transformer', () => {
         lang: [],
       };
 
-      const result = transformSolrPerson(solrPerson);
+      const result = transformRawSolrDocumentToPerson(rawDoc);
 
       expect(result.id).toBe(0);
     });

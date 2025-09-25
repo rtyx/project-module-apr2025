@@ -1,9 +1,8 @@
 export { solrClient } from './client';
-export { transformSolrArtwork, transformSolrPerson } from './transformer';
+export { transformRawSolrDocumentToArtwork, transformRawSolrDocumentToPerson } from './transformer';
 export type {
   RawSolrDocument,
   RawSolrResponse,
-  SolrArtwork,
   SolrFacet,
   SolrFacets,
   SolrSearchParams,

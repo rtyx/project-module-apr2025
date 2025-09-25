@@ -1,9 +1,8 @@
 import { apiLogger } from '@/app/lib/logger';
+import { transformRawSolrDocumentToArtwork, transformRawSolrDocumentToPerson } from './transformer';
 import type {
   RawSolrDocument,
   RawSolrResponse,
-  SolrArtwork,
-  SolrPerson,
   SolrPersonSearchResponse,
   SolrSearchParams,
   SolrSearchResponse,
@@ -339,49 +338,9 @@ export class SolrClient {
     const response = solrData.response;
     const facets = solrData.facet_counts?.facet_fields || {};
 
-    const artworks: SolrArtwork[] = response.docs.map((doc: RawSolrDocument) => ({
-      id: doc.id,
-      oid: doc.oid,
-      title: doc.title_s || null,
-      titleDate: doc.title_date_en_s || null,
-      titleFurther: doc.title_further_en_s || null,
-      date: doc.date_en_s || null,
-      dateSort: doc.date_n || null,
-      briefDescription: null, // brief_description_en_s not available in RawSolrDocument
-      materialTechnique: doc.material_tech_en_s || null,
-      dimensions: null, // dimensions_en_s not available in RawSolrDocument
-      duration: null, // duration_en_s not available in RawSolrDocument
-      creditline: doc.creditline_en_s || null,
-      inventoryKey: doc.number_s || null, // Map number_s to inventoryKey for backward compatibility
-      objectNumber: doc.number_s || null,
-      acquisitionYear: doc.acquisition_year_s || null,
-      personSort: doc.person_masonry_en_s || null,
-      personList: doc.person_list_en_s || null,
-      multiplePersons: doc.person_ns ? doc.person_ns.length > 1 : null,
-      category: doc.category_en_s || null,
-      systematic: doc.systematics_en_s || null,
-      artisticMovements: doc.art_currenc_en_ss || [],
-      keywords: doc.key_word_de_ss || [],
-      location: doc.location_en_ss || [],
-      provenance: doc.provenance_ss || [],
-      literature: doc.literature_s || null,
-      source: doc.source_ss || [],
-      onView: doc.on_view_s_en_s || null,
-      recentAcquisition: doc.recent_acquisition_s === 'true' || null,
-      thumbnailUrl: doc.thumb_s ? `https://collection.kunsthaus.ch/${doc.thumb_s}` : null,
-      imageUrl: doc.img_s ? `https://collection.kunsthaus.ch/${doc.img_s}` : null,
-      extraLargeImageUrl: doc.img_s?.includes('extra-large')
-        ? `https://collection.kunsthaus.ch/${doc.img_s}`
-        : null,
-      lastModified: doc.modified ? new Date(doc.modified) : null,
-      score: doc.score || null,
-      persons: doc.person_ns || [],
-      personNames: doc.person_name_en_ss || [],
-      personDates: doc.person_date_en_ss || [],
-      encodedId: doc.encoded_id_s || null,
-      groupRefs: doc.group_ref_ns || [],
-      onViewTest: doc.on_view_test_s || null,
-    }));
+    const artworks = response.docs.map((doc: RawSolrDocument) =>
+      transformRawSolrDocumentToArtwork(doc)
+    );
 
     return {
       artworks,
@@ -407,20 +366,9 @@ export class SolrClient {
   private parseSolrArtistResponse(solrData: RawSolrResponse): SolrPersonSearchResponse {
     const response = solrData.response;
 
-    const persons: SolrPerson[] = response.docs.map((doc: RawSolrDocument) => ({
-      id: doc.id,
-      oid: doc.oid,
-      name: doc.name_en_s || doc.name_de_s || null,
-      nameDe: doc.name_de_s || null,
-      nameEn: doc.name_en_s || null,
-      date: doc.date_en_s || doc.date_de_s || null,
-      birthYear: doc.birth_year_n || null,
-      deathYear: null, // death_year_n not available in RawSolrDocument
-      objects: doc.objects_ns || [],
-      modified: doc.modified ? new Date(doc.modified) : null,
-      score: doc.score || null,
-      lang: doc.lang || [],
-    }));
+    const persons = response.docs.map((doc: RawSolrDocument) =>
+      transformRawSolrDocumentToPerson(doc)
+    );
 
     return {
       persons,

@@ -1,5 +1,5 @@
 import { apiLogger } from '@/app/lib/logger';
-import { solrClient, transformSolrPerson } from '@/app/lib/solr';
+import { solrClient } from '@/app/lib/solr';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(request: NextRequest) {
@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
 
     // Search persons using Solr
     const result = await solrClient.searchPersons(solrParams);
-    const persons = result.persons.map(transformSolrPerson);
+    const persons = result.persons;
 
     return NextResponse.json({
       data: persons,

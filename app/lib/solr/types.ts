@@ -2,6 +2,9 @@
  * Types for Solr integration with Kunsthaus Zürich Collection
  */
 
+import { Artwork } from '../../types/artwork';
+import { Person } from '../../types/person';
+
 export interface SolrSearchParams {
   query?: string;
   pageSize?: number;
@@ -36,26 +39,11 @@ export interface SolrFacets {
 }
 
 export interface SolrSearchResponse {
-  artworks: SolrArtwork[];
+  artworks: Artwork[];
   total: number;
   start: number;
   pageSize: number;
   facets: SolrFacets;
-}
-
-export interface SolrPerson {
-  id: string;
-  oid: string;
-  name: string | null;
-  nameDe: string | null;
-  nameEn: string | null;
-  date: string | null;
-  birthYear: number | null;
-  deathYear: number | null;
-  objects: number[];
-  modified: Date | null;
-  score: number | null;
-  lang: string[];
 }
 
 export interface SolrPersonFacets {
@@ -64,53 +52,11 @@ export interface SolrPersonFacets {
 }
 
 export interface SolrPersonSearchResponse {
-  persons: SolrPerson[];
+  persons: Person[];
   total: number;
   start: number;
   pageSize: number;
   facets: SolrPersonFacets;
-}
-
-export interface SolrArtwork {
-  id: string;
-  oid: string;
-  title: string | null;
-  titleDate: string | null;
-  titleFurther: string | null;
-  date: string | null;
-  dateSort: number | null;
-  briefDescription: string | null;
-  materialTechnique: string | null;
-  dimensions: string | null;
-  duration: string | null;
-  creditline: string | null;
-  inventoryKey: string | null;
-  objectNumber: string | null;
-  acquisitionYear: string | null;
-  personSort: string | null;
-  personList: string | null;
-  multiplePersons: boolean | null;
-  category: string | null;
-  systematic: string | null;
-  artisticMovements: string[];
-  keywords: string[];
-  location: string[];
-  provenance: string[];
-  literature: string | null;
-  source: string[];
-  onView: string | null;
-  recentAcquisition: boolean | null;
-  thumbnailUrl: string | null;
-  imageUrl: string | null;
-  extraLargeImageUrl: string | null;
-  lastModified: Date | null;
-  score: number | null;
-  persons: number[];
-  personNames: string[];
-  personDates: string[];
-  encodedId: string | null;
-  groupRefs: number[];
-  onViewTest: string | null;
 }
 
 /**

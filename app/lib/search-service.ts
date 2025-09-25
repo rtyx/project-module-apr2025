@@ -1,6 +1,6 @@
 import { getSearchStrategy, sanitizeQuery } from '@/app/lib/query-utils';
 import { performSemanticSearch } from '@/app/lib/semantic-search';
-import { solrClient, type SolrSearchParams, transformSolrArtwork } from '@/app/lib/solr';
+import { solrClient, type SolrSearchParams } from '@/app/lib/solr';
 import { Lang } from '@/rag/types';
 
 /**
@@ -108,7 +108,7 @@ async function performSemanticArtworkSearch(
   const paginatedArtworks = applyPagination(filteredArtworks, page, pageSize);
 
   return {
-    artworks: paginatedArtworks.map(transformSolrArtwork),
+    artworks: paginatedArtworks,
     total: filteredArtworks.length,
     facets: solrResult.facets || {},
     pagination: createPaginationMetadata(page, pageSize, filteredArtworks.length),
@@ -132,7 +132,7 @@ async function performSolrArtworkSearch(params: ArtworkSearchParams): Promise<Ar
   const result = await solrClient.searchArtworks(solrParams);
 
   return {
-    artworks: result.artworks.map(transformSolrArtwork),
+    artworks: result.artworks,
     total: result.total,
     facets: result.facets,
     pagination: createPaginationMetadata(page, pageSize, result.total),
