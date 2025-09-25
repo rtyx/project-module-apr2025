@@ -1,0 +1,298 @@
+🧪 Running Comprehensive Conversational RAG Tests
+================================================================================
+
+🎭 Testing: Art Novice Discovery Flow
+📖 First-time museum visitor exploring an artwork
+============================================================
+
+1. User: "hi there"
+   🤖 Bot: "Hello! Feel free to ask me anything about the artwork you're interested in."
+
+2. User: "what am I looking at?"
+   🤖 Bot: "You're looking at a sculpture titled "Tête qui regarde," created by Alberto Giacometti in 1928. This piece is notable for its reduction of the face to..."
+
+3. User: "I don't really get it. What's the point?"
+   🤖 Bot: "The piece reflects Giacometti's unique contribution to modern sculpture by reducing the face to fundamental horizontal and vertical elements, which re..."
+
+4. User: "is this worth a lot of money?"
+   🤖 Bot: "I don't have information about the monetary value of this artwork in the available data. However, works by Alberto Giacometti are generally highly val..."
+   ⚠️  Generic fallback response
+
+5. User: "thanks for explaining!"
+   🤖 Bot: "You're welcome! If you have any more questions about the sculpture or anything else, feel free to ask!"
+
+🎭 Testing: Art Student Research Flow
+📖 Art history student doing research
+============================================================
+
+1. User: "Can you tell me about the conceptual framework of this piece?"
+   🤖 Bot: "The conceptual framework of this piece reflects Giacometti's innovative approach to modern sculpture, reducing the face to fundamental horizontal and ..."
+   📚 Citations: 1
+
+2. User: "How does this relate to Margolles' broader body of work?"
+   🤖 Bot: "I don't have information about that in the available data."
+   ⚠️  Generic fallback response
+
+3. User: "What art historical precedents influenced this work?"
+   🤖 Bot: "The work reflects art historical precedents such as the symbolist themes of Ferdinand Hodler, particularly in its reduction of the face to fundamental..."
+   📚 Citations: 1
+
+4. User: "Is there any scholarly literature about this specific piece?"
+   🤖 Bot: "There are several scholarly works related to this piece, including "Alberto Giacometti. Material und Vision: Die Meisterwerke in Gips, Stein, Ton und ..."
+   📚 Citations: 1
+
+🎭 Testing: Emotional Response Flow
+📖 User having strong emotional reactions
+============================================================
+
+1. User: "this is disturbing"
+   🤖 Bot: "I understand that the artwork can evoke strong feelings. Its surrealist style and the reduction of the face to basic elements may contribute to a sens..."
+
+2. User: "why would someone make this?"
+   🤖 Bot: "The artwork reflects the surrealist style, characterized by its reduction of the face to basic elements, which may serve as a means to explore the com..."
+
+3. User: "I find this really moving actually"
+   🤖 Bot: "It's great to hear that you find the artwork moving! Its surrealist style and the reduction of the face to basic elements can evoke deep emotional res..."
+
+4. User: "wow"
+   🤖 Bot: "The artwork is created in the surrealist style, characterized by its reduction of the face to basic elements, which reflects a unique approach to mode..."
+
+🎭 Testing: Contextual Comparison Flow
+📖 User asking about relationships and comparisons
+============================================================
+
+1. User: "How is this different from traditional sculpture?"
+   🤖 Bot: "This artwork differs from traditional sculpture in its reduction of the face to basic horizontal and vertical elements, reflecting a more abstract and..."
+
+2. User: "Are there other artists doing similar work?"
+   🤖 Bot: "I don't have information about other artists doing similar work in the available data. However, artists like Alberto Giacometti, known for his abstrac..."
+   ⚠️  Generic fallback response
+
+3. User: "Does the museum have other works by this artist?"
+   🤖 Bot: "I don't have information about whether the museum has other works by this artist in the available data."
+   ⚠️  Generic fallback response
+
+4. User: "What else should I see while I'm here?"
+   🤖 Bot: "I don't have information about other artworks to see while you're here in the available data. However, if you're interested in similar styles, you mig..."
+   ⚠️  Generic fallback response
+
+🎭 Testing: Technical Information Flow
+📖 User interested in technical and practical aspects
+============================================================
+
+1. User: "How was this made?"
+   🤖 Bot: "This artwork was made from marble, and it reflects a reduction of the face to basic horizontal and vertical elements, which is characteristic of Giaco..."
+   📚 Citations: 1
+
+2. User: "What kind of concrete did they use?"
+   🤖 Bot: "Not specified in this record."
+
+3. User: "How long did it take to make?"
+   🤖 Bot: "Not specified in this record."
+
+4. User: "Can I take photos?"
+   🤖 Bot: "I don't have information about that in the available data."
+   ⚠️  Generic fallback response
+
+5. User: "Is this fragile?"
+   🤖 Bot: "Yes, marble can be considered a fragile material, especially in the context of sculpture, as it can chip or break under impact. Therefore, this artwor..."
+
+🎭 Testing: Confused User Flow
+📖 User having trouble understanding or navigating
+============================================================
+
+1. User: "I'm confused"
+   🤖 Bot: "It seems you might be looking for clarification about the artwork or its details. Please let me know what specific information you need, and I'll be h..."
+
+2. User: "can you explain that differently?"
+   🤖 Bot: "It seems you might be looking for a clearer explanation about the artwork or its details. Please specify what aspect you're confused about, and I'll d..."
+
+3. User: "I still don't get it"
+   🤖 Bot: "It seems you might be looking for more clarity on the artwork's meaning or significance. This piece is a Surrealist sculpture by Alberto Giacometti, c..."
+   📚 Citations: 1
+
+4. User: "maybe art isn't for me"
+   🤖 Bot: "It’s completely understandable to feel that way; art can be quite subjective and not resonate with everyone. If you have specific aspects of this piec..."
+
+5. User: "actually, tell me something interesting about it"
+   🤖 Bot: "This sculpture is notable for being one of Giacometti's first entirely independent contributions to modern sculpture, characterized by its reduction o..."
+   📚 Citations: 1
+
+🎭 Testing: Casual Chat Flow
+📖 Natural, informal conversation patterns
+============================================================
+
+1. User: "hey"
+   🤖 Bot: "Hello! Feel free to ask me anything about the artwork you're interested in."
+
+2. User: "so what's the deal with this thing?"
+   🤖 Bot: "This artwork is a marble sculpture created in 1928, representing a head reduced to essential horizontal and vertical elements. It reflects Giacometti'..."
+   📚 Citations: 1
+
+3. User: "huh"
+   🤖 Bot: "This artwork is a marble sculpture created in 1928, characterized by its reduction of the face to essential horizontal and vertical elements. It repre..."
+   📚 Citations: 1
+
+4. User: "that's wild"
+   🤖 Bot: "It is indeed fascinating! This sculpture showcases Giacometti's unique approach to form, reducing the face to its essential elements, which reflects h..."
+   📚 Citations: 1
+
+5. User: "anything else cool about it?"
+   🤖 Bot: "One interesting aspect of this sculpture is that it represents Giacometti's first entirely independent contribution to modern sculpture, showcasing a ..."
+   📚 Citations: 1
+
+6. User: "alright cool, thanks dude"
+   🤖 Bot: "You're welcome! If you have any more questions about this artwork or anything else, feel free to ask!"
+
+🎭 Testing: Language Mix Flow
+📖 User mixing languages or having language issues
+============================================================
+
+1. User: "Was ist das?"
+   🤖 Bot: "Das ist eine Skulptur mit dem Titel "Tête qui regarde" von Alberto Giacometti aus dem Jahr 1928. Sie zeigt einen reduzierten Kopf, der die Surrealiste..."
+   📚 Citations: 1
+
+2. User: "sorry, what is this?"
+   🤖 Bot: "This is a sculpture titled "Tête qui regarde" by Alberto Giacometti, created in 1928. It features a reduced head form that reflects the artist's explo..."
+   📚 Citations: 1
+
+3. User: "can you explain in simple English?"
+   🤖 Bot: "This sculpture is a head created by Alberto Giacometti in 1928. It represents a unique contribution to modern sculpture, reflecting the artist's explo..."
+   📚 Citations: 1
+
+🎭 Testing: Input Error Handling Flow
+📖 Common typos, autocorrect, and speech recognition errors
+============================================================
+
+1. User: "what's thi?"
+   🤖 Bot: "It appears you are looking at "Tête qui regarde," a sculpture by Alberto Giacometti created in 1928. This work is characterized by its surrealist styl..."
+   📚 Citations: 1
+
+2. User: "who mad this"
+   🤖 Bot: "The sculpture was made by Alberto Giacometti, who is known for his surrealist style. This particular work reflects his innovative approach to modern s..."
+   📚 Citations: 1
+
+3. User: "Teresa margins?"
+   🤖 Bot: "I don't have information about "Teresa margins" in the available data. If you meant to ask about a specific aspect of the sculpture "Tête qui regarde"..."
+   ⚠️  Generic fallback response
+
+4. User: "win was it maid"
+   🤖 Bot: "The sculpture was created in 1928 and is characterized by its surrealist style, representing a head reduced to essential forms [1]."
+   📚 Citations: 1
+
+🎭 Testing: Quick Fire Questions Flow
+📖 User asking multiple quick questions in succession
+============================================================
+
+1. User: "who made this"
+   🤖 Bot: "This artwork was created by Alberto Giacometti, a prominent artist known for his contributions to modern sculpture."
+
+2. User: "when"
+   🤖 Bot: "The artwork was created in 1928 [1]. Alberto Giacometti was born in 1901 and died in 1966 [1]."
+   📚 Citations: 1
+
+3. User: "where"
+   🤖 Bot: "Not specified in this record. Alberto Giacometti was born in 1901 in Borgonovo, Switzerland [1]."
+   📚 Citations: 1
+
+4. User: "why"
+   🤖 Bot: "This artwork, created in 1928, is a marble sculpture that represents a head, characterized by its reduction to horizontal and vertical elements. It re..."
+   📚 Citations: 1
+
+5. User: "how much"
+   🤖 Bot: "Not specified in this record."
+
+🎭 Testing: Edge Cases Flow
+📖 Unusual inputs and edge cases
+============================================================
+
+1. User: ""
+   ❌ Error: 400
+
+2. User: "..."
+   🤖 Bot: "Hello! Feel free to ask me anything about the artwork you're interested in."
+
+3. User: "???"
+   🤖 Bot: "I don't have information about that in the available data."
+   ⚠️  Generic fallback response
+
+4. User: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   🤖 Bot: "This artwork, created in 1928, is a marble sculpture that embodies the Surrealist style. It features a disembodied head, reduced to horizontal and ver..."
+   📚 Citations: 1
+
+5. User: "🎨🖼️👀"
+   🤖 Bot: "It seems like you're expressing a lot of excitement! If you have any specific questions about the artwork or anything else, feel free to ask!"
+
+🎭 Testing: Context Switching Flow
+📖 User changing topics mid-conversation
+============================================================
+
+1. User: "tell me about this artwork"
+   🤖 Bot: "This artwork, created in 1928 by Alberto Giacometti, is a marble sculpture that represents a head reduced to its essential forms, reflecting the artis..."
+   📚 Citations: 1
+
+2. User: "actually, where's the bathroom?"
+   🤖 Bot: "Not specified in this record."
+
+3. User: "never mind, back to the art"
+   🤖 Bot: "I don't have information about that in the available data."
+   ⚠️  Generic fallback response
+
+4. User: "what time do you close?"
+   🤖 Bot: "Not specified in this record."
+
+🎭 Testing: Artist Deep Dive Flow
+📖 User primarily interested in the artist
+============================================================
+
+1. User: "Tell me about Teresa Margolles"
+   🤖 Bot: "Teresa Margolles is a Mexican artist born in 1963 in Culiacán, Sinaloa, known for her work that often engages with themes of death. She holds a degree..."
+   📚 Citations: 1
+
+2. User: "What other works has she made?"
+   🤖 Bot: "Not specified in this record."
+
+3. User: "Is she still alive?"
+   🤖 Bot: "Yes, Teresa Margolles is still alive. She was born in 1963 and currently lives and works in Mexico City [1][2]."
+   📚 Citations: 2
+
+4. User: "What's her most famous work?"
+   🤖 Bot: "Not specified in this record."
+
+5. User: "Has she won any awards?"
+   🤖 Bot: "Not specified in this record."
+
+🎭 Testing: Art Historical Analysis Flow
+📖 User making sophisticated art historical connections
+============================================================
+
+1. User: "How does this relate to memento mori traditions?"
+   🤖 Bot: "The artwork's reduction of the face to fundamental elements can be seen as a reflection of memento mori traditions, which often emphasize the transien..."
+   📚 Citations: 1
+
+2. User: "What about death masks in art history?"
+   🤖 Bot: "Death masks have a significant place in art history, often serving as a means to commemorate the deceased and explore themes of mortality. They captur..."
+   📚 Citations: 1
+
+3. User: "Is this influenced by Mexican Day of the Dead traditions?"
+   🤖 Bot: "I don't have information about that in the available data."
+   ⚠️  Generic fallback response
+
+4. User: "How does concrete as a material contribute to the meaning?"
+   🤖 Bot: "Not specified in this record."
+
+
+📊 Test Summary
+==================================================
+✅ Tested 14 conversation scenarios
+🔍 Key areas tested:
+   • Art novice vs expert conversations
+   • Emotional and personal responses
+   • Technical and practical questions
+   • Casual conversation patterns
+   • Error handling (typos, edge cases)
+   • Context switching and topic changes
+   • Multilingual attempts
+   • Rapid-fire questioning
+   • Art historical analysis
+   • Person-focused inquiries
