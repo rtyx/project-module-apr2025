@@ -1,78 +1,56 @@
 import { apiLogger } from '@/app/lib/logger';
 import { type ArtworkSearchParams, searchArtworks } from '@/app/lib/search-service';
 import { solrClient } from '@/app/lib/solr';
+import { validateLanguage } from '@/app/lib/validators';
 import type { ArtworksResponse, ErrorResponse } from '@/app/types/api-responses';
 import { Lang } from '@/rag/types';
+import { NextRequest, NextResponse } from 'next/server';
 
-export async function GET(
-  request: Request,
-  { params }: { params: Promise<{ lang: string }> }
-): Promise<Response> {
-  const { lang } = await params;
+function parseIds(idsParam: string): number[] {
+  return idsParam
+    .split(',')
+    .map(id => id.trim())
+    .filter(id => id.length > 0)
+    .map(id => parseInt(id))
+    .filter(id => !isNaN(id));
+}
 
-  // Validate and type-cast the lang parameter
-  if (lang !== 'de' && lang !== 'en') {
-    const errorResponse: ErrorResponse = {
-      error: 'Invalid language parameter',
-      message: 'Language must be "de" or "en"',
+async function handleArtworksByIds(ids: number[]): Promise<NextResponse> {
+  if (ids.length === 0) {
+    const response: ArtworksResponse = {
+      artworks: [],
+      total: 0,
     };
-    return Response.json(errorResponse, { status: 400 });
+    return NextResponse.json(response);
   }
 
-  const { searchParams } = new URL(request.url);
+  try {
+    const result = await solrClient.findArtworksByIds(ids);
+    const response: ArtworksResponse = {
+      artworks: result.artworks,
+      total: result.total,
+    };
+    return NextResponse.json(response);
+  } catch (error) {
+    apiLogger.error(
+      {
+        error: error instanceof Error ? error.message : 'Unknown error',
+        ids,
+        stack: error instanceof Error ? error.stack : undefined,
+      },
+      'Error fetching artworks by IDs from Solr'
+    );
 
-  // Check if this is a request for specific artwork IDs
-  const idsParam = searchParams.get('ids');
-
-  if (idsParam !== null) {
-    // Handle artwork by IDs request
-    try {
-      const ids = idsParam
-        .split(',')
-        .map(id => id.trim())
-        .filter(id => id.length > 0)
-        .map(id => parseInt(id))
-        .filter(id => !isNaN(id));
-
-      if (ids.length === 0) {
-        const response: ArtworksResponse = {
-          artworks: [],
-          total: 0,
-        };
-        return Response.json(response);
-      }
-
-      // Use Solr client to fetch artworks by IDs
-      const result = await solrClient.findArtworksByIds(ids);
-
-      // Artworks are already transformed by the Solr client
-      const artworks = result.artworks;
-
-      const response: ArtworksResponse = {
-        artworks,
-        total: result.total,
-      };
-      return Response.json(response);
-    } catch (error) {
-      apiLogger.error(
-        {
-          error: error instanceof Error ? error.message : 'Unknown error',
-          idsParam,
-          stack: error instanceof Error ? error.stack : undefined,
-        },
-        'Error fetching artworks by IDs from Solr'
-      );
-
-      const errorResponse: ErrorResponse = {
-        error: 'Failed to fetch artworks',
-        message: 'An internal server error occurred while fetching artworks',
-        details: { idsParam },
-      };
-      return Response.json(errorResponse, { status: 500 });
-    }
+    const errorResponse: ErrorResponse = {
+      error: 'Failed to fetch artworks',
+      message: 'An internal server error occurred while fetching artworks',
+      details: { ids },
+    };
+    return NextResponse.json(errorResponse, { status: 500 });
   }
+}
 
-  // Handle regular search request
+function parseSearchParams(searchParams: URLSearchParams, lang: Lang): ArtworkSearchParams {
   const page = parseInt(searchParams.get('page') || '1');
   const pageSize = parseInt(searchParams.get('pageSize') || '12');
   const q = searchParams.get('q');
@@ -81,34 +59,37 @@ export async function GET(
   const withImages = searchParams.get('withImages');
   const person = searchParams.get('person');
 
-  // Parse person parameter as integer - it should always be an ID
   const artistId = person ? parseInt(person) : undefined;
   const categories: string[] = searchParams.get('categories')?.split(',') || [];
   const keywords: string[] = searchParams.get('keywords')?.split(',') || [];
   const artisticMovements: string[] = searchParams.get('artisticMovements')?.split(',') || [];
   const provenanceStatuses: string[] = searchParams.get('provenanceStatuses')?.split(',') || [];
 
+  return {
+    query: q || undefined,
+    page,
+    pageSize,
+    lang,
+    dateFrom: from ? parseInt(from) : undefined,
+    dateTo: to ? parseInt(to) : undefined,
+    withImages: withImages || undefined,
+    artistId,
+    categories: categories.length > 0 ? categories : undefined,
+    keywords: keywords.length > 0 ? keywords : undefined,
+    artisticMovements: artisticMovements.length > 0 ? artisticMovements : undefined,
+    provenanceStatuses: provenanceStatuses.length > 0 ? provenanceStatuses : undefined,
+  };
+}
+
+async function handleSearchRequest(
+  searchParams: URLSearchParams,
+  lang: Lang
+): Promise<NextResponse> {
   try {
-    // Build search parameters
-    const searchParams: ArtworkSearchParams = {
-      query: q || undefined,
-      page,
-      pageSize,
-      lang: lang as Lang,
-      dateFrom: from ? parseInt(from) : undefined,
-      dateTo: to ? parseInt(to) : undefined,
-      withImages: withImages || undefined,
-      artistId,
-      categories: categories.length > 0 ? categories : undefined,
-      keywords: keywords.length > 0 ? keywords : undefined,
-      artisticMovements: artisticMovements.length > 0 ? artisticMovements : undefined,
-      provenanceStatuses: provenanceStatuses.length > 0 ? provenanceStatuses : undefined,
-    };
+    const params = parseSearchParams(searchParams, lang);
+    const result = await searchArtworks(params);
 
-    // Perform search using the unified search service
-    const result = await searchArtworks(searchParams);
-
-    return Response.json({
+    return NextResponse.json({
       artworks: result.artworks,
       total: result.total,
       facets: result.facets,
@@ -116,6 +97,26 @@ export async function GET(
     });
   } catch (error) {
     apiLogger.error({ error }, 'Error searching artworks');
-    return Response.json({ error: 'Failed to search artworks' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to search artworks' }, { status: 500 });
   }
+}
+
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ lang: string }> }
+): Promise<NextResponse> {
+  const { lang } = await params;
+
+  const languageError = validateLanguage(lang);
+  if (languageError) return languageError;
+
+  const { searchParams } = new URL(request.url);
+  const idsParam = searchParams.get('ids');
+
+  if (idsParam !== null) {
+    const ids = parseIds(idsParam);
+    return handleArtworksByIds(ids);
+  }
+
+  return handleSearchRequest(searchParams, lang as Lang);
 }
