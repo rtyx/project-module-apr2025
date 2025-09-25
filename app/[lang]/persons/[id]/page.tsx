@@ -1,4 +1,5 @@
 import { apiLogger } from '@/app/lib/logger';
+import { buildAbsoluteApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
 import type { Person } from '@/app/types/person';
 import { BackButton } from '@/app/ui/button';
 import { PersonArtworksSection, PersonChatContainer } from '@/app/ui/persons';
@@ -32,13 +33,8 @@ export default async function PersonPage({ params }: PersonPageProps) {
       notFound();
     }
 
-    // Fetch data from the API endpoint
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_URL}/api/${lang}/persons/${artistId}`,
-      {
-        cache: 'no-store',
-      }
-    );
+    const apiUrl = buildAbsoluteApiUrl(`persons/${artistId}`, getSafeLocale(lang));
+    const response = await fetch(apiUrl);
 
     if (!response.ok) {
       if (response.status === 404) {

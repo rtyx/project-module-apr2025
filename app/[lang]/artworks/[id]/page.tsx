@@ -29,6 +29,7 @@ import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
 import { BackButton } from '@/app/ui/button';
 import { ArtworkDetailSkeleton } from '@/app/ui/skeletons';
 
+import { buildAbsoluteApiUrl, getSafeLocale } from '../../../lib/utils/api-url';
 import styles from './artwork-detail.module.css';
 
 interface PageProps {
@@ -77,7 +78,8 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
         setResolvedSearchParams(resolvedSearchParamsValue);
 
         // Fetch artwork data
-        const response = await fetch(`/api/${lang}/artworks/${id}`);
+        const apiUrl = buildAbsoluteApiUrl(`artworks/${id}`, getSafeLocale(lang));
+        const response = await fetch(apiUrl);
 
         if (!response.ok) {
           setError(true);
