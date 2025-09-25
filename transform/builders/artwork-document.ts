@@ -103,7 +103,7 @@ async function createArtworkOverviewChunk(text: string): Promise<InternalChunkDo
 }
 
 /**
- * Creates a chunk from entity list (e.g., provenance actors).
+ * Creates a chunk from the entity list (e.g., provenance actors).
  *
  * @param entities - List of entity names
  * @param section - Section type for the chunk
@@ -138,12 +138,12 @@ function createArtworkEntitiesChunk(
  * Now uses LangChain's Document and RecursiveCharacterTextSplitter for consistent chunking.
  *
  * @param artwork - Transformed artwork data
- * @returns Promise resolving to array of InternalChunkDoc objects ready for processing
+ * @returns Promise resolving to an array of InternalChunkDoc objects ready for processing
  *
  * @example
  * ```typescript
  * const chunks = await buildArtworkDocument(artworkData);
- * // Returns array of chunks like:
+ * // Returns an array of chunks like:
  * // [
  * //   { section: 'overview', content: '...', priority: 3, boost: 1.8 },
  * //   { section: 'description', content: '...', priority: 2, boost: 1.5 }
@@ -153,7 +153,7 @@ function createArtworkEntitiesChunk(
 export async function buildArtworkDocument(artwork: Artwork): Promise<InternalChunkDoc[]> {
   try {
     // Basic validation
-    if (!artwork || !artwork.id) {
+    if (!artwork?.id) {
       artworkLogger.warn({ artworkId: artwork.id }, 'Validation failed: Invalid artwork object');
       return [];
     }
