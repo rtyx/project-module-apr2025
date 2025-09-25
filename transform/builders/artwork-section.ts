@@ -18,7 +18,7 @@ import type { ArtworkSections, ProcessingResult } from '../types';
  */
 export function buildArtworkSections(artwork: Artwork): ProcessingResult<ArtworkSections> {
   try {
-    if (!artwork || !artwork.id) {
+    if (!artwork?.id) {
       return {
         success: false,
         errors: ['Invalid artwork object'],
@@ -205,7 +205,7 @@ function buildFactsClassification(artwork: Artwork): string | undefined {
       if (desc.placeGNDVoc?.label) {
         classification.push(`Place: ${desc.placeGNDVoc.label}`);
       }
-      if (desc.person && desc.person.trim()) {
+      if (desc.person?.trim()) {
         classification.push(`Person depicted: ${desc.person.trim()}`);
       }
       if (desc.typeVoc?.label) {
@@ -319,7 +319,7 @@ function buildContentDescription(artwork: Artwork): string | undefined {
     if (desc.placeGNDVoc?.label) {
       parts.push(`Place: ${desc.placeGNDVoc.label}`);
     }
-    if (desc.person && desc.person.trim()) {
+    if (desc.person?.trim()) {
       parts.push(`Person depicted: ${desc.person.trim()}`);
     }
     if (desc.typeVoc?.label) {
