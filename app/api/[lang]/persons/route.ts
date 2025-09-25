@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
       sort: sort,
     };
 
-    // Search persons using Solr
+    // Search for persons using Solr
     const result = await solrClient.searchPersons(solrParams);
     const persons = result.persons;
 
