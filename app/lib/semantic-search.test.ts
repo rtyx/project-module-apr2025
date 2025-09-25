@@ -36,7 +36,7 @@ describe('semantic-search', () => {
           src: {
             id: 'doc1',
             type: 'artwork',
-            sourceId: 12345,
+            sourceId: '12345',
             lang: 'en',
             title: 'Test Artwork 1',
             chunk: 'Test content 1',
@@ -49,7 +49,7 @@ describe('semantic-search', () => {
           src: {
             id: 'doc2',
             type: 'artwork',
-            sourceId: 67890,
+            sourceId: '67890',
             lang: 'en',
             title: 'Test Artwork 2',
             chunk: 'Test content 2',
@@ -62,7 +62,7 @@ describe('semantic-search', () => {
           src: {
             id: 'doc3',
             type: 'person',
-            sourceId: 11111,
+            sourceId: '11111',
             lang: 'en',
             title: 'Test Person',
             chunk: 'Test person content',
@@ -136,7 +136,7 @@ describe('semantic-search', () => {
           src: {
             id: 'doc2',
             type: 'artwork',
-            sourceId: 12345,
+            sourceId: '12345',
             lang: 'en',
             title: 'Test Artwork 2',
             chunk: 'Test content 2',
@@ -160,7 +160,7 @@ describe('semantic-search', () => {
           src: {
             id: 'doc1',
             type: 'person',
-            sourceId: 11111,
+            sourceId: '11111',
             lang: 'en',
             title: 'Test Person',
             chunk: 'Test person content',
