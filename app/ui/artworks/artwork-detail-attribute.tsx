@@ -23,10 +23,10 @@ export function ArtworkDetailAttribute({
   queryParam,
   persons,
 }: {
-  label?: string;
-  value: string | null | string[] | ReactNode | any; // Allow any type to handle Category, Systematic, etc.
-  queryParam?: string;
-  persons?: number[];
+  readonly label?: string;
+  readonly value: string | null | string[] | ReactNode | any; // Allow any type to handle Category, Systematic, etc.
+  readonly queryParam?: string;
+  readonly persons?: number[];
 }) {
   const { locale } = useTranslations();
 

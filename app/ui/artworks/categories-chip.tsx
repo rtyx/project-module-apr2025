@@ -2,8 +2,8 @@ import { IconTag } from '@tabler/icons-react';
 import { FilterChip } from '../shared';
 
 interface CategoriesChipProps {
-  categories: string[];
-  onClear: () => void;
+  readonly categories: string[];
+  readonly onClear: () => void;
 }
 
 export function CategoriesChip({ categories, onClear }: CategoriesChipProps) {

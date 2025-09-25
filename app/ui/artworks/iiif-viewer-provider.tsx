@@ -5,8 +5,8 @@ import { IIIFViewerModal } from './iiif-viewer-modal';
 import { useIIIFViewer } from '@/app/lib/hooks/use-iiif-viewer';
 
 interface IIIFViewerProviderProps {
-  children: ReactNode;
-  currentArtworkId?: string; // Optional: if you want to restrict the viewer to a specific artwork
+  readonly children: ReactNode;
+  readonly currentArtworkId?: string; // Optional: if you want to restrict the viewer to a specific artwork
 }
 
 export function IIIFViewerProvider({ children, currentArtworkId }: IIIFViewerProviderProps) {

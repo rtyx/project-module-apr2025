@@ -13,7 +13,7 @@ interface PersonItem {
 }
 
 interface ArtworkPeopleListProps {
-  people: PersonItem[];
+  readonly people: PersonItem[];
 }
 
 export function ArtworkPeopleList({ people }: ArtworkPeopleListProps) {

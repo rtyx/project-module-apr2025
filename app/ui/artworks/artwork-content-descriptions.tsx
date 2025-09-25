@@ -6,7 +6,7 @@ import { Chip, Group, Space, Text } from '@mantine/core';
 import Link from 'next/link';
 
 interface ArtworkContentDescriptionsProps {
-  contentDescription: ContentDescriptionItem[];
+  readonly contentDescription: ContentDescriptionItem[];
 }
 
 export function ArtworkContentDescriptions({

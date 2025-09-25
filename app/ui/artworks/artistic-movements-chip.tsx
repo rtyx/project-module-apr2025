@@ -2,8 +2,8 @@ import { IconPalette } from '@tabler/icons-react';
 import { FilterChip } from '../shared';
 
 interface ArtisticMovementsChipProps {
-  artisticMovements: string[];
-  onClear: () => void;
+  readonly artisticMovements: string[];
+  readonly onClear: () => void;
 }
 
 export function ArtisticMovementsChip({ artisticMovements, onClear }: ArtisticMovementsChipProps) {

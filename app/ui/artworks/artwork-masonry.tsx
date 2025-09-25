@@ -12,7 +12,7 @@ export const ArtworkMasonry = ({
   artworks: ArtworkCardArtwork[];
   showArtistName?: boolean;
 }) => {
-  // Split artworks into three columns for masonry layout
+  // Split artworks into three columns for the masonry layout
   const column1: ArtworkCardArtwork[] = [];
   const column2: ArtworkCardArtwork[] = [];
   const column3: ArtworkCardArtwork[] = [];

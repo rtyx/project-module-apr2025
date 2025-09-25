@@ -5,8 +5,8 @@ export function ArtworkDetailAttributeValue({
   value,
   queryParam,
 }: {
-  value: string;
-  queryParam?: string;
+  readonly value: string;
+  readonly queryParam?: string;
 }) {
   const href = queryParam ? `/artworks?${queryParam}=${encodeURIComponent(value)}` : null;
 

@@ -2,8 +2,8 @@ import { IconSearch } from '@tabler/icons-react';
 import { FilterChip } from '../shared';
 
 interface KeywordsChipProps {
-  keywords: string[];
-  onClear: () => void;
+  readonly keywords: string[];
+  readonly onClear: () => void;
 }
 
 export function KeywordsChip({ keywords, onClear }: KeywordsChipProps) {

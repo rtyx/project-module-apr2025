@@ -7,7 +7,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { ArtworkCardArtwork } from './artwork-card';
 import styles from './artwork-table.module.css';
 
-export function ArtworkTable({ artworks }: { artworks: ArtworkCardArtwork[] }) {
+export function ArtworkTable({ artworks }: { readonly artworks: ArtworkCardArtwork[] }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { locale } = useTranslations();

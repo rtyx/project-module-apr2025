@@ -6,12 +6,19 @@ import React from 'react';
 import { useIIIFViewer } from '@/app/lib/hooks/use-iiif-viewer';
 
 interface IIIFViewerButtonProps {
-  artworkId: string;
-  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-  variant?: 'default' | 'filled' | 'light' | 'outline' | 'subtle' | 'transparent' | 'white';
-  className?: string;
-  showTooltip?: boolean;
-  tooltipLabel?: string;
+  readonly artworkId: string;
+  readonly size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+  readonly variant?:
+    | 'default'
+    | 'filled'
+    | 'light'
+    | 'outline'
+    | 'subtle'
+    | 'transparent'
+    | 'white';
+  readonly className?: string;
+  readonly showTooltip?: boolean;
+  readonly tooltipLabel?: string;
 }
 
 export function IIIFViewerButton({

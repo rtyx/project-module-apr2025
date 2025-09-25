@@ -24,8 +24,8 @@ export function ArtworkCard({
   artwork,
   showArtistName = true,
 }: {
-  artwork: ArtworkCardArtwork;
-  showArtistName?: boolean;
+  readonly artwork: ArtworkCardArtwork;
+  readonly showArtistName?: boolean;
 }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();

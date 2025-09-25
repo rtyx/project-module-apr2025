@@ -4,8 +4,8 @@ import { MultiSelect } from '@mantine/core';
 import { IconBrush } from '@tabler/icons-react';
 
 interface ArtisticMovementFilterProps {
-  value: string[];
-  onChange: (value: string[]) => void;
+  readonly value: string[];
+  readonly onChange: (value: string[]) => void;
 }
 
 export function ArtisticMovementFilter({ value, onChange }: ArtisticMovementFilterProps) {

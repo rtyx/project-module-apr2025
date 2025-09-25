@@ -3,7 +3,7 @@ import { Anchor, Stack, Text } from '@mantine/core';
 import { useParams } from 'next/navigation';
 import type { Citation } from './types';
 
-export function CitationsFootnotes({ citations }: { citations: Citation[] }) {
+export function CitationsFootnotes({ citations }: { readonly citations: Citation[] }) {
   const params = useParams();
   const lang = (params.lang as string) || 'de';
 

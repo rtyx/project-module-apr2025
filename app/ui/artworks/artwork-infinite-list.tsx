@@ -6,11 +6,11 @@ import { IIIFViewerProvider } from './iiif-viewer-provider';
 import { useIntersectionLoadMore } from '../shared/use-intersection-load-more';
 
 interface ArtworkInfiniteListProps {
-  artworks: ArtworkCardArtwork[];
-  viewType: 'grid' | 'table';
-  hasNextPage: boolean;
-  isFetchingNextPage: boolean;
-  onLoadMore: () => void;
+  readonly artworks: ArtworkCardArtwork[];
+  readonly viewType: 'grid' | 'table';
+  readonly hasNextPage: boolean;
+  readonly isFetchingNextPage: boolean;
+  readonly onLoadMore: () => void;
 }
 
 export function ArtworkInfiniteList({

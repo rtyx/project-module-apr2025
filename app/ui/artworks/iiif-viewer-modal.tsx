@@ -3,8 +3,8 @@
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { apiLogger } from '@/app/lib/logger';
 import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
-import type { Artwork } from '@/app/types/artwork';
 import type { ArtworkResponse, ErrorResponse } from '@/app/types/api-responses';
+import type { Artwork } from '@/app/types/artwork';
 import { ActionIcon, Alert, Box, Group, LoadingOverlay, Modal, Stack, Text } from '@mantine/core';
 import { IconX } from '@tabler/icons-react';
 import { useEffect, useState } from 'react';
@@ -12,17 +12,15 @@ import { IIIFViewer } from './iiif-viewer';
 import styles from './iiif-viewer-modal.module.css';
 
 interface IIIFViewerModalProps {
-  opened: boolean;
-  onClose: () => void;
-  artworkId: string | number;
+  readonly opened: boolean;
+  readonly onClose: () => void;
+  readonly artworkId: string | number;
 }
 
-// Type guard for checking if artwork has high resolution image
+// Type guard for checking if an artwork has a high-resolution image
 function hasHighResolutionImage(artwork: Artwork): boolean {
   return Boolean(
-    artwork.multimediaMainImageRef &&
-      artwork.multimediaMainImageRef.items &&
-      artwork.multimediaMainImageRef.items.length > 0
+    artwork.multimediaMainImageRef?.items && artwork.multimediaMainImageRef.items.length > 0
   );
 }
 
@@ -95,7 +93,7 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
       return () => window.removeEventListener('resize', updateHeight);
     }
 
-    // Return undefined explicitly for SSR case
+    // Return undefined explicitly for the SSR case
     return undefined;
   }, [opened]);
 

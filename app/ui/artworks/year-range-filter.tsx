@@ -6,8 +6,8 @@ export function YearRangeFilter({
   value,
   onChange,
 }: {
-  value: [Date | null, Date | null];
-  onChange: (value: [Date | null, Date | null]) => void;
+  readonly value: [Date | null, Date | null];
+  readonly onChange: (value: [Date | null, Date | null]) => void;
 }) {
   const icon = <IconCalendar style={{ width: rem(18), height: rem(18) }} stroke={1.5} />;
 

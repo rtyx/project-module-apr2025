@@ -1,7 +1,7 @@
 import { Badge, Group } from '@mantine/core';
 
 interface ArtworkArtisticMovementProps {
-  movements: string;
+  readonly movements: string;
 }
 
 export function ArtworkArtisticMovement({ movements }: ArtworkArtisticMovementProps) {
