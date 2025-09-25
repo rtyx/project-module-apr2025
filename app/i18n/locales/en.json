@@ -90,6 +90,11 @@
       "provenanceStatus": "Provenance status",
       "otherNumber": "Catalogue raisonné"
     },
+    "error": {
+      "title": "An error occurred",
+      "description": "The artwork could not be loaded. Please try again.",
+      "retry": "Try again"
+    },
     "notFound": {
       "title": "Artwork Not Found",
       "description": "The artwork you're looking for doesn't exist or has been removed.",

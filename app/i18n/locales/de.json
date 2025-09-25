@@ -90,6 +90,11 @@
       "provenanceStatus": "Provenienzstatus",
       "otherNumber": "Werkverzeichnis"
     },
+    "error": {
+      "title": "Ein Fehler ist aufgetreten",
+      "description": "Das Kunstwerk konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+      "retry": "Erneut versuchen"
+    },
     "notFound": {
       "title": "Kunstwerk nicht gefunden",
       "description": "Das gesuchte Kunstwerk existiert nicht oder wurde entfernt.",

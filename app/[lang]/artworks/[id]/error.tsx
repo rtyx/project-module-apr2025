@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { apiLogger } from '@/app/lib/logger';
 import { Button, Center, Container, Stack, Text, Title } from '@mantine/core';
 import { useEffect } from 'react';
@@ -11,6 +12,8 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const { t } = useTranslations();
+
   useEffect(() => {
     apiLogger.error({ error }, 'Artwork page error');
   }, [error]);
@@ -19,12 +22,12 @@ export default function Error({
     <Container size="lg">
       <Center h={400}>
         <Stack align="center" gap="md">
-          <Title order={2}>Ein Fehler ist aufgetreten</Title>
+          <Title order={2}>{t('artworks.error.title')}</Title>
           <Text c="dimmed" ta="center">
-            Das Kunstwerk konnte nicht geladen werden. Bitte versuchen Sie es erneut.
+            {t('artworks.error.description')}
           </Text>
           <Button onClick={reset} variant="filled">
-            Erneut versuchen
+            {t('artworks.error.retry')}
           </Button>
         </Stack>
       </Center>
