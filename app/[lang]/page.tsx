@@ -6,7 +6,7 @@ import { HomePage } from '../ui/homepage';
 export default async function LocalePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
 
-  // If no locale is specified, redirect to default locale
+  // If no locale is specified, redirect to the default locale
   if (!lang) {
     redirect(`/${defaultLocale}`);
   }
