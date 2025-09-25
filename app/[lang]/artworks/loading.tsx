@@ -6,8 +6,8 @@ export default function Loading() {
       <Skeleton height={40} width={200} mb="lg" />
       <Skeleton height={40} width="100%" mb="lg" />
       <Stack gap="md">
-        {Array.from({ length: 6 }).map((_, index) => (
-          <Skeleton key={index} height={200} width="100%" />
+        {[1, 2, 3, 4, 5, 6].map(id => (
+          <Skeleton key={`skeleton-${id}`} height={200} width="100%" />
         ))}
       </Stack>
     </Container>

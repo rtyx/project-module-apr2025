@@ -297,7 +297,7 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
               ></ArtworkDetailAttribute>
             )}
 
-            {/* Creditline */}
+            {/* Credit line */}
             {artwork.creditline && (
               <ArtworkDetailAttribute
                 label={t('artworks.detail.creditline')}
@@ -418,8 +418,6 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
 
                 {/* Divider */}
                 <Divider my="md" />
-
-                {/* Note: Category and Systematics fields are not available in the new interface */}
 
                 {/* Content Descriptions */}
                 {artwork.contentDescription && (

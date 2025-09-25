@@ -39,7 +39,6 @@ export default function Page() {
     keywords,
     artisticMovements,
     provenanceStatuses,
-
     // Actions
     setViewType,
     handleFilterReset,
