@@ -20,8 +20,7 @@ export interface ContextDoc {
 }
 
 export function sanitizeQuestion(q: string): string {
-  const s = typeof q === 'string' ? q : '';
-  return s.replace(/\s+/g, ' ').trim();
+  return q.replace(/\s+/g, ' ').trim();
 }
 
 export function systemPrompt(
