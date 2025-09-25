@@ -1,25 +1,25 @@
 # NDCG@5 Search Quality Evaluation Report
 
-> Generated on 2025-09-23  
+> Generated on 2025-09-25  
 > Based on evaluation results: ndcg-evaluation-results.json
 
 ## 📊 Executive Summary
 
 | Metric                      | Value  |
 | --------------------------- | ------ |
-| **Overall NDCG@5 Score**    | 44.14% |
+| **Overall NDCG@5 Score**    | 23.01% |
 | **Best Search Method**      | hybrid |
 | **Total Queries Evaluated** | 10     |
 | **Total Judgments**         | 113    |
-| **Evaluation Duration**     | 8.81s  |
+| **Evaluation Duration**     | 9.76s  |
 
 ## 🏆 Search Method Performance
 
 | Method           | NDCG@5 Score | Improvement vs Lexical |
 | ---------------- | ------------ | ---------------------- |
-| **Hybrid**       | 44.14%       | +325.3%                |
-| **Vector-only**  | 44.14%       | +325.3%                |
-| **Lexical-only** | 10.38%       | baseline               |
+| **Hybrid**       | 23.01%       | +229.0%                |
+| **Vector-only**  | 11.55%       | +65.2%                 |
+| **Lexical-only** | 6.99%        | baseline               |
 
 ## 📈 Per-Query Performance Analysis
 

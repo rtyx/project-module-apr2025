@@ -1,13 +1,13 @@
 # k6 Performance Test Report
 
-> Generated on 2025-09-22
+> Generated on 2025-09-25
 
 ## 📊 Overview
 
 | Metric                | Value |
 | --------------------- | ----- |
-| **Total Requests**    | 1912  |
-| **Test Duration**     | 1.1s  |
+| **Total Requests**    | 1962  |
+| **Test Duration**     | 1.0s  |
 | **Max Virtual Users** | 155   |
 | **Avg Virtual Users** | 1.0   |
 | **Success Rate**      | N/A   |
@@ -19,21 +19,21 @@
 
 | Statistic           | Value     |
 | ------------------- | --------- |
-| **Average**         | 70.02ms   |
-| **Median**          | 24.81ms   |
-| **95th Percentile** | 289.94ms  |
+| **Average**         | 29.08ms   |
+| **Median**          | 24.40ms   |
+| **95th Percentile** | 102.57ms  |
 | **99th Percentile** | N/Ams     |
-| **Maximum**         | 5074.42ms |
+| **Maximum**         | 1121.43ms |
 
 ## 🎯 Scenario Performance
 
 | Scenario       | P95 Response Time | Average Response Time | Status |
 | -------------- | ----------------- | --------------------- | ------ |
-| Artwork Browse | 79.84ms           | 41.87ms               | ✅     |
-| Artwork Detail | 79.21ms           | 15.49ms               | ✅     |
-| Person Browse  | 178.78ms          | 43.54ms               | ✅     |
-| Movements List | 272.35ms          | 78.12ms               | ✅     |
-| RAG Load       | 1661.78ms         | 1059.35ms             | ✅     |
+| Artwork Browse | 113.21ms          | 43.87ms               | ✅     |
+| Artwork Detail | 19.39ms           | 6.30ms                | ✅     |
+| Person Browse  | 109.57ms          | 41.30ms               | ✅     |
+| Movements List | 133.08ms          | 64.16ms               | ✅     |
+| RAG Load       | 7.24ms            | 24.24ms               | ✅     |
 
 ## ✅ Test Results
 
@@ -41,31 +41,31 @@
 
 | Check                              | Passed | Failed | Success Rate |
 | ---------------------------------- | ------ | ------ | ------------ |
-| ✅ Artworks: is status 200         | 627    | 0      | 100.0%       |
-| ✅ Artworks: has artworks array    | 627    | 0      | 100.0%       |
-| ✅ Artworks: has total count       | 627    | 0      | 100.0%       |
-| ✅ Movements: is status 200        | 191    | 0      | 100.0%       |
-| ✅ Movements: has data array       | 191    | 0      | 100.0%       |
-| ✅ Persons: is status 200          | 205    | 0      | 100.0%       |
-| ✅ Persons: has persons array      | 205    | 0      | 100.0%       |
-| ✅ Persons: has total count        | 205    | 0      | 100.0%       |
-| ✅ Artwork Detail: is status 200   | 808    | 0      | 100.0%       |
-| ✅ Artwork Detail: has data object | 808    | 0      | 100.0%       |
-| ✅ Artwork Detail: has correct ID  | 808    | 0      | 100.0%       |
-| ✅ RAG: is status 200              | 67     | 0      | 100.0%       |
-| ✅ RAG: has answer                 | 67     | 0      | 100.0%       |
+| ✅ Artworks: is status 200         | 631    | 0      | 100.0%       |
+| ✅ Artworks: has artworks array    | 631    | 0      | 100.0%       |
+| ✅ Artworks: has total count       | 631    | 0      | 100.0%       |
+| ✅ Movements: is status 200        | 194    | 0      | 100.0%       |
+| ✅ Movements: has data array       | 194    | 0      | 100.0%       |
+| ✅ Persons: is status 200          | 216    | 0      | 100.0%       |
+| ✅ Persons: has persons array      | 216    | 0      | 100.0%       |
+| ✅ Persons: has total count        | 216    | 0      | 100.0%       |
+| ✅ Artwork Detail: is status 200   | 819    | 0      | 100.0%       |
+| ✅ Artwork Detail: has data object | 819    | 0      | 100.0%       |
+| ✅ Artwork Detail: has correct ID  | 819    | 0      | 100.0%       |
+| ✅ RAG: is status 200              | 88     | 0      | 100.0%       |
+| ✅ RAG: has answer                 | 88     | 0      | 100.0%       |
 
 ## 📈 Performance Thresholds
 
-| Threshold          | Target | Actual    | Status |
-| ------------------ | ------ | --------- | ------ |
-| Artwork Browse P95 | 1000ms | 79.84ms   | ✅     |
-| Artwork Detail P95 | 500ms  | 79.21ms   | ✅     |
-| Person Browse P95  | 1000ms | 178.78ms  | ✅     |
-| Movements List P95 | 2000ms | 272.35ms  | ✅     |
-| RAG Load P95       | 2000ms | 1661.78ms | ✅     |
-| Error Rate         | <1%    | 0%        | ✅     |
-| Check Success Rate | >99%   | N/A       | ✅     |
+| Threshold          | Target | Actual   | Status |
+| ------------------ | ------ | -------- | ------ |
+| Artwork Browse P95 | 1000ms | 113.21ms | ✅     |
+| Artwork Detail P95 | 500ms  | 19.39ms  | ✅     |
+| Person Browse P95  | 1000ms | 109.57ms | ✅     |
+| Movements List P95 | 2000ms | 133.08ms | ✅     |
+| RAG Load P95       | 2000ms | 7.24ms   | ✅     |
+| Error Rate         | <1%    | 0%       | ✅     |
+| Check Success Rate | >99%   | N/A      | ✅     |
 
 ## 📁 Raw Data
 
