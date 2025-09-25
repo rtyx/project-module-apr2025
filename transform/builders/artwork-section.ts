@@ -7,7 +7,7 @@
  * @module artwork-section-builder
  */
 
-import type { Artwork } from '../../app/types/artwork';
+import type { Artwork } from '@/app/types/artwork';
 import type { ArtworkSections, ProcessingResult } from '../types';
 
 /**
