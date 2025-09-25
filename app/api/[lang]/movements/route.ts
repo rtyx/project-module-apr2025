@@ -73,25 +73,40 @@ export async function GET(request: Request, { params }: { params: Promise<{ lang
       return emptyResponse;
     }
 
-    // Count artworks per movement using German label as the filter
-    const counts = await Promise.all(
-      movements.map(async movement => {
-        const nameDe = (movement as any).name_de;
-        const count = await artworksCollection.countDocuments({
-          ObjContentDescriptionGrp: {
-            $elemMatch: {
-              'ObjArtisticCurrencVoc.LabelTxt_de': nameDe,
+    // Get counts for all movements in a single aggregation query
+    const movementCounts = await artworksCollection
+      .aggregate([
+        {
+          $unwind: '$ObjContentDescriptionGrp',
+        },
+        {
+          $match: {
+            'ObjContentDescriptionGrp.ObjArtisticCurrencVoc.LabelTxt_de': {
+              $in: movements.map(m => (m as any).name_de).filter(Boolean),
             },
           },
-        });
+        },
+        {
+          $group: {
+            _id: '$ObjContentDescriptionGrp.ObjArtisticCurrencVoc.LabelTxt_de',
+            count: { $sum: 1 },
+          },
+        },
+      ])
+      .toArray();
 
-        return {
-          id: movement.nodeId ?? nameDe,
-          name: nameDe,
-          count,
-        } as { id: string; name: string | undefined; count: number };
-      })
-    );
+    // Create count map
+    const countMap = new Map(movementCounts.map(item => [item._id, item.count]));
+
+    // Combine movements with their counts
+    const counts = movements.map(movement => {
+      const nameDe = (movement as any).name_de;
+      return {
+        id: movement.nodeId ?? nameDe,
+        name: nameDe,
+        count: countMap.get(nameDe) || 0,
+      } as { id: string; name: string | undefined; count: number };
+    });
 
     // Sort by count desc, then name asc (alphabetical). Handle undefined names safely
     counts.sort((a, b) => {
