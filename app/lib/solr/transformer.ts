@@ -5,6 +5,9 @@
  * our application's standardized data structures.
  */
 
+import { Person } from '../../types/person';
+import { SolrArtwork, SolrPerson } from './types';
+
 /**
  * Transform Solr artwork data to match our existing Artwork interface
  *
@@ -22,7 +25,7 @@
  * // Returns: { id: 12345, title: 'Mona Lisa', ... }
  * ```
  */
-export function transformSolrArtwork(solrArtwork: any) {
+export function transformSolrArtwork(solrArtwork: SolrArtwork) {
   return {
     // Core identification
     id: parseInt(solrArtwork.oid) || 0,
@@ -158,5 +161,46 @@ export function transformSolrArtwork(solrArtwork: any) {
 
     // Optional extras
     inventoryNumber: solrArtwork.inventoryKey || '',
+  };
+}
+
+/**
+ * Transform Solr person data to match our existing Person interface
+ *
+ * Converts raw person data from Solr search results into the standardized
+ * Person interface used throughout the application. Handles all field
+ * mappings, default values, and data type conversions.
+ *
+ * @param solrPerson - Raw person data from Solr
+ * @returns Transformed person object matching the Person interface
+ */
+export function transformSolrPerson(solrPerson: SolrPerson): Person {
+  return {
+    id: parseInt(solrPerson.oid) || 0,
+    name: solrPerson.name || '',
+    nameSort: solrPerson.name || '',
+    dates: solrPerson.date || '',
+    birthYear: solrPerson.birthYear || undefined,
+    lastModified: solrPerson.modified?.toISOString() || '',
+    gndLink: undefined,
+    externalUrls: [],
+
+    // Reference structures
+    artworksRef: {
+      module: 'Object',
+      totalSizeLnu: (solrPerson.objects || []).length,
+      items: (solrPerson.objects || []).map((objectId: number) => ({
+        referencedId: objectId,
+        dateYear: '',
+        onView: false,
+        title: '',
+        thumbnails: [],
+      })),
+    },
+    personsRef: {
+      module: 'Person',
+      totalSizeLnu: 0,
+      items: [],
+    },
   };
 }
