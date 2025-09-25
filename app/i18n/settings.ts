@@ -25,8 +25,8 @@ export const locales = ['de', 'en'] as const;
 /** Type representing a supported locale */
 export type Locale = (typeof locales)[number];
 
-/** Default locale for the application (German) */
-export const defaultLocale: Locale = 'de';
+/** Default locale for the application (English) */
+export const defaultLocale: Locale = 'en';
 
 /** Human-readable names for each supported locale */
 export const localeNames: Record<Locale, string> = {
