@@ -171,6 +171,10 @@ export interface RawSolrDocument {
   person_list_en_s: string | null;
   date_en_s: string | null;
   category_en_s: string | null;
+  name_en_s: string | null;
+  name_de_s: string | null;
+  birth_year_n: number | null;
+  objects_ns: number[];
   systematics_en_s: string | null;
   art_currenc_en_ss: string[];
   location_en_ss: string[];
