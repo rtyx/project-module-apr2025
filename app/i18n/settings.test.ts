@@ -15,7 +15,7 @@ describe('i18n Settings', () => {
     });
 
     it('should have correct default locale', () => {
-      expect(defaultLocale).toBe('de');
+      expect(defaultLocale).toBe('en');
       expect(locales).toContain(defaultLocale);
     });
 
