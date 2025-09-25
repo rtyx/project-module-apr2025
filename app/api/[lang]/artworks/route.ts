@@ -1,8 +1,8 @@
 import { apiLogger } from '@/app/lib/logger';
-import { solrClient, transformSolrArtwork } from '@/app/lib/solr';
 import { type ArtworkSearchParams, searchArtworks } from '@/app/lib/search-service';
-import { Lang } from '@/rag/types';
+import { solrClient } from '@/app/lib/solr';
 import type { ArtworksResponse, ErrorResponse } from '@/app/types/api-responses';
+import { Lang } from '@/rag/types';
 
 export async function GET(
   request: Request,
@@ -45,8 +45,8 @@ export async function GET(
       // Use Solr client to fetch artworks by IDs
       const result = await solrClient.findArtworksByIds(ids);
 
-      // Transform Solr artworks to match our existing Artwork interface
-      const artworks = result.artworks.map(transformSolrArtwork);
+      // Artworks are already transformed by the Solr client
+      const artworks = result.artworks;
 
       const response: ArtworksResponse = {
         artworks,

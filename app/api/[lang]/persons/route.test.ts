@@ -204,7 +204,7 @@ describe('/api/[lang]/persons/route', () => {
 
       expect(response.status).toBe(200);
       expect(responseData.data[0].dates).toBe('');
-      expect(responseData.data[0].birthYear).toBeNull();
+      expect(responseData.data[0].birthYear).toBeUndefined();
     });
 
     it('should handle invalid person ID', async () => {
