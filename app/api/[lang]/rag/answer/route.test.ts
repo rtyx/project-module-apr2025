@@ -56,6 +56,7 @@ describe('RAG Answer API Route', () => {
         method: 'POST',
         body: JSON.stringify({
           q: 'Tell me about this artwork',
+          context: { type: 'artwork' },
           lang: 'en' as Lang,
           k: 16,
           maxContextTokens: 4000,
@@ -73,7 +74,8 @@ describe('RAG Answer API Route', () => {
         lang: 'en',
         k: 16,
         maxContextTokens: 4000,
-        filters: { lang: 'en', type: 'artwork' },
+        filters: { lang: 'en', type: ['artwork', 'external'] },
+        history: [],
       });
     });
 
@@ -144,6 +146,7 @@ describe('RAG Answer API Route', () => {
         method: 'POST',
         body: JSON.stringify({
           q: 'What is this artwork?',
+          context: { type: 'artwork' },
         }),
       });
 
@@ -156,7 +159,8 @@ describe('RAG Answer API Route', () => {
         lang: 'en',
         k: undefined,
         maxContextTokens: undefined,
-        filters: { lang: 'en' },
+        filters: { lang: 'en', type: ['artwork', 'external'] },
+        history: [],
       });
     });
 
@@ -179,6 +183,7 @@ describe('RAG Answer API Route', () => {
         method: 'POST',
         body: JSON.stringify({
           q: 'Was ist das für ein Kunstwerk?',
+          context: { type: 'artwork' },
           lang: 'de',
         }),
       });
@@ -214,6 +219,7 @@ describe('RAG Answer API Route', () => {
         method: 'POST',
         body: JSON.stringify({
           q: 'What is this artwork?',
+          context: { type: 'artwork' },
           lang: 'fr',
         }),
       });
@@ -246,6 +252,7 @@ describe('RAG Answer API Route', () => {
         method: 'POST',
         body: JSON.stringify({
           q: 'Tell me about this artwork',
+          context: { type: 'artwork' },
           k: 20,
           maxContextTokens: 5000,
         }),
@@ -258,7 +265,8 @@ describe('RAG Answer API Route', () => {
         lang: 'en',
         k: 20,
         maxContextTokens: 5000,
-        filters: { lang: 'en' },
+        filters: { lang: 'en', type: ['artwork', 'external'] },
+        history: [],
       });
     });
 
@@ -281,6 +289,7 @@ describe('RAG Answer API Route', () => {
         method: 'POST',
         body: JSON.stringify({
           q: 'Tell me about this artwork',
+          context: { type: 'artwork' },
           k: 'invalid',
           maxContextTokens: 'also-invalid',
         }),
@@ -316,6 +325,7 @@ describe('RAG Answer API Route', () => {
         method: 'POST',
         body: JSON.stringify({
           q: 'Tell me about this artwork',
+          context: { type: 'artwork' },
           filters: {
             type: 'artwork' as const,
             onView: true,
@@ -359,6 +369,7 @@ describe('RAG Answer API Route', () => {
         method: 'POST',
         body: JSON.stringify({
           q: 'Tell me about this artwork',
+          context: { type: 'artwork' },
           scope: {
             artworkId: '12345',
           },
@@ -401,6 +412,7 @@ describe('RAG Answer API Route', () => {
         method: 'POST',
         body: JSON.stringify({
           q: 'Tell me about this artwork',
+          context: { type: 'artwork' },
         }),
       });
 
@@ -418,6 +430,7 @@ describe('RAG Answer API Route', () => {
         method: 'POST',
         body: JSON.stringify({
           q: 'Tell me about this artwork',
+          context: { type: 'artwork' },
         }),
       });
 
@@ -447,6 +460,7 @@ describe('RAG Answer API Route', () => {
         method: 'POST',
         body: JSON.stringify({
           q: 'Tell me about this artwork',
+          context: { type: 'artwork' },
           filters: {
             type: 'artwork' as const,
             sourceId: 123,
@@ -489,6 +503,7 @@ describe('RAG Answer API Route', () => {
         method: 'POST',
         body: JSON.stringify({
           q: 'Tell me about this artwork',
+          context: { type: 'artwork' },
           filters: {},
         }),
       });
@@ -523,6 +538,7 @@ describe('RAG Answer API Route', () => {
         method: 'POST',
         body: JSON.stringify({
           q: 'Tell me about this artwork',
+          context: { type: 'artwork' },
           filters: null,
         }),
       });
@@ -559,6 +575,7 @@ describe('RAG Answer API Route', () => {
         method: 'POST',
         body: JSON.stringify({
           q: 'Was ist das für ein Kunstwerk?',
+          context: { type: 'artwork' },
           lang: 'de',
         }),
       });
@@ -592,6 +609,7 @@ describe('RAG Answer API Route', () => {
         method: 'POST',
         body: JSON.stringify({
           q: 'Tell me about this artwork',
+          context: { type: 'artwork' },
           lang: undefined,
         }),
       });
@@ -611,6 +629,7 @@ describe('RAG Answer API Route', () => {
         method: 'POST',
         body: JSON.stringify({
           q: 'Tell me about this artwork',
+          context: { type: 'artwork' },
           lang: null,
         }),
       });
