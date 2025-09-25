@@ -20,7 +20,7 @@ export type ApiPath =
   | `rag/answer/person/${string}`
   | string; // fallback for dynamic paths
 
-export function buildApiUrl(path: ApiPath, locale: SupportedLocale = 'de'): string {
+export function buildApiUrl(path: ApiPath, locale: SupportedLocale = 'en'): string {
   // Remove leading slash if present
   const cleanPath = path.startsWith('/') ? path.slice(1) : path;
 
@@ -41,7 +41,7 @@ export function buildApiUrl(path: ApiPath, locale: SupportedLocale = 'de'): stri
 /**
  * Alternative function that takes a full API path and localizes it
  */
-export function localizeApiPath(apiPath: string, locale: SupportedLocale = 'de'): string {
+export function localizeApiPath(apiPath: string, locale: SupportedLocale = 'en'): string {
   // Remove leading slash if present
   const cleanPath = apiPath.startsWith('/') ? apiPath.slice(1) : apiPath;
 
@@ -65,7 +65,7 @@ export function localizeApiPath(apiPath: string, locale: SupportedLocale = 'de')
 export function buildApiUrlWithParams(
   path: ApiPath,
   params: Record<string, string | number | boolean | undefined>,
-  locale: SupportedLocale = 'de'
+  locale: SupportedLocale = 'en'
 ): string {
   const baseUrl = buildApiUrl(path, locale);
   const searchParams = new URLSearchParams();
@@ -91,19 +91,22 @@ export function isSupportedLocale(locale: string): locale is SupportedLocale {
  * Get the default locale if provided locale is not supported
  */
 export function getSafeLocale(locale?: string): SupportedLocale {
-  return locale && isSupportedLocale(locale) ? locale : 'de';
+  return locale && isSupportedLocale(locale) ? locale : 'en';
 }
 
 /**
  * Build absolute API URL for server-side rendering
  * Uses NEXTAUTH_URL as the base URL for server-side requests
+ * Falls back to relative URL for client-side requests
  */
-export function buildAbsoluteApiUrl(path: ApiPath, locale: SupportedLocale = 'de'): string {
-  if (!process.env.NEXTAUTH_URL) {
-    throw new Error('NEXTAUTH_URL is not set');
+export function buildAbsoluteApiUrl(path: ApiPath, locale: SupportedLocale = 'en'): string {
+  const relativeUrl = buildApiUrl(path, locale);
+
+  // In server-side environment, use NEXTAUTH_URL if available
+  if (typeof window === 'undefined' && process.env.NEXTAUTH_URL) {
+    return `${process.env.NEXTAUTH_URL}${relativeUrl}`;
   }
 
-  const relativeUrl = buildApiUrl(path, locale);
-  const baseUrl = process.env.NEXTAUTH_URL;
-  return `${baseUrl}${relativeUrl}`;
+  // In client-side environment or when NEXTAUTH_URL is not available, use relative URL
+  return relativeUrl;
 }
