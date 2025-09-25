@@ -46,6 +46,44 @@
       "title": "Ihre Favoriten",
       "description": "Ihre gespeicherten Kunstwerke",
       "empty": "Noch keine Favoriten hinzugefügt"
+    },
+    "themes": {
+      "title": "Aktuelle Themen",
+      "loading": "Themen werden geladen...",
+      "items": {
+        "glacierDreams": {
+          "title": "Glacier Dreams",
+          "description": "Künstlerische Darstellungen von Gletscherlandschaften und Klimawandel"
+        },
+        "albertWelti": {
+          "title": "Albert Welti",
+          "description": "Retrospektive des Schweizer Malers und Illustrators"
+        },
+        "dada": {
+          "title": "Dada",
+          "description": "Die revolutionäre Kunstbewegung des frühen 20. Jahrhunderts"
+        },
+        "bingeWatching": {
+          "title": "«Binge Watching»",
+          "description": "Zeitgenössische Medienkunst und digitale Kultur"
+        },
+        "provenanceResearch": {
+          "title": "Provenienzforschung",
+          "description": "Forschung zur Herkunft und Geschichte von Kunstwerken"
+        },
+        "privateCollection": {
+          "title": "Privatsammlung im Fokus",
+          "description": "Einblicke in bedeutende private Kunstsammlungen"
+        },
+        "femaleArtists": {
+          "title": "Künstlerinnen",
+          "description": "Werke von Künstlerinnen aus verschiedenen Epochen"
+        },
+        "masterpieces": {
+          "title": "Meisterwerke",
+          "description": "Höhepunkte der Sammlung des Kunsthaus Zürich"
+        }
+      }
     }
   },
   "artworks": {

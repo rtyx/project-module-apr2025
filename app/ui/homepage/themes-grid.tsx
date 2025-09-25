@@ -5,6 +5,7 @@ import { buildApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
 import { Anchor, Card, Container, Image, SimpleGrid, Stack, Text, Title } from '@mantine/core';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { ThemeCardSkeleton } from '../skeletons';
 import classes from './themes-grid.module.css';
 
 interface Theme {
@@ -21,9 +22,9 @@ interface ThemeCardProps {
 }
 
 function ThemeCard({ theme }: ThemeCardProps) {
-  const { locale } = useTranslations();
+  const { locale, t } = useTranslations();
   const [imageUrl, setImageUrl] = useState<string | null>(null);
-  const [_loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (theme.artworkId) {
@@ -45,6 +46,10 @@ function ThemeCard({ theme }: ThemeCardProps) {
 
   const finalImageUrl = theme.artworkId ? imageUrl : theme.imageUrl;
 
+  if (loading) {
+    return <ThemeCardSkeleton />;
+  }
+
   return (
     <Card
       key={theme.id}
@@ -58,7 +63,7 @@ function ThemeCard({ theme }: ThemeCardProps) {
         <Image
           src={finalImageUrl}
           height={200}
-          alt={`Thema: ${theme.title}`}
+          alt={`${t('homepage.themes.items.' + theme.id + '.title')} - ${theme.title}`}
           fallbackSrc="https://placehold.co/400x300/f8f9fa/6c757d?text=Bild"
         />
       </Card.Section>
@@ -84,81 +89,97 @@ function ThemeCard({ theme }: ThemeCardProps) {
   );
 }
 
-const themes: Theme[] = [
+const getThemes = (t: (key: string) => string): Theme[] => [
   {
-    id: '1',
-    title: 'Glacier Dreams',
-    description: 'Künstlerische Darstellungen von Gletscherlandschaften und Klimawandel',
+    id: 'glacierDreams',
+    title: t('homepage.themes.items.glacierDreams.title'),
+    description: t('homepage.themes.items.glacierDreams.description'),
     artworkId: 3882,
     href: '/artworks',
   },
   {
-    id: '2',
-    title: 'Albert Welti',
-    description: 'Retrospektive des Schweizer Malers und Illustrators',
+    id: 'albertWelti',
+    title: t('homepage.themes.items.albertWelti.title'),
+    description: t('homepage.themes.items.albertWelti.description'),
     artworkId: 3243,
     href: '/artworks',
   },
   {
-    id: '3',
-    title: 'Dada',
-    description: 'Die revolutionäre Kunstbewegung des frühen 20. Jahrhunderts',
+    id: 'dada',
+    title: t('homepage.themes.items.dada.title'),
+    description: t('homepage.themes.items.dada.description'),
     artworkId: 2279,
     href: '/artworks',
   },
   {
-    id: '4',
-    title: '«Binge Watching»',
-    description: 'Zeitgenössische Medienkunst und digitale Kultur',
+    id: 'bingeWatching',
+    title: t('homepage.themes.items.bingeWatching.title'),
+    description: t('homepage.themes.items.bingeWatching.description'),
     artworkId: 7650,
     href: '/artworks',
   },
   {
-    id: '5',
-    title: 'Provenienzforschung',
-    description: 'Forschung zur Herkunft und Geschichte von Kunstwerken',
+    id: 'provenanceResearch',
+    title: t('homepage.themes.items.provenanceResearch.title'),
+    description: t('homepage.themes.items.provenanceResearch.description'),
     artworkId: 2355,
     href: '/artworks',
   },
   {
-    id: '6',
-    title: 'Privatsammlung im Fokus',
-    description: 'Einblicke in bedeutende private Kunstsammlungen',
+    id: 'privateCollection',
+    title: t('homepage.themes.items.privateCollection.title'),
+    description: t('homepage.themes.items.privateCollection.description'),
     artworkId: 7819,
     href: '/artworks',
   },
   {
-    id: '7',
-    title: 'Künstlerinnen',
-    description: 'Werke von Künstlerinnen aus verschiedenen Epochen',
+    id: 'femaleArtists',
+    title: t('homepage.themes.items.femaleArtists.title'),
+    description: t('homepage.themes.items.femaleArtists.description'),
     artworkId: 6731,
     href: '/artworks',
   },
   {
-    id: '8',
-    title: 'Meisterwerke',
-    description: 'Höhepunkte der Sammlung des Kunsthaus Zürich',
+    id: 'masterpieces',
+    title: t('homepage.themes.items.masterpieces.title'),
+    description: t('homepage.themes.items.masterpieces.description'),
     artworkId: 2433,
     href: '/artworks',
   },
 ];
 
 export function ThemesGrid() {
+  const { t } = useTranslations();
+  const [isLoading, setIsLoading] = useState(true);
+  const themes = getThemes(t);
+
+  useEffect(() => {
+    // Simulate initial loading time for better UX
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <section className={classes.themesSection}>
       <Container size="lg">
         <Stack gap="xl" py="xl">
           <Title order={2} size="h2" fw={600} ta="left">
-            Aktuelle Themen
+            {t('homepage.themes.title')}
           </Title>
 
           <SimpleGrid
             cols={{ base: 1, xs: 1, sm: 2, md: 3, lg: 4 }}
             spacing={{ base: 'md', sm: 'lg' }}
           >
-            {themes.map(theme => (
-              <ThemeCard key={theme.id} theme={theme} />
-            ))}
+            {isLoading
+              ? // Show skeleton loading state
+                Array.from({ length: 8 }, (_, index) => (
+                  <ThemeCardSkeleton key={`skeleton-${index}`} />
+                ))
+              : themes.map(theme => <ThemeCard key={theme.id} theme={theme} />)}
           </SimpleGrid>
         </Stack>
       </Container>
