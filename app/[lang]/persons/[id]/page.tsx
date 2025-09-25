@@ -33,9 +33,12 @@ export default async function PersonPage({ params }: PersonPageProps) {
     }
 
     // Fetch data from the API endpoint
-    const response = await fetch(`/api/${lang}/persons/${artistId}`, {
-      cache: 'no-store',
-    });
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_BASE_URL}/api/${lang}/persons/${artistId}`,
+      {
+        cache: 'no-store',
+      }
+    );
 
     if (!response.ok) {
       if (response.status === 404) {
