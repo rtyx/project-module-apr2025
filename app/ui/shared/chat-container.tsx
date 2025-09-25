@@ -13,6 +13,7 @@
 import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { buildApiUrl } from '@/app/lib/utils/api-url';
 import React, { useMemo, useState } from 'react';
+import { v4 as uuidv4 } from 'uuid';
 import { CitationsFootnotes } from '../artworks/citations-footnotes';
 import { MessageBubble } from '../artworks/message-bubble';
 import { ThreadViewport } from '../artworks/thread-viewport';
@@ -121,10 +122,7 @@ export function ChatContainer({
    */
   async function ask(content: string) {
     const userMessage: ChatMessage = {
-      id:
-        typeof crypto !== 'undefined'
-          ? crypto.randomUUID()
-          : Math.random().toString(36).substring(2, 15),
+      id: uuidv4(),
       content,
       isUser: true,
       timestamp: new Date(),
@@ -159,10 +157,7 @@ export function ChatContainer({
       };
 
       const aiMessage: ChatMessage = {
-        id:
-          typeof crypto !== 'undefined'
-            ? crypto.randomUUID()
-            : Math.random().toString(36).substring(2, 15),
+        id: uuidv4(),
         content: json.answer || '(No answer)',
         isUser: false,
         timestamp: new Date(),
@@ -171,10 +166,7 @@ export function ChatContainer({
       setMessages(prev => [...prev, aiMessage]);
     } catch (err: any) {
       const aiError: ChatMessage = {
-        id:
-          typeof crypto !== 'undefined'
-            ? crypto.randomUUID()
-            : Math.random().toString(36).substring(2, 15),
+        id: uuidv4(),
         content: `Sorry, I ran into an error: ${err?.message || err}`,
         isUser: false,
         timestamp: new Date(),
