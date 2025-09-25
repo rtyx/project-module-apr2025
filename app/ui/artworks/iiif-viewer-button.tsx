@@ -3,7 +3,7 @@
 import { ActionIcon, Tooltip } from '@mantine/core';
 import { IconZoom } from '@tabler/icons-react';
 import React from 'react';
-import { useIIIFViewer } from '@/app/hooks/use-iiif-viewer';
+import { useIIIFViewer } from '@/app/lib/hooks/use-iiif-viewer';
 
 interface IIIFViewerButtonProps {
   artworkId: string;

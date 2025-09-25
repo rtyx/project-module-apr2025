@@ -29,7 +29,7 @@ import { IIIFViewerProvider } from '@/app/ui/artworks/iiif-viewer-provider';
 import { BackButton } from '@/app/ui/button';
 import { ArtworkDetailSkeleton } from '@/app/ui/skeletons';
 
-import { buildAbsoluteApiUrl, getSafeLocale } from '../../../lib/utils/api-url';
+import { buildAbsoluteApiUrl, getSafeLocale } from '@/app/lib/utils/api-url';
 import styles from './artwork-detail.module.css';
 
 interface PageProps {

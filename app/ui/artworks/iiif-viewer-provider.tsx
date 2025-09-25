@@ -2,7 +2,7 @@
 
 import { ReactNode } from 'react';
 import { IIIFViewerModal } from './iiif-viewer-modal';
-import { useIIIFViewer } from '@/app/hooks/use-iiif-viewer';
+import { useIIIFViewer } from '@/app/lib/hooks/use-iiif-viewer';
 
 interface IIIFViewerProviderProps {
   children: ReactNode;
