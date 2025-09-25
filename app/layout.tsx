@@ -1,10 +1,10 @@
 import { kunsthausDin } from '@/app/ui/fonts';
 import { ColorSchemeScript } from '@mantine/core';
-import React from 'react';
 import '@mantine/core/styles.css';
 import '@mantine/core/styles/Chip.css';
 import '@mantine/core/styles/Chip.layer.css';
 import '@mantine/dates/styles.css';
+import React from 'react';
 import { Providers } from './providers';
 export { metadata } from './layout-metadata';
 
