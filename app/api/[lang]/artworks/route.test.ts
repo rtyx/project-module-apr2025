@@ -2,6 +2,7 @@ import { GET } from '@/app/api/[lang]/artworks/route';
 import { apiLogger } from '@/app/lib/logger';
 import { searchArtworks } from '@/app/lib/search-service';
 import { solrClient } from '@/app/lib/solr';
+import { createMockArtwork } from '@/app/lib/utils/mock-helpers';
 
 // Mock Solr client and transformer
 jest.mock('@/app/lib/solr', () => ({
@@ -349,49 +350,7 @@ describe('/api/[lang]/artworks/route', () => {
     // Tests for ids parameter functionality
     it('should handle ids parameter for fetching specific artworks', async () => {
       const mockSolrResponse = {
-        artworks: [
-          {
-            id: '12345',
-            oid: '12345',
-            title: 'Test Artwork',
-            titleDate: null,
-            titleFurther: null,
-            date: null,
-            dateSort: null,
-            briefDescription: null,
-            materialTechnique: null,
-            dimensions: null,
-            duration: null,
-            creditline: null,
-            inventoryKey: null,
-            objectNumber: null,
-            acquisitionYear: null,
-            personSort: null,
-            personList: null,
-            multiplePersons: null,
-            category: null,
-            systematic: null,
-            artisticMovements: [],
-            keywords: [],
-            location: [],
-            provenance: [],
-            literature: null,
-            source: [],
-            onView: null,
-            recentAcquisition: null,
-            thumbnailUrl: null,
-            imageUrl: null,
-            extraLargeImageUrl: null,
-            lastModified: null,
-            score: null,
-            persons: [],
-            personNames: [],
-            personDates: [],
-            encodedId: null,
-            groupRefs: [],
-            onViewTest: null,
-          },
-        ],
+        artworks: [createMockArtwork({ id: 12345, title: 'Test Artwork' })],
         total: 1,
         start: 0,
         pageSize: 20,
