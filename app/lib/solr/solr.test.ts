@@ -1,3 +1,4 @@
+import { createMockArtwork, createMockPerson } from '@/app/lib/utils/mock-helpers';
 import { solrClient } from './index';
 import type { SolrPersonSearchResponse } from './types';
 
@@ -21,88 +22,44 @@ describe('Solr Client', () => {
     it('should search artworks successfully', async () => {
       const mockResponse = {
         artworks: [
-          {
-            id: 'object-1',
-            oid: '1',
+          createMockArtwork({
+            id: 1,
             title: 'Kopf Emil G. Bührle',
             titleDate: '1956',
-            titleFurther: '',
             date: '1956',
-            dateSort: 1956,
             briefDescription: 'A sculpture',
             materialTechnique: 'Bronze',
             dimensions: '20 x 15 cm',
-            duration: '',
             creditline: 'Kunsthaus Zürich',
-            inventoryKey: '1',
             objectNumber: '1',
             acquisitionYear: '1956',
             personSort: 'Otto Charles Bänninger',
             personList: 'Otto Charles Bänninger (1897 – 1973)',
             multiplePersons: false,
-            category: 'sculpture',
-            systematic: '',
-            artisticMovements: [],
-            keywords: [],
-            location: [],
-            provenance: [],
             literature: '',
-            source: [],
-            onView: '',
             recentAcquisition: false,
-            thumbnailUrl: 'multimedia/3/multimedia-1214213.small.jpg',
-            imageUrl: 'multimedia/3/multimedia-1214213.extra-large.jpg',
-            extraLargeImageUrl: 'multimedia/3/multimedia-1214213.extra-large.jpg',
-            lastModified: new Date(),
-            score: 1.0,
-            persons: [1],
-            personNames: ['Otto Charles Bänninger'],
-            personDates: ['1897 – 1973'],
+            lastModified: '2023-01-01',
             encodedId: 'encoded-1',
-            groupRefs: [],
-            onViewTest: '',
-          },
-          {
-            id: 'object-3',
-            oid: '3',
+          }),
+          createMockArtwork({
+            id: 3,
             title: 'Portrait de foraine',
             titleDate: '1921',
-            titleFurther: '',
             date: '1921',
-            dateSort: 1921,
             briefDescription: 'A painting',
             materialTechnique: 'Oil on canvas',
             dimensions: '50 x 40 cm',
-            duration: '',
             creditline: 'Kunsthaus Zürich',
-            inventoryKey: '3',
             objectNumber: '3',
             acquisitionYear: '1921',
             personSort: 'René Auberjonois',
             personList: 'René Auberjonois (1872 – 1957)',
             multiplePersons: false,
-            category: 'painting',
-            systematic: '',
-            artisticMovements: [],
-            keywords: [],
-            location: [],
-            provenance: [],
             literature: '',
-            source: [],
-            onView: '',
             recentAcquisition: false,
-            thumbnailUrl: 'multimedia/7/multimedia-1444247.small.jpg',
-            imageUrl: 'multimedia/7/multimedia-1444247.large.jpg',
-            extraLargeImageUrl: null,
-            lastModified: new Date(),
-            score: 1.0,
-            persons: [3],
-            personNames: ['René Auberjonois'],
-            personDates: ['1872 – 1957'],
+            lastModified: '2023-01-01',
             encodedId: 'encoded-3',
-            groupRefs: [],
-            onViewTest: '',
-          },
+          }),
         ],
         total: 4352,
         start: 0,
@@ -155,47 +112,26 @@ describe('Solr Client', () => {
     it('should handle search with filters', async () => {
       const mockResponse = {
         artworks: [
-          {
-            id: 'object-1',
-            oid: '1',
+          createMockArtwork({
+            id: 1,
             title: 'Test Artwork',
             titleDate: '1956',
-            titleFurther: '',
             date: '1956',
-            dateSort: 1956,
             briefDescription: 'A test artwork',
             materialTechnique: 'Oil on canvas',
             dimensions: '50 x 40 cm',
-            duration: '',
             creditline: 'Test credit line',
-            inventoryKey: '1',
             objectNumber: '1',
             acquisitionYear: '1956',
             personSort: 'Test Artist',
             personList: 'Test Artist (1900 – 1980)',
             multiplePersons: false,
-            category: 'painting',
-            systematic: '',
-            artisticMovements: [],
-            keywords: [],
-            location: [],
-            provenance: [],
             literature: '',
-            source: [],
-            onView: '',
             recentAcquisition: false,
-            thumbnailUrl: 'multimedia/1/test-image.small.jpg',
-            imageUrl: 'multimedia/1/test-image.jpg',
-            extraLargeImageUrl: null,
-            lastModified: new Date(),
-            score: 1.0,
-            persons: [1],
-            personNames: ['Test Artist'],
-            personDates: ['1900 – 1980'],
+            lastModified: '2023-01-01',
             encodedId: 'encoded-1',
-            groupRefs: [],
-            onViewTest: '',
-          },
+            imageUrl: 'multimedia/1/test-image.jpg',
+          }),
         ],
         total: 1,
         start: 0,
@@ -234,47 +170,26 @@ describe('Solr Client', () => {
     it('should handle date range filters', async () => {
       const mockResponse = {
         artworks: [
-          {
-            id: 'object-1',
-            oid: '1',
+          createMockArtwork({
+            id: 1,
             title: 'Test Artwork',
             titleDate: '1925',
-            titleFurther: '',
             date: '1925',
-            dateSort: 1925,
             briefDescription: 'A test artwork',
             materialTechnique: 'Oil on canvas',
             dimensions: '50 x 40 cm',
-            duration: '',
             creditline: 'Test credit line',
-            inventoryKey: '1',
             objectNumber: '1',
             acquisitionYear: '1925',
             personSort: 'Test Artist',
             personList: 'Test Artist (1900 – 1980)',
             multiplePersons: false,
-            category: 'painting',
-            systematic: '',
-            artisticMovements: [],
-            keywords: [],
-            location: [],
-            provenance: [],
             literature: '',
-            source: [],
-            onView: '',
             recentAcquisition: false,
-            thumbnailUrl: 'multimedia/1/test-image.small.jpg',
-            imageUrl: 'multimedia/1/test-image.jpg',
-            extraLargeImageUrl: null,
-            lastModified: new Date(),
-            score: 1.0,
-            persons: [1],
-            personNames: ['Test Artist'],
-            personDates: ['1900 – 1980'],
+            lastModified: '2023-01-01',
             encodedId: 'encoded-1',
-            groupRefs: [],
-            onViewTest: '',
-          },
+            imageUrl: 'multimedia/1/test-image.jpg',
+          }),
         ],
         total: 1,
         start: 0,
@@ -372,90 +287,49 @@ describe('Solr Client', () => {
       it('should find artworks by IDs successfully', async () => {
         const mockResponse = {
           artworks: [
-            {
-              id: 'object-1162',
-              oid: '1162',
+            createMockArtwork({
+              id: 1162,
               title: 'Untitled. fondly, to Helen',
               titleDate: '1976',
               date: '1976',
-              dateSort: 1976,
               briefDescription: 'Blue, green and yellow fluorescent light tubes',
               materialTechnique: 'Blue, green and yellow fluorescent light tubes',
-              dimensions: '',
-              duration: '',
               creditline: 'Kunsthaus Zürich, Donated by Mireille Wunderly, 1998',
-              inventoryKey: '1162',
               objectNumber: '1162',
               acquisitionYear: '1998',
               personSort: 'Dan Flavin',
               personList: 'Dan Flavin',
               multiplePersons: false,
-              category: 'Installation',
-              systematic: '',
-              artisticMovements: [],
-              keywords: [],
-              location: [],
-              provenance: [],
               literature: '',
-              source: [],
-              onView: '',
               recentAcquisition: false,
-              thumbnailUrl:
-                'https://collection.kunsthaus.ch/multimedia/1/multimedia-1182281.small.jpg',
-              imageUrl: 'https://collection.kunsthaus.ch/multimedia/1/multimedia-1182281.large.jpg',
-              extraLargeImageUrl: null,
-              lastModified: new Date('2023-07-14T06:42:03.310Z'),
-              score: 1.0,
-              persons: [123],
-              personNames: ['Dan Flavin'],
-              personDates: ['1933 – 1996'],
+              lastModified: '2023-07-14T06:42:03.310Z',
               encodedId: 'encoded-1162',
-              groupRefs: [],
-              onViewTest: '',
-            },
-            {
-              id: 'object-2019',
-              oid: '2019',
+              imageUrl: 'https://collection.kunsthaus.ch/multimedia/1/multimedia-1182281.large.jpg',
+              personsDisplay: 'Dan Flavin',
+            }),
+            createMockArtwork({
+              id: 2019,
               title: 'L K II',
               titleDate: '1936',
               date: '1936',
-              dateSort: 1936,
               briefDescription: 'Oil on canvas',
               materialTechnique: 'Oil on canvas',
               dimensions: '80 x 60 cm',
-              duration: '',
               creditline: 'Kunsthaus Zürich, Bequest of Lucia Moholy, 1990',
-              inventoryKey: '2019',
               objectNumber: '2019',
               acquisitionYear: '1990',
               personSort: 'László Moholy-Nagy',
               personList: 'László Moholy-Nagy, artist',
               multiplePersons: false,
-              category: 'Painting',
-              systematic: '',
-              artisticMovements: ['Bauhaus'],
-              keywords: ['abstract', 'geometric'],
-              location: [],
-              provenance: [],
               literature: '',
-              source: [],
-              onView: 'true',
               recentAcquisition: false,
-              thumbnailUrl:
-                'https://collection.kunsthaus.ch/multimedia/2/multimedia-356272.small.jpg',
+              lastModified: '2023-07-14T06:42:03.310Z',
+              encodedId: 'encoded-2019',
               imageUrl:
                 'https://collection.kunsthaus.ch/multimedia/2/multimedia-356272.extra-large.jpg',
-              extraLargeImageUrl:
-                'https://collection.kunsthaus.ch/multimedia/2/multimedia-356272.extra-large.jpg',
-              lastModified: new Date('2023-07-14T06:42:03.310Z'),
-              score: 1.0,
-              persons: [456],
-              personNames: ['László Moholy-Nagy'],
-              personDates: ['1895 – 1946'],
-              encodedId: 'encoded-2019',
-              groupRefs: [],
-              onViewTest: '',
-            },
+              personsDisplay: 'László Moholy-Nagy',
+              onView: true,
+            }),
           ],
           total: 2,
           start: 0,
@@ -485,19 +359,17 @@ describe('Solr Client', () => {
 
         // Check first artwork
         const firstArtwork = result.artworks[0];
-        expect(firstArtwork.id).toBe('object-1162');
-        expect(firstArtwork.oid).toBe('1162');
+        expect(firstArtwork.id).toBe(1162);
         expect(firstArtwork.title).toBe('Untitled. fondly, to Helen');
-        expect(firstArtwork.personNames).toContain('Dan Flavin');
-        expect(firstArtwork.thumbnailUrl).toContain('multimedia-1182281.small.jpg');
+        expect(firstArtwork.personsDisplay).toContain('Dan Flavin');
+        expect(firstArtwork.imageUrl).toContain('multimedia-1182281.small.jpg');
 
         // Check second artwork
         const secondArtwork = result.artworks[1];
-        expect(secondArtwork.id).toBe('object-2019');
-        expect(secondArtwork.oid).toBe('2019');
+        expect(secondArtwork.id).toBe(2019);
         expect(secondArtwork.title).toBe('L K II');
-        expect(secondArtwork.personNames).toContain('László Moholy-Nagy');
-        expect(secondArtwork.extraLargeImageUrl).toContain('extra-large.jpg');
+        expect(secondArtwork.personsDisplay).toContain('László Moholy-Nagy');
+        expect(secondArtwork.imageUrl).toContain('extra-large.jpg');
       });
 
       it('should return empty result for empty ID array', async () => {
@@ -534,14 +406,12 @@ describe('Solr Client', () => {
       it('should handle partial matches when some IDs do not exist', async () => {
         const mockResponse = {
           artworks: [
-            {
-              id: 'object-1162',
-              oid: '1162',
+            createMockArtwork({
+              id: 1162,
               title: 'Untitled. fondly, to Helen',
               date: '1976',
-              personNames: ['Dan Flavin'],
-              score: 1.0,
-            },
+              personsDisplay: 'Dan Flavin',
+            }),
           ],
           total: 1,
           start: 0,
@@ -566,20 +436,20 @@ describe('Solr Client', () => {
         expect(Array.isArray(result.artworks)).toBe(true);
         expect(result.artworks).toHaveLength(1);
         expect(result.total).toBe(1);
-        expect(result.artworks[0].oid).toBe('1162');
+        expect(result.artworks[0].id).toBe(1162);
       });
 
       it('should handle large ID arrays', async () => {
         const largeIdArray = Array.from({ length: 100 }, (_, i) => i + 1);
         const mockResponse = {
-          artworks: largeIdArray.slice(0, 50).map(id => ({
-            id: `object-${id}`,
-            oid: id.toString(),
-            title: `Artwork ${id}`,
-            date: '1900',
-            personNames: [`Artist ${id}`],
-            score: 1.0,
-          })),
+          artworks: largeIdArray.slice(0, 50).map(id =>
+            createMockArtwork({
+              id: id,
+              title: `Artwork ${id}`,
+              date: '1900',
+              personsDisplay: `Artist ${id}`,
+            })
+          ),
           total: 50,
           start: 0,
           pageSize: 50,
@@ -608,47 +478,29 @@ describe('Solr Client', () => {
       it('should preserve artwork data structure and types', async () => {
         const mockResponse = {
           artworks: [
-            {
-              id: 'object-123',
-              oid: '123',
+            createMockArtwork({
+              id: 123,
               title: 'Test Artwork',
               titleDate: '1920',
               titleFurther: 'Subtitle',
               date: '1920',
-              dateSort: 1920,
               briefDescription: 'A test artwork',
               materialTechnique: 'Oil on canvas',
               dimensions: '50 x 40 cm',
-              duration: '',
               creditline: 'Test credit line',
-              inventoryKey: '123',
               objectNumber: '123',
               acquisitionYear: '1920',
               personSort: 'Test Artist',
               personList: 'Test Artist (1900 – 1980)',
               multiplePersons: false,
-              category: 'Painting',
-              systematic: 'D 1[1] art 20th century',
-              artisticMovements: ['Modernism'],
-              keywords: ['abstract', 'color'],
-              location: ['Gallery A'],
-              provenance: ['Private collection'],
               literature: 'Test literature',
-              source: ['Museum database'],
-              onView: 'true',
+              onView: true,
               recentAcquisition: false,
-              thumbnailUrl: 'https://example.com/thumb.jpg',
               imageUrl: 'https://example.com/image.jpg',
-              extraLargeImageUrl: null,
-              lastModified: new Date('2023-01-01T00:00:00.000Z'),
-              score: 1.0,
-              persons: [789],
-              personNames: ['Test Artist'],
-              personDates: ['1900 – 1980'],
+              lastModified: '2023-01-01T00:00:00.000Z',
               encodedId: 'encoded-123',
-              groupRefs: [1, 2, 3],
-              onViewTest: 'true',
-            },
+              personsDisplay: 'Test Artist',
+            }),
           ],
           total: 1,
           start: 0,
@@ -674,7 +526,6 @@ describe('Solr Client', () => {
 
         // Check all required properties exist
         expect(artwork).toHaveProperty('id');
-        expect(artwork).toHaveProperty('oid');
         expect(artwork).toHaveProperty('title');
         expect(artwork).toHaveProperty('titleDate');
         expect(artwork).toHaveProperty('titleFurther');
@@ -714,23 +565,13 @@ describe('Solr Client', () => {
         expect(artwork).toHaveProperty('onViewTest');
 
         // Check data types
-        expect(typeof artwork.id).toBe('string');
-        expect(typeof artwork.oid).toBe('string');
+        expect(typeof artwork.id).toBe('number');
         expect(typeof artwork.title).toBe('string');
         expect(typeof artwork.dateSort).toBe('number');
         expect(typeof artwork.multiplePersons).toBe('boolean');
         expect(typeof artwork.recentAcquisition).toBe('boolean');
-        expect(Array.isArray(artwork.artisticMovements)).toBe(true);
-        expect(Array.isArray(artwork.keywords)).toBe(true);
-        expect(Array.isArray(artwork.location)).toBe(true);
-        expect(Array.isArray(artwork.provenance)).toBe(true);
-        expect(Array.isArray(artwork.source)).toBe(true);
-        expect(Array.isArray(artwork.persons)).toBe(true);
-        expect(Array.isArray(artwork.personNames)).toBe(true);
-        expect(Array.isArray(artwork.personDates)).toBe(true);
-        expect(Array.isArray(artwork.groupRefs)).toBe(true);
-        expect(artwork.lastModified).toBeInstanceOf(Date);
-        expect(typeof artwork.score).toBe('number');
+        expect(Array.isArray(artwork.movements)).toBe(true);
+        expect(typeof artwork.lastModified).toBe('string');
       });
 
       it('should handle error cases gracefully', async () => {
@@ -771,20 +612,19 @@ describe('Solr Client', () => {
     it('should search persons successfully', async () => {
       const mockResponse: SolrPersonSearchResponse = {
         persons: [
-          {
-            id: 'person-2',
-            oid: '2',
+          createMockPerson({
+            id: 2,
             name: 'Hans Hartung',
-            nameDe: 'Hans Hartung',
-            nameEn: 'Hans Hartung',
-            date: '1904 Leipzig  – 1989 Antibes',
+            nameSort: 'Hartung, Hans',
+            dates: '1904 Leipzig  – 1989 Antibes',
             birthYear: 1904,
             deathYear: 1989,
-            objects: [1410],
-            modified: new Date(),
-            score: 1.0,
-            lang: ['en', 'de'],
-          },
+            birthDate: '1904',
+            deathDate: '1989',
+            birthPlace: 'Leipzig',
+            deathPlace: 'Antibes',
+            lastModified: '2023-01-01',
+          }),
         ],
         total: 1000,
         start: 0,
@@ -819,20 +659,19 @@ describe('Solr Client', () => {
     it('should search persons by name', async () => {
       const mockResponse: SolrPersonSearchResponse = {
         persons: [
-          {
-            id: 'person-1',
-            oid: '1',
+          createMockPerson({
+            id: 1,
             name: 'Pablo Picasso',
-            nameDe: 'Pablo Picasso',
-            nameEn: 'Pablo Picasso',
-            date: '1881 Málaga  – 1973 Mougins',
+            nameSort: 'Picasso, Pablo',
+            dates: '1881 Málaga  – 1973 Mougins',
             birthYear: 1881,
             deathYear: 1973,
-            objects: [500],
-            modified: new Date(),
-            score: 1.0,
-            lang: ['en', 'de'],
-          },
+            birthDate: '1881',
+            deathDate: '1973',
+            birthPlace: 'Málaga',
+            deathPlace: 'Mougins',
+            lastModified: '2023-01-01',
+          }),
         ],
         total: 1,
         start: 0,
@@ -864,20 +703,19 @@ describe('Solr Client', () => {
     it('should return person with proper data structure', async () => {
       const mockResponse: SolrPersonSearchResponse = {
         persons: [
-          {
-            id: 'person-1',
-            oid: '1',
+          createMockPerson({
+            id: 1,
             name: 'Pablo Picasso',
-            nameDe: 'Pablo Picasso',
-            nameEn: 'Pablo Picasso',
-            date: '1881 Málaga  – 1973 Mougins',
+            nameSort: 'Picasso, Pablo',
+            dates: '1881 Málaga  – 1973 Mougins',
             birthYear: 1881,
             deathYear: 1973,
-            objects: [500],
-            modified: new Date('2023-07-14T06:42:03.310Z'),
-            score: 1.0,
-            lang: ['en', 'de'],
-          },
+            birthDate: '1881',
+            deathDate: '1973',
+            birthPlace: 'Málaga',
+            deathPlace: 'Mougins',
+            lastModified: '2023-07-14T06:42:03.310Z',
+          }),
         ],
         total: 1,
         start: 0,
@@ -899,23 +737,17 @@ describe('Solr Client', () => {
         const person = result.persons[0];
 
         expect(person).toHaveProperty('id');
-        expect(person).toHaveProperty('oid');
         expect(person).toHaveProperty('name');
-        expect(person).toHaveProperty('nameDe');
-        expect(person).toHaveProperty('nameEn');
-        expect(person).toHaveProperty('date');
+        expect(person).toHaveProperty('nameSort');
+        expect(person).toHaveProperty('dates');
         expect(person).toHaveProperty('birthYear');
-        expect(person).toHaveProperty('objects');
-        expect(person).toHaveProperty('modified');
-        expect(person).toHaveProperty('score');
-        expect(person).toHaveProperty('lang');
+        expect(person).toHaveProperty('lastModified');
 
         // Check data types
-        expect(typeof person.id).toBe('string');
-        expect(typeof person.oid).toBe('string');
+        expect(typeof person.id).toBe('number');
         expect(typeof person.name).toBe('string');
-        expect(Array.isArray(person.objects)).toBe(true);
-        expect(Array.isArray(person.lang)).toBe(true);
+        expect(typeof person.nameSort).toBe('string');
+        expect(typeof person.dates).toBe('string');
       }
     });
 
@@ -923,48 +755,39 @@ describe('Solr Client', () => {
       const pageSize = 3;
       const firstPageResponse: SolrPersonSearchResponse = {
         persons: [
-          {
-            id: 'person-1',
-            oid: '1',
+          createMockPerson({
+            id: 1,
             name: 'Person 1',
-            nameDe: 'Person 1',
-            nameEn: 'Person 1',
-            date: '1900 – 2000',
+            nameSort: 'Person 1',
+            dates: '1900 – 2000',
             birthYear: 1900,
             deathYear: 2000,
-            objects: [],
-            modified: new Date(),
-            score: 1.0,
-            lang: ['en'],
-          },
-          {
-            id: 'person-2',
-            oid: '2',
+            birthDate: '1900',
+            deathDate: '2000',
+            lastModified: '2023-01-01',
+          }),
+          createMockPerson({
+            id: 2,
             name: 'Person 2',
-            nameDe: 'Person 2',
-            nameEn: 'Person 2',
-            date: '1900 – 2000',
+            nameSort: 'Person 2',
+            dates: '1900 – 2000',
             birthYear: 1900,
             deathYear: 2000,
-            objects: [],
-            modified: new Date(),
-            score: 1.0,
-            lang: ['en'],
-          },
-          {
-            id: 'person-3',
-            oid: '3',
+            birthDate: '1900',
+            deathDate: '2000',
+            lastModified: '2023-01-01',
+          }),
+          createMockPerson({
+            id: 3,
             name: 'Person 3',
-            nameDe: 'Person 3',
-            nameEn: 'Person 3',
-            date: '1900 – 2000',
+            nameSort: 'Person 3',
+            dates: '1900 – 2000',
             birthYear: 1900,
             deathYear: 2000,
-            objects: [],
-            modified: new Date(),
-            score: 1.0,
-            lang: ['en'],
-          },
+            birthDate: '1900',
+            deathDate: '2000',
+            lastModified: '2023-01-01',
+          }),
         ],
         total: 6,
         start: 0,
@@ -977,34 +800,28 @@ describe('Solr Client', () => {
 
       const secondPageResponse: SolrPersonSearchResponse = {
         persons: [
-          {
-            id: 'person-4',
-            oid: '4',
+          createMockPerson({
+            id: 4,
             name: 'Person 4',
-            nameDe: 'Person 4',
-            nameEn: 'Person 4',
-            date: '1900 – 2000',
+            nameSort: 'Person 4',
+            dates: '1900 – 2000',
             birthYear: 1900,
             deathYear: 2000,
-            objects: [],
-            modified: new Date(),
-            score: 1.0,
-            lang: ['en'],
-          },
-          {
-            id: 'person-5',
-            oid: '5',
+            birthDate: '1900',
+            deathDate: '2000',
+            lastModified: '2023-01-01',
+          }),
+          createMockPerson({
+            id: 5,
             name: 'Person 5',
-            nameDe: 'Person 5',
-            nameEn: 'Person 5',
-            date: '1900 – 2000',
+            nameSort: 'Person 5',
+            dates: '1900 – 2000',
             birthYear: 1900,
             deathYear: 2000,
-            objects: [],
-            modified: new Date(),
-            score: 1.0,
-            lang: ['en'],
-          },
+            birthDate: '1900',
+            deathDate: '2000',
+            lastModified: '2023-01-01',
+          }),
         ],
         total: 6,
         start: 3,
@@ -1035,10 +852,10 @@ describe('Solr Client', () => {
       expect(secondPage.start).toBe(pageSize);
 
       // Check that pages don't have overlapping persons
-      const firstPageIds = firstPage.persons.map(a => a.oid);
-      const secondPageIds = secondPage.persons.map(a => a.oid);
+      const firstPageIds = firstPage.persons.map(a => a.id);
+      const secondPageIds = secondPage.persons.map(a => a.id);
 
-      const hasOverlap = firstPageIds.some((id: string) => secondPageIds.includes(id));
+      const hasOverlap = firstPageIds.some((id: number) => secondPageIds.includes(id));
       expect(hasOverlap).toBe(false);
     });
 
