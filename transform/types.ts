@@ -10,22 +10,6 @@
 import type { ChunkDoc as BaseChunkDoc } from '@/rag/types';
 
 // ============================================================================
-// Raw Data Interfaces
-// ============================================================================
-
-// Raw data interfaces are now imported from their respective type files
-// No need to redefine them here - we use the canonical definitions
-
-/**
- * Interface for raw ownership/provenance group data.
- * This represents nested ownership information from the source system.
- */
-export interface RawOwnershipGroup {
-  /** Allow any fields as ownership data structure varies */
-  [key: string]: unknown;
-}
-
-// ============================================================================
 // Processing Result Types
 // ============================================================================
 
@@ -44,21 +28,6 @@ export interface ProcessingResult<T> {
   errors?: string[];
   /** Warning messages (present on both success and failure) */
   warnings?: string[];
-}
-
-// ============================================================================
-// Document Section Types
-// ============================================================================
-
-/**
- * Result of processing provenance information.
- * Contains extracted text and identified entities.
- */
-export interface ProvenanceResult {
-  /** The processed provenance text */
-  text?: string;
-  /** Extracted entity names from the provenance */
-  entities?: string[];
 }
 
 /**
@@ -125,42 +94,6 @@ export interface PersonSections {
   bio: string;
   /** List of associated artworks and exhibitions */
   works: string;
-}
-
-// ============================================================================
-// Utility Configuration Types
-// ============================================================================
-
-/**
- * Configuration options for string collection operations.
- * Controls how strings are extracted from nested object structures.
- */
-export interface StringCollectionOptions {
-  /** Regular expressions to filter which object keys to include */
-  keyFilters?: RegExp[];
-  /** Maximum length of collected text before truncation */
-  maxLength?: number;
-  /** Whether to deduplicate collected strings */
-  deduplicate?: boolean;
-}
-
-// ============================================================================
-// Error Types
-// ============================================================================
-
-/**
- * Specialized error class for document processing operations.
- * Includes additional context information for debugging.
- */
-export class DocumentProcessingError extends Error {
-  constructor(
-    message: string,
-    /** Additional context information about the error */
-    public context?: Record<string, unknown>
-  ) {
-    super(message);
-    this.name = 'DocumentProcessingError';
-  }
 }
 
 // ============================================================================
