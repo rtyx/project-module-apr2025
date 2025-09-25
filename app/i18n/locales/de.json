@@ -129,7 +129,12 @@
     "add": "Zu Favoriten hinzufügen",
     "remove": "Aus Favoriten entfernen",
     "empty": "Sie haben noch keine Favoriten hinzugefügt",
-    "emptyDescription": "Durchsuchen Sie die Sammlung und fügen Sie Kunstwerke zu Ihren Favoriten hinzu"
+    "emptyDescription": "Durchsuchen Sie die Sammlung und fügen Sie Kunstwerke zu Ihren Favoriten hinzu",
+    "loading": "Favoriten werden geladen...",
+    "error": "Fehler beim Laden der Favoriten",
+    "errorDescription": "Bitte versuchen Sie es später erneut oder kontaktieren Sie den Support.",
+    "notFound": "Keine Favoriten gefunden",
+    "notFoundDescription": "Fügen Sie Kunstwerke zu Ihren Favoriten hinzu, um sie hier zu sehen"
   },
   "footer": {
     "copyright": "© 2025 Kunsthaus Zürich. Alle Rechte vorbehalten.",

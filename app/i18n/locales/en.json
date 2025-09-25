@@ -129,7 +129,12 @@
     "add": "Add to favorites",
     "remove": "Remove from favorites",
     "empty": "You haven't added any favorites yet",
-    "emptyDescription": "Browse the collection and add artworks to your favorites"
+    "emptyDescription": "Browse the collection and add artworks to your favorites",
+    "loading": "Loading favorites...",
+    "error": "Error loading favorites",
+    "errorDescription": "Please try again later or contact support.",
+    "notFound": "No favorites found",
+    "notFoundDescription": "Add artworks to your favorites to see them here"
   },
   "footer": {
     "copyright": "© 2025 Kunsthaus Zürich. All rights reserved.",

@@ -97,7 +97,7 @@ export default function FavoritesPage() {
   if (loading) {
     return (
       <Box>
-        <Title mb="xl">Favoriten</Title>
+        <Title mb="xl">{t('favorites.title')}</Title>
         <ArtworkMasonrySkeleton />
       </Box>
     );
@@ -106,17 +106,17 @@ export default function FavoritesPage() {
   if (error) {
     return (
       <Box>
-        <Title mb="xl">Favoriten</Title>
+        <Title mb="xl">{t('favorites.title')}</Title>
         <Center h={300}>
           <Stack align="center">
             <Text size="lg" c="red">
-              Fehler beim Laden der Favoriten
+              {t('favorites.error')}
             </Text>
             <Text size="sm" c="dimmed" ta="center" maw={400}>
               {error}
             </Text>
             <Text size="xs" c="dimmed">
-              Bitte versuchen Sie es später erneut oder kontaktieren Sie den Support.
+              {t('favorites.errorDescription')}
             </Text>
           </Stack>
         </Center>
@@ -126,14 +126,14 @@ export default function FavoritesPage() {
 
   return (
     <Box>
-      <Title mb="xl">Favoriten</Title>
+      <Title mb="xl">{t('favorites.title')}</Title>
 
       {artworks.length === 0 ? (
         <Center h={300}>
           <Stack align="center">
-            <Text size="lg">Keine Favoriten gefunden</Text>
+            <Text size="lg">{t('favorites.notFound')}</Text>
             <Text size="sm" c="dimmed" ta="center">
-              Fügen Sie Kunstwerke zu Ihren Favoriten hinzu, um sie hier zu sehen
+              {t('favorites.notFoundDescription')}
             </Text>
           </Stack>
         </Center>
