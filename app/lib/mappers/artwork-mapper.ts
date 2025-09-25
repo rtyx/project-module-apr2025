@@ -63,6 +63,7 @@ export function transformArtwork(
     imageUrl: extractImageUrl(raw),
     movements: extractMovements(raw, lang),
     personsDisplay: extractPersonsDisplay(raw, lang),
+    persons: extractPersons(raw),
   };
 }
 
@@ -74,7 +75,7 @@ function safeGet<T>(obj: any, path: string, defaultValue?: T): T {
 }
 
 /**
- * Helper function to pick language-specific field with fallback
+ * Helper function to pick a language-specific field with fallback
  */
 function pickLangField<T>(
   obj: any,
@@ -445,4 +446,16 @@ function extractPersonsDisplay(raw: any, lang: Lang): string {
   })
     .filter(Boolean)
     .join(', ');
+}
+
+/**
+ * Extract person IDs from raw data
+ */
+function extractPersons(raw: any): number[] {
+  const personRef = raw[FIELD_NAMES.PERSON_REF];
+  if (!personRef?.Items || !Array.isArray(personRef.Items)) return [];
+
+  return personRef.Items.map((person: any) => person.ReferencedId || 0).filter(
+    (id: number) => id > 0
+  );
 }
