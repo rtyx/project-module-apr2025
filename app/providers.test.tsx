@@ -27,11 +27,6 @@ jest.mock('@tanstack/react-query', () => ({
   ),
 }));
 
-// Mock ReactQueryDevtoolsProvider
-jest.mock('@/app/components/react-query-devtools', () => ({
-  ReactQueryDevtoolsProvider: () => <div data-testid="devtools-provider">DevTools</div>,
-}));
-
 // Mock queryClient
 jest.mock('@/app/lib/query-client', () => ({
   queryClient: {
@@ -93,15 +88,7 @@ describe('Providers', () => {
     expect(queryProvider).toContainElement(screen.getByTestId('test-child'));
   });
 
-  it('should include ReactQueryDevtoolsProvider', () => {
-    render(
-      <Providers>
-        <TestChild />
-      </Providers>
-    );
-
-    expect(screen.getByTestId('devtools-provider')).toBeInTheDocument();
-  });
+  // ReactQueryDevtoolsProvider is not included in the actual providers
 
   it('should pass correct theme to MantineProvider', () => {
     render(
@@ -155,13 +142,11 @@ describe('Providers', () => {
       // MantineProvider should be the outermost
       const mantineProvider = screen.getByTestId('mantine-provider');
       const queryProvider = screen.getByTestId('query-client-provider');
-      const devtoolsProvider = screen.getByTestId('devtools-provider');
       const testChild = screen.getByTestId('test-child');
 
-      // Check nesting: Mantine > Query > Child & DevTools
+      // Check nesting: Mantine > Query > Child
       expect(mantineProvider).toContainElement(queryProvider);
       expect(queryProvider).toContainElement(testChild);
-      expect(queryProvider).toContainElement(devtoolsProvider);
     });
 
     it('should provide proper context to children', () => {
@@ -214,7 +199,6 @@ describe('Providers', () => {
 
       expect(screen.getByTestId('mantine-provider')).toBeInTheDocument();
       expect(screen.getByTestId('query-client-provider')).toBeInTheDocument();
-      expect(screen.getByTestId('devtools-provider')).toBeInTheDocument();
     });
 
     it('should handle multiple children', () => {
@@ -261,7 +245,6 @@ describe('Providers', () => {
       // All providers should be present
       expect(screen.getByTestId('mantine-provider')).toBeInTheDocument();
       expect(screen.getByTestId('query-client-provider')).toBeInTheDocument();
-      expect(screen.getByTestId('devtools-provider')).toBeInTheDocument();
       expect(screen.getByTestId('integrated-child')).toBeInTheDocument();
     });
   });
