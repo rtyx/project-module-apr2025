@@ -6,8 +6,8 @@ export interface Embeddings {
 
 export class OpenAIEmbeddings implements Embeddings {
   public dims: number;
-  private apiKey: string;
-  private model: string;
+  private readonly apiKey: string;
+  private readonly model: string;
 
   constructor(
     apiKey = process.env.OPENAI_API_KEY || '',
