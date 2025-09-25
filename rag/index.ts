@@ -37,7 +37,7 @@ import { RunnableWithMessageHistory } from '@langchain/core/runnables';
 
 import { ChatOpenAI, OpenAIEmbeddings as LCOpenAIEmbeddings } from '@langchain/openai';
 
-import { formatContext, sanitizeQuestion, systemPrompt, userPrompt } from '../prompts';
+import { formatContext, sanitizeQuestion, systemPrompt, userPrompt } from '@/prompts';
 
 const RAG_DEBUG = process.env.RAG_DEBUG === '1';
 
