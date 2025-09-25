@@ -11,7 +11,7 @@ import {
 describe('API URL Utilities', () => {
   describe('buildApiUrl', () => {
     it('should build API URL with default locale', () => {
-      expect(buildApiUrl('artworks')).toBe('/api/de/artworks');
+      expect(buildApiUrl('artworks')).toBe('/api/en/artworks');
     });
 
     it('should build API URL with specified locale', () => {
@@ -55,7 +55,7 @@ describe('API URL Utilities', () => {
 
   describe('localizeApiPath', () => {
     it('should localize API path with default locale', () => {
-      expect(localizeApiPath('artworks')).toBe('/api/de/artworks');
+      expect(localizeApiPath('artworks')).toBe('/api/en/artworks');
     });
 
     it('should localize API path with specified locale', () => {
@@ -169,21 +169,21 @@ describe('API URL Utilities', () => {
     });
 
     it('should return default locale for unsupported locale', () => {
-      expect(getSafeLocale('fr')).toBe('de');
-      expect(getSafeLocale('es')).toBe('de');
+      expect(getSafeLocale('fr')).toBe('en');
+      expect(getSafeLocale('es')).toBe('en');
     });
 
     it('should return default locale for undefined', () => {
-      expect(getSafeLocale(undefined)).toBe('de');
+      expect(getSafeLocale(undefined)).toBe('en');
     });
 
     it('should return default locale for empty string', () => {
-      expect(getSafeLocale('')).toBe('de');
+      expect(getSafeLocale('')).toBe('en');
     });
 
     it('should return default locale for invalid inputs', () => {
-      expect(getSafeLocale('DE')).toBe('de'); // Case sensitive
-      expect(getSafeLocale(null as any)).toBe('de');
+      expect(getSafeLocale('DE')).toBe('en'); // Case sensitive
+      expect(getSafeLocale(null as any)).toBe('en');
     });
   });
 
