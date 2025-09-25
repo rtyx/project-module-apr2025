@@ -116,6 +116,11 @@
     },
     "table": {
       "works": "Werke"
+    },
+    "notFound": {
+      "title": "Person nicht gefunden",
+      "description": "Die gesuchte Person existiert nicht oder wurde entfernt.",
+      "backToPersons": "Zurück zu Personen"
     }
   },
   "search": {

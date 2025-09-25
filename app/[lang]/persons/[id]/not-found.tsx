@@ -1,19 +1,24 @@
+'use client';
+
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { Button, Center, Container, Stack, Text, Title } from '@mantine/core';
 import Link from 'next/link';
 
 export default function NotFound() {
+  const { t } = useTranslations();
+
   return (
     <Container size="md" py="xl">
       <Center h={400}>
         <Stack align="center" gap="lg">
           <Title order={1} size="h2" ta="center">
-            Person Not Found
+            {t('persons.notFound.title')}
           </Title>
           <Text size="lg" c="dimmed" ta="center" maw={400}>
-            The person you're looking for doesn't exist or has been removed.
+            {t('persons.notFound.description')}
           </Text>
           <Button component={Link} href="../" variant="filled">
-            Back to Persons
+            {t('persons.notFound.backToPersons')}
           </Button>
         </Stack>
       </Center>

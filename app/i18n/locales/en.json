@@ -116,6 +116,11 @@
     },
     "table": {
       "works": "Works"
+    },
+    "notFound": {
+      "title": "Person Not Found",
+      "description": "The person you're looking for doesn't exist or has been removed.",
+      "backToPersons": "Back to Persons"
     }
   },
   "search": {
