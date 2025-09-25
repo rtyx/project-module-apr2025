@@ -1,11 +1,13 @@
 import {
   Box,
   Container,
+  Divider,
   Grid,
   GridCol,
   Group,
   SimpleGrid,
   Skeleton,
+  Space,
   Stack,
   Table,
   TableTbody,
@@ -241,5 +243,56 @@ export function ArtworkCardSkeleton() {
       <Skeleton h={30} mt={10} />
       <Skeleton h={15} mt={5} />
     </Box>
+  );
+}
+
+export function PersonDetailSkeleton() {
+  return (
+    <Container>
+      {/* Back Button Skeleton */}
+      <Skeleton height={32} width={100} />
+      <Space h={12} />
+
+      {/* Person Header Skeleton */}
+      <Group justify="space-between">
+        <Skeleton height={24} width={60} />
+      </Group>
+      <Group>
+        <Skeleton height={40} width={300} />
+      </Group>
+
+      <Space h={12} />
+      <Divider />
+      <Space h={12} />
+
+      {/* Person Details Skeleton */}
+      {Array.from({ length: 10 }).map((_, index) => (
+        <Box key={index} mb={12}>
+          <Skeleton height={16} width={120} mb={4} />
+          <Skeleton height={20} width={200} />
+        </Box>
+      ))}
+
+      <Space h={24} />
+      <Divider />
+      <Space h={24} />
+
+      {/* Artworks Section Skeleton */}
+      <Box>
+        <Skeleton height={32} width={150} mb="lg" />
+
+        <Grid gutter="md">
+          {Array.from({ length: 8 }).map((_, index) => (
+            <GridCol key={index} span={{ base: 12, sm: 6, md: 4, lg: 3 }}>
+              <Box>
+                <Skeleton height={200} radius="md" mb="xs" />
+                <Skeleton height={16} width="80%" mb={4} />
+                <Skeleton height={14} width="60%" />
+              </Box>
+            </GridCol>
+          ))}
+        </Grid>
+      </Box>
+    </Container>
   );
 }
