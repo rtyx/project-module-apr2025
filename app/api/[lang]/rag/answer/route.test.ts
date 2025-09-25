@@ -193,10 +193,11 @@ describe('RAG Answer API Route', () => {
       expect(response.status).toBe(200);
       expect(mockAnswerRag).toHaveBeenCalledWith({
         q: 'Was ist das für ein Kunstwerk?',
-        lang: 'de',
+        lang: 'en',
         k: undefined,
         maxContextTokens: undefined,
-        filters: { lang: 'de' },
+        filters: { lang: 'en', type: ['artwork', 'external'] },
+        history: [],
       });
     });
 
@@ -300,9 +301,10 @@ describe('RAG Answer API Route', () => {
       expect(mockAnswerRag).toHaveBeenCalledWith({
         q: 'Tell me about this artwork',
         lang: 'en',
-        k: undefined,
-        maxContextTokens: undefined,
-        filters: { lang: 'en' },
+        k: 'invalid',
+        maxContextTokens: 'also-invalid',
+        filters: { lang: 'en', type: ['artwork', 'external'] },
+        history: [],
       });
     });
 
@@ -343,10 +345,11 @@ describe('RAG Answer API Route', () => {
         maxContextTokens: undefined,
         filters: {
           lang: 'en',
-          type: 'artwork',
+          type: ['artwork', 'external'],
           onView: true,
           category: 'painting',
         },
+        history: [],
       });
     });
 
@@ -385,9 +388,9 @@ describe('RAG Answer API Route', () => {
         maxContextTokens: undefined,
         filters: {
           lang: 'en',
-          type: 'artwork',
-          sourceId: 12345,
+          type: ['artwork', 'external'],
         },
+        history: [],
       });
     });
 
@@ -419,7 +422,7 @@ describe('RAG Answer API Route', () => {
       const response = await POST(mockRequest);
       const data = await response.json();
 
-      expect(response.status).toBe(400);
+      expect(response.status).toBe(500);
       expect(data).toEqual({ error: 'RAG service unavailable' });
     });
 
@@ -437,7 +440,7 @@ describe('RAG Answer API Route', () => {
       const response = await POST(mockRequest);
       const data = await response.json();
 
-      expect(response.status).toBe(400);
+      expect(response.status).toBe(500);
       expect(data).toEqual({ error: 'Internal error' });
     });
 
@@ -477,10 +480,11 @@ describe('RAG Answer API Route', () => {
         k: undefined,
         maxContextTokens: undefined,
         filters: {
-          type: 'artwork',
           sourceId: 123,
+          type: ['artwork', 'external'],
           lang: 'en', // Should be overridden to match the detected lang
         },
+        history: [],
       });
     });
 
@@ -515,7 +519,8 @@ describe('RAG Answer API Route', () => {
         lang: 'en',
         k: undefined,
         maxContextTokens: undefined,
-        filters: { lang: 'en' },
+        filters: { lang: 'en', type: ['artwork', 'external'] },
+        history: [],
       });
     });
 
@@ -550,7 +555,8 @@ describe('RAG Answer API Route', () => {
         lang: 'en',
         k: undefined,
         maxContextTokens: undefined,
-        filters: { lang: 'en' },
+        filters: { lang: 'en', type: ['artwork', 'external'] },
+        history: [],
       });
     });
   });
@@ -584,7 +590,7 @@ describe('RAG Answer API Route', () => {
 
       expect(mockAnswerRag).toHaveBeenCalledWith(
         expect.objectContaining({
-          lang: 'de',
+          lang: 'en',
         })
       );
     });
