@@ -7,11 +7,12 @@
 type Doc = {
   id: string;
   type: string;
-  sourceId: number | string;
   lang: 'en' | 'de';
   chunk: string;
   section?: string;
   priority: number;
+  artworkIds?: number[];
+  personIds?: number[];
 };
 type BuildDocsFn = (input: unknown, lang: 'en' | 'de') => Promise<Array<Doc>>;
 
@@ -28,13 +29,15 @@ export async function assertArtworkDocsBothLanguages(
   enDocs.forEach(doc => {
     expect(doc.lang).toBe('en');
     expect(doc.type).toBe('artwork');
-    expect(typeof doc.sourceId).toBe('number');
+    expect(Array.isArray(doc.artworkIds)).toBe(true);
+    expect(doc.artworkIds?.length).toBeGreaterThan(0);
   });
 
   deDocs.forEach(doc => {
     expect(doc.lang).toBe('de');
     expect(doc.type).toBe('artwork');
-    expect(typeof doc.sourceId).toBe('number');
+    expect(Array.isArray(doc.artworkIds)).toBe(true);
+    expect(doc.artworkIds?.length).toBeGreaterThan(0);
   });
 
   // Content should differ across languages in aggregate
@@ -55,13 +58,15 @@ export async function assertPersonDocsBothLanguages(buildPersonDoc: BuildDocsFn,
   enDocs.forEach(doc => {
     expect(doc.lang).toBe('en');
     expect(doc.type).toBe('person');
-    expect(typeof doc.sourceId).toBe('number');
+    expect(Array.isArray(doc.personIds)).toBe(true);
+    expect(doc.personIds?.length).toBeGreaterThan(0);
   });
 
   deDocs.forEach(doc => {
     expect(doc.lang).toBe('de');
     expect(doc.type).toBe('person');
-    expect(typeof doc.sourceId).toBe('number');
+    expect(Array.isArray(doc.personIds)).toBe(true);
+    expect(doc.personIds?.length).toBeGreaterThan(0);
   });
 
   // Content should differ across languages in aggregate where possible
