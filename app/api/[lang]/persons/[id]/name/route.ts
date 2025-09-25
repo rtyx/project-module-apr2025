@@ -3,6 +3,29 @@ import { PersonRepository } from '@/app/lib/repositories/person-repository';
 import { Lang } from '@/rag/types';
 import { NextRequest, NextResponse } from 'next/server';
 
+function buildBaseDisplayName(person: any): string {
+  if (person.firstName && person.lastName) {
+    return `${person.firstName} ${person.lastName}`.trim();
+  }
+  return person.name || '';
+}
+
+function addDateSuffix(displayName: string, dates: string): string {
+  if (!dates?.trim()) return displayName;
+
+  const yearMatch = dates.match(/(\d{4})[^–]*–[^(\d{4})]*(\d{4})/);
+  if (yearMatch) {
+    return `${displayName} (${yearMatch[1]}-${yearMatch[2]})`;
+  }
+
+  const birthYearMatch = dates.match(/\*(\d{4})/);
+  if (birthYearMatch) {
+    return `${displayName} (${birthYearMatch[1]})`;
+  }
+
+  return displayName;
+}
+
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string; lang: string }> }
@@ -10,12 +33,10 @@ export async function GET(
   const { id, lang } = await params;
 
   try {
-    // Validate the ID parameter
     if (!id) {
       return NextResponse.json({ error: 'Person ID is required' }, { status: 400 });
     }
 
-    // Use the person repository to fetch person data
     const personRepository = new PersonRepository();
     const result = await personRepository.findById({
       id: parseInt(id),
@@ -33,33 +54,8 @@ export async function GET(
       );
     }
 
-    // Build display name from the transformed person data
-    let displayName = '';
-
-    if (result.person.firstName && result.person.lastName) {
-      displayName = `${result.person.firstName} ${result.person.lastName}`.trim();
-    } else {
-      displayName = result.person.name || '';
-    }
-
-    // Add birth/death dates if available
-    if (result.person.dates) {
-      const dateText = result.person.dates;
-      if (dateText.trim()) {
-        // Extract just the years from the date text, removing places
-        const yearMatch = dateText.match(/(\d{4})[^–]*–[^(\d{4})]*(\d{4})/);
-        if (yearMatch) {
-          // Full date range with birth and death years
-          displayName += ` (${yearMatch[1]}-${yearMatch[2]})`;
-        } else {
-          // Try to match just birth year with asterisk (living artist)
-          const birthYearMatch = dateText.match(/\*(\d{4})/);
-          if (birthYearMatch) {
-            displayName += ` (${birthYearMatch[1]})`;
-          }
-        }
-      }
-    }
+    const baseName = buildBaseDisplayName(result.person);
+    const displayName = addDateSuffix(baseName, result.person.dates);
 
     return NextResponse.json({
       success: true,
