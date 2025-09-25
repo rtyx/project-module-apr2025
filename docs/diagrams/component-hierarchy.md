@@ -110,7 +110,6 @@ graph TD
     subgraph "Shared Components"
         Button[🔘 Button<br/>Reusable button]
         Skeletons[💀 Skeletons<br/>Loading states]
-        CloudBackground[☁️ Cloud Background<br/>Visual effects]
     end
 
     %% Hierarchy Connections
@@ -199,7 +198,6 @@ graph TD
     PersonsGrid --> Button
     ArtworkInfiniteList --> Skeletons
     PersonsInfiniteList --> Skeletons
-    HomePage --> CloudBackground
 
     %% Filter chip usage
     PersonFilter --> FilterChip
@@ -217,7 +215,7 @@ graph TD
     class HomePage,ArtworksPage,ArtworkDetailPage,PersonsPage,PersonDetailPage,FavoritesPage page
     class ArtworkComposer,PersonComposer,ArtworkInfiniteList,PersonsInfiniteList,IIIFViewer,ChatContainer component
     class FiltersModal,PersonFilter,KeywordFilter,ArtisticMovementFilter,YearRangeFilter,ProvenanceStatusFilter filter
-    class Button,Skeletons,CloudBackground,FilterChip shared
+    class Button,Skeletons,FilterChip shared
 ```
 
 ## Component Architecture Overview
