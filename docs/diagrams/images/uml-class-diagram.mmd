@@ -218,7 +218,16 @@ classDiagram
     classDef repo fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
     classDef dto fill:#fff3e0,stroke:#f57c00,stroke-width:2px
 
-    class Artwork,Person,ChunkDoc domain
-    class RAGService,SearchService,DataService,ZetcomService,SolrClient service
-    class MongoRepo,ESAdapter repo
-    class AnswerParams,AnswerResult,Citation dto
+    class Artwork domain
+    class Person domain
+    class ChunkDoc domain
+    class RAGService service
+    class SearchService service
+    class DataService service
+    class ZetcomService service
+    class SolrClient service
+    class MongoRepo repo
+    class ESAdapter repo
+    class AnswerParams dto
+    class AnswerResult dto
+    class Citation dto

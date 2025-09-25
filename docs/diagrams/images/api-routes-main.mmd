@@ -28,7 +28,7 @@ graph TD
                 P_ID -- "/name" --> P_ID_NAME
                 P_ID_NAME("name") --> P_ID_NAME_GET["GET /:id/name (fetch name only)"]
                 P -- "/search" --> P_SEARCH
-                P_SEARCH("search") --> P_SEARCH_GET["GET /?q=... (search by name)"]
+                P_SEARCH("search") --> P_SEARCH_GET["GET / (search by name)"]
             end
 
             subgraph "Taxonomies"

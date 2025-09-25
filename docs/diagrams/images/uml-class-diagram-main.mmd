@@ -1,22 +1,23 @@
 
 classDiagram
     direction LR
-    interface Embeddings {
+    
+    class Embeddings {
         +dims: number
-        +embed(texts: string[]): Promise~number[][]~
+        +embed(texts: string[]): Promise number[][]
     }
 
     class OpenAIEmbeddings {
         +dims: number
         +apiKey: string
         +model: string
-        +embed(texts: string[]): Promise~number[][]~
+        +embed(texts: string[]): Promise number[][]
     }
-    OpenAIEmbeddings ..|> Embeddings
+    OpenAIEmbeddings --|> Embeddings
 
     class RAGService {
         <<Service>>
-        +answerRag(params: AnswerParams): Promise~AnswerResult~
+        +answerRag(params: AnswerParams): Promise AnswerResult
     }
     RAGService ..> Embeddings : uses
 
