@@ -1,5 +1,5 @@
 import { apiLogger } from '@/app/lib/logger';
-import { solrClient } from '@/app/lib/solr';
+import { solrClient, transformSolrPerson } from '@/app/lib/solr';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(request: NextRequest) {
@@ -22,26 +22,7 @@ export async function GET(request: NextRequest) {
 
     // Search persons using Solr
     const result = await solrClient.searchPersons(solrParams);
-
-    // Transform Solr persons to match our existing Person interface
-    const persons = result.persons.map((solrArtist: any) => ({
-      id: parseInt(solrArtist.oid) || 0,
-      name: solrArtist.name || '',
-      dates: solrArtist.date || '',
-      birthYear: solrArtist.birthYear || null,
-      nameSort: solrArtist.name || '',
-      artworksRef: {
-        module: 'Object',
-        totalSizeLnu: (solrArtist.objects || []).length,
-        items: [],
-      },
-      externalUrls: [],
-      personsRef: {
-        module: 'Person',
-        totalSizeLnu: 0,
-        items: [],
-      },
-    }));
+    const persons = result.persons.map(transformSolrPerson);
 
     return NextResponse.json({
       data: persons,
