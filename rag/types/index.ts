@@ -49,6 +49,7 @@ export interface ChunkDoc {
   sourceType?: 'wikipedia' | 'gnd' | 'ulan' | 'other';
   sourceUrl?: string;
   extractedAt?: Date;
+  sourceId?: number;
 }
 
 export interface QueryRequest {
