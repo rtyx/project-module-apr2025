@@ -87,23 +87,23 @@ describe('PersonsController', () => {
   });
 
   describe('searchPersons', () => {
-    const mockSearchResult = {
-      persons: [
-        {
-          id: 123,
-          name: 'Pablo Picasso',
-          firstName: 'Pablo',
-          lastName: 'Picasso',
-        },
-      ],
-      total: 1,
-    };
+    const mockSearchResult = [
+      {
+        id: 123,
+        name: 'Pablo Picasso',
+        first: 'Pablo',
+        last: 'Picasso',
+        birthDate: null,
+        deathDate: null,
+        sortName: 'Pablo Picasso',
+      },
+    ];
 
     it('should return search results successfully', async () => {
       mockService.searchPersons.mockResolvedValue(mockSearchResult);
 
       const request = createMockRequest('http://localhost:3000/api/en/persons?q=picasso');
-      const response = await controller.searchPersons(request, 'en');
+      const response = await controller.searchPersons(request);
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
@@ -115,7 +115,7 @@ describe('PersonsController', () => {
       mockService.searchPersons.mockRejectedValue(serviceError);
 
       const request = createMockRequest();
-      const response = await controller.searchPersons(request, 'en');
+      const response = await controller.searchPersons(request);
       const responseData = await response.json();
 
       expect(response.status).toBe(500);
