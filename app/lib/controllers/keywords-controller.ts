@@ -30,24 +30,4 @@ export class KeywordsController extends BaseController {
       return this.handleServiceError(error, 'KeywordsController.getKeywords');
     }
   }
-
-  /**
-   * GET /api/[lang]/keywords/[id]
-   * Retrieves a specific keyword by ID
-   */
-  async getKeywordById(request: NextRequest, id: string): Promise<NextResponse> {
-    try {
-      const keyword = await this.keywordsService.getKeywordById(id);
-
-      if (!keyword) {
-        return this.createErrorResponse(`Keyword with id ${id} not found`, 404, {
-          code: 'KEYWORD_NOT_FOUND',
-        });
-      }
-
-      return this.createSuccessResponse(keyword, this.getStandardCacheHeaders());
-    } catch (error) {
-      return this.handleServiceError(error, 'KeywordsController.getKeywordById', { keywordId: id });
-    }
-  }
 }
