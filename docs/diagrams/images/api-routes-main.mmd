@@ -3,8 +3,8 @@ graph TD
     subgraph "API Route Tree"
         A("/api")
 
-        subgraph "Zetcom Proxy"
-            A -- "/zetcom-images" --> ZI
+        subgraph "Image Proxy"
+            A -- "/images" --> ZI
             ZI[ImageProxy] --> ZI_GET[GET_image_path]
         end
 

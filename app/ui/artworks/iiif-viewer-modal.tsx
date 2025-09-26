@@ -276,7 +276,7 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
           showFullscreenButton={false} // Already fullscreen
           fallbackImageUrl={
             artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes?.extraLargeUri
-              ? `/api/zetcom-images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.extraLargeUri}`
+              ? `/api/images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.extraLargeUri}`
               : undefined
           }
           forceFullscreenStyle={true}

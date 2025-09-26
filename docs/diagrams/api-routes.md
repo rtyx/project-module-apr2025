@@ -22,7 +22,7 @@ graph TB
 
         %% Global routes
         subgraph "Global Routes (/api/)"
-            ImageProxy[📸 Image Proxy<br/>/zetcom-images/[...params]]
+            ImageProxy[📸 Image Proxy<br/>/images/[...params]]
         end
     end
 
@@ -165,7 +165,7 @@ All main API routes support language-specific access with `lang` parameter (`en`
 
 #### Image Proxy
 
-- `GET /api/zetcom-images/[...params]` - Secure proxy for Zetcom images
+- `GET /api/images/[...params]` - Secure proxy for Zetcom images
 
 ## Data Flow Patterns
 

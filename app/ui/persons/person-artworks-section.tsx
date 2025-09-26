@@ -24,7 +24,7 @@ export function PersonArtworksSection({ objects }: PersonArtworksSectionProps) {
       return {
         id: item.referencedId,
         title: item.title,
-        imageUrl: `/api/zetcom-images/${item.thumbnails?.[0]?.sizes?.largeUri}`,
+        imageUrl: `/api/images/${item.thumbnails?.[0]?.sizes?.largeUri}`,
       } as ArtworkCardArtwork;
     }) || [];
 

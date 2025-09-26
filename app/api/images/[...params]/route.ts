@@ -1,5 +1,5 @@
 /**
- * @fileoverview Zetcom image proxy API endpoint.
+ * @fileoverview Image proxy API endpoint.
  *
  * This API route serves as a proxy for accessing images from the Zetcom system.
  * It handles authentication with Zetcom using Basic Auth and forwards image requests
@@ -9,7 +9,7 @@
  * @example
  * ```
  * // Fetch an image through the proxy
- * GET /api/zetcom-images/path/to/image.jpg?size=medium
+ * GET /api/images/path/to/image.jpg?size=medium
  * // Proxies to: https://zetcom-host/path/to/image.jpg?size=medium
  * ```
  */
@@ -28,7 +28,7 @@ import { NextRequest, NextResponse } from 'next/server';
  * @returns Image response with appropriate headers or error response
  *
  * @example
- * // URL: /api/zetcom-images/folder/subfolder/image.jpg
+ * // URL: /api/images/folder/subfolder/image.jpg
  * // Constructs: https://zetcom-host/folder/subfolder/image.jpg
  */
 export async function GET(
@@ -67,7 +67,7 @@ export async function GET(
       },
       next: {
         revalidate: 86400, // Cache for 24 hours
-        tags: ['zetcom-images'],
+        tags: ['images'],
       },
     });
 
@@ -95,7 +95,7 @@ export async function GET(
     });
   } catch (error) {
     // Log proxy errors for debugging
-    apiLogger.error({ error, zetcomPath: pathParams?.join('/') }, 'Error proxying Zetcom image');
+    apiLogger.error({ error, zetcomPath: pathParams?.join('/') }, 'Error proxying image');
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

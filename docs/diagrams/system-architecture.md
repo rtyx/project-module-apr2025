@@ -23,7 +23,7 @@ graph TB
         RAGEndpoint("🧠 RAG Endpoints<br/>/api/[lang]/rag/")
         ArtworkAPI("🎨 Artwork API<br/>/api/[lang]/artworks/")
         PersonAPI("👥 Person API<br/>/api/[lang]/persons/")
-        ImageProxy[📸 Zetcom Image Proxy<br/>/api/zetcom-images/]
+        ImageProxy[📸 Image Proxy<br/>/api/images/]
     end
 
     %% Business Logic Layer

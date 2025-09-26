@@ -53,7 +53,7 @@ export function FavoritesSection() {
           id: artwork.id,
           title: artwork.title,
           imageUrl: artwork.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes?.largeUri
-            ? `/api/zetcom-images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.largeUri}`
+            ? `/api/images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.largeUri}`
             : null,
           personsDisplay: artwork.personList,
           movements: [], // Movements not available in full Artwork type

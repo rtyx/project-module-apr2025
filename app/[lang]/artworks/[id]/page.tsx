@@ -124,7 +124,7 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
             {artwork.multimediaMainImageRef?.items &&
             artwork.multimediaMainImageRef.items.length > 0 ? (
               <Image
-                src={`/api/zetcom-images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.extraLargeUri}`}
+                src={`/api/images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.extraLargeUri}`}
                 alt={artwork.title || t('artworks.detail.noTitle')}
                 style={{
                   width: '100%',
