@@ -1,192 +1,50 @@
+import { NextRequest } from 'next/server';
+
+// Mock the controller to always return the same instance
+jest.mock('@/app/lib/controllers/categories-controller', () => {
+  const mockController = {
+    getCategories: jest.fn(),
+  };
+
+  return {
+    CategoriesController: jest.fn().mockImplementation(() => mockController),
+    __mockController: mockController, // Export for test access
+  };
+});
+
+// Import the route after mocking
 import { GET } from '@/app/api/[lang]/categories/route';
-import { solrClient, SolrSearchResponse } from '@/app/lib/solr';
 
-// Mock Solr client
-jest.mock('@/app/lib/solr', () => ({
-  solrClient: {
-    searchArtworks: jest.fn(),
-  },
-}));
+describe('/api/[lang]/categories', () => {
+  // Get the mock controller instance
+  const mockController = (
+    jest.mocked(jest.requireMock('@/app/lib/controllers/categories-controller')) as any
+  ).__mockController;
 
-// Mock the logger
-jest.mock('@/app/lib/logger', () => ({
-  apiLogger: {
-    error: jest.fn(),
-  },
-}));
-
-const mockSolrClient = solrClient as jest.Mocked<typeof solrClient>;
-
-describe('/api/[lang]/categories API Route', () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });
 
-  describe('Successful categories retrieval', () => {
-    it('should return categories from Solr facets with proper formatting', async () => {
-      const mockSolrResponse: SolrSearchResponse = {
-        facets: {
-          artisticMovements: [],
-          provenanceCategories: [],
-          keywords: [],
-          locations: [],
-          systematics: [],
-          birthYears: [],
-          deathYears: [],
-          categories: [
-            { value: 'Painting', count: 150 },
-            { value: 'Sculpture', count: 75 },
-            { value: 'Mixed Media & Installation', count: 30 },
-          ],
-        },
-        artworks: [],
-        total: 0,
-        start: 0,
-        pageSize: 1,
-      };
+  describe('GET', () => {
+    it('should call controller with correct parameters', async () => {
+      const mockResponse = new Response(JSON.stringify({ success: true }), { status: 200 });
+      mockController.getCategories.mockResolvedValue(mockResponse);
 
-      mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
+      const request = new NextRequest('http://localhost:3000/api/en/categories');
+      const response = await GET(request);
 
-      const response = await GET();
-      const data = await response.json();
-
-      expect(response.status).toBe(200);
-      expect(data).toEqual({
-        data: [
-          { id: 'Painting', name: 'Painting', count: 150 },
-          { id: 'Sculpture', name: 'Sculpture', count: 75 },
-          { id: 'Mixed Media & Installation', name: 'Mixed Media & Installation', count: 30 },
-        ],
-      });
-
-      expect(mockSolrClient.searchArtworks).toHaveBeenCalledWith({
-        pageSize: 1,
-        start: 0,
-      });
+      expect(mockController.getCategories).toHaveBeenCalledWith(request);
+      expect(response).toBe(mockResponse);
     });
 
-    it('should handle empty categories list', async () => {
-      const mockSolrResponse: SolrSearchResponse = {
-        facets: {
-          categories: [],
-          artisticMovements: [],
-          provenanceCategories: [],
-          keywords: [],
-          locations: [],
-          systematics: [],
-          birthYears: [],
-          deathYears: [],
-        },
-        artworks: [],
-        total: 0,
-        start: 0,
-        pageSize: 1,
-      };
+    it('should handle different request URLs', async () => {
+      const mockResponse = new Response(JSON.stringify({ success: true }), { status: 200 });
+      mockController.getCategories.mockResolvedValue(mockResponse);
 
-      mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
+      const request = new NextRequest('http://localhost:3000/api/de/categories');
+      await GET(request);
 
-      const response = await GET();
-      const data = await response.json();
-
-      expect(response.status).toBe(200);
-      expect(data).toEqual({ data: [] });
-    });
-  });
-
-  describe('Caching and headers', () => {
-    it('should set appropriate cache headers and ETag', async () => {
-      const mockSolrResponse: SolrSearchResponse = {
-        facets: {
-          categories: [{ value: 'Test Category', count: 1 }],
-          artisticMovements: [],
-          provenanceCategories: [],
-          keywords: [],
-          locations: [],
-          systematics: [],
-          birthYears: [],
-          deathYears: [],
-        },
-        artworks: [],
-        total: 0,
-        start: 0,
-        pageSize: 1,
-      };
-
-      mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
-
-      const response = await GET();
-
-      expect(response.headers.get('Cache-Control')).toBe('public, max-age=3600, s-maxage=7200');
-      expect(response.headers.get('ETag')).toMatch(/^categories-\d+$/);
-    });
-  });
-
-  describe('Error handling', () => {
-    it('should return 500 when Solr search fails', async () => {
-      mockSolrClient.searchArtworks.mockRejectedValue(new Error('Solr connection failed'));
-
-      const response = await GET();
-      const data = await response.json();
-
-      expect(response.status).toBe(500);
-      expect(data).toEqual({ error: 'Failed to fetch categories' });
-    });
-
-    it('should return 500 when Solr returns invalid response structure', async () => {
-      mockSolrClient.searchArtworks.mockResolvedValue({
-        facets: null,
-        artworks: [],
-        total: 0,
-        start: 0,
-        pageSize: 1,
-      } as any);
-
-      const response = await GET();
-      const data = await response.json();
-
-      expect(response.status).toBe(500);
-      expect(data).toEqual({ error: 'Failed to fetch categories' });
-    });
-  });
-
-  describe('Edge cases', () => {
-    it('should handle categories with various data types and edge cases', async () => {
-      const mockSolrResponse: SolrSearchResponse = {
-        facets: {
-          categories: [
-            { value: 'Valid Category', count: 10 },
-            { value: undefined as unknown as string, count: 5 },
-            { value: null as unknown as string, count: 3 },
-            { value: '', count: 2 },
-            { value: 'A'.repeat(100), count: 1 }, // Long name
-          ],
-          artisticMovements: [],
-          provenanceCategories: [],
-          keywords: [],
-          locations: [],
-          systematics: [],
-          birthYears: [],
-          deathYears: [],
-        },
-        artworks: [],
-        total: 0,
-        start: 0,
-        pageSize: 1,
-      };
-
-      mockSolrClient.searchArtworks.mockResolvedValue(mockSolrResponse);
-
-      const response = await GET();
-      const data = await response.json();
-
-      expect(response.status).toBe(200);
-      expect(data.data).toEqual([
-        { id: 'Valid Category', name: 'Valid Category', count: 10 },
-        { id: undefined, name: undefined, count: 5 },
-        { id: null, name: null, count: 3 },
-        { id: '', name: '', count: 2 },
-        { id: 'A'.repeat(100), name: 'A'.repeat(100), count: 1 },
-      ]);
+      expect(mockController.getCategories).toHaveBeenCalledWith(request);
     });
   });
 });
