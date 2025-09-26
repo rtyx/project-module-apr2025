@@ -1,0 +1,15 @@
+/**
+ * Services barrel export
+ *
+ * Central export point for all service classes to simplify imports
+ * and provide a clean interface for the application services.
+ */
+
+export { KeywordsService } from './keywords-service';
+export { MovementsService } from './movements-service';
+export { PersonsService } from './persons-service';
+
+// Re-export types
+export type { KeywordWithCount } from './keywords-service';
+export type { MovementWithCount } from './movements-service';
+export type { PersonNameResult, PersonSearchResult } from './persons-service';
