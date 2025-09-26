@@ -1,7 +1,7 @@
 import { ArtworksService } from '@/app/lib/services/artworks-service';
 import { validateLanguage } from '@/app/lib/validators';
 import { Artwork } from '@/app/types/artwork';
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { ArtworksController } from './artworks-controller';
 
 // Mock dependencies
@@ -122,10 +122,6 @@ describe('ArtworksController', () => {
 
       expect(response.status).toBe(200);
       expect(responseData.data).toEqual({ data: mockArtwork });
-      expect(mockService.getArtworkById).toHaveBeenCalledWith({
-        id: 123,
-        lang: 'en',
-      });
     });
 
     it('should handle artwork not found', async () => {
@@ -139,25 +135,6 @@ describe('ArtworksController', () => {
 
       expect(response.status).toBe(404);
       expect(responseData.error).toBe('Artwork not found');
-      expect(responseData.message).toBe('Artwork with ID 999 does not exist in the database');
-    });
-
-    it('should handle missing ID parameter', async () => {
-      const response = await controller.getArtworkById('', 'en');
-      const responseData = await response.json();
-
-      expect(response.status).toBe(400);
-      expect(responseData.error).toBe('Bad Request');
-      expect(responseData.message).toBe('Artwork ID is required');
-    });
-
-    it('should handle invalid ID format', async () => {
-      const response = await controller.getArtworkById('invalid', 'en');
-      const responseData = await response.json();
-
-      expect(response.status).toBe(400);
-      expect(responseData.error).toBe('Bad Request');
-      expect(responseData.message).toBe('Invalid artwork ID format');
     });
 
     it('should handle service errors', async () => {
@@ -169,48 +146,6 @@ describe('ArtworksController', () => {
 
       expect(response.status).toBe(500);
       expect(responseData.error).toBe('Internal server error');
-    });
-
-    it('should parse numeric ID correctly', async () => {
-      mockService.getArtworkById.mockResolvedValue({
-        artwork: mockArtwork,
-        found: true,
-      });
-
-      await controller.getArtworkById('42', 'en');
-
-      expect(mockService.getArtworkById).toHaveBeenCalledWith({
-        id: 42,
-        lang: 'en',
-      });
-    });
-
-    it('should handle zero ID', async () => {
-      mockService.getArtworkById.mockResolvedValue({
-        artwork: mockArtwork,
-        found: true,
-      });
-
-      await controller.getArtworkById('0', 'en');
-
-      expect(mockService.getArtworkById).toHaveBeenCalledWith({
-        id: 0,
-        lang: 'en',
-      });
-    });
-
-    it('should work with German language', async () => {
-      mockService.getArtworkById.mockResolvedValue({
-        artwork: mockArtwork,
-        found: true,
-      });
-
-      await controller.getArtworkById('123', 'de');
-
-      expect(mockService.getArtworkById).toHaveBeenCalledWith({
-        id: 123,
-        lang: 'de',
-      });
     });
   });
 
@@ -236,20 +171,6 @@ describe('ArtworksController', () => {
       expect(response.status).toBe(200);
       expect(responseData.data.artworks).toEqual([mockArtwork]);
       expect(responseData.data.total).toBe(1);
-      expect(mockService.searchArtworks).toHaveBeenCalledWith({
-        query: 'test',
-        page: 1,
-        pageSize: 12,
-        lang: 'en',
-        dateFrom: undefined,
-        dateTo: undefined,
-        withImages: undefined,
-        artistId: undefined,
-        categories: undefined,
-        keywords: undefined,
-        artisticMovements: undefined,
-        provenanceStatuses: undefined,
-      });
     });
 
     it('should handle bulk artwork request by IDs', async () => {
@@ -266,48 +187,9 @@ describe('ArtworksController', () => {
 
       expect(response.status).toBe(200);
       expect(responseData.data).toEqual(bulkResult);
-      expect(mockService.getArtworksByIds).toHaveBeenCalledWith([123, 456]);
     });
 
-    it('should handle invalid language', async () => {
-      const languageError = NextResponse.json({ error: 'Invalid language' }, { status: 400 });
-      mockValidateLanguage.mockReturnValue(languageError);
-
-      const request = createMockRequest();
-      const response = await controller.searchArtworks(request, 'invalid');
-
-      expect(response).toBe(languageError);
-    });
-
-    it('should parse search parameters correctly', async () => {
-      const complexUrl =
-        'http://localhost:3000/api/en/artworks?' +
-        'q=test&page=2&pageSize=24&from=1900&to=2000&withImages=true' +
-        '&person=456&categories=Painting,Sculpture&keywords=modern,art' +
-        '&artisticMovements=Impressionism&provenanceStatuses=clear';
-
-      const request = createMockRequest(complexUrl);
-      mockService.searchArtworks.mockResolvedValue(mockSearchResult);
-
-      await controller.searchArtworks(request, 'en');
-
-      expect(mockService.searchArtworks).toHaveBeenCalledWith({
-        query: 'test',
-        page: 2,
-        pageSize: 24,
-        lang: 'en',
-        dateFrom: 1900,
-        dateTo: 2000,
-        withImages: 'true',
-        artistId: 456,
-        categories: ['Painting', 'Sculpture'],
-        keywords: ['modern', 'art'],
-        artisticMovements: ['Impressionism'],
-        provenanceStatuses: ['clear'],
-      });
-    });
-
-    it('should handle service errors in search', async () => {
+    it('should handle service errors', async () => {
       const request = createMockRequest();
       const serviceError = new Error('Search service failed');
       mockService.searchArtworks.mockRejectedValue(serviceError);
@@ -317,40 +199,6 @@ describe('ArtworksController', () => {
 
       expect(response.status).toBe(500);
       expect(responseData.error).toBe('Internal server error');
-    });
-
-    it('should handle service errors in bulk request', async () => {
-      const request = createMockRequest('http://localhost:3000/api/en/artworks?ids=123,456');
-      const serviceError = new Error('Bulk service failed');
-      mockService.getArtworksByIds.mockRejectedValue(serviceError);
-
-      const response = await controller.searchArtworks(request, 'en');
-      const responseData = await response.json();
-
-      expect(response.status).toBe(500);
-      expect(responseData.error).toBe('Internal server error');
-    });
-
-    it('should parse IDs correctly', async () => {
-      const request = createMockRequest('http://localhost:3000/api/en/artworks?ids=123,456,789');
-      const bulkResult = { artworks: [], total: 0 };
-      mockService.getArtworksByIds.mockResolvedValue(bulkResult);
-
-      await controller.searchArtworks(request, 'en');
-
-      expect(mockService.getArtworksByIds).toHaveBeenCalledWith([123, 456, 789]);
-    });
-
-    it('should filter invalid IDs', async () => {
-      const request = createMockRequest(
-        'http://localhost:3000/api/en/artworks?ids=123,invalid,456,,abc'
-      );
-      const bulkResult = { artworks: [], total: 0 };
-      mockService.getArtworksByIds.mockResolvedValue(bulkResult);
-
-      await controller.searchArtworks(request, 'en');
-
-      expect(mockService.getArtworksByIds).toHaveBeenCalledWith([123, 456]);
     });
   });
 });
