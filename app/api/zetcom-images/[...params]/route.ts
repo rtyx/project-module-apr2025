@@ -13,8 +13,8 @@
  * // Proxies to: https://zetcom-host/path/to/image.jpg?size=medium
  * ```
  */
-import { NextRequest, NextResponse } from 'next/server';
 import { apiLogger } from '@/app/lib/logger';
+import { NextRequest, NextResponse } from 'next/server';
 
 /**
  * Proxies image requests to the Zetcom system with authentication.
@@ -59,10 +59,14 @@ export async function GET(
     const queryString = searchParams.toString();
     const fullUrl = queryString ? `${zetcomUrl}?${queryString}` : zetcomUrl;
 
-    // Fetch the image from Zetcom with Basic Authentication
+    // Fetch the image from Zetcom with Basic Authentication and Next.js caching
     const response = await fetch(fullUrl, {
       headers: {
         Authorization: `Basic ${Buffer.from(`${zetcomUsername}:${zetcomPassword}`).toString('base64')}`,
+      },
+      next: {
+        revalidate: 3600, // Cache for 1 hour
+        tags: ['zetcom-images'],
       },
     });
 
