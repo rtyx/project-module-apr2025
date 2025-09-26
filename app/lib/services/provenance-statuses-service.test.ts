@@ -19,17 +19,31 @@ describe('ProvenanceStatusesService', () => {
   let service: ProvenanceStatusesService;
 
   const mockProvenanceFacets = [
-    { value: 'Provenance Research', count: 15 },
-    { value: 'No Provenance Research', count: 8 },
-    { value: 'Provenance Research Incomplete', count: 3 },
+    {
+      value: 'Das Werk ist nach 1945 entstanden. Es handelt sich nicht um NS-Raubkunst.',
+      count: 195,
+    },
+    { value: 'Hinweise auf NS-Raubkunst', count: 46 },
+    { value: 'NS-Raubkunst', count: 14 },
+    { value: 'keine Hinweise auf NS-Raubkunst', count: 133 },
+    { value: 'keine NS-Raubkunst', count: 253 },
   ];
 
   const mockSolrResponse = {
+    artworks: [],
+    total: 0,
+    start: 0,
+    pageSize: 0,
     facets: {
+      artisticMovements: [],
+      categories: [],
       provenanceCategories: mockProvenanceFacets,
+      keywords: [],
+      locations: [],
+      systematics: [],
+      birthYears: [],
+      deathYears: [],
     },
-    results: [],
-    totalResults: 0,
   };
 
   beforeEach(() => {
@@ -43,53 +57,71 @@ describe('ProvenanceStatusesService', () => {
 
       const result = await service.getProvenanceStatusesWithCounts();
 
-      expect(result).toHaveLength(3);
+      expect(result).toHaveLength(5);
       expect(result[0]).toEqual({
-        name: 'Provenance Research',
-        count: 15,
+        name: 'keine NS-Raubkunst',
+        count: 253,
       });
       expect(result[1]).toEqual({
-        name: 'No Provenance Research',
-        count: 8,
+        name: 'Das Werk ist nach 1945 entstanden. Es handelt sich nicht um NS-Raubkunst.',
+        count: 195,
       });
       expect(result[2]).toEqual({
-        name: 'Provenance Research Incomplete',
-        count: 3,
+        name: 'keine Hinweise auf NS-Raubkunst',
+        count: 133,
       });
     });
 
     it('should sort provenance statuses by count descending, then name ascending', async () => {
       const unsortedFacets = [
-        { value: 'No Provenance Research', count: 8 },
-        { value: 'Provenance Research', count: 15 },
-        { value: 'Provenance Research Incomplete', count: 3 },
+        { value: 'keine Hinweise auf NS-Raubkunst', count: 133 },
+        { value: 'keine NS-Raubkunst', count: 253 },
+        { value: 'Hinweise auf NS-Raubkunst', count: 46 },
       ];
 
       mockSolrClient.searchArtworks.mockResolvedValue({
+        artworks: [],
+        total: 0,
+        start: 0,
+        pageSize: 0,
         facets: {
+          artisticMovements: [],
+          categories: [],
           provenanceCategories: unsortedFacets,
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
         },
-        results: [],
-        totalResults: 0,
       });
 
       const result = await service.getProvenanceStatusesWithCounts();
 
-      expect(result[0].name).toBe('Provenance Research');
-      expect(result[0].count).toBe(15);
-      expect(result[1].name).toBe('No Provenance Research');
-      expect(result[1].count).toBe(8);
-      expect(result[2].name).toBe('Provenance Research Incomplete');
-      expect(result[2].count).toBe(3);
+      expect(result[0].name).toBe('keine NS-Raubkunst');
+      expect(result[0].count).toBe(253);
+      expect(result[1].name).toBe('keine Hinweise auf NS-Raubkunst');
+      expect(result[1].count).toBe(133);
+      expect(result[2].name).toBe('Hinweise auf NS-Raubkunst');
+      expect(result[2].count).toBe(46);
     });
 
     it('should return empty array when no provenance categories found', async () => {
       mockSolrClient.searchArtworks.mockResolvedValue({
+        artworks: [],
+        total: 0,
+        start: 0,
+        pageSize: 0,
         facets: {
+          artisticMovements: [],
+          categories: [],
           provenanceCategories: [],
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
         },
-        results: [],
-        totalResults: 0,
       });
 
       const result = await service.getProvenanceStatusesWithCounts();
@@ -99,9 +131,19 @@ describe('ProvenanceStatusesService', () => {
 
     it('should handle missing provenance categories facet', async () => {
       mockSolrClient.searchArtworks.mockResolvedValue({
-        facets: {},
-        results: [],
-        totalResults: 0,
+        artworks: [],
+        total: 0,
+        start: 0,
+        pageSize: 0,
+        facets: {
+          artisticMovements: [],
+          categories: [],
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
+        } as any, // Missing provenanceCategories
       });
 
       await expect(service.getProvenanceStatusesWithCounts()).rejects.toThrow(
@@ -137,11 +179,20 @@ describe('ProvenanceStatusesService', () => {
       ];
 
       mockSolrClient.searchArtworks.mockResolvedValue({
+        artworks: [],
+        total: 0,
+        start: 0,
+        pageSize: 0,
         facets: {
+          artisticMovements: [],
+          categories: [],
           provenanceCategories: tiedCountFacets,
+          keywords: [],
+          locations: [],
+          systematics: [],
+          birthYears: [],
+          deathYears: [],
         },
-        results: [],
-        totalResults: 0,
       });
 
       const result = await service.getProvenanceStatusesWithCounts();
