@@ -6,6 +6,7 @@
  */
 
 export { BaseController } from './base-controller';
+export { CategoriesController } from './categories-controller';
 export { KeywordsController } from './keywords-controller';
 export { MovementsController } from './movements-controller';
 export { PersonsController } from './persons-controller';
