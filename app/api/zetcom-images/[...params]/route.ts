@@ -60,12 +60,13 @@ export async function GET(
     const fullUrl = queryString ? `${zetcomUrl}?${queryString}` : zetcomUrl;
 
     // Fetch the image from Zetcom with Basic Authentication and Next.js caching
+    const credentials = `${zetcomUsername}:${zetcomPassword}`;
     const response = await fetch(fullUrl, {
       headers: {
-        Authorization: `Basic ${Buffer.from(`${zetcomUsername}:${zetcomPassword}`).toString('base64')}`,
+        Authorization: `Basic ${Buffer.from(credentials).toString('base64')}`,
       },
       next: {
-        revalidate: 3600, // Cache for 1 hour
+        revalidate: 86400, // Cache for 24 hours
         tags: ['zetcom-images'],
       },
     });
@@ -88,7 +89,7 @@ export async function GET(
       status: 200,
       headers: {
         'Content-Type': contentType,
-        'Cache-Control': 'public, max-age=3600', // Cache for 1 hour
+        'Cache-Control': 'public, max-age=86400', // Cache for 24 hours
         'Access-Control-Allow-Origin': '*', // Allow cross-origin requests
       },
     });
