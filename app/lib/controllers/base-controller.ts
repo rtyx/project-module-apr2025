@@ -61,6 +61,7 @@ export abstract class BaseController {
     }
   ): NextResponse {
     const errorResponse: ApiErrorResponse = {
+      success: false,
       error,
       ...(options?.message && { message: options.message }),
       ...(options?.code && { code: options.code }),
