@@ -11,6 +11,7 @@ export { CategoriesController } from './categories-controller';
 export { KeywordsController } from './keywords-controller';
 export { MovementsController } from './movements-controller';
 export { PersonsController } from './persons-controller';
+export { ProvenanceStatusesController } from './provenance-statuses-controller';
 
 // Re-export types
 export type { ApiErrorResponse, ApiResponse, ApiResult } from './base-controller';
