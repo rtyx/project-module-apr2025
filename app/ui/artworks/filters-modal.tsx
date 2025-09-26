@@ -11,19 +11,19 @@ import { ProvenanceStatusFilter } from './provenance-status-filter';
 import { YearRangeFilter } from './year-range-filter';
 
 interface FiltersModalProps {
-  fromYear?: number | null;
-  toYear?: number | null;
-  onYearRangeChange?: (fromYear: number | null, toYear: number | null) => void;
-  person?: number | null;
-  onArtistChange?: (person: number | null) => void;
-  categories?: string[];
-  onCategoriesChange?: (categories: string[]) => void;
-  keywords?: string[];
-  onKeywordsChange?: (keywords: string[]) => void;
-  artisticMovements?: string[];
-  onArtisticMovementsChange?: (artisticMovements: string[]) => void;
-  provenanceStatuses?: string[];
-  onProvenanceStatusesChange?: (provenanceStatuses: string[]) => void;
+  readonly fromYear?: number | null;
+  readonly toYear?: number | null;
+  readonly onYearRangeChange?: (fromYear: number | null, toYear: number | null) => void;
+  readonly person?: number | null;
+  readonly onArtistChange?: (person: number | null) => void;
+  readonly categories?: string[];
+  readonly onCategoriesChange?: (categories: string[]) => void;
+  readonly keywords?: string[];
+  readonly onKeywordsChange?: (keywords: string[]) => void;
+  readonly artisticMovements?: string[];
+  readonly onArtisticMovementsChange?: (artisticMovements: string[]) => void;
+  readonly provenanceStatuses?: string[];
+  readonly onProvenanceStatusesChange?: (provenanceStatuses: string[]) => void;
 }
 
 export function FiltersModal({
