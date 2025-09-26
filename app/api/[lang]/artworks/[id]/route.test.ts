@@ -1,24 +1,25 @@
-import { GET } from '@/app/api/[lang]/artworks/[id]/route';
-import { apiLogger } from '@/app/lib/logger';
-import { ArtworkRepository } from '@/app/lib/repositories/artwork-repository';
 import { NextRequest } from 'next/server';
 
-// Mock ArtworkRepository
-jest.mock('@/app/lib/repositories/artwork-repository', () => ({
-  ArtworkRepository: jest.fn(),
-}));
+// Mock the controller to always return the same instance
+jest.mock('@/app/lib/controllers/artworks-controller', () => {
+  const mockController = {
+    getArtworkById: jest.fn(),
+  };
 
-// Mock API logger
-jest.mock('@/app/lib/logger', () => ({
-  apiLogger: {
-    error: jest.fn(),
-    warn: jest.fn(),
-  },
-}));
+  return {
+    ArtworksController: jest.fn().mockImplementation(() => mockController),
+    __mockController: mockController, // Export for test access
+  };
+});
+
+// Import the route after mocking
+import { GET } from '@/app/api/[lang]/artworks/[id]/route';
 
 describe('/api/[lang]/artworks/[id]/route', () => {
-  const MockedArtworkRepository = ArtworkRepository as jest.MockedClass<typeof ArtworkRepository>;
-  const mockApiLogger = apiLogger as jest.Mocked<typeof apiLogger>;
+  // Get the mock controller instance
+  const mockController = (
+    jest.mocked(jest.requireMock('@/app/lib/controllers/artworks-controller')) as any
+  ).__mockController;
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -33,263 +34,35 @@ describe('/api/[lang]/artworks/[id]/route', () => {
       params: Promise.resolve(params),
     });
 
-    const mockTransformedArtwork = {
-      id: 123,
-      title: 'Test Artwork',
-      date: '1920',
-      briefDescription: 'A beautiful test artwork',
-      dimensions: '100 x 80 cm',
-      persons: [{ id: 456, name: 'Test Artist' }],
-      categories: ['Painting'],
-      onView: true,
-    };
-
-    const createMockRepository = (result: { artwork: unknown; found: boolean }) => {
-      const mockRepository = {
-        findById: jest.fn().mockResolvedValue(result),
-      };
-      MockedArtworkRepository.mockImplementation(
-        () => mockRepository as unknown as ArtworkRepository
-      );
-      return mockRepository;
-    };
-
-    it('should return artwork successfully in English', async () => {
-      const mockRepository = createMockRepository({
-        artwork: mockTransformedArtwork,
-        found: true,
-      });
+    it('should call controller with correct parameters', async () => {
+      const mockResponse = new Response(JSON.stringify({ success: true }), { status: 200 });
+      mockController.getArtworkById.mockResolvedValue(mockResponse);
 
       const request = createMockRequest();
       const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
-      const responseData = await response.json();
 
-      expect(response.status).toBe(200);
-      expect(responseData.success).toBe(true);
-      expect(responseData.data).toEqual(mockTransformedArtwork);
-
-      // Verify repository was called with correct parameters
-      expect(mockRepository.findById).toHaveBeenCalledWith({
-        id: 123,
-        lang: 'en',
-      });
+      expect(mockController.getArtworkById).toHaveBeenCalledWith('123', 'en');
+      expect(response).toBe(mockResponse);
     });
 
-    it('should return artwork successfully in German', async () => {
-      const mockRepository = createMockRepository({
-        artwork: mockTransformedArtwork,
-        found: true,
-      });
+    it('should handle different languages', async () => {
+      const mockResponse = new Response(JSON.stringify({ success: true }), { status: 200 });
+      mockController.getArtworkById.mockResolvedValue(mockResponse);
 
-      const request = createMockRequest('http://localhost:3000/api/de/artworks/123');
-      const response = await GET(request, createMockContext({ id: '123', lang: 'de' }));
-      const responseData = await response.json();
+      const request = createMockRequest('http://localhost:3000/api/de/artworks/456');
+      await GET(request, createMockContext({ id: '456', lang: 'de' }));
 
-      expect(response.status).toBe(200);
-      expect(responseData.success).toBe(true);
-      expect(mockRepository.findById).toHaveBeenCalledWith({
-        id: 123,
-        lang: 'de',
-      });
+      expect(mockController.getArtworkById).toHaveBeenCalledWith('456', 'de');
     });
 
-    it('should handle artwork not found', async () => {
-      createMockRepository({
-        artwork: null,
-        found: false,
-      });
+    it('should handle different IDs', async () => {
+      const mockResponse = new Response(JSON.stringify({ success: true }), { status: 200 });
+      mockController.getArtworkById.mockResolvedValue(mockResponse);
 
       const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '999', lang: 'en' }));
-      const responseData = await response.json();
+      await GET(request, createMockContext({ id: '999', lang: 'en' }));
 
-      expect(response.status).toBe(404);
-      expect(responseData.success).toBe(false);
-      expect(responseData.error).toBe('Artwork not found');
-      expect(responseData.message).toBe('Artwork with ID 999 does not exist in the database');
-    });
-
-    it('should handle missing ID parameter', async () => {
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '', lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(400);
-      expect(responseData.error).toBe('Artwork ID is required');
-    });
-
-    it('should handle transformation error', async () => {
-      const transformationError = new Error('Transformation failed');
-      const mockRepository = {
-        findById: jest.fn().mockRejectedValue(transformationError),
-      };
-      MockedArtworkRepository.mockImplementation(
-        () => mockRepository as unknown as ArtworkRepository
-      );
-
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(500);
-      expect(responseData.success).toBe(false);
-      expect(responseData.error).toBe('Internal server error');
-      expect(responseData.message).toBe('An unexpected error occurred while fetching the artwork.');
-
-      expect(mockApiLogger.error).toHaveBeenCalledWith(
-        { error: transformationError, artworkId: '123' },
-        'Error fetching artwork from repository'
-      );
-    });
-
-    it('should handle MongoDB connection error', async () => {
-      const connectionError = new Error('MongoDB connection failed');
-      const mockRepository = {
-        findById: jest.fn().mockRejectedValue(connectionError),
-      };
-      MockedArtworkRepository.mockImplementation(
-        () => mockRepository as unknown as ArtworkRepository
-      );
-
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(503);
-      expect(responseData.success).toBe(false);
-      expect(responseData.error).toBe('Database connection error');
-      expect(responseData.message).toBe(
-        'Unable to connect to the database. Please try again later.'
-      );
-
-      expect(mockApiLogger.error).toHaveBeenCalledWith(
-        { error: connectionError, artworkId: '123' },
-        'Error fetching artwork from repository'
-      );
-    });
-
-    it('should handle specific connection errors', async () => {
-      const connectionError = new Error('connection timeout');
-      const mockRepository = {
-        findById: jest.fn().mockRejectedValue(connectionError),
-      };
-      MockedArtworkRepository.mockImplementation(
-        () => mockRepository as unknown as ArtworkRepository
-      );
-
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(503);
-      expect(responseData.success).toBe(false);
-      expect(responseData.error).toBe('Database connection error');
-      expect(responseData.message).toBe(
-        'Unable to connect to the database. Please try again later.'
-      );
-    });
-
-    it('should handle specific timeout errors', async () => {
-      const timeoutError = new Error('timeout exceeded');
-      const mockRepository = {
-        findById: jest.fn().mockRejectedValue(timeoutError),
-      };
-      MockedArtworkRepository.mockImplementation(
-        () => mockRepository as unknown as ArtworkRepository
-      );
-
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(408);
-      expect(responseData.success).toBe(false);
-      expect(responseData.error).toBe('Database timeout');
-      expect(responseData.message).toBe('Database query timed out. Please try again.');
-    });
-
-    it('should handle numeric artwork ID correctly', async () => {
-      const mockRepository = createMockRepository({
-        artwork: mockTransformedArtwork,
-        found: true,
-      });
-
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '42', lang: 'en' }));
-
-      expect(response.status).toBe(200);
-      expect(mockRepository.findById).toHaveBeenCalledWith({
-        id: 42, // Should be parsed as number
-        lang: 'en',
-      });
-    });
-
-    it('should handle repository query error', async () => {
-      const queryError = new Error('Invalid query');
-      const mockRepository = {
-        findById: jest.fn().mockRejectedValue(queryError),
-      };
-      MockedArtworkRepository.mockImplementation(
-        () => mockRepository as unknown as ArtworkRepository
-      );
-
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(500);
-      expect(responseData.success).toBe(false);
-      expect(responseData.error).toBe('Internal server error');
-      expect(responseData.message).toBe('An unexpected error occurred while fetching the artwork.');
-
-      expect(mockApiLogger.error).toHaveBeenCalledWith(
-        { error: queryError, artworkId: '123' },
-        'Error fetching artwork from repository'
-      );
-    });
-
-    it('should handle non-Error repository failures', async () => {
-      const nonErrorException = 'Repository service unavailable';
-      const mockRepository = {
-        findById: jest.fn().mockRejectedValue(nonErrorException),
-      };
-      MockedArtworkRepository.mockImplementation(
-        () => mockRepository as unknown as ArtworkRepository
-      );
-
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(500);
-      expect(responseData.success).toBe(false);
-      expect(responseData.error).toBe('Internal server error');
-      expect(responseData.message).toBe('An unexpected error occurred while fetching the artwork.');
-    });
-
-    it('should handle zero ID correctly', async () => {
-      const mockRepository = createMockRepository({
-        artwork: mockTransformedArtwork,
-        found: true,
-      });
-
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '0', lang: 'en' }));
-
-      expect(response.status).toBe(200);
-      expect(mockRepository.findById).toHaveBeenCalledWith({
-        id: 0,
-        lang: 'en',
-      });
-    });
-
-    it('should handle invalid ID format', async () => {
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: 'invalid', lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(400);
-      expect(responseData.error).toBe('Invalid artwork ID format');
+      expect(mockController.getArtworkById).toHaveBeenCalledWith('999', 'en');
     });
   });
 });
