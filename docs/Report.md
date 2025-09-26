@@ -348,10 +348,7 @@ The hybrid search algorithm combines BM25 lexical matching with dense vector sim
 
 ```typescript
 // Core hybrid search implementation from rag/stores/es.ts
-export async function hybridSearch(
-  query: string,
-  embedding: number[]
-): Promise<SearchResult[]> {
+export async function hybridSearch(query: string, embedding: number[]): Promise<SearchResult[]> {
   const lexicalResults = await bm25Search(query);
   const vectorResults = await vectorSearch(embedding);
   return fuseResults(lexicalResults, vectorResults, {

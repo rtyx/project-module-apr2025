@@ -6,7 +6,6 @@
  */
 
 /* eslint-env node */
-/* global console, process */
 
 import { readFileSync, writeFileSync } from 'fs';
 import { dirname, join } from 'path';
@@ -83,9 +82,7 @@ ${getThresholdResults(metrics)}
 `;
 
   writeFileSync(outputFile, report);
-  console.log(
-    '✅ Performance report generated: evaluation/k6/k6-performance-report.md'
-  );
+  console.log('✅ Performance report generated: evaluation/k6/k6-performance-report.md');
 } catch (error) {
   console.error('❌ Error generating report:', error.message);
   process.exit(1);
@@ -142,41 +139,27 @@ function getThresholdResults(metrics) {
     {
       name: 'Artwork Browse P95',
       target: '1000ms',
-      actual:
-        metrics['http_req_duration{scenario:artworkBrowse}']?.[
-          'p(95)'
-        ]?.toFixed(2) + 'ms',
+      actual: metrics['http_req_duration{scenario:artworkBrowse}']?.['p(95)']?.toFixed(2) + 'ms',
     },
     {
       name: 'Artwork Detail P95',
       target: '500ms',
-      actual:
-        metrics['http_req_duration{scenario:artworkDetail}']?.[
-          'p(95)'
-        ]?.toFixed(2) + 'ms',
+      actual: metrics['http_req_duration{scenario:artworkDetail}']?.['p(95)']?.toFixed(2) + 'ms',
     },
     {
       name: 'Person Browse P95',
       target: '1000ms',
-      actual:
-        metrics['http_req_duration{scenario:personBrowse}']?.['p(95)']?.toFixed(
-          2
-        ) + 'ms',
+      actual: metrics['http_req_duration{scenario:personBrowse}']?.['p(95)']?.toFixed(2) + 'ms',
     },
     {
       name: 'Movements List P95',
       target: '2000ms',
-      actual:
-        metrics['http_req_duration{scenario:movementsList}']?.[
-          'p(95)'
-        ]?.toFixed(2) + 'ms',
+      actual: metrics['http_req_duration{scenario:movementsList}']?.['p(95)']?.toFixed(2) + 'ms',
     },
     {
       name: 'RAG Load P95',
       target: '2000ms',
-      actual:
-        metrics['http_req_duration{scenario:ragLoad}']?.['p(95)']?.toFixed(2) +
-        'ms',
+      actual: metrics['http_req_duration{scenario:ragLoad}']?.['p(95)']?.toFixed(2) + 'ms',
     },
     {
       name: 'Error Rate',
@@ -188,9 +171,7 @@ function getThresholdResults(metrics) {
     {
       name: 'Check Success Rate',
       target: '>99%',
-      actual: metrics.checks?.rate
-        ? `${(metrics.checks.rate * 100).toFixed(1)}%`
-        : 'N/A',
+      actual: metrics.checks?.rate ? `${(metrics.checks.rate * 100).toFixed(1)}%` : 'N/A',
     },
   ];
 

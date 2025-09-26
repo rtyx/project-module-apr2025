@@ -6,7 +6,6 @@
  */
 
 /* eslint-env node */
-/* global console, process */
 
 import { readFileSync, writeFileSync } from 'fs';
 import { dirname, join } from 'path';
@@ -20,18 +19,14 @@ const resultsDir = __dirname;
 const resultFile = join(resultsDir, 'ndcg-evaluation-results.json');
 
 if (!readFileSync(resultFile, 'utf8')) {
-  console.log(
-    '❌ No NDCG evaluation results found. Run "pnpm eval:ndcg" first.'
-  );
+  console.log('❌ No NDCG evaluation results found. Run "pnpm eval:ndcg" first.');
   process.exit(1);
 }
 const outputFile = join(resultsDir, 'ndcg-performance-report.md');
 
 try {
   const results = JSON.parse(readFileSync(resultFile, 'utf8'));
-  const judgments = JSON.parse(
-    readFileSync(join(resultsDir, 'judgments.json'), 'utf8')
-  );
+  const judgments = JSON.parse(readFileSync(join(resultsDir, 'judgments.json'), 'utf8'));
 
   // Calculate per-query breakdown
   const queryBreakdown = calculateQueryBreakdown(judgments);
@@ -134,16 +129,14 @@ ${getLowIssues(queryBreakdown)}
 `;
 
   writeFileSync(outputFile, report);
-  console.log(
-    '✅ NDCG performance report generated: evaluation/ndcg/ndcg-performance-report.md'
-  );
+  console.log('✅ NDCG performance report generated: evaluation/ndcg/ndcg-performance-report.md');
 } catch (error) {
   console.error('❌ Error generating report:', error.message);
   process.exit(1);
 }
 
 function calculateQueryBreakdown(judgments) {
-  return judgments.map((query) => {
+  return judgments.map(query => {
     // Calculate NDCG@5 for this query based on judgments
     const ndcg = calculateQueryNDCGFromJudgments(query);
 
@@ -160,14 +153,11 @@ function calculateQueryBreakdown(judgments) {
 
 function calculateQueryNDCGFromJudgments(query) {
   // Calculate NDCG@5 based on the top 5 judgments for this query
-  const topJudgments = query.judgments
-    .sort((a, b) => b.relevance - a.relevance)
-    .slice(0, 5);
+  const topJudgments = query.judgments.sort((a, b) => b.relevance - a.relevance).slice(0, 5);
 
   const relevanceScores = topJudgments.map(j => j.relevance);
   return calculateNDCG(relevanceScores);
 }
-
 
 function calculateNDCG(relevanceScores) {
   if (relevanceScores.length === 0) return 0;
@@ -270,7 +260,6 @@ function getCategoryScore(queryBreakdown, category) {
 
   if (matching.length === 0) return 0;
 
-  const avgScore =
-    matching.reduce((sum, q) => sum + q.ndcg, 0) / matching.length;
+  const avgScore = matching.reduce((sum, q) => sum + q.ndcg, 0) / matching.length;
   return (avgScore * 100).toFixed(1);
 }

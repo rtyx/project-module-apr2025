@@ -132,6 +132,22 @@ export default [
       },
     },
   },
+  // Evaluation scripts (Node.js environment)
+  {
+    files: ['evaluation/**/*.mjs', 'evaluation/**/*.js'],
+    languageOptions: {
+      globals: {
+        ...globals.node, // Node.js environment
+        console: 'readonly',
+        process: 'readonly',
+        fetch: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+        setInterval: 'readonly',
+        clearInterval: 'readonly',
+      },
+    },
+  },
   // Server-side API and library files
   {
     files: ['app/api/**/*.ts', 'app/api/**/*.tsx', 'app/lib/**/*.ts', 'app/lib/**/*.tsx'],
