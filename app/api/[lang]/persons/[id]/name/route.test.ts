@@ -1,253 +1,65 @@
-import { GET } from '@/app/api/[lang]/persons/[id]/name/route';
-import { apiLogger } from '@/app/lib/logger';
-import { PersonRepository } from '@/app/lib/repositories/person-repository';
 import { NextRequest } from 'next/server';
 
-// Mock PersonRepository
-jest.mock('@/app/lib/repositories/person-repository');
-const MockPersonRepository = PersonRepository as jest.MockedClass<typeof PersonRepository>;
+// Mock the controller to always return the same instance
+jest.mock('@/app/lib/controllers/persons-controller', () => {
+  const mockController = {
+    getPersonName: jest.fn(),
+  };
 
-// Mock API logger
-jest.mock('@/app/lib/logger', () => ({
-  apiLogger: {
-    error: jest.fn(),
-  },
-}));
+  return {
+    PersonsController: jest.fn().mockImplementation(() => mockController),
+    __mockController: mockController, // Export for test access
+  };
+});
 
-describe('/api/[lang]/persons/[id]/name/route', () => {
-  const mockApiLogger = apiLogger as jest.Mocked<typeof apiLogger>;
-  let mockPersonRepository: jest.Mocked<PersonRepository>;
+// Import the route after mocking
+import { GET } from '@/app/api/[lang]/persons/[id]/name/route';
+
+describe('/api/[lang]/persons/[id]/name route', () => {
+  // Get the mock controller instance
+  const mockController = (
+    jest.mocked(jest.requireMock('@/app/lib/controllers/persons-controller')) as any
+  ).__mockController;
 
   beforeEach(() => {
     jest.clearAllMocks();
-    mockPersonRepository = {
-      findById: jest.fn(),
-    } as any;
-    MockPersonRepository.mockImplementation(() => mockPersonRepository);
   });
 
-  describe('GET', () => {
-    const createMockRequest = (url = 'http://localhost:3000/api/en/persons/123/name') => {
-      return new NextRequest(url);
-    };
+  const createMockContext = (params: { id: string; lang: string }) => ({
+    params: Promise.resolve(params),
+  });
 
-    const createMockContext = (params: { id: string; lang: string }) => ({
-      params: Promise.resolve(params),
-    });
+  it('should call controller with correct parameters', async () => {
+    const mockResponse = new Response(JSON.stringify({ success: true }), { status: 200 });
+    mockController.getPersonName.mockResolvedValue(mockResponse);
 
-    const mockPerson = {
-      id: 123,
-      name: 'Pablo Picasso',
-      firstName: 'Pablo',
-      lastName: 'Picasso',
-      dates: '1881 Malaga – 1973 Mougins',
-      nameSort: 'Picasso, Pablo',
-      lastModified: '2023-01-01T00:00:00Z',
-      birthYear: 1881,
-      deathYear: 1973,
-      birthDate: undefined,
-      deathDate: undefined,
-      birthPlace: undefined,
-      deathPlace: undefined,
-      biography: undefined,
-      nationality: undefined,
-      profession: undefined,
-      title: undefined,
-      gndLink: undefined,
-      externalUrls: [],
-      artworksRef: {
-        module: 'Object',
-        totalSizeLnu: 0,
-        items: [],
-      },
-      personsRef: {
-        module: 'Person',
-        totalSizeLnu: 0,
-        items: [],
-      },
-    };
+    const request = new NextRequest('http://localhost:3000/api/en/persons/123/name');
+    const context = createMockContext({ id: '123', lang: 'en' });
+    const result = await GET(request, context);
 
-    it('should return person name successfully in English', async () => {
-      mockPersonRepository.findById.mockResolvedValue({
-        found: true,
-        person: mockPerson,
-      });
+    expect(mockController.getPersonName).toHaveBeenCalledWith(request, '123', 'en');
+    expect(result).toBe(mockResponse);
+  });
 
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
-      const responseData = await response.json();
+  it('should handle different languages', async () => {
+    const mockResponse = new Response(JSON.stringify({ success: true }), { status: 200 });
+    mockController.getPersonName.mockResolvedValue(mockResponse);
 
-      expect(response.status).toBe(200);
-      expect(responseData.success).toBe(true);
-      expect(responseData.data).toEqual({
-        id: 123,
-        name: 'Pablo Picasso (1881-1973)',
-      });
+    const request = new NextRequest('http://localhost:3000/api/en/persons/456/name');
+    const context = createMockContext({ id: '456', lang: 'de' });
+    await GET(request, context);
 
-      // Verify repository was called correctly
-      expect(mockPersonRepository.findById).toHaveBeenCalledWith({
-        id: 123,
-        lang: 'en',
-      });
-    });
+    expect(mockController.getPersonName).toHaveBeenCalledWith(request, '456', 'de');
+  });
 
-    it('should return person name successfully in German', async () => {
-      const germanPerson = {
-        ...mockPerson,
-        name: 'Pablo Picasso',
-        dates: '1881 Malaga – 1973 Mougins',
-      };
+  it('should handle different person IDs', async () => {
+    const mockResponse = new Response(JSON.stringify({ success: true }), { status: 200 });
+    mockController.getPersonName.mockResolvedValue(mockResponse);
 
-      mockPersonRepository.findById.mockResolvedValue({
-        found: true,
-        person: germanPerson,
-      });
+    const request = new NextRequest('http://localhost:3000/api/en/persons/789/name');
+    const context = createMockContext({ id: '789', lang: 'en' });
+    await GET(request, context);
 
-      const request = createMockRequest('http://localhost:3000/api/de/persons/123/name');
-      const response = await GET(request, createMockContext({ id: '123', lang: 'de' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(200);
-      expect(responseData.success).toBe(true);
-      expect(responseData.data).toEqual({
-        id: 123,
-        name: 'Pablo Picasso (1881-1973)',
-      });
-
-      expect(mockPersonRepository.findById).toHaveBeenCalledWith({
-        id: 123,
-        lang: 'de',
-      });
-    });
-
-    it('should handle person not found', async () => {
-      mockPersonRepository.findById.mockResolvedValue({
-        found: false,
-        person: null,
-      });
-
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '999', lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(404);
-      expect(responseData.success).toBe(false);
-      expect(responseData.error).toBe('Person not found');
-      expect(responseData.message).toBe('Person with ID 999 does not exist in the database');
-    });
-
-    it('should handle missing person ID', async () => {
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '', lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(400);
-      expect(responseData.error).toBe('Person ID is required');
-    });
-
-    it('should handle person with only name (no first/last)', async () => {
-      const personWithOnlyName = {
-        ...mockPerson,
-        firstName: undefined,
-        lastName: undefined,
-        name: 'Anonymous Artist',
-        dates: 'Unknown',
-      };
-
-      mockPersonRepository.findById.mockResolvedValue({
-        found: true,
-        person: personWithOnlyName,
-      });
-
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(200);
-      expect(responseData.success).toBe(true);
-      expect(responseData.data).toEqual({
-        id: 123,
-        name: 'Anonymous Artist',
-      });
-    });
-
-    it('should handle person with birth year only (living artist)', async () => {
-      const livingArtist = {
-        ...mockPerson,
-        dates: '*1980',
-        deathYear: undefined,
-      };
-
-      mockPersonRepository.findById.mockResolvedValue({
-        found: true,
-        person: livingArtist,
-      });
-
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(200);
-      expect(responseData.success).toBe(true);
-      expect(responseData.data).toEqual({
-        id: 123,
-        name: 'Pablo Picasso (1980)',
-      });
-    });
-
-    it('should handle numeric person ID correctly', async () => {
-      mockPersonRepository.findById.mockResolvedValue({
-        found: true,
-        person: mockPerson,
-      });
-
-      const request = createMockRequest('http://localhost:3000/api/en/persons/42/name');
-      const response = await GET(request, createMockContext({ id: '42', lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(200);
-      expect(responseData.success).toBe(true);
-      expect(responseData.data.id).toBe(123);
-      expect(mockPersonRepository.findById).toHaveBeenCalledWith({
-        id: 42,
-        lang: 'en',
-      });
-    });
-
-    it('should handle zero ID correctly', async () => {
-      const zeroIdPerson = { ...mockPerson, id: 0 };
-      mockPersonRepository.findById.mockResolvedValue({
-        found: true,
-        person: zeroIdPerson,
-      });
-
-      const request = createMockRequest('http://localhost:3000/api/en/persons/0/name');
-      const response = await GET(request, createMockContext({ id: '0', lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(200);
-      expect(responseData.data.id).toBe(0);
-      expect(mockPersonRepository.findById).toHaveBeenCalledWith({
-        id: 0,
-        lang: 'en',
-      });
-    });
-
-    it('should handle repository errors', async () => {
-      const error = new Error('Database connection failed');
-      mockPersonRepository.findById.mockRejectedValue(error);
-
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ id: '123', lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(500);
-      expect(responseData.success).toBe(false);
-      expect(responseData.error).toBe('Internal server error');
-      expect(mockApiLogger.error).toHaveBeenCalledWith(
-        { error, personId: '123' },
-        'Error fetching person name from MongoDB'
-      );
-    });
+    expect(mockController.getPersonName).toHaveBeenCalledWith(request, '789', 'en');
   });
 });
