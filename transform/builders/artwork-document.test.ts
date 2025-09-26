@@ -249,8 +249,8 @@ describe('buildArtworkDocument', () => {
       });
 
       // Chunks with objectNumber should preserve it
-      const chunksWithObjectNumber = chunks.filter(
-        chunk => chunk.content && chunk.content.includes('Object number:')
+      const chunksWithObjectNumber = chunks.filter(chunk =>
+        chunk?.content?.includes('Object number:')
       );
       expect(chunksWithObjectNumber.length).toBeGreaterThan(0);
     });
