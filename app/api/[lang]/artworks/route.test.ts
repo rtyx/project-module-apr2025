@@ -1,421 +1,68 @@
-import { GET } from '@/app/api/[lang]/artworks/route';
-import { apiLogger } from '@/app/lib/logger';
-import { searchArtworks } from '@/app/lib/search-service';
-import { solrClient } from '@/app/lib/solr';
-import { createMockArtwork } from '@/app/lib/utils/mock-helpers';
 import { NextRequest } from 'next/server';
 
-// Mock Solr client and transformer
-jest.mock('@/app/lib/solr', () => ({
-  solrClient: {
+// Mock the controller to always return the same instance
+jest.mock('@/app/lib/controllers/artworks-controller', () => {
+  const mockController = {
     searchArtworks: jest.fn(),
-    findArtworksByIds: jest.fn(),
-  },
-  transformSolrArtwork: jest.fn((solrArtwork: any) => ({
-    // Core identification
-    id: parseInt(solrArtwork.oid) || 0,
-    onView: solrArtwork.onView || false,
+  };
 
-    // Basic information
-    title: solrArtwork.title || '',
-    titleFurther: solrArtwork.titleFurther || '',
-    titleDate: solrArtwork.titleDate || '',
-    date: solrArtwork.date || '',
-    dateSort: solrArtwork.dateSort || '',
-    personSort: solrArtwork.personSort || '',
+  return {
+    ArtworksController: jest.fn().mockImplementation(() => mockController),
+    __mockController: mockController, // Export for test access
+  };
+});
 
-    briefDescription: solrArtwork.briefDescription || null,
-    briefDescriptionSource: null,
+// Import the route after mocking
+import { GET } from '@/app/api/[lang]/artworks/route';
 
-    // Technical details
-    materialTechnique: solrArtwork.materialTechnique || '',
-    dimensions: solrArtwork.dimensions || '',
-    creditline: solrArtwork.creditline || '',
-    inscription: '',
-    inscriptionsMarks: '',
-
-    editionNumber: null,
-    edition: null,
-
-    objectNumber: solrArtwork.objectNumber || '',
-    acquisitionYear: solrArtwork.acquisitionYear || '',
-
-    literature: solrArtwork.literature || '',
-
-    // Location and status
-    currentLocationLabel: '',
-    currentLocation: {
-      location: solrArtwork.location?.join(', ') || '',
-      text: solrArtwork.location?.join(', ') || '',
-    },
-
-    recentAcquisition: solrArtwork.recentAcquisition || false,
-    personListLabel: '',
-    personList: solrArtwork.personList || '',
-    personNames: solrArtwork.personNames || [],
-    personDates: solrArtwork.personDates || [],
-
-    // Images
-    thumbnailUrl: solrArtwork.thumbnailUrl || null,
-    imageUrl: solrArtwork.imageUrl || null,
-    extraLargeImageUrl: solrArtwork.extraLargeImageUrl || null,
-
-    // Categories and classification
-    category: solrArtwork.category || '',
-    systematic: solrArtwork.systematic || '',
-    artisticMovements: solrArtwork.artisticMovements || [],
-    keywords: solrArtwork.keywords || [],
-    location: solrArtwork.location || [],
-
-    // Provenance
-    provenance: solrArtwork.provenance || [],
-    provenanceWithoutDate: solrArtwork.provenance?.join('; ') || '',
-    source: solrArtwork.source || [],
-
-    // Optional extras
-    inventoryNumber: solrArtwork.inventoryKey || '',
-  })),
-}));
-
-// Mock API logger
-jest.mock('@/app/lib/logger', () => ({
-  apiLogger: {
-    error: jest.fn(),
-    info: jest.fn(),
-  },
-}));
-
-// Mock search service
-jest.mock('@/app/lib/search-service', () => ({
-  searchArtworks: jest.fn(),
-}));
-
-describe('/api/[lang]/artworks/route', () => {
-  const mockSolrClient = solrClient as jest.Mocked<typeof solrClient>;
-  const mockApiLogger = apiLogger as jest.Mocked<typeof apiLogger>;
-  const mockSearchArtworks = searchArtworks as jest.MockedFunction<typeof searchArtworks>;
+describe('/api/[lang]/artworks route', () => {
+  // Get the mock controller instance
+  const mockController = (
+    jest.mocked(jest.requireMock('@/app/lib/controllers/artworks-controller')) as any
+  ).__mockController;
 
   beforeEach(() => {
     jest.clearAllMocks();
   });
 
-  describe('GET', () => {
-    const createMockRequest = (searchParams: Record<string, string> = {}) => {
-      const url = new URL('http://localhost:3000/api/en/artworks');
-      Object.entries(searchParams).forEach(([key, value]) => {
-        url.searchParams.set(key, value);
-      });
-      return new NextRequest(url.toString());
-    };
+  const createMockRequest = (url = 'http://localhost:3000/api/en/artworks?q=picasso') => {
+    return new NextRequest(url);
+  };
 
-    const createMockContext = (params: { lang: string }) => ({
-      params: Promise.resolve(params),
-    });
+  const createMockContext = (params: { lang: string }) => ({
+    params: Promise.resolve(params),
+  });
 
-    const mockSearchResult = {
-      artworks: [{ id: 12345, title: 'Test Artwork' }],
-      total: 1,
-      facets: { categories: [] },
-      pagination: {
-        page: 1,
-        limit: 12,
-        total: 1,
-        totalPages: 1,
-      },
-    };
+  it('should call controller with correct parameters', async () => {
+    const mockResponse = new Response(JSON.stringify({ success: true }), { status: 200 });
+    mockController.searchArtworks.mockResolvedValue(mockResponse);
 
-    it('should return artworks successfully with default parameters', async () => {
-      mockSearchArtworks.mockResolvedValue(mockSearchResult);
+    const request = createMockRequest();
+    const result = await GET(request, createMockContext({ lang: 'en' }));
 
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ lang: 'en' }));
-      const responseData = await response.json();
+    expect(mockController.searchArtworks).toHaveBeenCalledWith(request, 'en');
+    expect(result).toBe(mockResponse);
+  });
 
-      expect(response.status).toBe(200);
-      expect(responseData.artworks).toHaveLength(1);
-      expect(responseData.total).toBe(1);
-      expect(responseData.pagination).toEqual({
-        page: 1,
-        limit: 12,
-        total: 1,
-        totalPages: 1,
-      });
-    });
+  it('should handle different languages', async () => {
+    const mockResponse = new Response(JSON.stringify({ success: true }), { status: 200 });
+    mockController.searchArtworks.mockResolvedValue(mockResponse);
 
-    it('should handle complex search query parameter with semantic search', async () => {
-      mockSearchArtworks.mockResolvedValue(mockSearchResult);
+    const request = createMockRequest('http://localhost:3000/api/de/artworks?q=test');
+    await GET(request, createMockContext({ lang: 'de' }));
 
-      const request = createMockRequest({ q: 'impressionist paintings' });
-      const response = await GET(request, createMockContext({ lang: 'en' }));
+    expect(mockController.searchArtworks).toHaveBeenCalledWith(request, 'de');
+  });
 
-      expect(response.status).toBe(200);
-      expect(mockSearchArtworks).toHaveBeenCalledWith(
-        expect.objectContaining({
-          query: 'impressionist paintings',
-          page: 1,
-          pageSize: 12,
-          lang: 'en',
-        })
-      );
-    });
+  it('should handle different search parameters', async () => {
+    const mockResponse = new Response(JSON.stringify({ success: true }), { status: 200 });
+    mockController.searchArtworks.mockResolvedValue(mockResponse);
 
-    it('should handle simple search query parameter with regular Solr search', async () => {
-      mockSearchArtworks.mockResolvedValue(mockSearchResult);
+    const request = createMockRequest(
+      'http://localhost:3000/api/en/artworks?q=landscape&page=2&pageSize=50&dateFrom=1800&dateTo=1900&withImages=true'
+    );
+    await GET(request, createMockContext({ lang: 'en' }));
 
-      const request = createMockRequest({ q: 'monet' });
-      const response = await GET(request, createMockContext({ lang: 'en' }));
-
-      expect(response.status).toBe(200);
-      expect(mockSearchArtworks).toHaveBeenCalledWith(
-        expect.objectContaining({
-          query: 'monet',
-          page: 1,
-          pageSize: 12,
-          lang: 'en',
-        })
-      );
-    });
-
-    it('should handle pagination parameters', async () => {
-      const paginatedResult = {
-        ...mockSearchResult,
-        pagination: {
-          page: 3,
-          limit: 20,
-          total: 50,
-          totalPages: 3,
-        },
-      };
-      mockSearchArtworks.mockResolvedValue(paginatedResult);
-
-      const request = createMockRequest({ page: '3', pageSize: '20' });
-      const response = await GET(request, createMockContext({ lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(200);
-      expect(responseData.pagination).toEqual({
-        page: 3,
-        limit: 20,
-        total: 50,
-        totalPages: 3,
-      });
-      expect(mockSearchArtworks).toHaveBeenCalledWith(
-        expect.objectContaining({
-          page: 3,
-          pageSize: 20,
-        })
-      );
-    });
-
-    it('should handle date range filters', async () => {
-      mockSearchArtworks.mockResolvedValue(mockSearchResult);
-
-      const request = createMockRequest({ from: '1900', to: '2000' });
-      const response = await GET(request, createMockContext({ lang: 'en' }));
-
-      expect(response.status).toBe(200);
-      expect(mockSearchArtworks).toHaveBeenCalledWith(
-        expect.objectContaining({
-          dateFrom: 1900,
-          dateTo: 2000,
-        })
-      );
-    });
-
-    it('should handle withImages filter', async () => {
-      mockSearchArtworks.mockResolvedValue(mockSearchResult);
-
-      const request = createMockRequest({ withImages: 'true' });
-      const response = await GET(request, createMockContext({ lang: 'en' }));
-
-      expect(response.status).toBe(200);
-      expect(mockSearchArtworks).toHaveBeenCalledWith(
-        expect.objectContaining({
-          withImages: 'true',
-        })
-      );
-    });
-
-    it('should handle person/artist filter', async () => {
-      mockSearchArtworks.mockResolvedValue(mockSearchResult);
-
-      const request = createMockRequest({ person: '123' });
-      const response = await GET(request, createMockContext({ lang: 'en' }));
-
-      expect(response.status).toBe(200);
-      expect(mockSearchArtworks).toHaveBeenCalledWith(
-        expect.objectContaining({
-          artistId: 123,
-        })
-      );
-    });
-
-    it('should handle invalid person ID', async () => {
-      mockSearchArtworks.mockResolvedValue(mockSearchResult);
-
-      const request = createMockRequest({ person: 'invalid' });
-      const response = await GET(request, createMockContext({ lang: 'en' }));
-
-      expect(response.status).toBe(200);
-      expect(mockSearchArtworks).toHaveBeenCalledWith(
-        expect.objectContaining({
-          artistId: NaN,
-        })
-      );
-    });
-
-    it('should handle multiple filter arrays', async () => {
-      mockSearchArtworks.mockResolvedValue(mockSearchResult);
-
-      const request = createMockRequest({
-        categories: 'painting,sculpture',
-        keywords: 'impressionist,landscape',
-        artisticMovements: 'impressionism,post-impressionism',
-        provenanceStatuses: 'clear,unclear',
-      });
-      const response = await GET(request, createMockContext({ lang: 'en' }));
-
-      expect(response.status).toBe(200);
-      expect(mockSearchArtworks).toHaveBeenCalledWith(
-        expect.objectContaining({
-          categories: ['painting', 'sculpture'],
-          keywords: ['impressionist', 'landscape'],
-          artisticMovements: ['impressionism', 'post-impressionism'],
-          provenanceStatuses: ['clear', 'unclear'],
-        })
-      );
-    });
-
-    it('should handle empty filter arrays', async () => {
-      mockSearchArtworks.mockResolvedValue(mockSearchResult);
-
-      const request = createMockRequest({
-        categories: '',
-        keywords: '',
-        artisticMovements: '',
-        provenanceStatuses: '',
-      });
-      const response = await GET(request, createMockContext({ lang: 'en' }));
-
-      expect(response.status).toBe(200);
-      expect(mockSearchArtworks).toHaveBeenCalledWith(
-        expect.objectContaining({
-          categories: [''],
-          keywords: [''],
-          artisticMovements: [''],
-          provenanceStatuses: [''],
-        })
-      );
-    });
-
-    it('should handle search service error', async () => {
-      const searchError = new Error('Search service failed');
-      mockSearchArtworks.mockRejectedValue(searchError);
-
-      const request = createMockRequest({ q: 'monet' });
-      const response = await GET(request, createMockContext({ lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(500);
-      expect(responseData.error).toBe('Failed to search artworks');
-      expect(mockApiLogger.error).toHaveBeenCalledWith(
-        { error: searchError },
-        'Error searching artworks'
-      );
-    });
-
-    it('should handle German language route', async () => {
-      mockSearchArtworks.mockResolvedValue(mockSearchResult);
-
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ lang: 'de' }));
-
-      expect(response.status).toBe(200);
-      expect(mockSearchArtworks).toHaveBeenCalledWith(
-        expect.objectContaining({
-          lang: 'de',
-        })
-      );
-    });
-
-    it('should handle invalid language parameter', async () => {
-      const request = createMockRequest();
-      const response = await GET(request, createMockContext({ lang: 'fr' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(400);
-      expect(responseData.error).toBe('Invalid language parameter');
-      expect(responseData.message).toBe('Language must be "de" or "en"');
-    });
-
-    // Tests for ids parameter functionality
-    it('should handle ids parameter for fetching specific artworks', async () => {
-      const mockSolrResponse = {
-        artworks: [createMockArtwork({ id: 12345, title: 'Test Artwork' })],
-        total: 1,
-        start: 0,
-        pageSize: 20,
-        facets: {
-          artisticMovements: [],
-          categories: [],
-          provenanceCategories: [],
-          keywords: [],
-          locations: [],
-          systematics: [],
-          birthYears: [],
-          deathYears: [],
-        },
-      };
-      mockSolrClient.findArtworksByIds.mockResolvedValue(mockSolrResponse);
-
-      const request = createMockRequest({ ids: '12345,67890' });
-      const response = await GET(request, createMockContext({ lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(200);
-      expect(responseData.artworks).toHaveLength(1);
-      expect(responseData.total).toBe(1);
-      expect(mockSolrClient.findArtworksByIds).toHaveBeenCalledWith([12345, 67890]);
-    });
-
-    it('should handle empty ids parameter', async () => {
-      const request = createMockRequest({ ids: '' });
-      const response = await GET(request, createMockContext({ lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(200);
-      expect(responseData.artworks).toHaveLength(0);
-      expect(responseData.total).toBe(0);
-    });
-
-    it('should handle invalid ids parameter', async () => {
-      const request = createMockRequest({ ids: 'invalid,also-invalid' });
-      const response = await GET(request, createMockContext({ lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(200);
-      expect(responseData.artworks).toHaveLength(0);
-      expect(responseData.total).toBe(0);
-    });
-
-    it('should handle ids parameter error', async () => {
-      const idsError = new Error('Solr search failed');
-      mockSolrClient.findArtworksByIds.mockRejectedValue(idsError);
-
-      const request = createMockRequest({ ids: '12345' });
-      const response = await GET(request, createMockContext({ lang: 'en' }));
-      const responseData = await response.json();
-
-      expect(response.status).toBe(500);
-      expect(responseData.error).toBe('Failed to fetch artworks');
-      expect(mockApiLogger.error).toHaveBeenCalledWith(
-        {
-          error: 'Solr search failed',
-          idsParam: '12345',
-          stack: expect.any(String),
-        },
-        'Error fetching artworks by IDs from Solr'
-      );
-    });
+    expect(mockController.searchArtworks).toHaveBeenCalledWith(request, 'en');
   });
 });
