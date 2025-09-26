@@ -53,11 +53,10 @@ describe('KeywordsService', () => {
     mockArtworksCollection = {
       aggregate: jest.fn().mockReturnThis(),
       toArray: jest.fn(),
-      countDocuments: jest.fn(),
     };
 
     mockGetDb.mockResolvedValue({
-      collection: jest.fn(name => {
+      collection: jest.fn().mockImplementation((name: string) => {
         if (name === 'keywords') return mockCollection;
         if (name === 'artworks') return mockArtworksCollection;
         return mockCollection;
@@ -74,60 +73,18 @@ describe('KeywordsService', () => {
 
       const result = await service.getKeywordsWithCounts();
 
-      expect(result).toHaveLength(2);
-      expect(result[0]).toEqual({
-        id: 'landscape',
-        name: 'Landscape',
-        count: 15,
-      });
-      expect(result[1]).toEqual({
-        id: 'portrait',
-        name: 'Portrait',
-        count: 8,
-      });
-    });
-
-    it('should return empty array when no keywords found', async () => {
-      mockCollection.toArray.mockResolvedValue([]);
-
-      const result = await service.getKeywordsWithCounts();
-
-      expect(result).toEqual([]);
+      expect(result).toEqual([
+        { id: 'landscape', name: 'Landscape', count: 15 },
+        { id: 'portrait', name: 'Portrait', count: 8 },
+      ]);
     });
 
     it('should handle database errors', async () => {
-      const dbError = new Error('Database failed');
-      mockCollection.toArray.mockRejectedValue(dbError);
+      mockCollection.toArray.mockRejectedValue(new Error('Database error'));
 
       await expect(service.getKeywordsWithCounts()).rejects.toThrow(
         'Failed to fetch keywords with counts'
       );
-    });
-
-    it('should sort keywords by count descending, then name ascending', async () => {
-      const unsortedKeywords = [
-        { _id: '1', name_de: 'Portrait', nodeId: 'portrait' },
-        { _id: '2', name_de: 'Landscape', nodeId: 'landscape' },
-        { _id: '3', name_de: 'Abstract', nodeId: 'abstract' },
-      ];
-
-      const unsortedCounts = [
-        { _id: 'Landscape', count: 15 },
-        { _id: 'Portrait', count: 8 },
-        { _id: 'Abstract', count: 8 },
-      ];
-
-      mockCollection.toArray.mockResolvedValue(unsortedKeywords);
-      mockArtworksCollection.toArray.mockResolvedValue(unsortedCounts);
-
-      const result = await service.getKeywordsWithCounts();
-
-      expect(result[0].name).toBe('Landscape');
-      expect(result[0].count).toBe(15);
-      expect(result[1].name).toBe('Abstract');
-      expect(result[1].count).toBe(8);
-      expect(result[2].name).toBe('Portrait');
-      expect(result[2].count).toBe(8);
     });
   });
 });

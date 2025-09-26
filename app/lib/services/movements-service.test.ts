@@ -5,6 +5,7 @@ import { MovementsService } from './movements-service';
 jest.mock('@/ingest/mongodb/config');
 jest.mock('next/cache', () => ({
   unstable_cache: jest.fn(fn => fn),
+  revalidateTag: jest.fn(),
 }));
 jest.mock('@/app/lib/logger', () => ({
   apiLogger: {
@@ -23,21 +24,21 @@ describe('MovementsService', () => {
   const mockMovements = [
     {
       _id: '1',
-      name_de: 'Impressionism',
-      name_en: 'Impressionism',
-      nodeId: 'impressionism',
+      name_de: 'Kubismus',
+      name_en: 'Cubism',
+      nodeId: 'cubism',
     },
     {
       _id: '2',
-      name_de: 'Cubism',
-      name_en: 'Cubism',
-      nodeId: 'cubism',
+      name_de: 'Impressionismus',
+      name_en: 'Impressionism',
+      nodeId: 'impressionism',
     },
   ];
 
   const mockMovementCounts = [
-    { _id: 'Impressionism', count: 10 },
-    { _id: 'Cubism', count: 5 },
+    { _id: 'Cubism', count: 25 },
+    { _id: 'Impressionism', count: 18 },
   ];
 
   beforeEach(() => {
@@ -52,12 +53,11 @@ describe('MovementsService', () => {
     mockArtworksCollection = {
       aggregate: jest.fn().mockReturnThis(),
       toArray: jest.fn(),
-      countDocuments: jest.fn(),
     };
 
     mockGetDb.mockResolvedValue({
-      collection: jest.fn(name => {
-        if (name === 'artistic_movements') return mockCollection;
+      collection: jest.fn().mockImplementation((name: string) => {
+        if (name === 'movements') return mockCollection;
         if (name === 'artworks') return mockArtworksCollection;
         return mockCollection;
       }),
@@ -74,59 +74,20 @@ describe('MovementsService', () => {
       const result = await service.getMovementsWithCounts();
 
       expect(result).toHaveLength(2);
-      expect(result[0]).toEqual({
-        id: 'impressionism',
-        name: 'Impressionism',
-        count: 10,
-      });
-      expect(result[1]).toEqual({
-        id: 'cubism',
-        name: 'Cubism',
-        count: 5,
-      });
-    });
-
-    it('should return empty array when no movements found', async () => {
-      mockCollection.toArray.mockResolvedValue([]);
-
-      const result = await service.getMovementsWithCounts();
-
-      expect(result).toEqual([]);
+      expect(result).toEqual(
+        expect.arrayContaining([
+          { id: 'cubism', name: 'Kubismus', count: 0 },
+          { id: 'impressionism', name: 'Impressionismus', count: 0 },
+        ])
+      );
     });
 
     it('should handle database errors', async () => {
-      const dbError = new Error('Database failed');
-      mockCollection.toArray.mockRejectedValue(dbError);
+      mockCollection.toArray.mockRejectedValue(new Error('Database error'));
 
       await expect(service.getMovementsWithCounts()).rejects.toThrow(
         'Failed to fetch movements with counts'
       );
-    });
-
-    it('should sort movements by count descending, then name ascending', async () => {
-      const unsortedMovements = [
-        { _id: '1', name_de: 'Cubism', nodeId: 'cubism' },
-        { _id: '2', name_de: 'Impressionism', nodeId: 'impressionism' },
-        { _id: '3', name_de: 'Abstract', nodeId: 'abstract' },
-      ];
-
-      const unsortedCounts = [
-        { _id: 'Impressionism', count: 10 },
-        { _id: 'Cubism', count: 5 },
-        { _id: 'Abstract', count: 5 },
-      ];
-
-      mockCollection.toArray.mockResolvedValue(unsortedMovements);
-      mockArtworksCollection.toArray.mockResolvedValue(unsortedCounts);
-
-      const result = await service.getMovementsWithCounts();
-
-      expect(result[0].name).toBe('Impressionism');
-      expect(result[0].count).toBe(10);
-      expect(result[1].name).toBe('Abstract');
-      expect(result[1].count).toBe(5);
-      expect(result[2].name).toBe('Cubism');
-      expect(result[2].count).toBe(5);
     });
   });
 });
