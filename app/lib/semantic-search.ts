@@ -1,6 +1,6 @@
-import { hybridSearch } from '@/rag/stores/es';
-import { OpenAIEmbeddings } from '@/rag/embeddings';
 import { apiLogger } from '@/app/lib/logger';
+import { OpenAIEmbeddings } from '@/rag/embeddings';
+import { hybridSearch } from '@/rag/stores/es';
 import { Lang } from '@/rag/types';
 
 /**
@@ -46,6 +46,15 @@ export async function performSemanticSearch(
   const { lang, maxResults = 20 } = config;
 
   try {
+    // Check if OpenAI API key is available
+    if (!process.env.OPENAI_API_KEY) {
+      apiLogger.warn('OpenAI API key not found, skipping semantic search');
+      return {
+        artworkIds: [],
+        totalResults: 0,
+      };
+    }
+
     // Initialize embeddings client
     const embeddings = new OpenAIEmbeddings();
 
@@ -68,15 +77,34 @@ export async function performSemanticSearch(
     // Extract unique artwork IDs from search results
     const artworkIds = new Set<number>();
 
-    for (const result of searchResults) {
-      if (result.src?.type === 'artwork' && result.src?.sourceId) {
-        const id =
-          typeof result.src.sourceId === 'string'
-            ? parseInt(result.src.sourceId, 10)
-            : result.src.sourceId;
+    // Debug: Log the search results structure
+    apiLogger.debug(
+      {
+        query,
+        searchResultsCount: searchResults.length,
+        sampleResults: searchResults.slice(0, 3).map(r => ({
+          id: r.id,
+          score: r.score,
+          srcType: r.src?.type,
+          srcSourceId: r.src?.sourceId,
+          srcId: r.src?.id,
+        })),
+      },
+      'Semantic search results structure'
+    );
 
-        if (!isNaN(id)) {
-          artworkIds.add(id);
+    for (const result of searchResults) {
+      // Extract artwork IDs from artworkIds array in the document
+      if (
+        result.src?.type === 'artwork' &&
+        result.src?.artworkIds &&
+        Array.isArray(result.src.artworkIds)
+      ) {
+        for (const artworkId of result.src.artworkIds) {
+          const id = typeof artworkId === 'string' ? parseInt(artworkId, 10) : artworkId;
+          if (!isNaN(id)) {
+            artworkIds.add(id);
+          }
         }
       }
     }
