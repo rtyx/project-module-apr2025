@@ -16,6 +16,8 @@ jest.mock('@/rag/embeddings', () => ({
 jest.mock('@/app/lib/logger', () => ({
   apiLogger: {
     error: jest.fn(),
+    warn: jest.fn(),
+    debug: jest.fn(),
   },
 }));
 
@@ -25,6 +27,10 @@ describe('semantic-search', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    // Mock all logger methods
+    (mockApiLogger.error as jest.Mock).mockImplementation(() => {});
+    (mockApiLogger.warn as jest.Mock).mockImplementation(() => {});
+    (mockApiLogger.debug as jest.Mock).mockImplementation(() => {});
   });
 
   describe('performSemanticSearch', () => {
