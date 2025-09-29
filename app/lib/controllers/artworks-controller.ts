@@ -6,8 +6,8 @@
  * artwork endpoints.
  */
 
-import { ArtworksService } from '@/app/lib/services/artworks-service';
 import { type ArtworkSearchParams } from '@/app/lib/search-service';
+import { ArtworksService } from '@/app/lib/services/artworks-service';
 import { validateLanguage } from '@/app/lib/validators';
 import { Lang } from '@/rag/types';
 import { NextRequest, NextResponse } from 'next/server';
