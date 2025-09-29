@@ -20,4 +20,17 @@ test.describe('Artworks Page', () => {
     // Check if the artwork list is visible
     await expect(page.getByTestId('artwork-infinite-list')).toBeVisible();
   });
+
+  test('should display an artwork page with details for id 4161', async ({ page }) => {
+    await page.goto('/en/artworks/4161');
+
+    // Check if the artwork title is visible
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+    // Check if the artwork image is visible
+    await expect(page.getByRole('img', { name: 'Tête qui regarde' })).toBeVisible();
+
+    // Check if the metadata section is visible
+    await expect(page.getByText('Inventory Number')).toBeVisible();
+  });
 });
