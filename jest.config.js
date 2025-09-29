@@ -45,6 +45,7 @@ const customJestConfig = {
     '<rootDir>/.next/', // Next.js build output
     '<rootDir>/node_modules/', // Dependencies
     '<rootDir>/test/fixtures/', // Test data files
+    '<rootDir>/tests/e2e/', // Playwright e2e tests
   ],
 
   /** Module path mapping to match Next.js aliases */
