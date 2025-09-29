@@ -94,7 +94,7 @@ export async function performSemanticSearch(
     );
 
     for (const result of searchResults) {
-      // Extract artwork IDs from artworkIds array in the document
+      // Extract artwork IDs from artworkIds array for artwork documents
       if (
         result.src?.type === 'artwork' &&
         result.src?.artworkIds &&
