@@ -40,6 +40,9 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # Create non-root user
 RUN useradd -m nextjs
 
+# Create .next directory and set proper permissions
+RUN mkdir -p /app/.next/cache && chown -R nextjs:nextjs /app/.next
+
 # Copy standalone output and static assets
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
