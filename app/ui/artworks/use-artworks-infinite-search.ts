@@ -1,9 +1,11 @@
 import { useArtworksInfinite } from '@/app/lib/hooks/use-artworks-infinite';
+import { Artwork } from '@/app/types/artwork';
 import { parseAsArrayOf, parseAsInteger, parseAsString, useQueryState } from 'next-usequerystate';
+import { ArtworkCardArtwork } from './artwork-card';
 
 interface ArtworksInfiniteSearchState {
   loading: boolean;
-  artworks: any[];
+  artworks: ArtworkCardArtwork[];
   total: number;
   hasNextPage: boolean;
   isFetchingNextPage: boolean;
@@ -34,6 +36,22 @@ interface ArtworksInfiniteSearchActions {
   setKeywords: (keywords: string[]) => void;
   setArtisticMovements: (artisticMovements: string[]) => void;
   setProvenanceStatuses: (provenanceStatuses: string[]) => void;
+}
+
+/**
+ * Maps an Artwork object to ArtworkCardArtwork format
+ */
+function mapArtworkToCardArtwork(artwork: Artwork): ArtworkCardArtwork {
+  return {
+    id: artwork.id,
+    title: artwork.title,
+    imageUrl: artwork.imageUrl,
+    personsDisplay: artwork.personsDisplay,
+    movements: artwork.movements,
+    date: artwork.date,
+    materialTechnique: artwork.materialTechnique,
+    objectNumber: artwork.objectNumber,
+  };
 }
 
 export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
@@ -112,8 +130,16 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
     provenanceStatuses: provenanceStatuses || undefined,
   });
 
-  // Flatten all pages into a single array
-  const artworks = data?.pages.flatMap(page => page.artworks) || [];
+  // Flatten all pages into a single array and map to ArtworkCardArtwork format
+  const artworks =
+    data?.pages.flatMap(page => {
+      // Defensive check to ensure page and artworks exist
+      if (!page || !page.artworks || !Array.isArray(page.artworks)) {
+        console.warn('Invalid page data structure:', page);
+        return [];
+      }
+      return page.artworks.map(mapArtworkToCardArtwork);
+    }) || [];
   const total = data?.pages[0]?.total || 0;
 
   // Enhanced setters that clean up URL when setting to default values
