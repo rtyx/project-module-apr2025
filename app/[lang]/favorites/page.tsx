@@ -125,7 +125,7 @@ export default function FavoritesPage() {
   }
 
   return (
-    <Box>
+    <Box data-testid="favorites-page">
       <Title mb="xl">{t('favorites.title')}</Title>
 
       {artworks.length === 0 ? (

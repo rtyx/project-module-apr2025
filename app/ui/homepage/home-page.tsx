@@ -5,7 +5,7 @@ import classes from './home-page.module.css';
 
 export function HomePage() {
   return (
-    <div className={classes.homePage}>
+    <div className={classes.homePage} data-testid="home-page">
       <HeroImage artworkId={569} />
       <HeroSection />
       <main>

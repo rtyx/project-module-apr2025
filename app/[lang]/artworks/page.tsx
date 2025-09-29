@@ -61,7 +61,7 @@ export default function Page() {
 
   return (
     <Suspense fallback={<ArtworkMasonrySkeleton />}>
-      <Box>
+      <Box data-testid="artworks-page">
         {/* Sticky Header with Search Chip, Filters, and View Selector */}
         <Box
           style={{

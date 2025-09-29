@@ -37,7 +37,7 @@ export default function Page() {
 
   return (
     <Suspense fallback={<PersonsMasonrySkeleton />}>
-      <Box>
+      <Box data-testid="persons-page">
         {/* Sticky Header with Search Chip and View Selector */}
         <Box
           style={{
