@@ -1,8 +1,23 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Artworks Page', () => {
-  test('should display the artworks page', async ({ page }) => {
+  test('should allow searching for an artist', async ({ page }) => {
     await page.goto('/en/artworks');
-    await expect(page.getByTestId('artworks-page')).toBeVisible();
+
+    // Click the filter button to open the modal
+    await page.getByTestId('filter-button').click();
+
+    // Fill the person filter input
+    const personInput = page.getByTestId('person-filter-input');
+    await personInput.fill('Pablo Picasso');
+
+    // Click the first option in the autocomplete
+    await page.getByRole('option').first().click();
+
+    // Click the apply button
+    await page.getByRole('button', { name: 'Filter anwenden' }).click();
+
+    // Check if the artwork list is visible
+    await expect(page.getByTestId('artwork-infinite-list')).toBeVisible();
   });
 });

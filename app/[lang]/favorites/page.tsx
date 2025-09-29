@@ -51,13 +51,14 @@ export default function FavoritesPage() {
           throw new Error(`Failed to fetch favorites: ${response.status} ${errorText}`);
         }
 
-        const data = (await response.json()) as ArtworksResponse | ErrorResponse;
+        const responseData = (await response.json()) as { data: ArtworksResponse } | ErrorResponse;
 
         // Type guard to check if it's an error response
-        if ('error' in data) {
-          throw new Error(data.error);
+        if ('error' in responseData) {
+          throw new Error(responseData.error);
         }
 
+        const data = responseData.data;
         if (!data.artworks) {
           throw new Error('Invalid response format from API');
         }

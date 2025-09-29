@@ -84,7 +84,7 @@ export function FavoritesSection() {
             <Title order={2} size="h2" fw={600} ta="left">
               Ihre Favoriten
             </Title>
-            <Anchor component={Link} href={`/${locale}/artworks/favorites`} size="sm" c="dimmed">
+            <Anchor component={Link} href={`/${locale}/favorites`} size="sm" c="dimmed">
               Alle Favoriten anzeigen
             </Anchor>
           </Stack>

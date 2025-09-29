@@ -80,7 +80,7 @@ export function Sidebar({ onCollapsedChange }: SidebarProps = {}) {
   const libraryLinks = [
     {
       label: t('navigation.favorites', 'Favoriten'),
-      href: `/${locale}/artworks/favorites`,
+      href: `/${locale}/favorites`,
       icon: <IconHeart size={18} />,
     },
   ];

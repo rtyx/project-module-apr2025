@@ -1,8 +1,23 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Persons Page', () => {
-  test('should display the persons page', async ({ page }) => {
+  test('should allow searching for a person', async ({ page }) => {
     await page.goto('/en/persons');
-    await expect(page.getByTestId('persons-page')).toBeVisible();
+
+    // Click the search button to open the modal
+    await page.getByTestId('search-button-expanded').click();
+
+    // Fill the search input
+    const searchInput = page.getByTestId('search-input');
+    await searchInput.fill('Pablo Picasso');
+
+    // Press Enter to search
+    await searchInput.press('Enter');
+
+    // Check if the persons list is visible
+    await expect(page.getByTestId('persons-infinite-list')).toBeVisible();
+
+    // Check if the search result is present
+    await expect(page.getByRole('link', { name: 'Pablo Picasso' })).toBeVisible();
   });
 });
