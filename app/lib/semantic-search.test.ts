@@ -27,6 +27,13 @@ describe('semantic-search', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    // Set OpenAI API key for tests
+    process.env.OPENAI_API_KEY = 'test-api-key';
+  });
+
+  afterEach(() => {
+    // Clean up environment variable
+    delete process.env.OPENAI_API_KEY;
   });
 
   describe('performSemanticSearch', () => {
