@@ -38,13 +38,22 @@ import { Locale } from './settings';
  * ```
  */
 export async function getTranslations(locale: Locale) {
-  switch (locale) {
-    case 'en':
-      return (await import('./locales/en.json')).default;
-    case 'de':
-      return (await import('./locales/de.json')).default;
-    default:
-      return (await import('./locales/en.json')).default;
+  try {
+    switch (locale) {
+      case 'en':
+        return (await import('./locales/en.json')).default;
+      case 'de':
+        return (await import('./locales/de.json')).default;
+      default:
+        console.error(`Invalid locale: ${locale}, falling back to German`);
+        return (await import('./locales/de.json')).default;
+    }
+  } catch (error) {
+    console.error(
+      `Failed to load translations for locale: ${locale}, falling back to German`,
+      error
+    );
+    return (await import('./locales/de.json')).default;
   }
 }
 
