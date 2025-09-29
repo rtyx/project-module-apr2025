@@ -38,14 +38,13 @@ import { Locale } from './settings';
  * ```
  */
 export async function getTranslations(locale: Locale) {
-  try {
-    const translations = await import(`./locales/${locale}.json`);
-    return translations.default;
-  } catch (error) {
-    console.error(`Failed to load translations for locale: ${locale}`, error);
-    // Fallback to default locale (German)
-    const fallback = await import('./locales/de.json');
-    return fallback.default;
+  switch (locale) {
+    case 'en':
+      return (await import('./locales/en.json')).default;
+    case 'de':
+      return (await import('./locales/de.json')).default;
+    default:
+      return (await import('./locales/en.json')).default;
   }
 }
 
