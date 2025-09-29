@@ -27,7 +27,7 @@ export function PersonsInfiniteList({
   });
 
   return (
-    <div>
+    <div data-testid="persons-infinite-list">
       {viewType === 'table' ? (
         <Box>
           <PersonsTable persons={persons} />

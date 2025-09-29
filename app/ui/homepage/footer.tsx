@@ -16,7 +16,7 @@ import classes from './footer.module.css';
 
 export function Footer() {
   return (
-    <footer className={classes.footer}>
+    <footer className={classes.footer} data-testid="footer">
       <Container size="lg">
         <Stack gap="xl" py="xl">
           {/* Main footer content */}

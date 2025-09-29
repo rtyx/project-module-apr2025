@@ -192,6 +192,7 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
       <div className={styles.searchContainer}>
         <div className={styles.searchWrapper}>
           <TextInput
+            data-testid="search-input"
             placeholder={getPlaceholderText()}
             value={searchValue}
             onChange={e => handleSearchChange(e.target.value)}

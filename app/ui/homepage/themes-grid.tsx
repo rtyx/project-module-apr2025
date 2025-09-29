@@ -163,7 +163,7 @@ export function ThemesGrid() {
   }, []);
 
   return (
-    <section className={classes.themesSection}>
+    <section className={classes.themesSection} data-testid="themes-grid">
       <Container size="lg">
         <Stack gap="xl" py="xl">
           <Title order={2} size="h2" fw={600} ta="left">

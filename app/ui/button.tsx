@@ -185,6 +185,7 @@ export function FilterButton({
 
   return (
     <MantineButton
+      data-testid="filter-button"
       variant="subtle"
       onClick={onClick}
       size={size}

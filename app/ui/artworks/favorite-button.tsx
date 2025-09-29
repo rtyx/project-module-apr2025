@@ -79,6 +79,7 @@ export function FavoriteButton({
       position="top"
     >
       <ActionIcon
+        data-testid="favorite-button"
         variant={variant}
         size={size}
         onClick={handleClick}

@@ -77,7 +77,7 @@ export function FavoritesSection() {
   }
 
   return (
-    <section className={classes.favoritesSection}>
+    <section className={classes.favoritesSection} data-testid="favorites-section">
       <Container size="lg">
         <Stack gap="xl" py="xl">
           <Stack gap="xs">

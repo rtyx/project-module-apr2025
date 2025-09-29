@@ -28,7 +28,7 @@ export const ArtworkMasonry = ({
   });
 
   return (
-    <Box className={styles.masonry}>
+    <Box className={styles.masonry} data-testid="artwork-masonry">
       <Box className={styles.column}>
         {column1.map(artwork => (
           <Box key={artwork.id} className={styles.item}>

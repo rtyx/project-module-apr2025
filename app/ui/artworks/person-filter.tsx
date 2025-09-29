@@ -152,6 +152,7 @@ export function PersonFilter({ value, onChange, onArtistSelect }: PersonFilterPr
 
   return (
     <Autocomplete
+      data-testid="person-filter-input"
       leftSection={icon}
       leftSectionPointerEvents="none"
       rightSection={

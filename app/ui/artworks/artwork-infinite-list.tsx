@@ -27,7 +27,7 @@ export function ArtworkInfiniteList({
 
   return (
     <IIIFViewerProvider>
-      <div>
+      <div data-testid="artwork-infinite-list">
         {viewType === 'grid' ? (
           <Box>
             <ArtworkMasonry artworks={artworks} />

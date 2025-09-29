@@ -132,6 +132,7 @@ export function Sidebar({ onCollapsedChange }: SidebarProps = {}) {
           {collapsed ? (
             <Tooltip label={t('search.placeholder', 'Suchen...')} position="right">
               <Button
+                data-testid="search-button-collapsed"
                 variant="filled"
                 size="sm"
                 radius="xl"
@@ -144,6 +145,7 @@ export function Sidebar({ onCollapsedChange }: SidebarProps = {}) {
             </Tooltip>
           ) : (
             <Button
+              data-testid="search-button-expanded"
               variant="filled"
               size="sm"
               radius="xl"

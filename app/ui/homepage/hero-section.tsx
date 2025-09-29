@@ -8,7 +8,7 @@ export function HeroSection() {
   const { t } = useTranslations();
 
   return (
-    <section className={classes.hero}>
+    <section className={classes.hero} data-testid="hero-section">
       <Container size="lg">
         <Stack gap="xl" className={classes.contentStack}>
           <Title order={1} size="h1" fw={700} className={classes.title}>
