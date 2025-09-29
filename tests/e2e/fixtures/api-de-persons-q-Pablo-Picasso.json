@@ -1,0 +1,80 @@
+{
+  "data": [
+    {
+      "id": 1492,
+      "name": "Pablo Picasso",
+      "nameSort": "Pablo Picasso",
+      "dates": "1881 Malaga  – 1973 Mougins",
+      "birthYear": 1881,
+      "lastModified": "2023-07-14T06:42:06.873Z",
+      "externalUrls": [],
+      "artworksRef": {
+        "module": "Object",
+        "totalSizeLnu": 17,
+        "items": [
+          {
+            "referencedId": 604970,
+            "dateYear": "",
+            "onView": false,
+            "title": "",
+            "thumbnails": []
+          },
+          {
+            "referencedId": 604971,
+            "dateYear": "",
+            "onView": false,
+            "title": "",
+            "thumbnails": []
+          },
+          { "referencedId": 2892, "dateYear": "", "onView": false, "title": "", "thumbnails": [] },
+          {
+            "referencedId": 604977,
+            "dateYear": "",
+            "onView": false,
+            "title": "",
+            "thumbnails": []
+          },
+          {
+            "referencedId": 759961,
+            "dateYear": "",
+            "onView": false,
+            "title": "",
+            "thumbnails": []
+          },
+          { "referencedId": 2329, "dateYear": "", "onView": false, "title": "", "thumbnails": [] },
+          { "referencedId": 2031, "dateYear": "", "onView": false, "title": "", "thumbnails": [] },
+          { "referencedId": 2044, "dateYear": "", "onView": false, "title": "", "thumbnails": [] },
+          { "referencedId": 2715, "dateYear": "", "onView": false, "title": "", "thumbnails": [] },
+          {
+            "referencedId": 604969,
+            "dateYear": "",
+            "onView": false,
+            "title": "",
+            "thumbnails": []
+          },
+          { "referencedId": 2766, "dateYear": "", "onView": false, "title": "", "thumbnails": [] },
+          { "referencedId": 2962, "dateYear": "", "onView": false, "title": "", "thumbnails": [] },
+          {
+            "referencedId": 750961,
+            "dateYear": "",
+            "onView": false,
+            "title": "",
+            "thumbnails": []
+          },
+          {
+            "referencedId": 105032,
+            "dateYear": "",
+            "onView": false,
+            "title": "",
+            "thumbnails": []
+          },
+          { "referencedId": 2258, "dateYear": "", "onView": false, "title": "", "thumbnails": [] },
+          { "referencedId": 2106, "dateYear": "", "onView": false, "title": "", "thumbnails": [] },
+          { "referencedId": 2860, "dateYear": "", "onView": false, "title": "", "thumbnails": [] }
+        ]
+      },
+      "personsRef": { "module": "Person", "totalSizeLnu": 0, "items": [] }
+    }
+  ],
+  "pagination": { "page": 1, "limit": 20, "total": 1, "totalPages": 1 }
+}

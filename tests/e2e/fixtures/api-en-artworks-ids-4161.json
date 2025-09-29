@@ -1,0 +1,91 @@
+{
+  "data": {
+    "artworks": [
+      {
+        "id": 4161,
+        "onView": false,
+        "imageUrl": "https://collection.kunsthaus.ch/multimedia/6/multimedia-369226.large.jpg",
+        "movements": ["Surrealism"],
+        "personsDisplay": "Alberto Giacometti  (1901 – 1966)",
+        "persons": [942],
+        "title": "Tête qui regarde",
+        "titleFurther": "Blickender Kopf\nGazing Head",
+        "titleDate": "Tête qui regarde, 1928",
+        "date": "1928",
+        "dateSort": "1928",
+        "personSort": "Alberto Giacometti",
+        "briefDescription": null,
+        "briefDescriptionSource": null,
+        "materialTechnique": "Marble",
+        "dimensions": "",
+        "creditline": "Kunst Museum Winterthur, on permanent loan from the Alberto Giacometti-Stiftung, 1976",
+        "inscription": "",
+        "inscriptionsMarks": "",
+        "editionNumber": null,
+        "edition": null,
+        "objectNumber": "GS 012",
+        "acquisitionYear": "1965",
+        "literature": "- Alberto Giacometti. Material und Vision: Die Meisterwerke in Gips, Stein, Ton und Bronze, hrsg. von Philippe Büttner et al., Ausst.-Kat. Kunsthaus Zürich, Zürich: Scheidegger & Spiess, 2016, S. 90 (ill.).\n- Lorella Scacco: Alberto Giacometti e Maurice Merleau-Ponty. Un dialogo sulla percezione, Rom: Gangemi editore SpA, 2017, S. 63.\n- Die Sammlung der Alberto Giacometti-Stiftung, hrsg. von Christian Klemm, Sammlungskatalog Kunsthaus Zürich, Zürich: Zürcher Kunstgesellschaft, 1990, No. 16.\n- Die Sammlung der Alberto Giacometti-Stiftung, hrsg. von Bettina von Meyenburg-Campell et al., Sammlungskatalog im Auftrag der Alberto Giacometti-Stiftung vom Kunsthaus Zürich, 1971, S. 78.\n- Il tempo di Giacometti da Chagall a Kandinsky. Capolavori dalla Fondazione Maeght, hrsg. von Marco Goldin, Ausst.-Kat. Palazzo della Gran Guardia, Treviso: Linea d'ombra, 2019, S. 64.",
+        "currentLocationLabel": "",
+        "currentLocation": { "location": "Dauerleihgabe", "text": "Dauerleihgabe" },
+        "recentAcquisition": false,
+        "personListLabel": "",
+        "personList": "Alberto Giacometti  (1901 – 1966)",
+        "personMasonry": "",
+        "multiplePersons": false,
+        "duration": null,
+        "objectWorksCount": "",
+        "personWorksCount": "",
+        "provenanceWithoutDate": "",
+        "aboutProvenance": null,
+        "provenanceCategory": null,
+        "provenancePlaceholder": null,
+        "provenanceInternetPublic": false,
+        "encodedId": "leMoeJq0kAfvBaAJK73aGw",
+        "otherNumber": null,
+        "bernerAmpel": null,
+        "locationCount": 0,
+        "lastModified": "2025-02-24T10:29:19.857Z",
+        "multimediaRef": { "module": "", "totalSizeLnu": 0, "items": [] },
+        "multimediaMainImageRef": {
+          "module": "",
+          "totalSizeLnu": 0,
+          "items": [
+            {
+              "referencedId": 0,
+              "thumbnails": [
+                {
+                  "default": true,
+                  "sizes": {
+                    "extraSmallUri": "https://collection.kunsthaus.ch/multimedia/6/multimedia-369226.small.jpg",
+                    "smallUri": "https://collection.kunsthaus.ch/multimedia/6/multimedia-369226.small.jpg",
+                    "mediumUri": "https://collection.kunsthaus.ch/multimedia/6/multimedia-369226.large.jpg",
+                    "largeUri": "https://collection.kunsthaus.ch/multimedia/6/multimedia-369226.large.jpg",
+                    "extraLargeUri": ""
+                  },
+                  "lastModified": "2025-02-24T10:29:19.857Z"
+                }
+              ],
+              "photocredit": "",
+              "usage": true,
+              "internetVoc": { "nodeId": 0, "label": "" }
+            }
+          ]
+        },
+        "personRef": { "module": "", "totalSizeLnu": 0, "items": [] },
+        "personMultipleRef": { "module": "", "totalSizeLnu": 0, "items": [] },
+        "contentDescription": [],
+        "objectARef": { "module": "", "totalSizeLnu": 0, "items": [] },
+        "objectBRef": { "module": "", "totalSizeLnu": 0, "items": [] },
+        "ownership": [],
+        "objectGroupRef": { "module": "", "totalSizeLnu": 0, "items": [] },
+        "ownershipStatus": [],
+        "onlineCollectionRef": { "module": "", "totalSizeLnu": 0, "items": [] },
+        "objectAMulRef": [],
+        "objectBMulRef": [],
+        "inventoryNumber": "GS 012"
+      }
+    ],
+    "total": 1
+  }
+}

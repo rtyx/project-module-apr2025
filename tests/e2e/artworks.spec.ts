@@ -1,7 +1,29 @@
 import { test, expect } from '@playwright/test';
+import picassoSearch from './fixtures/api-de-persons-search-q-Pablo-Picasso-limit-100.json' with { type: 'json' };
+import artworksByPicasso from './fixtures/api-de-artworks-person-1492.json' with { type: 'json' };
+import artwork4161 from './fixtures/api-en-artworks-4161.json' with { type: 'json' };
 
 test.describe('Artworks Page', () => {
   test('should allow searching for an artist', async ({ page }) => {
+    // Mock the API responses
+    await page.route('**/api/de/persons/search?q=Pablo+Picasso&limit=100', route => {
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(picassoSearch),
+      });
+    });
+    await page.route(
+      '**/api/de/artworks?pageSize=24&viewType=grid&person=1492&page=1&withImages=true',
+      route => {
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(artworksByPicasso),
+        });
+      }
+    );
+
     await page.goto('/en/artworks');
 
     // Click the filter button to open the modal
@@ -22,6 +44,15 @@ test.describe('Artworks Page', () => {
   });
 
   test('should display an artwork page with details for id 4161', async ({ page }) => {
+    // Mock the API response
+    await page.route('**/api/en/artworks/4161', route => {
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(artwork4161),
+      });
+    });
+
     await page.goto('/en/artworks/4161');
 
     // Check if the artwork title is visible

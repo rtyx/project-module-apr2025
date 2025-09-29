@@ -1,0 +1,12 @@
+{
+  "data": [
+    { "name": "keine NS-Raubkunst", "count": 253 },
+    {
+      "name": "Das Werk ist nach 1945 entstanden. Es handelt sich nicht um NS-Raubkunst.",
+      "count": 195
+    },
+    { "name": "keine Hinweise auf NS-Raubkunst", "count": 133 },
+    { "name": "Hinweise auf NS-Raubkunst", "count": 46 },
+    { "name": "NS-Raubkunst", "count": 14 }
+  ]
+}
