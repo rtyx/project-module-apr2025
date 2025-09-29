@@ -185,6 +185,58 @@ pnpm seed
 pnpm mongodb:status
 ```
 
+## Testing
+
+The project includes comprehensive testing with Jest for unit tests and Playwright for end-to-end tests.
+
+### Unit Tests
+
+Run unit tests with Jest:
+
+```bash
+# Run all tests
+pnpm test
+
+# Run tests in watch mode
+pnpm test:watch
+
+# Run tests with coverage
+pnpm test:coverage
+```
+
+### End-to-End Tests
+
+Run Playwright end-to-end tests:
+
+```bash
+# Run tests headlessly
+pnpm test:e2e
+
+# Open Playwright Test Runner (interactive)
+pnpm test:e2e:ui
+
+# Run tests with browser UI
+pnpm test:e2e:headed
+
+# Run tests in Chrome
+pnpm test:e2e:chrome
+```
+
+**Prerequisites for E2E tests:**
+
+1. Start the development server: `pnpm dev`
+2. Ensure the app is accessible at `http://localhost:3000`
+
+The E2E tests cover:
+
+- Homepage functionality and navigation
+- Search modal and search execution
+- Language switching
+- Artworks page navigation and filtering
+- Responsive behavior across different viewport sizes
+
+See [tests/e2e/README.md](tests/e2e/README.md) for detailed testing documentation.
+
 ## Contributing
 
 - Issues and contributions are welcome! See [issues](https://github.com/University-of-London/project-module-apr2025-rtyx/issues).
