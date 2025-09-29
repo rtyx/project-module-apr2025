@@ -31,6 +31,21 @@ const nextConfig: NextConfig = {
       tls: false,
     };
     config.externals.push('pino-pretty', 'encoding');
+
+    // Suppress webpack cache warnings about large strings
+    config.infrastructureLogging = {
+      level: 'error',
+    };
+
+    // Configure webpack to suppress specific warnings
+    config.stats = {
+      ...config.stats,
+      warningsFilter: [
+        /Serializing big strings.*impacts deserialization performance/,
+        ...(Array.isArray(config.stats?.warningsFilter) ? config.stats.warningsFilter : []),
+      ],
+    };
+
     return config;
   },
 };
