@@ -51,6 +51,7 @@ test.describe('Persons Page', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 
     // Check if the biography section is visible
+    await page.waitForSelector('text=Weiterführende Informationen');
     await expect(page.getByText('Weiterführende Informationen')).toBeVisible();
   });
 });
