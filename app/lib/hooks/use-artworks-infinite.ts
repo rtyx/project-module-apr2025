@@ -66,11 +66,17 @@ export function useArtworksInfinite(params: ArtworksInfiniteParams, locale: stri
         if (!response.ok) {
           throw new Error('Failed to fetch artworks');
         }
-        return response.json();
+        const apiResponse = await response.json();
+        // The API wraps responses in a 'data' object as per ApiResponse<T> interface
+        // This is the standard response format defined in BaseController.createSuccessResponse()
+        if (!apiResponse.data) {
+          throw new Error('Invalid API response format');
+        }
+        return apiResponse.data;
       },
       initialPageParam: 1,
       getNextPageParam: (lastPage, allPages) => {
-        const hasMore = lastPage.artworks.length === params.pageSize;
+        const hasMore = lastPage.artworks?.length === params.pageSize;
         return hasMore ? allPages.length + 1 : undefined;
       },
     });
