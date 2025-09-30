@@ -83,7 +83,7 @@ services:
     ports:
       - '3000:3000'
     environment:
-      NEXTAUTH_URL: 'http://localhost:3000'
+      NEXTAUTH_URL: 'http://gazing-head-web:3000'
       MONGODB_URI: 'mongodb://admin:password123@mongodb:27017/gazing_head?authSource=admin'
       ES_URL: 'http://elasticsearch:9200'
       NODE_ENV: 'production'
