@@ -1,7 +1,6 @@
 # App Directory
 
-This directory contains the Next.js 15.5+ App Router application structure for Gazing Head, Kunsthaus Zürich's public
-online collection platform.
+This directory contains the Next.js 15.5+ App Router application structure for Gazing Head, Kunsthaus Zürich's public online collection platform.
 
 ## Structure
 
@@ -32,5 +31,4 @@ online collection platform.
 - Internationalization (i18n) support
 - TanStack React Query for data fetching
 
-This is Gazing Head, a multilingual art collection browsing application for Kunsthaus Zürich, featuring modern React
-patterns and internationalization support.
+This is Gazing Head, a multilingual art collection browsing application for Kunsthaus Zürich, featuring modern React patterns and internationalization support.
