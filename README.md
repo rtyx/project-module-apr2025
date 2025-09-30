@@ -155,12 +155,13 @@ docker compose build web && docker compose up -d web
 
 - **`app/`** — Next.js 15+ App Router application with internationalization
 - **`ingest/`** — Data ingestion tools for MongoDB and Zetcom API integration
-- **`llm/`** — OpenAI API client for chat completions
 - **`prompts/`** — RAG prompt engineering and context formatting utilities
 - **`public/`** — Static assets (logos, images, social media assets)
 - **`rag/`** — Complete RAG system with hybrid search and conversation management
 - **`scripts/`** — Utility scripts for document building, indexing, and database management
 - **`transform/`** — Data transformation pipeline for searchable document chunks
+- **`evaluation/`** — Comprehensive testing framework (NDCG, k6 performance tests)
+- **`docs/`** — Project documentation and architecture diagrams
 - **`types/`** — Global TypeScript type declarations
 
 Each directory contains a detailed README.md explaining its contents and functionality.

@@ -6,8 +6,6 @@ This directory contains the Next.js 15.5+ App Router application structure for G
 
 - **`[lang]/`** - Internationalization routes with dynamic language segments
 - **`api/`** - API routes for backend functionality including language detection and image handling
-- **`components/`** - Reusable React components
-- **`hooks/`** - Custom React hooks
 - **`i18n/`** - Internationalization configuration and utilities
 - **`lib/`** - Utility libraries and helper functions
 - **`types/`** - TypeScript type definitions specific to the app
