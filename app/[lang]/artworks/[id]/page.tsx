@@ -88,12 +88,12 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
 
         const data = await response.json();
 
-        if (!data.data || !data.data.data) {
+        if (!data.data) {
           setError(true);
           return;
         }
 
-        setArtwork(data.data.data);
+        setArtwork(data.data);
       } catch {
         setError(true);
       } finally {

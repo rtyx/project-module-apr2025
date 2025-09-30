@@ -21,7 +21,7 @@ export function HeroImage({ artworkId }: HeroImageProps) {
     fetch(buildApiUrl(`artworks/${artworkId}`, getSafeLocale(locale)))
       .then(response => response.json())
       .then(data => {
-        if (data.success && data.data) {
+        if (data.data) {
           setArtwork(data.data);
         }
         setLoading(false);

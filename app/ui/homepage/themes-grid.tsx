@@ -32,7 +32,14 @@ function ThemeCard({ theme }: ThemeCardProps) {
       fetch(buildApiUrl(`artworks/${theme.artworkId}`, getSafeLocale(locale)))
         .then(response => response.json())
         .then(data => {
-          if (data.success && data.data?.imageUrl) {
+          if (
+            data.data?.multimediaMainImageRef?.items?.[0]?.thumbnails?.[0]?.sizes?.extraLargeUri
+          ) {
+            setImageUrl(
+              '/api/images/' +
+                data.data.multimediaMainImageRef.items[0].thumbnails[0].sizes.extraLargeUri
+            );
+          } else if (data.data?.imageUrl) {
             setImageUrl(data.data.imageUrl);
           }
           setLoading(false);

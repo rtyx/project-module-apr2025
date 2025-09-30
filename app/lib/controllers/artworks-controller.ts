@@ -50,9 +50,7 @@ export class ArtworksController extends BaseController {
         );
       }
 
-      return this.success({
-        data: result.artwork,
-      });
+      return this.success(result.artwork);
     } catch (error) {
       return this.handleServiceError(error, 'getArtworkById', { artworkId: id, lang });
     }

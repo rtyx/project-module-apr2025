@@ -121,7 +121,7 @@ describe('ArtworksController', () => {
       const responseData = await response.json();
 
       expect(response.status).toBe(200);
-      expect(responseData.data).toEqual({ data: mockArtwork });
+      expect(responseData.data).toEqual(mockArtwork);
     });
 
     it('should handle artwork not found', async () => {
