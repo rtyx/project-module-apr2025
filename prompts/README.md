@@ -1,7 +1,6 @@
 # Prompts Directory
 
-This directory contains prompt engineering utilities and templates for the RAG (Retrieval-Augmented Generation) system
-that powers the museum assistant chatbot.
+This directory contains prompt engineering utilities and templates for the RAG (Retrieval-Augmented Generation) system that powers the museum assistant chatbot.
 
 ## Structure
 
@@ -56,5 +55,4 @@ Utilities for handling user queries:
 - **Context Switching**: Adapts when users move between artworks/artists
 - **Error Recovery**: Clear messaging when information is unavailable
 
-This system enables the museum chatbot to provide accurate, contextual, and well-sourced information about the Kunsthaus
-Zürich collection while maintaining conversational quality and user engagement.
+This system enables the museum chatbot to provide accurate, contextual, and well-sourced information about the Kunsthaus Zürich collection while maintaining conversational quality and user engagement.
