@@ -36,7 +36,7 @@ export function FavoritesSection() {
         const artworkPromises = limitedFavoriteIds.map(id =>
           fetch(buildApiUrl(`artworks/${id}`, getSafeLocale(locale)))
             .then(response => response.json())
-            .then(data => (data.success ? data.data : null))
+            .then(data => data.data || null)
             .catch(error => {
               // Failed to fetch artwork
               return null;
@@ -56,7 +56,7 @@ export function FavoritesSection() {
             ? `/api/images/${artwork.multimediaMainImageRef.items[0].thumbnails[0].sizes.largeUri}`
             : null,
           personsDisplay: artwork.personList,
-          movements: [], // Movements not available in full Artwork type
+          movements: [],
         }));
 
         setFavoriteArtworks(transformedArtworks);
