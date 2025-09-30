@@ -24,10 +24,8 @@ RAG indexing script for creating and maintaining Elasticsearch search indices.
 **Usage**:
 
 ```bash
-pnpm tsx scripts/build-index.ts                    # Normal indexing (all languages)
+pnpm rag:index                                     # Normal indexing (all languages)
 pnpm tsx scripts/build-index.ts --force-recreate   # Force recreate index
-pnpm tsx scripts/build-index.ts --person-id 347    # Reindex specific person
-pnpm tsx scripts/build-index.ts --artwork-id 123   # Reindex specific artwork
 pnpm tsx scripts/build-index.ts --test-mode        # Test mode with limited data
 ```
 
@@ -84,11 +82,13 @@ Tests for the main indexing script operations and checkpointing.
 
 - `MONGODB_URI` - MongoDB connection string
 - `MONGODB_DB_NAME` - Database name
-- `OPENAI_API_KEY` - OpenAI API key for embeddings
-- `EMBED_MODEL` - OpenAI embedding model name
-- `EMBED_DIMS` - Embedding dimensions
-- `EMBED_BATCH` - Batch size for embedding generation
-- `INDEX_LANGS` - Comma-separated language codes
+- `OPENAI_API_KEY` - OpenAI API key for embeddings and chat completions
+- `EMBED_MODEL` - OpenAI embedding model name (text-embedding-3-small)
+- `EMBED_DIMS` - Embedding dimensions (1536)
+- `EMBED_BATCH` - Batch size for embedding generation (256)
+- `INDEX_LANGS` - Comma-separated language codes (en,de)
+- `ES_URL` - Elasticsearch server URL
+- `ES_API_KEY` - Elasticsearch API key for authentication
 
 ### Features
 
