@@ -1,5 +1,5 @@
-import { roughTokens } from '@/transform/chunk';
 import type { ContextDoc } from '@/prompts';
+import { roughTokens } from '@/transform/chunk';
 import type { Lang } from '../types';
 
 /** Select top docs within a rough token budget. */

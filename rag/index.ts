@@ -419,6 +419,8 @@ function convertSearchResults(searchResults: any[]) {
           sourceType: result.src?.sourceType,
           sourceUrl: result.src?.sourceUrl,
           extractedAt: result.src?.extractedAt,
+          artworkIds: result.src?.artworkIds,
+          personIds: result.src?.personIds,
         },
       })
   );
@@ -427,10 +429,27 @@ function convertSearchResults(searchResults: any[]) {
 function normalizeDocuments(documents: Document[]) {
   return documents.map(doc => {
     const md: any = doc.metadata || {};
+
+    // Extract sourceId from artworkIds or personIds arrays
+    let sourceId = md.sourceId;
+    if (!sourceId) {
+      if (md.type === 'artwork' && md.artworkIds && md.artworkIds.length > 0) {
+        sourceId = md.artworkIds[0]; // Use first artwork ID
+      } else if (md.type === 'person' && md.personIds && md.personIds.length > 0) {
+        sourceId = md.personIds[0]; // Use first person ID
+      } else if (md.id) {
+        // Fallback: try to extract ID from document ID pattern: "artwork-123-en-section-0"
+        const idMatch = md.id.match(/^(artwork|person|external)-(\d+)-/);
+        if (idMatch) {
+          sourceId = parseInt(idMatch[2], 10);
+        }
+      }
+    }
+
     return {
       id: md.id,
       type: md.type,
-      sourceId: md.sourceId,
+      sourceId: sourceId || 0,
       lang: md.lang,
       title: md.title,
       section: md.section,
