@@ -196,5 +196,10 @@
   "sidebar": {
     "collapse": "Seitenleiste einklappen",
     "expand": "Seitenleiste ausklappen"
+  },
+  "theme": {
+    "switchToDark": "Zum Dunkelmodus wechseln",
+    "switchToLight": "Zum Hellmodus wechseln",
+    "changeTheme": "Design ändern"
   }
 }
