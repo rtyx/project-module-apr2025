@@ -1,6 +1,6 @@
-import { test, expect } from '@playwright/test';
-import picassoSearch from './fixtures/api-de-persons-search-q-Pablo-Picasso-limit-100.json' with { type: 'json' };
+import { expect, test } from '@playwright/test';
 import artworksByPicasso from './fixtures/api-de-artworks-person-1492.json' with { type: 'json' };
+import picassoSearch from './fixtures/api-de-persons-search-q-Pablo-Picasso-limit-100.json' with { type: 'json' };
 import artwork4161 from './fixtures/api-en-artworks-4161.json' with { type: 'json' };
 
 test.describe('Artworks Page', () => {
@@ -50,6 +50,16 @@ test.describe('Artworks Page', () => {
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify(artwork4161),
+      });
+    });
+
+    // Mock the image API endpoint
+    await page.route('**/api/images/**', route => {
+      // Return a placeholder image for testing
+      route.fulfill({
+        status: 200,
+        contentType: 'image/jpeg',
+        body: Buffer.from('fake-image-data'),
       });
     });
 
