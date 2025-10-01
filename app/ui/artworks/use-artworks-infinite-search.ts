@@ -1,6 +1,6 @@
 import { useArtworksInfinite } from '@/app/lib/hooks/use-artworks-infinite';
 import { Artwork } from '@/app/types/artwork';
-import { parseAsArrayOf, parseAsInteger, parseAsString, useQueryState } from 'next-usequerystate';
+import { parseAsArrayOf, parseAsInteger, parseAsString, useQueryStates } from 'nuqs';
 import { ArtworkCardArtwork } from './artwork-card';
 
 interface ArtworksInfiniteSearchState {
@@ -56,58 +56,23 @@ function mapArtworkToCardArtwork(artwork: Artwork): ArtworkCardArtwork {
 
 export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
   ArtworksInfiniteSearchActions {
-  // URL state management with next-usequerystate
-  const [pageSize, setPageSize] = useQueryState('pageSize', parseAsInteger.withDefault(24));
-  const [search, setSearch] = useQueryState(
-    'search',
-    parseAsString.withDefault('').withOptions({
-      throttleMs: 800,
-    })
-  );
-  const [fromYear, setFromYear] = useQueryState(
-    'from',
-    parseAsInteger.withOptions({
-      throttleMs: 1000,
-    })
-  );
-  const [toYear, setToYear] = useQueryState(
-    'to',
-    parseAsInteger.withOptions({
-      throttleMs: 1000,
-    })
-  );
-
-  const [viewType, setViewType] = useQueryState('view', parseAsString.withDefault('grid'));
-  const [person, setArtist] = useQueryState(
-    'person',
-    parseAsInteger.withOptions({
-      throttleMs: 500,
-    })
-  );
-  const [categories, setCategories] = useQueryState(
-    'categories',
-    parseAsArrayOf(parseAsString).withDefault([]).withOptions({
-      throttleMs: 1000,
-    })
-  );
-  const [keywords, setKeywords] = useQueryState(
-    'keywords',
-    parseAsArrayOf(parseAsString).withDefault([]).withOptions({
-      throttleMs: 1000,
-    })
-  );
-  const [artisticMovements, setArtisticMovements] = useQueryState(
-    'artisticMovements',
-    parseAsArrayOf(parseAsString).withDefault([]).withOptions({
-      throttleMs: 1000,
-    })
-  );
-  const [provenanceStatuses, setProvenanceStatuses] = useQueryState(
-    'provenanceStatuses',
-    parseAsArrayOf(parseAsString).withDefault([]).withOptions({
-      throttleMs: 1000,
-    })
-  );
+  // URL state management with nuqs - much simpler!
+  const [filters, setFilters] = useQueryStates({
+    pageSize: parseAsInteger.withDefault(24).withOptions({ throttleMs: 500 }),
+    search: parseAsString.withDefault('').withOptions({ throttleMs: 800 }),
+    from: parseAsInteger.withOptions({ throttleMs: 1000 }),
+    to: parseAsInteger.withOptions({ throttleMs: 1000 }),
+    view: parseAsString.withDefault('grid'),
+    person: parseAsInteger.withOptions({ throttleMs: 500 }),
+    categories: parseAsArrayOf(parseAsString).withDefault([]).withOptions({ throttleMs: 1000 }),
+    keywords: parseAsArrayOf(parseAsString).withDefault([]).withOptions({ throttleMs: 1000 }),
+    artisticMovements: parseAsArrayOf(parseAsString)
+      .withDefault([])
+      .withOptions({ throttleMs: 1000 }),
+    provenanceStatuses: parseAsArrayOf(parseAsString)
+      .withDefault([])
+      .withOptions({ throttleMs: 1000 }),
+  });
 
   // Use React Query for infinite loading
   const {
@@ -118,70 +83,45 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
     isFetchingNextPage,
     fetchNextPage,
   } = useArtworksInfinite({
-    pageSize: pageSize || 24,
-    search: search || undefined,
-    fromYear: fromYear || undefined,
-    toYear: toYear || undefined,
-    viewType: viewType as 'grid' | 'table' | undefined,
-    person: person || undefined,
-    categories: categories || undefined,
-    keywords: keywords || undefined,
-    artisticMovements: artisticMovements || undefined,
-    provenanceStatuses: provenanceStatuses || undefined,
+    pageSize: filters.pageSize,
+    search: filters.search || undefined,
+    fromYear: filters.from || undefined,
+    toYear: filters.to || undefined,
+    viewType: filters.view as 'grid' | 'table' | undefined,
+    person: filters.person || undefined,
+    categories: filters.categories.length > 0 ? filters.categories : undefined,
+    keywords: filters.keywords.length > 0 ? filters.keywords : undefined,
+    artisticMovements: filters.artisticMovements.length > 0 ? filters.artisticMovements : undefined,
+    provenanceStatuses:
+      filters.provenanceStatuses.length > 0 ? filters.provenanceStatuses : undefined,
   });
 
   // Flatten all pages into a single array and map to ArtworkCardArtwork format
   const artworks =
     data?.pages.flatMap(page => {
       // Defensive check to ensure page and artworks exist
-      if (!page || !page.artworks || !Array.isArray(page.artworks)) {
+      if (!page?.artworks || !Array.isArray(page.artworks)) {
         console.warn('Invalid page data structure:', page);
         return [];
       }
       return page.artworks.map(mapArtworkToCardArtwork);
     }) || [];
-  const total = data?.pages[0]?.total || 0;
+  const total = data?.pages?.[0]?.total || 0;
 
-  // Enhanced setters that clean up URL when setting to default values
-  const enhancedSetSearch = (value: string) => {
-    setSearch(value === '' ? null : value);
-  };
-
-  const enhancedSetArtist = (value: number | null) => {
-    setArtist(value === 0 ? null : value);
-  };
-
-  const enhancedSetPageSize = (value: number) => {
-    setPageSize(value === 24 ? null : value);
-  };
-
-  const enhancedSetViewType = (value: 'grid' | 'table') => {
-    setViewType(value === 'grid' ? null : value);
-  };
-
-  const enhancedSetCategories = (value: string[]) => {
-    setCategories(value.length === 0 ? null : value);
-  };
-
-  const enhancedSetKeywords = (value: string[]) => {
-    setKeywords(value.length === 0 ? null : value);
-  };
-
-  const enhancedSetProvenanceStatuses = (value: string[]) => {
-    setProvenanceStatuses(value.length === 0 ? null : value);
-  };
-
+  // Simple setters with nuqs - automatic URL cleanup
   const handleFilterReset = () => {
-    setSearch(null);
-    setFromYear(null);
-    setToYear(null);
-    setArtist(null);
-    setCategories(null);
-    setKeywords(null);
-    setArtisticMovements(null);
-    setProvenanceStatuses(null);
-    setViewType(null);
-    setPageSize(24);
+    setFilters({
+      pageSize: 24,
+      search: '',
+      from: null,
+      to: null,
+      view: 'grid',
+      person: null,
+      categories: [],
+      keywords: [],
+      artisticMovements: [],
+      provenanceStatuses: [],
+    });
   };
 
   return {
@@ -190,39 +130,33 @@ export function useArtworksInfiniteSearch(): ArtworksInfiniteSearchState &
     total,
     hasNextPage: hasNextPage || false,
     isFetchingNextPage: isFetchingNextPage || false,
-    pageSize: pageSize || 24,
-    viewType: viewType as 'grid' | 'table',
+    pageSize: filters.pageSize,
+    viewType: filters.view as 'grid' | 'table',
     // Filter states
-    search: search || '',
-    fromYear,
-    toYear,
-    person: person,
-    categories: categories || [],
-    keywords: keywords || [],
-    artisticMovements: artisticMovements || [],
-    provenanceStatuses: provenanceStatuses || [],
+    search: filters.search,
+    fromYear: filters.from,
+    toYear: filters.to,
+    person: filters.person,
+    categories: filters.categories,
+    keywords: filters.keywords,
+    artisticMovements: filters.artisticMovements,
+    provenanceStatuses: filters.provenanceStatuses,
 
-    // Actions
-    setPageSize: enhancedSetPageSize,
-    setViewType: enhancedSetViewType,
+    // Actions - much simpler with nuqs!
+    setPageSize: (value: number) => void setFilters({ pageSize: value }),
+    setViewType: (value: 'grid' | 'table') => void setFilters({ view: value }),
     handleFilterReset,
     fetchNextPage: (options?: any) => {
       void fetchNextPage(options);
     },
     // Filter actions
-    setSearch: enhancedSetSearch,
-    setFromYear: (value: number | null) => {
-      void setFromYear(value);
-    },
-    setToYear: (value: number | null) => {
-      void setToYear(value);
-    },
-    setArtist: enhancedSetArtist,
-    setCategories: enhancedSetCategories,
-    setKeywords: enhancedSetKeywords,
-    setArtisticMovements: (value: string[]) => {
-      void setArtisticMovements(value);
-    },
-    setProvenanceStatuses: enhancedSetProvenanceStatuses,
+    setSearch: (value: string) => void setFilters({ search: value }),
+    setFromYear: (value: number | null) => void setFilters({ from: value }),
+    setToYear: (value: number | null) => void setFilters({ to: value }),
+    setArtist: (value: number | null) => void setFilters({ person: value }),
+    setCategories: (value: string[]) => void setFilters({ categories: value }),
+    setKeywords: (value: string[]) => void setFilters({ keywords: value }),
+    setArtisticMovements: (value: string[]) => void setFilters({ artisticMovements: value }),
+    setProvenanceStatuses: (value: string[]) => void setFilters({ provenanceStatuses: value }),
   };
 }

@@ -10,8 +10,7 @@
  * @module hooks/use-iiif-viewer
  */
 
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useCallback } from 'react';
+import { parseAsString, useQueryStates } from 'nuqs';
 
 /**
  * Custom hook for managing IIIF image viewer state via URL parameters.
@@ -45,12 +44,13 @@ import { useCallback } from 'react';
  * ```
  */
 export function useIIIFViewer() {
-  const searchParams = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
+  const [viewerState, setViewerState] = useQueryStates({
+    viewer: parseAsString,
+    artworkId: parseAsString,
+  });
 
-  const isViewerOpen = searchParams.get('viewer') === 'open';
-  const artworkId = searchParams.get('artworkId');
+  const isViewerOpen = viewerState.viewer === 'open';
+  const artworkId = viewerState.artworkId;
 
   /**
    * Opens the IIIF viewer for a specific artwork.
@@ -58,30 +58,17 @@ export function useIIIFViewer() {
    *
    * @param id - Artwork ID to display in viewer
    */
-  const openViewer = useCallback(
-    (id: string) => {
-      const params = new URLSearchParams(searchParams);
-      params.set('viewer', 'open');
-      params.set('artworkId', id);
-
-      // Use replace with scroll: false to prevent scroll reset
-      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
-    },
-    [searchParams, router, pathname]
-  );
+  const openViewer = (id: string) => {
+    setViewerState({ viewer: 'open', artworkId: id });
+  };
 
   /**
    * Closes the IIIF viewer and removes viewer parameters from URL.
    * Preserves scroll position when updating URL.
    */
-  const closeViewer = useCallback(() => {
-    const params = new URLSearchParams(searchParams);
-    params.delete('viewer');
-    params.delete('artworkId');
-
-    // Use replace with scroll: false to prevent scroll reset
-    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
-  }, [searchParams, router, pathname]);
+  const closeViewer = () => {
+    setViewerState({ viewer: null, artworkId: null });
+  };
 
   return {
     isViewerOpen,

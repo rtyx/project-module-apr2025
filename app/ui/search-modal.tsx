@@ -10,8 +10,8 @@
 
 import { Modal, TextInput } from '@mantine/core';
 import { IconSearch } from '@tabler/icons-react';
-import { parseAsString, useQueryState } from 'next-usequerystate';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { parseAsString, useQueryState } from 'nuqs';
 import React, { useCallback, useEffect, useState } from 'react';
 import styles from './search-modal.module.css';
 import { useModalBackdrop } from './shared/modal-backdrop';
@@ -107,8 +107,8 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
         !currentPath.match(/^\/[a-z]{2}\/persons$/);
 
       // Navigate to appropriate page with search query
-      const params = new URLSearchParams();
       // Only copy over relevant search parameters, excluding backUrl
+      const params = new URLSearchParams();
       for (const [key, value] of searchParams.entries()) {
         if (key !== 'backUrl') {
           params.set(key, value);
