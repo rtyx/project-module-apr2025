@@ -21,10 +21,10 @@ graph TB
     %% API Layer
     subgraph "API Layer"
         APIRoutes[🔌 API Routes<br/>Next.js App Router]
-        RAGQuery[🧠 RAG Query<br/>/api/[lang]/rag/query]
-        RAGAnswer[💬 RAG Answer<br/>/api/[lang]/rag/answer]
-        ArtworkAPI[🎨 Artwork API<br/>/api/[lang]/artworks/]
-        PersonAPI[👥 Person API<br/>/api/[lang]/persons/]
+        RAGQuery[🧠 RAG Query<br/>/api/&#91;lang&#93;/rag/query]
+        RAGAnswer[💬 RAG Answer<br/>/api/&#91;lang&#93;/rag/answer]
+        ArtworkAPI[🎨 Artwork API<br/>/api/&#91;lang&#93;/artworks/]
+        PersonAPI[👥 Person API<br/>/api/&#91;lang&#93;/persons/]
         ImageProxy[📸 Image Proxy<br/>/api/images/]
         MetadataAPI[📊 Metadata APIs<br/>Categories, Movements, Keywords]
     end
