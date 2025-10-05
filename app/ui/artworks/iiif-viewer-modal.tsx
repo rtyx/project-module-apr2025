@@ -25,7 +25,7 @@ function hasHighResolutionImage(artwork: Artwork): boolean {
 }
 
 export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalProps) {
-  const { locale } = useTranslations();
+  const { locale, t } = useTranslations();
   const [artwork, setArtwork] = useState<Artwork | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -212,11 +212,11 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
               <IconX size={24} />
             </ActionIcon>
             <Text size="sm" c="dimmed">
-              Schließen
+              {t('viewer.close')}
             </Text>
           </Group>
-          <Alert color="yellow" title="Keine hochauflösende Abbildung verfügbar">
-            Für dieses Kunstwerk ist keine hochauflösende Abbildung für die IIIF-Ansicht verfügbar.
+          <Alert color="yellow" title={t('viewer.noHighResImage')}>
+            {t('viewer.noHighResImageDescription')}
           </Alert>
         </Box>
       </Modal>

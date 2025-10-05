@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import {
   ActionIcon,
   Box,
@@ -36,6 +37,7 @@ export function IIIFViewer({
   fallbackImageUrl,
   forceFullscreenStyle = false,
 }: IIIFViewerProps) {
+  const { t } = useTranslations();
   const viewerRef = useRef<HTMLDivElement>(null);
   const osdViewerRef = useRef<any>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -265,7 +267,7 @@ export function IIIFViewer({
             <ActionIcon
               variant="transparent"
               onClick={zoomIn}
-              title="Zoom In"
+              title={t('viewer.zoomIn')}
               className={styles.controlButton}
             >
               <IconZoomIn size={18} />
@@ -273,7 +275,7 @@ export function IIIFViewer({
             <ActionIcon
               variant="transparent"
               onClick={zoomOut}
-              title="Zoom Out"
+              title={t('viewer.zoomOut')}
               className={styles.controlButton}
             >
               <IconZoomOut size={18} />
@@ -281,7 +283,7 @@ export function IIIFViewer({
             <ActionIcon
               variant="transparent"
               onClick={goHome}
-              title="Fit to Window"
+              title={t('viewer.fitToWindow')}
               className={styles.controlButton}
             >
               <IconHome size={18} />

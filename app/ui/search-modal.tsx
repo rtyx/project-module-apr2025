@@ -8,6 +8,7 @@
  * @module ui/search-modal
  */
 
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { Modal, TextInput } from '@mantine/core';
 import { IconSearch } from '@tabler/icons-react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -55,6 +56,7 @@ interface SearchModalProps {
  * ```
  */
 export function SearchModal({ opened, onClose }: SearchModalProps) {
+  const { t } = useTranslations();
   const [searchValue, setSearchValue] = useState('');
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -161,13 +163,13 @@ export function SearchModal({ opened, onClose }: SearchModalProps) {
    */
   const getPlaceholderText = () => {
     if (typeof window === 'undefined') {
-      return 'Suchen...';
+      return t('search.modal.generalPlaceholder');
     }
     const currentPath = window.location.pathname;
     if (currentPath.includes('/persons')) {
-      return 'Nach Künstlernamen suchen...';
+      return t('search.modal.artistsPlaceholder');
     }
-    return 'Suchen...';
+    return t('search.modal.generalPlaceholder');
   };
 
   return (

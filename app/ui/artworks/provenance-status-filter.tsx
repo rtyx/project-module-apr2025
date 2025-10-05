@@ -9,7 +9,7 @@ interface ProvenanceStatusFilterProps {
 }
 
 export function ProvenanceStatusFilter({ value, onChange }: ProvenanceStatusFilterProps) {
-  const { locale } = useTranslations();
+  const { locale, t } = useTranslations();
   const { data: provenanceStatuses, isLoading: _isLoading } = useProvenanceStatuses(locale);
 
   const options =
@@ -22,7 +22,7 @@ export function ProvenanceStatusFilter({ value, onChange }: ProvenanceStatusFilt
       clearable
       searchable
       hidePickedOptions
-      placeholder="Provenienzstatus"
+      placeholder={t('artworks.filters.placeholders.provenanceStatus')}
       value={value}
       onChange={onChange}
       data={options}

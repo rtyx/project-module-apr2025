@@ -1,3 +1,4 @@
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { usePersons } from '@/app/lib/hooks/use-cached-data';
 import { Autocomplete, CloseButton, rem } from '@mantine/core';
 import { IconUser } from '@tabler/icons-react';
@@ -10,6 +11,7 @@ interface PersonFilterProps {
 }
 
 export function PersonFilter({ value, onChange, onArtistSelect }: PersonFilterProps) {
+  const { t } = useTranslations();
   const icon = <IconUser style={{ width: rem(18), height: rem(18) }} stroke={1.5} />;
 
   // Local state for the input value to enable debouncing
@@ -158,12 +160,12 @@ export function PersonFilter({ value, onChange, onArtistSelect }: PersonFilterPr
       rightSection={
         <CloseButton
           tabIndex={-1}
-          aria-label="Personen löschen"
+          aria-label={t('artwork.personFilter.clearAriaLabel')}
           onClick={handleClear}
           style={{ display: localValue ? undefined : 'none' }}
         />
       }
-      placeholder="Personen"
+      placeholder={t('artwork.personFilter.placeholder')}
       value={localValue}
       onChange={handleInputChange}
       onOptionSubmit={handleArtistSelect}

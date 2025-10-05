@@ -201,5 +201,57 @@
     "switchToDark": "Switch to dark mode",
     "switchToLight": "Switch to light mode",
     "changeTheme": "Change theme"
+  },
+  "persons": {
+    "filters": {
+      "exploreAll": "Explore all artists",
+      "searchArtists": "Search artists",
+      "searchPlaceholder": "Search by artist name...",
+      "clearSearch": "Clear search"
+    }
+  },
+  "artworks": {
+    "filters": {
+      "modal": {
+        "persons": "Persons",
+        "yearRange": "Year Range",
+        "keywords": "Keywords",
+        "artisticMovements": "Artistic Movements",
+        "provenanceStatus": "Provenance Status",
+        "cancel": "Cancel",
+        "applyFilters": "Apply Filters"
+      },
+      "placeholders": {
+        "keywords": "Select keywords",
+        "artisticMovements": "Artistic movement",
+        "provenanceStatus": "Provenance status"
+      }
+    }
+  },
+  "search": {
+    "modal": {
+      "generalPlaceholder": "Search...",
+      "artistsPlaceholder": "Search by artist name..."
+    }
+  },
+  "language": {
+    "label": "Language",
+    "current": "Current",
+    "changeLanguage": "Change language"
+  },
+  "artwork": {
+    "highResolutionView": "High-resolution view",
+    "personFilter": {
+      "placeholder": "Persons",
+      "clearAriaLabel": "Clear persons"
+    }
+  },
+  "viewer": {
+    "zoomIn": "Zoom In",
+    "zoomOut": "Zoom Out",
+    "fitToWindow": "Fit to Window",
+    "close": "Close",
+    "noHighResImage": "No high-resolution image available",
+    "noHighResImageDescription": "No high-resolution image is available for IIIF viewing for this artwork."
   }
 }

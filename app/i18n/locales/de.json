@@ -201,5 +201,57 @@
     "switchToDark": "Zum Dunkelmodus wechseln",
     "switchToLight": "Zum Hellmodus wechseln",
     "changeTheme": "Design ändern"
+  },
+  "persons": {
+    "filters": {
+      "exploreAll": "Alle Künstler erkunden",
+      "searchArtists": "Künstler durchsuchen",
+      "searchPlaceholder": "Nach Künstlernamen suchen...",
+      "clearSearch": "Suche löschen"
+    }
+  },
+  "artworks": {
+    "filters": {
+      "modal": {
+        "persons": "Personen",
+        "yearRange": "Jahresbereich",
+        "keywords": "Schlagwörter",
+        "artisticMovements": "Kunstrichtungen",
+        "provenanceStatus": "Provenienzstatus",
+        "cancel": "Abbrechen",
+        "applyFilters": "Filter anwenden"
+      },
+      "placeholders": {
+        "keywords": "Schlagwörter auswählen",
+        "artisticMovements": "Kunstrichtung",
+        "provenanceStatus": "Provenienzstatus"
+      }
+    }
+  },
+  "search": {
+    "modal": {
+      "generalPlaceholder": "Suchen...",
+      "artistsPlaceholder": "Nach Künstlernamen suchen..."
+    }
+  },
+  "language": {
+    "label": "Sprache",
+    "current": "Aktuell",
+    "changeLanguage": "Sprache ändern"
+  },
+  "artwork": {
+    "highResolutionView": "Hochauflösende Ansicht",
+    "personFilter": {
+      "placeholder": "Personen",
+      "clearAriaLabel": "Personen löschen"
+    }
+  },
+  "viewer": {
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "fitToWindow": "An Fenster anpassen",
+    "close": "Schließen",
+    "noHighResImage": "Keine hochauflösende Abbildung verfügbar",
+    "noHighResImageDescription": "Für dieses Kunstwerk ist keine hochauflösende Abbildung für die IIIF-Ansicht verfügbar."
   }
 }

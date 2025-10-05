@@ -27,6 +27,7 @@ export function ArtworkCard({
   readonly artwork: ArtworkCardArtwork;
   readonly showArtistName?: boolean;
 }) {
+  const { t } = useTranslations();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { locale } = useTranslations();
@@ -56,7 +57,7 @@ export function ArtworkCard({
                   variant="transparent"
                   className={styles.whiteHeart}
                   showTooltip={true}
-                  tooltipLabel="Hochauflösende Ansicht"
+                  tooltipLabel={t('artwork.highResolutionView')}
                 />
               )}
               <FavoriteButton

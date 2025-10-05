@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { FilterButton } from '@/app/ui/button';
 import { Button, Group, Modal, Stack, Title } from '@mantine/core';
 import { useEffect, useState } from 'react';
@@ -41,6 +42,7 @@ export function FiltersModal({
   provenanceStatuses,
   onProvenanceStatusesChange,
 }: FiltersModalProps) {
+  const { t } = useTranslations();
   const [opened, setOpened] = useState(false);
   const [localArtist, setLocalArtist] = useState(person || null);
   const [localFromYear, setLocalFromYear] = useState(fromYear);
@@ -134,7 +136,7 @@ export function FiltersModal({
         <Stack gap="lg">
           <div>
             <Title order={4} mb="xs">
-              Personen
+              {t('artworks.filters.modal.persons')}
             </Title>
             <PersonFilter
               value={localArtist}
@@ -145,7 +147,7 @@ export function FiltersModal({
 
           <div>
             <Title order={4} mb="xs">
-              Jahresbereich
+              {t('artworks.filters.modal.yearRange')}
             </Title>
             <YearRangeFilter
               value={[
@@ -158,14 +160,14 @@ export function FiltersModal({
 
           <div>
             <Title order={4} mb="xs">
-              Schlagwörter
+              {t('artworks.filters.modal.keywords')}
             </Title>
             <KeywordFilter value={localKeywords} onChange={handleKeywordsChange} />
           </div>
 
           <div>
             <Title order={4} mb="xs">
-              Kunstrichtungen
+              {t('artworks.filters.modal.artisticMovements')}
             </Title>
             <ArtisticMovementFilter
               value={localArtisticMovements}
@@ -175,7 +177,7 @@ export function FiltersModal({
 
           <div>
             <Title order={4} mb="xs">
-              Provenienzstatus
+              {t('artworks.filters.modal.provenanceStatus')}
             </Title>
             <ProvenanceStatusFilter
               value={localProvenanceStatuses}
@@ -185,10 +187,10 @@ export function FiltersModal({
 
           <Group justify="flex-end">
             <Button variant="default" onClick={handleCancel}>
-              Abbrechen
+              {t('artworks.filters.modal.cancel')}
             </Button>
             <Button variant="filled" onClick={handleApply}>
-              Filter anwenden
+              {t('artworks.filters.modal.applyFilters')}
             </Button>
           </Group>
         </Stack>

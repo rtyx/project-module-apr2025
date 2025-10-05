@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import styles from './language-switcher.module.css';
 
 export function LanguageSwitcher() {
-  const { locale, otherLocales, changeLocale } = useTranslations();
+  const { locale, otherLocales, changeLocale, t } = useTranslations();
   const [opened, setOpened] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -31,14 +31,14 @@ export function LanguageSwitcher() {
           variant="subtle"
           size="lg"
           className={styles.trigger}
-          aria-label="Change language"
+          aria-label={t('language.changeLanguage')}
         >
           <IconLanguage size={20} />
         </ActionIcon>
       </Menu.Target>
 
       <Menu.Dropdown>
-        <Menu.Label>Language / Sprache</Menu.Label>
+        <Menu.Label>{t('language.label')}</Menu.Label>
 
         {/* Current locale */}
         <Menu.Item
@@ -51,7 +51,7 @@ export function LanguageSwitcher() {
               {localeNames[locale]}
             </Text>
             <Text size="xs" c="dimmed">
-              Current
+              {t('language.current')}
             </Text>
           </Group>
         </Menu.Item>

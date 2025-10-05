@@ -9,7 +9,7 @@ interface ArtisticMovementFilterProps {
 }
 
 export function ArtisticMovementFilter({ value, onChange }: ArtisticMovementFilterProps) {
-  const { locale } = useTranslations();
+  const { locale, t } = useTranslations();
   const { data: movements, isLoading: _isLoading } = useMovements(locale);
 
   const options = movements?.data?.map((movement: any) => movement?.name).filter(Boolean) || [];
@@ -21,7 +21,7 @@ export function ArtisticMovementFilter({ value, onChange }: ArtisticMovementFilt
       clearable
       searchable
       hidePickedOptions
-      placeholder="Kunstrichtung"
+      placeholder={t('artworks.filters.placeholders.artisticMovements')}
       value={value}
       onChange={onChange}
       data={options}

@@ -9,7 +9,7 @@ interface KeywordFilterProps {
 }
 
 export function KeywordFilter({ value, onChange }: Readonly<KeywordFilterProps>) {
-  const { locale } = useTranslations();
+  const { locale, t } = useTranslations();
   const { data: keywords, isLoading: _isLoading } = useKeywords(locale);
 
   const options = keywords?.data?.map((keyword: any) => keyword?.name).filter(Boolean) || [];
@@ -21,7 +21,7 @@ export function KeywordFilter({ value, onChange }: Readonly<KeywordFilterProps>)
       clearable
       searchable
       hidePickedOptions
-      placeholder="Schlagwörter auswählen"
+      placeholder={t('artworks.filters.placeholders.keywords')}
       value={value}
       onChange={onChange}
       data={options}
