@@ -252,6 +252,12 @@
     "fitToWindow": "An Fenster anpassen",
     "close": "Schließen",
     "noHighResImage": "Keine hochauflösende Abbildung verfügbar",
-    "noHighResImageDescription": "Für dieses Kunstwerk ist keine hochauflösende Abbildung für die IIIF-Ansicht verfügbar."
+    "noHighResImageDescription": "Für dieses Kunstwerk ist keine hochauflösende Abbildung für die IIIF-Ansicht verfügbar.",
+    "errorLoading": "Fehler beim Laden des IIIF-Viewers",
+    "artworkNotFound": "Kunstwerk nicht gefunden",
+    "errorDescription": "Bitte überprüfen Sie die Browser-Konsole für weitere Details und versuchen Sie, die Seite zu aktualisieren."
+  },
+  "filters": {
+    "yearRange": "Jahr von und bis"
   }
 }

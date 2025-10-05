@@ -162,14 +162,14 @@ export function IIIFViewerModal({ opened, onClose, artworkId }: IIIFViewerModalP
               <IconX size={24} />
             </ActionIcon>
             <Text size="sm" c="dimmed">
-              Close
+              {t('viewer.close')}
             </Text>
           </Group>
-          <Alert color="red" title="Error Loading IIIF Viewer">
+          <Alert color="red" title={t('viewer.errorLoading')}>
             <Stack gap="sm">
-              <Text>{error || 'Artwork not found'}</Text>
+              <Text>{error || t('viewer.artworkNotFound')}</Text>
               <Text size="sm" c="dimmed">
-                Please check the browser console for more details and try refreshing the page.
+                {t('viewer.errorDescription')}
               </Text>
             </Stack>
           </Alert>

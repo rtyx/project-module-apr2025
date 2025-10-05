@@ -1,3 +1,4 @@
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import { rem } from '@mantine/core';
 import { YearPickerInput } from '@mantine/dates';
 import { IconCalendar } from '@tabler/icons-react';
@@ -9,6 +10,7 @@ export function YearRangeFilter({
   readonly value: [Date | null, Date | null];
   readonly onChange: (value: [Date | null, Date | null]) => void;
 }) {
+  const { t } = useTranslations();
   const icon = <IconCalendar style={{ width: rem(18), height: rem(18) }} stroke={1.5} />;
 
   return (
@@ -24,7 +26,7 @@ export function YearRangeFilter({
         const [start, end] = rangeValue;
         onChange([start ? new Date(start) : null, end ? new Date(end) : null]);
       }}
-      placeholder="Jahr von und bis"
+      placeholder={t('filters.yearRange')}
     />
   );
 }

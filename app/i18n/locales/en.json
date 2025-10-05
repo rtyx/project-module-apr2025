@@ -252,6 +252,12 @@
     "fitToWindow": "Fit to Window",
     "close": "Close",
     "noHighResImage": "No high-resolution image available",
-    "noHighResImageDescription": "No high-resolution image is available for IIIF viewing for this artwork."
+    "noHighResImageDescription": "No high-resolution image is available for IIIF viewing for this artwork.",
+    "errorLoading": "Error Loading IIIF Viewer",
+    "artworkNotFound": "Artwork not found",
+    "errorDescription": "Please check the browser console for more details and try refreshing the page."
+  },
+  "filters": {
+    "yearRange": "Year from and to"
   }
 }
