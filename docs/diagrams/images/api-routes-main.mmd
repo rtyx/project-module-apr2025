@@ -1,82 +1,74 @@
 
-graph TD
-    subgraph "API Route Tree"
-        A("/api")
+flowchart TD
+    %% Root API
+    API["/api"]
 
-        subgraph "Image Proxy"
-            A -- "/images" --> ZI
-            ZI[ImageProxy] --> ZI_GET[GET_image_path]
+    %% Image Proxy
+    subgraph "Image Proxy"
+        API --> Images["/images/[...params]"]
+        Images --> ImagesGET["GET<br/>Proxy Zetcom images with auth"]
+    end
+
+    %% Language-specific routes
+    subgraph "Language-Specific Routes /[lang]"
+        API --> Lang["/[lang]"]
+        
+        %% Artworks
+        subgraph "Artworks"
+            Lang --> ArtworksRoute["/artworks"]
+            ArtworksRoute --> ArtworksGET["GET<br/>Search artworks with filters"]
+            ArtworksRoute --> ArtworkID["/:id"]
+            ArtworkID --> ArtworkIDGET["GET<br/>Fetch single artwork"]
         end
 
-        subgraph "Language-Specific Routes: /[lang]"
-            A -- "/[lang]" --> L
+        %% Persons
+        subgraph "Persons"
+            Lang --> PersonsRoute["/persons"]
+            PersonsRoute --> PersonsGET["GET<br/>List persons with pagination"]
+            PersonsRoute --> PersonID["/:id"]
+            PersonID --> PersonIDGET["GET<br/>Fetch single person"]
+            PersonID --> PersonName["/name"]
+            PersonName --> PersonNameGET["GET<br/>Fetch person name only"]
+            PersonsRoute --> PersonSearch["/search"]
+            PersonSearch --> PersonSearchGET["GET<br/>Search persons by name"]
+        end
 
-            subgraph "Artworks"
-                L -- "/artworks" --> AW
-                AW("artworks") --> AW_GET["GET / (list with filters or ids param)"]
-                AW -- "/:id" --> AW_ID
-                AW_ID(":id") --> AW_ID_GET["GET /:id (fetch one)"]
-                AW -- "/count" --> AW_COUNT
-                AW_COUNT("count") --> AW_COUNT_GET["GET / (count with filters)"]
-            end
+        %% Taxonomies
+        subgraph "Taxonomies"
+            Lang --> CategoriesRoute["/categories"]
+            CategoriesRoute --> CategoriesGET["GET<br/>List all categories"]
+            
+            Lang --> KeywordsRoute["/keywords"]
+            KeywordsRoute --> KeywordsGET["GET<br/>List all keywords"]
+            
+            Lang --> MovementsRoute["/movements"]
+            MovementsRoute --> MovementsGET["GET<br/>List all movements"]
+            
+            Lang --> ProvenanceStatusesRoute["/provenance-statuses"]
+            ProvenanceStatusesRoute --> ProvenanceStatusesGET["GET<br/>List all provenance statuses"]
+        end
 
-            subgraph "Persons"
-                L -- "/persons" --> P
-                P("persons") --> P_GET["GET / (list with filters)"]
-                P -- "/:id" --> P_ID
-                P_ID(":id") --> P_ID_GET["GET /:id (fetch one)"]
-                P_ID -- "/name" --> P_ID_NAME
-                P_ID_NAME("name") --> P_ID_NAME_GET["GET /:id/name (fetch name only)"]
-                P -- "/search" --> P_SEARCH
-                P_SEARCH("search") --> P_SEARCH_GET["GET / (search by name)"]
-            end
-
-            subgraph "Taxonomies"
-                L -- "/categories" --> C
-                C("categories") --> C_GET["GET / (list all)"]
-                L -- "/keywords" --> K
-                K("keywords") --> K_GET["GET / (list all)"]
-                L -- "/movements" --> M
-                M("movements") --> M_GET["GET / (list all)"]
-                L -- "/provenance-statuses" --> PS
-                PS("provenance-statuses") --> PS_GET["GET / (list all)"]
-            end
-
-            subgraph "RAG Engine"
-                L -- "/rag" --> RAG
-                RAG -- "/query" --> RAG_Q
-                RAG_Q("query") --> RAG_Q_POST["POST / (transform user query)"]
-                RAG -- "/answer" --> RAG_A
-                RAG_A("answer") --> RAG_A_POST["POST / (get generic answer)"]
-                RAG_A -- "/artwork/:id" --> RAG_A_ART
-                RAG_A_ART("artwork/:id") --> RAG_A_ART_POST["POST / (answer in artwork context)"]
-                RAG_A -- "/person/:id" --> RAG_A_PER
-                RAG_A_PER("person/:id") --> RAG_A_PER_POST["POST / (answer in person context)"]
-            end
+        %% RAG Engine
+        subgraph "RAG Engine"
+            Lang --> RAG["/rag"]
+            RAG --> RAGQuery["/query"]
+            RAGQuery --> RAGQueryPOST["POST<br/>Transform user query for search"]
+            RAG --> RAGAnswer["/answer"]
+            RAGAnswer --> RAGAnswerPOST["POST<br/>Get contextual answers"]
         end
     end
 
-    classDef endpoint fill:#f9f,stroke:#333,stroke-width:2px;
-    class ZI_GET endpoint
-    class AW_GET endpoint
-    class AW_ID_GET endpoint
-    class AW_BY_IDS_POST endpoint
-    class AW_COUNT_GET endpoint
-    class P_GET endpoint
-    class P_ID_GET endpoint
-    class P_ID_NAME_GET endpoint
-    class P_SEARCH_GET endpoint
-    class C_GET endpoint
-    class K_GET endpoint
-    class M_GET endpoint
-    class PS_GET endpoint
-    class RAG_Q_POST endpoint
-    class RAG_A_POST endpoint
-    class RAG_A_ART_POST endpoint
-    class RAG_A_PER_POST endpoint
+    %% Styling with consistent color scheme
+    classDef api fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef image fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
+    classDef artwork fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
+    classDef person fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef taxonomy fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    classDef rag fill:#e0f2f1,stroke:#00695c,stroke-width:2px
 
-    %% Notes
-    %% - This tree is generated from the file structure under /app/api/.
-    %% - All routes are RESTful JSON endpoints.
-    %% - The [lang] parameter supports 'de' and 'en'.
-    %% - Source: `glob` on app/api/**/route.ts
+    class API api
+    class Images,ImagesGET image
+    class ArtworksRoute,ArtworksGET,ArtworkID,ArtworkIDGET artwork
+    class PersonsRoute,PersonsGET,PersonID,PersonIDGET,PersonName,PersonNameGET,PersonSearch,PersonSearchGET person
+    class CategoriesRoute,CategoriesGET,KeywordsRoute,KeywordsGET,MovementsRoute,MovementsGET,ProvenanceStatusesRoute,ProvenanceStatusesGET taxonomy
+    class RAG,RAGQuery,RAGQueryPOST,RAGAnswer,RAGAnswerPOST rag
