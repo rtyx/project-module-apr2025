@@ -38,9 +38,9 @@
  * - Check success rate: > 99%
  */
 
-import http, { Response } from 'k6/http';
 import { check, sleep } from 'k6';
 import { SharedArray } from 'k6/data';
+import http, { Response } from 'k6/http';
 
 // Type definitions for k6 and our API responses
 interface Artwork {
@@ -162,9 +162,9 @@ export function setup(): SetupData {
   let candidateIds: number[] = [];
 
   try {
-    const fullResponse = res.json() as ArtworkResponse;
-    if (fullResponse?.artworks?.length > 0) {
-      candidateIds = fullResponse.artworks
+    const fullResponse = res.json() as any;
+    if (fullResponse?.data?.artworks?.length > 0) {
+      candidateIds = fullResponse.data.artworks
         .map((a: Artwork) => Number(a.id))
         .filter(Number.isFinite);
     }
@@ -312,8 +312,12 @@ export function ragTest(): void {
   ] as RAGQuery;
   const url: string = 'http://localhost:3000/api/en/rag/answer';
   const payload: string = JSON.stringify({
-    q: randomQuery,
-    lang: 'en',
+    q: randomQuery.text,
+    context: {
+      type: 'artwork',
+      id: '4161',
+      lang: 'en',
+    },
     k: 8,
     maxContextTokens: 4000,
     filters: { type: 'artwork' },
