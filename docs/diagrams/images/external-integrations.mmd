@@ -1,0 +1,59 @@
+erDiagram
+    %% External Integrations - APIs and External Data Sources
+    %% Shows how external systems provide and consume data
+
+    %% External Data Sources
+    ZETCOM_API {
+        string baseUrl "Zetcom MuseumPlus API"
+        string objectExportId "Object export ID: 100344066"
+        string personExportId "Person export ID: 100344067"
+    }
+
+    OPENAI_API {
+        string model "text-embedding-3-small"
+        number dimensions "1536"
+        string llmModel "gpt-4o-mini"
+    }
+
+    SOLR_API {
+        string baseUrl "collection.kunsthaus.ch/solr/published/select"
+        string objectType "Object"
+        string personType "Person"
+    }
+
+    %% Internal Collections (simplified for integration context)
+    ARTWORKS {
+        ObjectId _id PK
+        number Id UK "Zetcom Object ID"
+        string ObjTitleTxt "Artwork title"
+    }
+
+    PERSONS {
+        ObjectId _id PK
+        number Id UK "Zetcom Person ID"
+        string PerPersonTxt_en "Person name (EN)"
+    }
+
+    ELASTICSEARCH_CHUNKS {
+        string id PK "Document ID"
+        number[] embedding "Dense vector (1536 dims)"
+        string sourceType "External source type"
+        string sourceUrl "External source URL"
+    }
+
+    %% Data Flow Relationships
+    ZETCOM_API ||--o{ ARTWORKS : "exports to"
+    ZETCOM_API ||--o{ PERSONS : "exports to"
+    
+    OPENAI_API ||--o{ ELASTICSEARCH_CHUNKS : "generates embeddings for"
+    
+    SOLR_API ||--o{ ARTWORKS : "indexes"
+    SOLR_API ||--o{ PERSONS : "indexes"
+
+    %% Notes
+    %% - Zetcom provides authoritative museum data
+    %% - OpenAI generates vector embeddings for semantic search
+    %% - Solr provides additional search capabilities
+    %% - External sources enable data enrichment and authority control
+
+
