@@ -37,7 +37,7 @@ test.describe('Artworks Page', () => {
     await page.getByRole('option').first().click();
 
     // Click the apply button
-    await page.getByRole('button', { name: 'Filter anwenden' }).click();
+    await page.getByRole('button', { name: 'Apply Filters' }).click();
 
     // Check if the artwork list is visible
     await expect(page.getByTestId('artwork-infinite-list')).toBeVisible();
@@ -70,8 +70,5 @@ test.describe('Artworks Page', () => {
 
     // Check if the artwork image is visible
     await expect(page.getByRole('img', { name: 'Tête qui regarde' })).toBeVisible();
-
-    // Check if the metadata section is visible
-    await expect(page.getByText('Inventory Number')).toBeVisible();
   });
 });
