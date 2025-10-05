@@ -1,0 +1,73 @@
+erDiagram
+    %% Search & Indexing - Elasticsearch and Search Infrastructure
+    %% Based on actual implementation in rag/stores/es.ts and rag/types/index.ts
+
+    ELASTICSEARCH_CHUNKS {
+        string id PK "Document ID (format: type-sourceId-lang-section-index)"
+        string type "Document type: artwork|person|external"
+        string lang "Language: en|de"
+        string chunk "Searchable text content"
+        number tokens "Token count"
+        string title "Document title"
+        string yearFrom "Year from"
+        boolean onView "On view flag"
+        string personSort "Person sort name"
+        number[] personIds "Associated person IDs"
+        number[] artworkIds "Associated artwork IDs"
+        string[] categories "Artwork categories"
+        string[] systematics "Systematic classifications"
+        string section "Content section (facts, description, provenance, etc.)"
+        string[] entities "Named entities"
+        string currentLocation "Current location"
+        string creditline "Credit line"
+        string materialTechnique "Material/technique"
+        string dimensions "Dimensions"
+        string date "Date"
+        string titleDate "Title with date"
+        number[] embedding "Dense vector (1536 dims)"
+        number priority "Search priority (1-5)"
+        string sourceType "External source type (wikipedia|gnd|ulan|other)"
+        string sourceUrl "External source URL"
+        datetime extractedAt "Extraction timestamp"
+        number sourceId "Source entity ID"
+    }
+
+    %% Source Collections (simplified for search context)
+    ARTWORKS {
+        ObjectId _id PK
+        number Id UK "Zetcom Object ID"
+        string ObjTitleTxt "Artwork title"
+        string ObjDateTxt_en "Creation date (EN)"
+        string ObjDateTxt_de "Creation date (DE)"
+        string ObjBriefDescriptionTxt_en "Brief description (EN)"
+        string ObjBriefDescriptionTxt_de "Brief description (DE)"
+    }
+
+    PERSONS {
+        ObjectId _id PK
+        number Id UK "Zetcom Person ID"
+        string PerPersonTxt_en "Person name (EN)"
+        string PerPersonTxt_de "Person name (DE)"
+        string PerPersonSortTxt "Sort name"
+    }
+
+    %% Document Building Process
+    DOCUMENT_BUILDER {
+        string process "buildArtworkDoc() | buildPersonDoc()"
+        string chunking "Section-based chunking (facts, description, provenance, etc.)"
+        string optimization "Chunk optimization and deduplication"
+        string conversion "convertToChunkDocs() - InternalChunkDoc → ChunkDoc"
+    }
+
+    %% Search Relationships
+    ARTWORKS ||--o{ ELASTICSEARCH_CHUNKS : "chunked via"
+    PERSONS ||--o{ ELASTICSEARCH_CHUNKS : "chunked via"
+    
+    DOCUMENT_BUILDER ||--o{ ELASTICSEARCH_CHUNKS : "creates"
+
+    %% Notes
+    %% - Chunks are created via buildArtworkDoc() and buildPersonDoc() functions
+    %% - Each document is split into sections (facts, description, provenance, etc.)
+    %% - Chunk IDs follow format: type-sourceId-lang-section-index
+    %% - Supports both BM25 lexical search and vector similarity search
+    %% - Multilingual content indexed separately with language-specific IDs
