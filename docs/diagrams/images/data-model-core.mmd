@@ -1,0 +1,78 @@
+erDiagram
+    %% Core Data Model - MongoDB Collections
+    %% Source of truth for artworks and persons data
+
+    ARTWORKS {
+        ObjectId _id PK
+        number Id UK "Zetcom Object ID"
+        string ObjTitleTxt "Artwork title"
+        string ObjDateTxt_en "Creation date (EN)"
+        string ObjDateTxt_de "Creation date (DE)"
+        string ObjBriefDescriptionTxt_en "Brief description (EN)"
+        string ObjBriefDescriptionTxt_de "Brief description (DE)"
+        string ObjMaterialTechniqueTxt_en "Material/technique (EN)"
+        string ObjMaterialTechniqueTxt_de "Material/technique (DE)"
+        string ObjDimensionsTxt_en "Dimensions (EN)"
+        string ObjDimensionsTxt_de "Dimensions (DE)"
+        string ObjCreditlineTxt_en "Credit line (EN)"
+        string ObjCreditlineTxt_de "Credit line (DE)"
+        string ObjObjectNumberTxt "Object number"
+        string ObjAcquisitionYearTxt "Acquisition year"
+        string ObjLiteratureTxt "Literature references"
+        boolean ObjRecentAcquisitionBoo "Recent acquisition flag"
+        string ObjEncodedIdTxt "Encoded ID"
+        string ObjOtherNumberTxt "Other number"
+        string ObjProvenanceWithoutDateTxt_en "Provenance (EN)"
+        string ObjProvenanceWithoutDateTxt_de "Provenance (DE)"
+        string ObjAboutProvenanceTxt_en "About provenance (EN)"
+        string ObjAboutProvenanceTxt_de "About provenance (DE)"
+        boolean ObjProvenanceInternetPublicBoo "Public provenance flag"
+        string ObjBernerAmpelTxt_en "Berner Ampel (EN)"
+        string ObjBernerAmpelTxt_de "Berner Ampel (DE)"
+        number ObjLocationCountTxt "Location count"
+        string __lastModified "Last modified timestamp"
+    }
+
+    PERSONS {
+        ObjectId _id PK
+        number Id UK "Zetcom Person ID"
+        string PerPersonTxt_en "Person name (EN)"
+        string PerPersonTxt_de "Person name (DE)"
+        string PerDateTxt_en "Life dates (EN)"
+        string PerDateTxt_de "Life dates (DE)"
+        string PerPersonSortTxt "Sort name"
+        number PerBirthYearTxt "Birth year"
+        string PerGNDLinkTxt "GND authority link"
+        string __lastModified "Last modified timestamp"
+    }
+
+    %% Vocabulary/Reference Collections
+    CATEGORIES {
+        ObjectId _id PK
+        number NodeId UK "Category node ID"
+        string LabelTxt_en "Category label (EN)"
+        string LabelTxt_de "Category label (DE)"
+        string LabelTxt_aa "Category label (AA)"
+        string LabelTxt_ab "Category label (AB)"
+    }
+
+    SYSTEMATICS {
+        ObjectId _id PK
+        number NodeId UK "Systematic node ID"
+        string LabelTxt_en "Systematic label (EN)"
+        string LabelTxt_de "Systematic label (DE)"
+    }
+
+    %% Core Relationships
+    PERSONS ||--o{ ARTWORKS : "created"
+    ARTWORKS }o--o{ PERSONS : "created by"
+    
+    ARTWORKS }o--|| CATEGORIES : "categorized by"
+    ARTWORKS }o--|| SYSTEMATICS : "classified by"
+
+    %% Notes
+    %% - MongoDB collections serve as source of truth
+    %% - Multilingual support for EN/DE content
+    %% - Reference data for categorization and classification
+
+
