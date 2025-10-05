@@ -259,5 +259,27 @@
   },
   "filters": {
     "yearRange": "Jahr von und bis"
+  },
+  "footer": {
+    "address": {
+      "title": "Kunsthaus Zürich",
+      "street": "Heimplatz",
+      "city": "8001 Zürich"
+    },
+    "links": {
+      "title": "Links",
+      "website": "kunsthaus.ch",
+      "imprint": "Impressum",
+      "privacy": "Datenschutz"
+    },
+    "partners": {
+      "ubs": {
+        "title": "Partnerin Kunsthaus Zürich"
+      },
+      "swissRe": {
+        "title": "Partnerin für zeitgenössische Kunst"
+      }
+    },
+    "copyright": "© {year} Kunsthaus Zürich"
   }
 }

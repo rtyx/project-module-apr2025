@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import {
   Anchor,
   Box,
@@ -15,6 +16,8 @@ import Link from 'next/link';
 import classes from './footer.module.css';
 
 export function Footer() {
+  const { t } = useTranslations();
+
   return (
     <footer className={classes.footer} data-testid="footer">
       <Container size="lg">
@@ -24,19 +27,19 @@ export function Footer() {
             {/* Address */}
             <Stack gap="sm">
               <Text fw={600} size="md">
-                Kunsthaus Zürich
+                {t('footer.address.title')}
               </Text>
               <Text size="sm" c="dimmed">
-                Heimplatz
+                {t('footer.address.street')}
                 <br />
-                8001 Zürich
+                {t('footer.address.city')}
               </Text>
             </Stack>
 
             {/* Links */}
             <Stack gap="sm">
               <Text fw={600} size="md">
-                Links
+                {t('footer.links.title')}
               </Text>
               <Stack gap="xs">
                 <Anchor
@@ -47,7 +50,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  kunsthaus.ch
+                  {t('footer.links.website')}
                 </Anchor>
                 <Anchor
                   component={Link}
@@ -56,7 +59,7 @@ export function Footer() {
                   size="sm"
                   className={classes.footerLink}
                 >
-                  Impressum
+                  {t('footer.links.imprint')}
                 </Anchor>
                 <Anchor
                   component={Link}
@@ -65,7 +68,7 @@ export function Footer() {
                   size="sm"
                   className={classes.footerLink}
                 >
-                  Datenschutz
+                  {t('footer.links.privacy')}
                 </Anchor>
               </Stack>
             </Stack>
@@ -89,7 +92,7 @@ export function Footer() {
                 </Anchor>
               </Box>
               <Text size="xs" c="dimmed">
-                Partnerin Kunsthaus Zürich
+                {t('footer.partners.ubs.title')}
               </Text>
             </Stack>
 
@@ -112,7 +115,7 @@ export function Footer() {
                 </Anchor>
               </Box>
               <Text size="xs" c="dimmed">
-                Partnerin für zeitgenössische Kunst
+                {t('footer.partners.swissRe.title')}
               </Text>
             </Stack>
           </SimpleGrid>
@@ -122,7 +125,7 @@ export function Footer() {
           {/* Copyright */}
           <Group justify="space-between" wrap="wrap">
             <Text size="xs" c="dimmed">
-              © {new Date().getFullYear()} Kunsthaus Zürich
+              {t('footer.copyright').replace('{year}', new Date().getFullYear().toString())}
             </Text>
           </Group>
         </Stack>
