@@ -12,7 +12,7 @@ import classes from './favorites-section.module.css';
 
 export function FavoritesSection() {
   const { getFavoriteIds, isLoaded, removeFavorite } = useFavorites();
-  const { locale } = useTranslations();
+  const { locale, t } = useTranslations();
   const [favoriteArtworks, setFavoriteArtworks] = useState<ArtworkCardArtwork[]>([]);
   const [loading, setLoading] = useState(false);
 
@@ -82,20 +82,20 @@ export function FavoritesSection() {
         <Stack gap="xl" py="xl">
           <Stack gap="xs">
             <Title order={2} size="h2" fw={600} ta="left">
-              Ihre Favoriten
+              {t('homepage.favorites.title')}
             </Title>
             <Anchor component={Link} href={`/${locale}/favorites`} size="sm" c="dimmed">
-              Alle Favoriten anzeigen
+              {t('homepage.favorites.showAll')}
             </Anchor>
           </Stack>
 
           {loading ? (
             <Text size="md" c="dimmed">
-              Favoriten werden geladen...
+              {t('homepage.favorites.loading')}
             </Text>
           ) : favoriteArtworks.length === 0 ? (
             <Text size="md" c="dimmed">
-              Keine Favoriten gefunden.
+              {t('homepage.favorites.empty')}
             </Text>
           ) : (
             <ArtworkMasonry artworks={favoriteArtworks} showArtistName={true} />
