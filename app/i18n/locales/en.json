@@ -99,7 +99,21 @@
       "category": "Category",
       "movement": "Movement",
       "keyword": "Keyword",
-      "date": "Date"
+      "date": "Date",
+      "modal": {
+        "persons": "Persons",
+        "yearRange": "Year Range",
+        "keywords": "Keywords",
+        "artisticMovements": "Artistic Movements",
+        "provenanceStatus": "Provenance Status",
+        "cancel": "Cancel",
+        "applyFilters": "Apply Filters"
+      },
+      "placeholders": {
+        "keywords": "Select keywords",
+        "artisticMovements": "Artistic movement",
+        "provenanceStatus": "Provenance status"
+      }
     },
     "list": {
       "empty": "No artworks found",
@@ -131,7 +145,8 @@
       "generalLiterature": "Literature (General)",
       "highResolutionView": "High-resolution view",
       "provenanceStatus": "Provenance status",
-      "otherNumber": "Catalogue raisonné"
+      "otherNumber": "Catalogue raisonné",
+      "source": "Source"
     },
     "error": {
       "title": "An error occurred",
@@ -167,13 +182,23 @@
       "title": "Person Not Found",
       "description": "The person you're looking for doesn't exist or has been removed.",
       "backToPersons": "Back to Persons"
+    },
+    "filters": {
+      "exploreAll": "Explore all artists",
+      "searchArtists": "Search artists",
+      "searchPlaceholder": "Search by artist name...",
+      "clearSearch": "Clear search"
     }
   },
   "search": {
     "placeholder": "Search...",
     "results": "Search Results",
     "noResults": "No results found",
-    "suggestions": "Suggestions"
+    "suggestions": "Suggestions",
+    "modal": {
+      "generalPlaceholder": "Search...",
+      "artistsPlaceholder": "Search by artist name..."
+    }
   },
   "favorites": {
     "title": "Favorites",
@@ -191,7 +216,25 @@
     "copyright": "© 2025 Kunsthaus Zürich. All rights reserved.",
     "privacy": "Privacy",
     "terms": "Terms of Use",
-    "contact": "Contact"
+    "contact": "Contact",
+    "address": {
+      "title": "Kunsthaus Zürich",
+      "street": "Heimplatz",
+      "city": "8001 Zürich"
+    },
+    "links": {
+      "title": "Links",
+      "website": "kunsthaus.ch",
+      "imprint": "Imprint"
+    },
+    "partners": {
+      "ubs": {
+        "title": "Partner Kunsthaus Zürich"
+      },
+      "swissRe": {
+        "title": "Partner for contemporary art"
+      }
+    }
   },
   "sidebar": {
     "collapse": "Collapse sidebar",
@@ -201,38 +244,6 @@
     "switchToDark": "Switch to dark mode",
     "switchToLight": "Switch to light mode",
     "changeTheme": "Change theme"
-  },
-  "persons": {
-    "filters": {
-      "exploreAll": "Explore all artists",
-      "searchArtists": "Search artists",
-      "searchPlaceholder": "Search by artist name...",
-      "clearSearch": "Clear search"
-    }
-  },
-  "artworks": {
-    "filters": {
-      "modal": {
-        "persons": "Persons",
-        "yearRange": "Year Range",
-        "keywords": "Keywords",
-        "artisticMovements": "Artistic Movements",
-        "provenanceStatus": "Provenance Status",
-        "cancel": "Cancel",
-        "applyFilters": "Apply Filters"
-      },
-      "placeholders": {
-        "keywords": "Select keywords",
-        "artisticMovements": "Artistic movement",
-        "provenanceStatus": "Provenance status"
-      }
-    }
-  },
-  "search": {
-    "modal": {
-      "generalPlaceholder": "Search...",
-      "artistsPlaceholder": "Search by artist name..."
-    }
   },
   "language": {
     "label": "Language",
@@ -259,27 +270,5 @@
   },
   "filters": {
     "yearRange": "Year from and to"
-  },
-  "footer": {
-    "address": {
-      "title": "Kunsthaus Zürich",
-      "street": "Heimplatz",
-      "city": "8001 Zürich"
-    },
-    "links": {
-      "title": "Links",
-      "website": "kunsthaus.ch",
-      "imprint": "Imprint",
-      "privacy": "Privacy"
-    },
-    "partners": {
-      "ubs": {
-        "title": "Partner Kunsthaus Zürich"
-      },
-      "swissRe": {
-        "title": "Partner for contemporary art"
-      }
-    },
-    "copyright": "© {year} Kunsthaus Zürich"
   }
 }

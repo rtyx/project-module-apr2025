@@ -38,7 +38,7 @@ interface PageProps {
 }
 
 export default function ArtworkDetail({ params, searchParams }: PageProps) {
-  const { t } = useTranslations();
+  const { t, isLoading: translationsLoading } = useTranslations();
   const { colorScheme } = useMantineColorScheme();
   const [artwork, setArtwork] = useState<Artwork | null>(null);
   const [loading, setLoading] = useState(true);
@@ -104,7 +104,7 @@ export default function ArtworkDetail({ params, searchParams }: PageProps) {
     fetchArtwork();
   }, [params, searchParams]);
 
-  if (loading || !resolvedParams || !resolvedSearchParams) {
+  if (loading || translationsLoading || !resolvedParams || !resolvedSearchParams) {
     return <ArtworkDetailSkeleton />;
   }
 

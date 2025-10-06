@@ -1,9 +1,10 @@
 'use client';
 
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
+import { useFavorites } from '@/app/lib/hooks/use-favorites';
 import { ActionIcon, Tooltip } from '@mantine/core';
 import { IconHeart, IconHeartFilled } from '@tabler/icons-react';
 import React from 'react';
-import { useFavorites } from '@/app/lib/hooks/use-favorites';
 
 /**
  * Props for the FavoriteButton component
@@ -55,6 +56,7 @@ export function FavoriteButton({
   'data-dark': dataDark,
 }: FavoriteButtonProps) {
   const { isFavorited, toggleFavorite, isLoaded } = useFavorites();
+  const { t } = useTranslations();
 
   const favorited = isFavorited(artworkId);
 
@@ -74,17 +76,14 @@ export function FavoriteButton({
   }
 
   return (
-    <Tooltip
-      label={favorited ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}
-      position="top"
-    >
+    <Tooltip label={favorited ? t('favorites.remove') : t('favorites.add')} position="top">
       <ActionIcon
         data-testid="favorite-button"
         variant={variant}
         size={size}
         onClick={handleClick}
         color={favorited ? 'red' : undefined}
-        aria-label={favorited ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}
+        aria-label={favorited ? t('favorites.remove') : t('favorites.add')}
         className={className}
         data-dark={dataDark}
       >

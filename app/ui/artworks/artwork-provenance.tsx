@@ -1,3 +1,4 @@
+import { useTranslations } from '@/app/i18n/hooks/use-translations';
 import type { Artwork } from '@/app/types/artwork';
 import { Text } from '@mantine/core';
 
@@ -8,6 +9,8 @@ interface ArtworkProvenanceProps {
 }
 
 export function ArtworkProvenance({ ownership }: ArtworkProvenanceProps) {
+  const { t } = useTranslations();
+
   if (!ownership || ownership.length === 0) {
     return null;
   }
@@ -15,7 +18,7 @@ export function ArtworkProvenance({ ownership }: ArtworkProvenanceProps) {
   return (
     <>
       <Text size="xs" c="gray.5" fw={500}>
-        Provenienz
+        {t('artworks.detail.provenance')}
       </Text>
       <ul
         style={{
@@ -25,7 +28,7 @@ export function ArtworkProvenance({ ownership }: ArtworkProvenanceProps) {
       >
         {ownership.map((entry, index) => (
           <li
-            key={index}
+            key={entry.sort || index}
             style={{
               fontSize: '0.875rem',
               marginBottom: '0.25rem',
@@ -39,7 +42,7 @@ export function ArtworkProvenance({ ownership }: ArtworkProvenanceProps) {
             </Text>
             {entry.source && (
               <Text size="xs" c="dimmed" style={{ display: 'block', marginTop: '2px' }}>
-                Quelle: {entry.source}
+                {t('artworks.detail.source')}: {entry.source}
               </Text>
             )}
           </li>

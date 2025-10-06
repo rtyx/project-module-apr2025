@@ -99,7 +99,21 @@
       "category": "Kategorie",
       "movement": "Stilrichtung",
       "keyword": "Schlagwort",
-      "date": "Datum"
+      "date": "Datum",
+      "modal": {
+        "persons": "Personen",
+        "yearRange": "Jahresbereich",
+        "keywords": "Schlagwörter",
+        "artisticMovements": "Kunstrichtungen",
+        "provenanceStatus": "Provenienzstatus",
+        "cancel": "Abbrechen",
+        "applyFilters": "Filter anwenden"
+      },
+      "placeholders": {
+        "keywords": "Schlagwörter auswählen",
+        "artisticMovements": "Kunstrichtung",
+        "provenanceStatus": "Provenienzstatus"
+      }
     },
     "list": {
       "empty": "Keine Kunstwerke gefunden",
@@ -131,7 +145,8 @@
       "generalLiterature": "Literatur (allgemein)",
       "highResolutionView": "Hochauflösende Ansicht",
       "provenanceStatus": "Provenienzstatus",
-      "otherNumber": "Werkverzeichnis"
+      "otherNumber": "Werkverzeichnis",
+      "source": "Quelle"
     },
     "error": {
       "title": "Ein Fehler ist aufgetreten",
@@ -167,13 +182,23 @@
       "title": "Person nicht gefunden",
       "description": "Die gesuchte Person existiert nicht oder wurde entfernt.",
       "backToPersons": "Zurück zu Personen"
+    },
+    "filters": {
+      "exploreAll": "Alle Künstler erkunden",
+      "searchArtists": "Künstler durchsuchen",
+      "searchPlaceholder": "Nach Künstlernamen suchen...",
+      "clearSearch": "Suche löschen"
     }
   },
   "search": {
     "placeholder": "Suchen...",
     "results": "Suchergebnisse",
     "noResults": "Keine Ergebnisse gefunden",
-    "suggestions": "Vorschläge"
+    "suggestions": "Vorschläge",
+    "modal": {
+      "generalPlaceholder": "Suchen...",
+      "artistsPlaceholder": "Nach Künstlernamen suchen..."
+    }
   },
   "favorites": {
     "title": "Favoriten",
@@ -191,7 +216,25 @@
     "copyright": "© 2025 Kunsthaus Zürich. Alle Rechte vorbehalten.",
     "privacy": "Datenschutz",
     "terms": "Nutzungsbedingungen",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "address": {
+      "title": "Kunsthaus Zürich",
+      "street": "Heimplatz",
+      "city": "8001 Zürich"
+    },
+    "links": {
+      "title": "Links",
+      "website": "kunsthaus.ch",
+      "imprint": "Impressum"
+    },
+    "partners": {
+      "ubs": {
+        "title": "Partner Kunsthaus Zürich"
+      },
+      "swissRe": {
+        "title": "Partner für zeitgenössische Kunst"
+      }
+    }
   },
   "sidebar": {
     "collapse": "Seitenleiste einklappen",
@@ -201,38 +244,6 @@
     "switchToDark": "Zum Dunkelmodus wechseln",
     "switchToLight": "Zum Hellmodus wechseln",
     "changeTheme": "Design ändern"
-  },
-  "persons": {
-    "filters": {
-      "exploreAll": "Alle Künstler erkunden",
-      "searchArtists": "Künstler durchsuchen",
-      "searchPlaceholder": "Nach Künstlernamen suchen...",
-      "clearSearch": "Suche löschen"
-    }
-  },
-  "artworks": {
-    "filters": {
-      "modal": {
-        "persons": "Personen",
-        "yearRange": "Jahresbereich",
-        "keywords": "Schlagwörter",
-        "artisticMovements": "Kunstrichtungen",
-        "provenanceStatus": "Provenienzstatus",
-        "cancel": "Abbrechen",
-        "applyFilters": "Filter anwenden"
-      },
-      "placeholders": {
-        "keywords": "Schlagwörter auswählen",
-        "artisticMovements": "Kunstrichtung",
-        "provenanceStatus": "Provenienzstatus"
-      }
-    }
-  },
-  "search": {
-    "modal": {
-      "generalPlaceholder": "Suchen...",
-      "artistsPlaceholder": "Nach Künstlernamen suchen..."
-    }
   },
   "language": {
     "label": "Sprache",
@@ -259,27 +270,5 @@
   },
   "filters": {
     "yearRange": "Jahr von und bis"
-  },
-  "footer": {
-    "address": {
-      "title": "Kunsthaus Zürich",
-      "street": "Heimplatz",
-      "city": "8001 Zürich"
-    },
-    "links": {
-      "title": "Links",
-      "website": "kunsthaus.ch",
-      "imprint": "Impressum",
-      "privacy": "Datenschutz"
-    },
-    "partners": {
-      "ubs": {
-        "title": "Partnerin Kunsthaus Zürich"
-      },
-      "swissRe": {
-        "title": "Partnerin für zeitgenössische Kunst"
-      }
-    },
-    "copyright": "© {year} Kunsthaus Zürich"
   }
 }
