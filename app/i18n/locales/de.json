@@ -50,7 +50,9 @@
     "favorites": {
       "title": "Ihre Favoriten",
       "description": "Ihre gespeicherten Kunstwerke",
-      "empty": "Noch keine Favoriten hinzugefügt"
+      "showAll": "Alle Favoriten anzeigen",
+      "loading": "Favoriten werden geladen...",
+      "empty": "Keine Favoriten gefunden."
     },
     "themes": {
       "title": "Aktuelle Themen",

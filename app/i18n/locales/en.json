@@ -50,7 +50,9 @@
     "favorites": {
       "title": "Your Favorites",
       "description": "Your saved artworks",
-      "empty": "No favorites added yet"
+      "showAll": "Show all favorites",
+      "loading": "Loading favorites...",
+      "empty": "No favorites found."
     },
     "themes": {
       "title": "Current Themes",
