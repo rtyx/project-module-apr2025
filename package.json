@@ -74,7 +74,7 @@
     "fast-xml-parser": "^5.2.5",
     "html-to-text": "^9.0.5",
     "is-what": "^5.2.1",
-    "langchain": "^0.3.31",
+    "langchain": "^0.3.37",
     "lodash": "^4.17.21",
     "mongodb": "^6.8.1",
     "next": "^15.5.2",
